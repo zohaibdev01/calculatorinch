@@ -35,7 +35,7 @@ export default function ContactPage() {
           <section className="contact-card">
             <Mail size={25} />
             <h2>Email Support</h2>
-            <p>contact@calculatorinch.com</p>
+            <p>calculatorinch@gmail.com</p>
             <a href="mailto:contact@calculatorinch.com">Send an email</a>
           </section>
 

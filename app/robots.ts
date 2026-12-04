@@ -15,6 +15,7 @@ function resolveSiteUrl(): string {
 }
 
 const SITE_URL = resolveSiteUrl();
+const DISALLOW_PATHS = ["/api/", "/admin/"];
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -22,16 +23,17 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/admin/"],
+        disallow: DISALLOW_PATHS,
       },
-      { userAgent: "GPTBot", allow: "/" },
-      { userAgent: "OAI-SearchBot", allow: "/" },
-      { userAgent: "ChatGPT-User", allow: "/" },
-      { userAgent: "ClaudeBot", allow: "/" },
-      { userAgent: "anthropic-ai", allow: "/" },
-      { userAgent: "PerplexityBot", allow: "/" },
-      { userAgent: "Google-Extended", allow: "/" },
+      { userAgent: "GPTBot", allow: "/", disallow: DISALLOW_PATHS },
+      { userAgent: "OAI-SearchBot", allow: "/", disallow: DISALLOW_PATHS },
+      { userAgent: "ChatGPT-User", allow: "/", disallow: DISALLOW_PATHS },
+      { userAgent: "ClaudeBot", allow: "/", disallow: DISALLOW_PATHS },
+      { userAgent: "anthropic-ai", allow: "/", disallow: DISALLOW_PATHS },
+      { userAgent: "PerplexityBot", allow: "/", disallow: DISALLOW_PATHS },
+      { userAgent: "Google-Extended", allow: "/", disallow: DISALLOW_PATHS },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }

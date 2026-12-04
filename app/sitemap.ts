@@ -30,7 +30,7 @@ const staticInfoPages = [
   },
 ];
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default function sitemap(): MetadataRoute.Sitemap {
   const seenUrls = new Set<string>();
   const entries: MetadataRoute.Sitemap = [];
 
@@ -39,8 +39,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"],
     priority: number,
   ) => {
-    const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-    const fullUrl = `${SITE_URL}${normalizedPath === "/" ? "/" : normalizedPath}`;
+    const withLeadingSlash = path.startsWith("/") ? path : `/${path}`;
+    const normalizedPath =
+      withLeadingSlash === "/" ? "/" : withLeadingSlash.replace(/\/+$/, "");
+    const fullUrl = `${SITE_URL}${normalizedPath}`;
+
     if (seenUrls.has(fullUrl)) return;
     seenUrls.add(fullUrl);
 

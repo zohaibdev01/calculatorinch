@@ -16,247 +16,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { allCalculators, categories } from "@/lib/calculators";
-
-/* Custom Architectural & Construction SVGs */
-function CategorySvg({
-  type,
-}: {
-  type: "concrete" | "brick" | "tile" | "flooring" | "paint";
-}) {
-  switch (type) {
-    case "concrete":
-      return (
-        <svg
-          viewBox="0 0 36 36"
-          fill="none"
-          className="h-8 w-8"
-          aria-hidden="true"
-        >
-          {/* Mixer Drum & Slab */}
-          <path
-            d="M5 27H31"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-          <path
-            d="M8 27V23C8 21.8954 8.89543 21 10 21H26C27.1046 21 28 21.8954 28 23V27"
-            fill="currentColor"
-            fillOpacity="0.14"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <path
-            d="M11 16L17 8L25 12L21 21H13L11 16Z"
-            fill="currentColor"
-            fillOpacity="0.2"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <circle cx="13" cy="27" r="2.2" fill="currentColor" />
-          <circle cx="23" cy="27" r="2.2" fill="currentColor" />
-        </svg>
-      );
-    case "brick":
-      return (
-        <svg
-          viewBox="0 0 36 36"
-          fill="none"
-          className="h-8 w-8"
-          aria-hidden="true"
-        >
-          <rect
-            x="5"
-            y="8"
-            width="12"
-            height="6"
-            rx="1"
-            fill="currentColor"
-            fillOpacity="0.18"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <rect
-            x="19"
-            y="8"
-            width="12"
-            height="6"
-            rx="1"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <rect
-            x="5"
-            y="16"
-            width="6"
-            height="6"
-            rx="1"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <rect
-            x="13"
-            y="16"
-            width="12"
-            height="6"
-            rx="1"
-            fill="currentColor"
-            fillOpacity="0.18"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <rect
-            x="27"
-            y="16"
-            width="4"
-            height="6"
-            rx="1"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <rect
-            x="5"
-            y="24"
-            width="12"
-            height="6"
-            rx="1"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <rect
-            x="19"
-            y="24"
-            width="12"
-            height="6"
-            rx="1"
-            fill="currentColor"
-            fillOpacity="0.18"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-        </svg>
-      );
-    case "tile":
-      return (
-        <svg
-          viewBox="0 0 36 36"
-          fill="none"
-          className="h-8 w-8"
-          aria-hidden="true"
-        >
-          <rect
-            x="6"
-            y="6"
-            width="24"
-            height="24"
-            rx="2.5"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <path
-            d="M18 6V30M6 18H30"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <rect
-            x="9"
-            y="9"
-            width="6"
-            height="6"
-            rx="0.8"
-            fill="currentColor"
-            fillOpacity="0.25"
-          />
-          <rect
-            x="21"
-            y="21"
-            width="6"
-            height="6"
-            rx="0.8"
-            fill="currentColor"
-            fillOpacity="0.25"
-          />
-        </svg>
-      );
-    case "flooring":
-      return (
-        <svg
-          viewBox="0 0 36 36"
-          fill="none"
-          className="h-8 w-8"
-          aria-hidden="true"
-        >
-          {/* Planks + Ruler */}
-          <rect
-            x="6"
-            y="7"
-            width="24"
-            height="22"
-            rx="2"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <path
-            d="M6 14.5H30M6 21.5H30"
-            stroke="currentColor"
-            strokeWidth="1.8"
-          />
-          <path
-            d="M15 7V14.5M22 14.5V21.5M12 21.5V29"
-            stroke="currentColor"
-            strokeWidth="1.8"
-          />
-          <rect
-            x="15"
-            y="14.5"
-            width="7"
-            height="7"
-            fill="currentColor"
-            fillOpacity="0.2"
-          />
-        </svg>
-      );
-    case "paint":
-      return (
-        <svg
-          viewBox="0 0 36 36"
-          fill="none"
-          className="h-8 w-8"
-          aria-hidden="true"
-        >
-          <rect
-            x="7"
-            y="6"
-            width="18"
-            height="8"
-            rx="2"
-            fill="currentColor"
-            fillOpacity="0.2"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <path
-            d="M25 10H28.5C29.3284 10 30 10.6716 30 11.5V15.5C30 16.3284 29.3284 17 28.5 17H18.5C17.6716 17 17 17.6716 17 18.5V21"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <rect
-            x="14.5"
-            y="21"
-            width="5"
-            height="9"
-            rx="1.5"
-            fill="currentColor"
-            fillOpacity="0.2"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-        </svg>
-      );
-  }
-}
+import { CategoryIconSvg } from "@/components/CategoryIcons";
 
 const popularLinks = [
   { name: "Concrete Slab", href: "/concrete/concrete-slab-calculator" },
@@ -546,75 +306,78 @@ export default function HomePage() {
       </section>
 
       {/* Calculator Categories Section */}
-      <section className="bg-white py-16 sm:py-20" id="categories">
+      <section className="bg-white py-12 sm:py-16" id="categories">
         <div className="mx-auto w-[min(1120px,calc(100%-32px))] sm:w-[min(1120px,calc(100%-48px))]">
-          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="mb-6 flex items-end justify-between gap-4 sm:mb-8">
             <div>
-              <span className="mb-2.5 inline-block text-[11px] font-bold tracking-[1.4px] text-[#d65f4d] uppercase">
+              <span className="mb-1.5 inline-block text-[11px] font-bold tracking-[1.4px] text-[#d65f4d] uppercase">
                 BROWSE BY TRADE
               </span>
-              <h2 className="m-0 text-[clamp(26px,3.2vw,34px)] font-extrabold tracking-[-0.8px] text-[#222]">
+              <h2 className="m-0 text-[clamp(22px,3vw,32px)] font-extrabold tracking-[-0.6px] text-[#222]">
                 Calculator Categories
               </h2>
-              <p className="mt-2 max-w-[540px] text-[15px] leading-relaxed text-[#666]">
-                Select a material category to explore dedicated volume, bag,
-                coverage, and cost calculators.
-              </p>
             </div>
 
-            <span className="self-start rounded-full border border-[#e5e5e5] bg-[#fafafa] px-4 py-1.5 text-xs font-semibold text-[#555] sm:self-auto">
+            <span className="hidden rounded-full border border-[#e5e5e5] bg-[#fafafa] px-3.5 py-1.5 text-xs font-semibold text-[#555] sm:inline-block">
               {categories.length} Categories · {allCalculators.length} Tools
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {categories.map((category) => (
               <Link
                 href={category.href}
                 key={category.href}
-                className="group relative flex flex-col justify-between rounded-2xl border border-[#e6e6e6] bg-white p-6 shadow-[0_2px_8px_rgba(15,23,42,0.03)] transition-all duration-200 hover:-translate-y-1 hover:border-[#d65f4d]/60 hover:shadow-[0_14px_30px_rgba(214,95,77,0.10)]"
+                className="group flex items-center justify-between gap-4 rounded-xl border border-[#e6e6e6] bg-white p-4 shadow-[0_1px_4px_rgba(15,23,42,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d65f4d]/60 hover:bg-[#fffcfb] hover:shadow-[0_10px_24px_rgba(214,95,77,0.08)] sm:p-5"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="grid h-14 w-14 place-items-center rounded-xl border border-[#f2dcd7] bg-[#fdf5f3] text-[#d65f4d] transition-colors duration-200 group-hover:bg-[#d65f4d] group-hover:text-white">
-                      <CategorySvg type={category.icon} />
-                    </div>
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-[#f2dcd7] bg-[#fdf5f3] text-[#d65f4d] transition-colors duration-200 group-hover:bg-[#d65f4d] group-hover:text-white">
+                    <CategoryIconSvg
+                      type={category.icon}
+                      className="h-6 w-6"
+                    />
+                  </div>
 
-                    <span className="rounded-full bg-[#f6f6f6] px-3 py-1 text-xs font-semibold text-[#666] transition-colors group-hover:bg-[#fff0ed] group-hover:text-[#d65f4d]">
-                      {category.calculators.length} tools
+                  <div className="min-w-0">
+                    <h3 className="m-0 truncate text-[15.5px] leading-snug font-bold text-[#222] transition-colors group-hover:text-[#d65f4d] sm:text-[16px]">
+                      {category.name}
+                    </h3>
+                    <span className="mt-0.5 block text-xs font-medium text-[#777]">
+                      {category.calculators.length} calculators
                     </span>
                   </div>
-
-                  <h3 className="mt-5 text-[19px] leading-snug font-bold text-[#222] transition-colors group-hover:text-[#d65f4d]">
-                    {category.name}
-                  </h3>
-
-                  <p className="mt-2 text-[13.5px] leading-relaxed text-[#666]">
-                    {category.description}
-                  </p>
-
-                  {/* Preview of Top 2 Calculators inside Card */}
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {category.calculators.slice(0, 2).map((calc) => (
-                      <span
-                        key={calc.href}
-                        className="rounded-md border border-[#efefef] bg-[#fafafa] px-2.5 py-1 text-[11px] font-medium text-[#555]"
-                      >
-                        {calc.name}
-                      </span>
-                    ))}
-                  </div>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-[#f2f2f2] pt-4 text-xs font-bold text-[#d65f4d]">
-                  <span>Explore {category.name}</span>
-                  <ArrowRight
-                    size={16}
-                    className="transition-transform duration-150 group-hover:translate-x-1"
-                  />
-                </div>
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#f7f7f7] text-[#888] transition-all duration-150 group-hover:translate-x-0.5 group-hover:bg-[#fff0ed] group-hover:text-[#d65f4d]">
+                  <ArrowRight size={15} />
+                </span>
               </Link>
             ))}
+
+            {/* 6th Card to balance the 2x3 / 3x2 grid cleanly */}
+            <Link
+              href="/contact"
+              className="group flex items-center justify-between gap-4 rounded-xl border border-dashed border-[#e2d2ce] bg-[#fffaf9] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#d65f4d] hover:bg-[#fff4f2] sm:p-5"
+            >
+              <div className="flex min-w-0 items-center gap-3.5">
+                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-[#f2dcd7] bg-white text-[#d65f4d] transition-colors duration-200 group-hover:bg-[#d65f4d] group-hover:text-white">
+                  <Calculator size={22} />
+                </div>
+
+                <div className="min-w-0">
+                  <h3 className="m-0 truncate text-[15.5px] leading-snug font-bold text-[#222] transition-colors group-hover:text-[#d65f4d] sm:text-[16px]">
+                    Request a Calculator
+                  </h3>
+                  <span className="mt-0.5 block text-xs font-medium text-[#777]">
+                    Need a custom tool?
+                  </span>
+                </div>
+              </div>
+
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-[#d65f4d] shadow-xs transition-transform duration-150 group-hover:translate-x-0.5">
+                <ArrowRight size={15} />
+              </span>
+            </Link>
           </div>
         </div>
       </section>
