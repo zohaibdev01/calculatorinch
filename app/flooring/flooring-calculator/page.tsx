@@ -24,10 +24,9 @@ const SITE_URL = (
 const PAGE_PATH = "/flooring/flooring-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Flooring Calculator (Square Feet, Planks & Boxes) – How Much Flooring Do I Need?";
+const TITLE = "Flooring Calculator: Square Feet, Planks & Boxes Needed";
 const DESCRIPTION =
-  "Free flooring calculator estimates square footage, planks, boxes, and material cost for laminate, vinyl, hardwood, or tile flooring. Includes waste allowance and box coverage.";
+  "Estimate square footage, planks, boxes, and material cost for laminate, vinyl, hardwood, or tile flooring with waste allowance and box coverage.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -141,6 +140,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -154,8 +154,11 @@ function jsonLd() {
         "@type": "SoftwareApplication",
         "@id": appId,
         name: "Flooring Calculator",
-        applicationCategory: "UtilitiesApplication",
+        applicationCategory: "UtilityApplication",
+        applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
+        isAccessibleForFree: true,
+        browserRequirements: "Requires JavaScript",
         url: PAGE_URL,
         description: DESCRIPTION,
         offers: {
@@ -245,7 +248,7 @@ export default function FlooringCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -399,25 +402,28 @@ export default function FlooringCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Room Dimensions
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Net Square Feet
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         With 10% Waste
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Boxes Needed (20 sq ft/box)
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         8 ft × 10 ft (Small bedroom / office)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">80 sq ft</td>
                       <td className="p-3 text-slate-600">88 sq ft</td>
                       <td className="p-3 font-semibold text-slate-800">
@@ -425,9 +431,12 @@ export default function FlooringCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         10 ft × 10 ft (Standard bedroom)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">100 sq ft</td>
                       <td className="p-3 text-slate-600">110 sq ft</td>
                       <td className="p-3 font-semibold text-slate-800">
@@ -435,9 +444,12 @@ export default function FlooringCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         12 ft × 10 ft (Medium bedroom)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">120 sq ft</td>
                       <td className="p-3 text-slate-600">132 sq ft</td>
                       <td className="p-3 font-semibold text-slate-800">
@@ -445,9 +457,12 @@ export default function FlooringCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         15 ft × 15 ft (Primary bedroom)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">225 sq ft</td>
                       <td className="p-3 text-slate-600">247.5 sq ft</td>
                       <td className="p-3 font-semibold text-slate-800">
@@ -455,9 +470,12 @@ export default function FlooringCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         20 ft × 15 ft (Living / family room)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">300 sq ft</td>
                       <td className="p-3 text-slate-600">330 sq ft</td>
                       <td className="p-3 font-semibold text-slate-800">
@@ -465,9 +483,12 @@ export default function FlooringCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         20 ft × 20 ft (Open great room)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">400 sq ft</td>
                       <td className="p-3 text-slate-600">440 sq ft</td>
                       <td className="p-3 font-semibold text-slate-800">
@@ -488,25 +509,28 @@ export default function FlooringCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Plank / Tile Size (inches)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Area per Piece (sq ft)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Pieces per 100 sq ft
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical Use
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         6&quot; × 36&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">1.50</td>
                       <td className="p-3 text-slate-600">67</td>
                       <td className="p-3 text-slate-600">
@@ -514,9 +538,12 @@ export default function FlooringCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         6&quot; × 48&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">2.00</td>
                       <td className="p-3 text-slate-600">50</td>
                       <td className="p-3 text-slate-600">
@@ -524,9 +551,12 @@ export default function FlooringCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         7&quot; × 48&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">2.33</td>
                       <td className="p-3 text-slate-600">43</td>
                       <td className="p-3 text-slate-600">
@@ -534,9 +564,12 @@ export default function FlooringCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         8&quot; × 48&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">2.67</td>
                       <td className="p-3 text-slate-600">38</td>
                       <td className="p-3 text-slate-600">
@@ -544,9 +577,12 @@ export default function FlooringCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         12&quot; × 24&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">2.00</td>
                       <td className="p-3 text-slate-600">50</td>
                       <td className="p-3 text-slate-600">
@@ -554,9 +590,12 @@ export default function FlooringCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         12&quot; × 12&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">1.00</td>
                       <td className="p-3 text-slate-600">100</td>
                       <td className="p-3 text-slate-600">
@@ -701,7 +740,7 @@ export default function FlooringCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

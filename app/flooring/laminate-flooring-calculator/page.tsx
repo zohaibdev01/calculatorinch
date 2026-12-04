@@ -24,10 +24,9 @@ const SITE_URL = (
 const PAGE_PATH = "/flooring/laminate-flooring-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Laminate Flooring Calculator: How Many Boxes, Planks & Sq Ft Do I Need?";
+const TITLE = "Laminate Flooring Calculator: Boxes, Planks & Sq Ft Needed";
 const DESCRIPTION =
-  "Free laminate flooring calculator estimates planks, boxes, square footage, underlayment rolls, and installation cost. Includes room measurement guide, waste %, and 40-plank coverage.";
+  "Estimate laminate planks, boxes, square footage, underlayment rolls, and installation cost with waste allowance and 40-plank coverage.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -148,6 +147,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -161,8 +161,11 @@ function jsonLd() {
         "@type": "SoftwareApplication",
         "@id": appId,
         name: "Laminate Flooring Calculator",
-        applicationCategory: "UtilitiesApplication",
+        applicationCategory: "UtilityApplication",
+        applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
+        isAccessibleForFree: true,
+        browserRequirements: "Requires JavaScript",
         url: PAGE_URL,
         description: DESCRIPTION,
         offers: {
@@ -253,7 +256,7 @@ export default function LaminateFlooringCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -327,7 +330,7 @@ export default function LaminateFlooringCalculatorPage({
           {/* 2. QUICK ANSWER */}
           <section
             aria-labelledby="quick-answer-heading"
-            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 sm:p-5 shadow-sm"
+            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 shadow-sm sm:p-5"
           >
             <h2
               id="quick-answer-heading"
@@ -402,25 +405,28 @@ export default function LaminateFlooringCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Plank Size (inches)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Area per Plank (sq ft)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         40 Planks Cover (sq ft)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical Use
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         6&quot; × 36&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">1.50</td>
                       <td className="p-3 font-semibold text-slate-800">
                         60.0 sq ft
@@ -430,9 +436,12 @@ export default function LaminateFlooringCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         7.5&quot; × 47.25&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">2.46</td>
                       <td className="p-3 font-semibold text-slate-800">
                         98.4 sq ft
@@ -442,9 +451,12 @@ export default function LaminateFlooringCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         7.87&quot; × 47.83&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">2.61</td>
                       <td className="p-3 font-semibold text-slate-800">
                         104.5 sq ft
@@ -454,9 +466,12 @@ export default function LaminateFlooringCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         8&quot; × 48&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">2.67</td>
                       <td className="p-3 font-semibold text-slate-800">
                         106.7 sq ft
@@ -466,9 +481,12 @@ export default function LaminateFlooringCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         9.5&quot; × 60&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">3.96</td>
                       <td className="p-3 font-semibold text-slate-800">
                         158.3 sq ft
@@ -478,9 +496,12 @@ export default function LaminateFlooringCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         12&quot; × 24&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">2.00</td>
                       <td className="p-3 font-semibold text-slate-800">
                         80.0 sq ft
@@ -505,7 +526,7 @@ export default function LaminateFlooringCalculatorPage({
                 using 7.5&quot; × 47.25&quot; laminate planks with a 10% waste
                 allowance, 20 sq ft per box, and a 100 sq ft underlayment roll.
               </p>
-              <ul className="list-disc pl-5 mt-3 space-y-2 leading-7 text-slate-700">
+              <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-slate-700">
                 <li>
                   <strong>Total Area:</strong> 12 ft × 10 ft = 120 sq ft.
                 </li>
@@ -630,7 +651,7 @@ export default function LaminateFlooringCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

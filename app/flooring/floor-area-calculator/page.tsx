@@ -28,7 +28,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 const TITLE =
   "Floor Area Calculator: Square Footage, Sq M, Sq Yd & Room Area";
 const DESCRIPTION =
-  "Free floor area calculator for rectangle, L-shape, circle, and triangle rooms. Calculate square footage, square meters, square yards, and perimeter with formulas and room size tables.";
+  "Calculate floor area in sq ft, sq m, and sq yd for rectangle, L-shape, circle, and triangle rooms with perimeter and conversion tables.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -159,6 +159,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -172,8 +173,11 @@ function jsonLd() {
         "@type": "SoftwareApplication",
         "@id": appId,
         name: "Floor Area Calculator",
-        applicationCategory: "UtilitiesApplication",
+        applicationCategory: "UtilityApplication",
+        applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
+        isAccessibleForFree: true,
+        browserRequirements: "Requires JavaScript",
         url: PAGE_URL,
         description: DESCRIPTION,
         offers: {
@@ -266,7 +270,7 @@ export default function FloorAreaCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -340,7 +344,7 @@ export default function FloorAreaCalculatorPage({
           {/* 2. QUICK ANSWER */}
           <section
             aria-labelledby="quick-answer-heading"
-            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 sm:p-5 shadow-sm"
+            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 shadow-sm sm:p-5"
           >
             <h2
               id="quick-answer-heading"
@@ -419,57 +423,72 @@ export default function FloorAreaCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Dimensions / Size
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Square Feet (sq ft)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Square Meters (sq m)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Square Yards (sq yd)
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         10 ft × 10 ft room
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">100 sq ft</td>
                       <td className="p-3 text-slate-600">9.29 sq m</td>
                       <td className="p-3 text-slate-600">11.11 sq yd</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         12 ft × 12 ft room
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">144 sq ft</td>
                       <td className="p-3 text-slate-600">13.38 sq m</td>
                       <td className="p-3 text-slate-600">16.00 sq yd</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         20 ft × 20 ft room
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">400 sq ft</td>
                       <td className="p-3 text-slate-600">37.16 sq m</td>
                       <td className="p-3 text-slate-600">44.44 sq yd</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         1,500 sq ft floor
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">1,500 sq ft</td>
                       <td className="p-3 text-slate-600">139.35 sq m</td>
                       <td className="p-3 text-slate-600">166.67 sq yd</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         2,000 sq ft floor
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">2,000 sq ft</td>
                       <td className="p-3 text-slate-600">185.81 sq m</td>
                       <td className="p-3 text-slate-600">222.22 sq yd</td>
@@ -488,23 +507,28 @@ export default function FloorAreaCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">Unit</th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Unit
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Equals 1 sq ft
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Equals 1 sq m
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Common Use
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         Square feet (sq ft)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">1</td>
                       <td className="p-3 text-slate-600">10.7639</td>
                       <td className="p-3 text-slate-600">
@@ -512,9 +536,12 @@ export default function FloorAreaCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         Square meters (sq m)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">0.0929</td>
                       <td className="p-3 text-slate-600">1</td>
                       <td className="p-3 text-slate-600">
@@ -522,17 +549,23 @@ export default function FloorAreaCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         Square yards (sq yd)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">0.1111</td>
                       <td className="p-3 text-slate-600">1.1960</td>
                       <td className="p-3 text-slate-600">Carpet, pad</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         Square inches (sq in)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">144</td>
                       <td className="p-3 text-slate-600">1550.00</td>
                       <td className="p-3 text-slate-600">Tile sizes</td>
@@ -552,7 +585,7 @@ export default function FloorAreaCalculatorPage({
                 Suppose you are measuring a multi-room floor layout and
                 deducting a stairwell opening:
               </p>
-              <ul className="list-disc pl-5 mt-3 space-y-2 leading-7 text-slate-700">
+              <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-slate-700">
                 <li>
                   <strong>Room 1:</strong> 12 ft × 8 ft = 96 sq ft.
                 </li>
@@ -669,7 +702,7 @@ export default function FloorAreaCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

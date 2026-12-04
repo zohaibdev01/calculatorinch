@@ -17,11 +17,7 @@ function Figure({ caption, children }: FigureProps) {
   );
 }
 
-/**
- * Generate varied-length planks to mimic the random lengths (RL) that
- * hardwood flooring is actually sold in. Each row starts at a different
- * offset so the end joints stagger naturally like a real hardwood floor.
- */
+
 function generateHardwoodPlanks(
   roomStart: number,
   roomEnd: number,
@@ -106,9 +102,9 @@ export function HardwoodFlooringCalculatorVisual() {
           <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
             HARDWOOD FLOORING GUIDE
           </p>
-          <h3 className="mt-1 text-lg font-bold text-slate-800">
+          <p className="mt-1 text-lg font-bold text-slate-800">
             Calculating Hardwood Flooring
-          </h3>
+          </p>
         </div>
 
         {/* Figure 1 — Hardwood Floor Plan */}
@@ -608,4 +604,4 @@ export function HardwoodFlooringCalculatorVisual() {
       </div>
     </Figure>
   );
-}   
+}

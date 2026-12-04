@@ -26,9 +26,9 @@ export function FlooringCostCalculatorVisual() {
           <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
             FLOORING COST GUIDE
           </p>
-          <h3 className="mt-1 text-lg font-bold text-slate-800">
+          <p className="mt-1 text-lg font-bold text-slate-800">
             Understanding Flooring Costs
-          </h3>
+          </p>
         </div>
 
         {/* Figure 1 — Cost Breakdown Stacked Bar */}

@@ -9,7 +9,6 @@ import {
   Calculator,
   CheckCircle2,
   ChevronRight,
-  Grid3X3,
   HelpCircle,
   Home,
   Ruler,
@@ -27,7 +26,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE = "Floor Underlayment Calculator: How Much Do I Need?";
 const DESCRIPTION =
-  "Free floor underlayment calculator estimates rolls or sheets of foam, cork, felt, rubber, plywood, or cement board. Enter room dimensions, coverage, and waste %.";
+  "Estimate rolls or sheets of foam, cork, felt, rubber, plywood, or cement board underlayment from room dimensions, coverage, and waste %.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -120,6 +119,7 @@ function jsonLd() {
   const websiteId = `${SITE_URL}/#website`;
   const pageId = `${PAGE_URL}#webpage`;
   const breadcrumbId = `${PAGE_URL}#breadcrumb`;
+  const appId = `${PAGE_URL}#software`;
   const faqId = `${PAGE_URL}#faq`;
 
   return {
@@ -137,13 +137,32 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
           name: "Floor underlayment roll and sheet estimation",
         },
         breadcrumb: { "@id": breadcrumbId },
+        mainEntity: { "@id": appId },
         inLanguage: "en",
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": appId,
+        name: "Floor Underlayment Calculator",
+        applicationCategory: "UtilityApplication",
+        applicationSubCategory: "Construction Calculator",
+        operatingSystem: "Any",
+        isAccessibleForFree: true,
+        browserRequirements: "Requires JavaScript",
+        url: PAGE_URL,
+        description: DESCRIPTION,
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
       },
       {
         "@type": "BreadcrumbList",
@@ -223,7 +242,7 @@ export default function FloorUnderlaymentCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -297,7 +316,7 @@ export default function FloorUnderlaymentCalculatorPage({
           {/* 2. QUICK ANSWER */}
           <section
             aria-labelledby="quick-answer-heading"
-            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 sm:p-5 shadow-sm"
+            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 shadow-sm sm:p-5"
           >
             <h2
               id="quick-answer-heading"
@@ -371,23 +390,28 @@ export default function FloorUnderlaymentCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">Type</th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Type
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Thickness
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical Coverage
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Best For
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         Foam
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">2–3 mm</td>
                       <td className="p-3 text-slate-600">100–200 sq ft/roll</td>
                       <td className="p-3 text-slate-600">
@@ -395,9 +419,12 @@ export default function FloorUnderlaymentCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         Cork
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">6 mm</td>
                       <td className="p-3 text-slate-600">100 sq ft/roll</td>
                       <td className="p-3 text-slate-600">
@@ -405,9 +432,12 @@ export default function FloorUnderlaymentCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         Felt / Recycled Fiber
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">3–5 mm</td>
                       <td className="p-3 text-slate-600">360 sq ft/roll</td>
                       <td className="p-3 text-slate-600">
@@ -415,9 +445,12 @@ export default function FloorUnderlaymentCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         Rubber
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">3–10 mm</td>
                       <td className="p-3 text-slate-600">100 sq ft/roll</td>
                       <td className="p-3 text-slate-600">
@@ -425,9 +458,12 @@ export default function FloorUnderlaymentCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         Plywood
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">1/4–3/4 inch</td>
                       <td className="p-3 text-slate-600">32 sq ft/sheet</td>
                       <td className="p-3 text-slate-600">
@@ -435,9 +471,12 @@ export default function FloorUnderlaymentCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         Cement Board
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">1/4–1/2 inch</td>
                       <td className="p-3 text-slate-600">15 sq ft/sheet</td>
                       <td className="p-3 text-slate-600">
@@ -492,7 +531,7 @@ export default function FloorUnderlaymentCalculatorPage({
                 Let&apos;s say you have a 12 ft × 10 ft room and you&apos;re
                 using 100 sq ft foam underlayment rolls with 10% waste.
               </p>
-              <ul className="list-disc pl-5 mt-3 space-y-2 leading-7 text-slate-700">
+              <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-slate-700">
                 <li>
                   <strong>Total Area:</strong> 12 ft × 10 ft = 120 sq ft.
                 </li>
@@ -575,6 +614,7 @@ export default function FloorUnderlaymentCalculatorPage({
                 {faqs.map((faq) => (
                   <details
                     key={faq.question}
+                    open
                     className="group rounded-xl border border-slate-200 p-4"
                   >
                     <summary className="cursor-pointer font-semibold text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600">
@@ -620,7 +660,7 @@ export default function FloorUnderlaymentCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

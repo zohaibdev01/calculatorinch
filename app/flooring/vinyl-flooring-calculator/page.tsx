@@ -27,7 +27,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 const TITLE =
   "Vinyl Flooring Calculator: Boxes, Planks, Sq Ft & Install Cost";
 const DESCRIPTION =
-  "Free vinyl flooring calculator estimates LVP or LVT planks, boxes, square footage, underlayment rolls, and installation cost. Includes measuring guide, waste %, and LVP vs laminate tips.";
+  "Estimate LVP or LVT planks, boxes, square footage, underlayment rolls, and installation cost with waste allowance and measuring guide.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -153,6 +153,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -166,8 +167,11 @@ function jsonLd() {
         "@type": "SoftwareApplication",
         "@id": appId,
         name: "Vinyl Flooring Calculator",
-        applicationCategory: "UtilitiesApplication",
+        applicationCategory: "UtilityApplication",
+        applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
+        isAccessibleForFree: true,
+        browserRequirements: "Requires JavaScript",
         url: PAGE_URL,
         description: DESCRIPTION,
         offers: {
@@ -258,7 +262,7 @@ export default function VinylFlooringCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -332,7 +336,7 @@ export default function VinylFlooringCalculatorPage({
           {/* 2. QUICK ANSWER */}
           <section
             aria-labelledby="quick-answer-heading"
-            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 sm:p-5 shadow-sm"
+            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 shadow-sm sm:p-5"
           >
             <h2
               id="quick-answer-heading"
@@ -406,25 +410,28 @@ export default function VinylFlooringCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Plank / Tile Size (inches)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Area per Piece (sq ft)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Pieces per 100 sq ft
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical Use
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         6&quot; × 36&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">1.50</td>
                       <td className="p-3 text-slate-600">67</td>
                       <td className="p-3 text-slate-600">
@@ -432,9 +439,12 @@ export default function VinylFlooringCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         7&quot; × 48&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">2.33</td>
                       <td className="p-3 text-slate-600">43</td>
                       <td className="p-3 text-slate-600">
@@ -442,9 +452,12 @@ export default function VinylFlooringCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         7.5&quot; × 48&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">2.50</td>
                       <td className="p-3 text-slate-600">40</td>
                       <td className="p-3 text-slate-600">
@@ -452,9 +465,12 @@ export default function VinylFlooringCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         9&quot; × 60&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">3.75</td>
                       <td className="p-3 text-slate-600">27</td>
                       <td className="p-3 text-slate-600">
@@ -462,9 +478,12 @@ export default function VinylFlooringCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         12&quot; × 12&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">1.00</td>
                       <td className="p-3 text-slate-600">100</td>
                       <td className="p-3 text-slate-600">
@@ -472,9 +491,12 @@ export default function VinylFlooringCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         12&quot; × 24&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">2.00</td>
                       <td className="p-3 text-slate-600">50</td>
                       <td className="p-3 text-slate-600">
@@ -497,7 +519,7 @@ export default function VinylFlooringCalculatorPage({
                 using 7&quot; × 48&quot; LVP planks with a 10% waste allowance,
                 24 sq ft per box, and a 100 sq ft underlayment roll.
               </p>
-              <ul className="list-disc pl-5 mt-3 space-y-2 leading-7 text-slate-700">
+              <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-slate-700">
                 <li>
                   <strong>Total Area:</strong> 12 ft × 10 ft = 120 sq ft.
                 </li>
@@ -622,7 +644,7 @@ export default function VinylFlooringCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

@@ -27,7 +27,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 const TITLE =
   "Hardwood Flooring Calculator: Boxes, Linear Feet, Sq Ft & Cost";
 const DESCRIPTION =
-  "Free hardwood flooring calculator estimates square footage, boxes, linear feet, and installation cost for solid or engineered wood. Includes measuring guide, waste %, and cost tips.";
+  "Estimate square footage, boxes, linear feet, and installation cost for solid or engineered hardwood with waste allowance and measuring guide.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -158,6 +158,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -171,8 +172,11 @@ function jsonLd() {
         "@type": "SoftwareApplication",
         "@id": appId,
         name: "Hardwood Flooring Calculator",
-        applicationCategory: "UtilitiesApplication",
+        applicationCategory: "UtilityApplication",
+        applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
+        isAccessibleForFree: true,
+        browserRequirements: "Requires JavaScript",
         url: PAGE_URL,
         description: DESCRIPTION,
         offers: {
@@ -261,7 +265,7 @@ export default function HardwoodFlooringCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -335,7 +339,7 @@ export default function HardwoodFlooringCalculatorPage({
           {/* 2. QUICK ANSWER */}
           <section
             aria-labelledby="quick-answer-heading"
-            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 sm:p-5 shadow-sm"
+            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 shadow-sm sm:p-5"
           >
             <h2
               id="quick-answer-heading"
@@ -410,85 +414,109 @@ export default function HardwoodFlooringCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Board Width (inches)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Linear Feet per 100 sq ft
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical Use
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         2.25&quot; (strip)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">533</td>
                       <td className="p-3 text-slate-600">
                         Traditional oak strip — classic look
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         3.25&quot; (plank)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">369</td>
                       <td className="p-3 text-slate-600">
                         Most common residential plank
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         3.5&quot; (plank)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">343</td>
                       <td className="p-3 text-slate-600">
                         Slightly wider traditional look
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         4&quot; (plank)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">300</td>
                       <td className="p-3 text-slate-600">
                         Transitional style
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         5&quot; (wide plank)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">240</td>
                       <td className="p-3 text-slate-600">
                         Modern wide plank
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         6&quot; (wide plank)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">200</td>
                       <td className="p-3 text-slate-600">
                         Modern open-plan rooms
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         7&quot; (extra-wide)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">171</td>
                       <td className="p-3 text-slate-600">
                         High-end contemporary
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         8&quot; (extra-wide)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">150</td>
                       <td className="p-3 text-slate-600">
                         Luxury / designer look
@@ -510,7 +538,7 @@ export default function HardwoodFlooringCalculatorPage({
                 using 3.25&quot; wide solid hardwood planks with a 10% waste
                 allowance and 20 sq ft per box.
               </p>
-              <ul className="list-disc pl-5 mt-3 space-y-2 leading-7 text-slate-700">
+              <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-slate-700">
                 <li>
                   <strong>Total Area:</strong> 12 ft × 10 ft = 120 sq ft.
                 </li>
@@ -630,7 +658,7 @@ export default function HardwoodFlooringCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

@@ -25,10 +25,9 @@ const SITE_URL = (
 const PAGE_PATH = "/flooring/carpet-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Carpet Calculator: Square Yards, Rolls, Pad & Installation Cost";
+const TITLE = "Carpet Calculator: Square Yards, Rolls, Pad & Cost";
 const DESCRIPTION =
-  "Free carpet calculator estimates square yards, linear feet of roll, carpet pad rolls, and installation or replacement cost. Includes room measuring guide, waste %, and cost tables.";
+  "Estimate square yards, linear feet of roll, carpet pad rolls, and installation cost with waste allowance and room measuring guide.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -73,7 +72,7 @@ const faqs = [
   {
     question: "How much does it cost to carpet stairs?",
     answer:
-      "Carpeing stairs generally costs more per step than flat rooms because installers wrap treads and risers and cut more angles. A typical 13-step flight often runs around $250 to $700+ depending on carpet grade, bullnose wrapping, and labor rates.",
+      "Carpeting stairs generally costs more per step than flat rooms because installers wrap treads and risers and cut more angles. A typical 13-step flight often runs around $250 to $700+ depending on carpet grade, bullnose wrapping, and labor rates.",
   },
   {
     question: "How much does it cost to carpet a 12x12 room or 1,000 sq ft?",
@@ -162,6 +161,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -175,8 +175,11 @@ function jsonLd() {
         "@type": "SoftwareApplication",
         "@id": appId,
         name: "Carpet Calculator",
-        applicationCategory: "UtilitiesApplication",
+        applicationCategory: "UtilityApplication",
+        applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
+        isAccessibleForFree: true,
+        browserRequirements: "Requires JavaScript",
         url: PAGE_URL,
         description: DESCRIPTION,
         offers: {
@@ -267,7 +270,7 @@ export default function CarpetCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -341,7 +344,7 @@ export default function CarpetCalculatorPage({
           {/* 2. QUICK ANSWER */}
           <section
             aria-labelledby="quick-answer-heading"
-            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 sm:p-5 shadow-sm"
+            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 shadow-sm sm:p-5"
           >
             <h2
               id="quick-answer-heading"
@@ -428,25 +431,28 @@ export default function CarpetCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Project / Room Size
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Approx. Area
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical Installed Range
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Key Cost Factors
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         12×12 Room
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">
                         144 sq ft (16 sq yd)
                       </td>
@@ -456,9 +462,12 @@ export default function CarpetCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         20×20 Room
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">
                         400 sq ft (44.4 sq yd)
                       </td>
@@ -468,9 +477,12 @@ export default function CarpetCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         Stairs (13 steps)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">
                         ~40–65 sq ft equiv.
                       </td>
@@ -480,9 +492,12 @@ export default function CarpetCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         1,000 Sq Ft Area
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">
                         1,000 sq ft (111.1 sq yd)
                       </td>
@@ -505,25 +520,28 @@ export default function CarpetCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Roll Width
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Best Room Width
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Seams Needed
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical Use
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         12 ft (3.66 m)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">Up to 12 ft</td>
                       <td className="p-3 text-slate-600">0</td>
                       <td className="p-3 text-slate-600">
@@ -531,9 +549,12 @@ export default function CarpetCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         15 ft (4.57 m)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">Up to 15 ft</td>
                       <td className="p-3 text-slate-600">0</td>
                       <td className="p-3 text-slate-600">
@@ -541,9 +562,12 @@ export default function CarpetCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         12 ft roll + 12 ft roll
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">13–24 ft</td>
                       <td className="p-3 text-slate-600">1</td>
                       <td className="p-3 text-slate-600">
@@ -551,9 +575,12 @@ export default function CarpetCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         15 ft roll + 15 ft roll
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">16–30 ft</td>
                       <td className="p-3 text-slate-600">1</td>
                       <td className="p-3 text-slate-600">
@@ -580,7 +607,7 @@ export default function CarpetCalculatorPage({
                 wide roll, 10% waste allowance, 20 sq yd pad rolls, $25/sq yd
                 for carpet, and $8/sq yd for installation and pad.
               </p>
-              <ul className="list-disc pl-5 mt-3 space-y-2 leading-7 text-slate-700">
+              <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-slate-700">
                 <li>
                   <strong>Total Area:</strong> 12 ft × 10 ft = 120 sq ft.
                 </li>
@@ -700,7 +727,7 @@ export default function CarpetCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

@@ -25,10 +25,9 @@ const SITE_URL = (
 const PAGE_PATH = "/flooring/flooring-cost-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Flooring Cost Calculator: Material, Labor & Installation Estimate";
+const TITLE = "Flooring Cost Calculator: Material, Labor & Total Cost";
 const DESCRIPTION =
-  "Free flooring cost calculator estimates total project cost — material, labor, underlayment, supplies, removal, tax, and contingency. Includes per-sq-ft rates and 1,000 sq ft cost guide.";
+  "Estimate total flooring cost including material with waste, labor, underlayment, supplies, removal, sales tax, and contingency per sq ft.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -149,6 +148,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -162,8 +162,11 @@ function jsonLd() {
         "@type": "SoftwareApplication",
         "@id": appId,
         name: "Flooring Cost Calculator",
-        applicationCategory: "UtilitiesApplication",
+        applicationCategory: "UtilityApplication",
+        applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
+        isAccessibleForFree: true,
+        browserRequirements: "Requires JavaScript",
         url: PAGE_URL,
         description: DESCRIPTION,
         offers: {
@@ -258,7 +261,7 @@ export default function FlooringCostCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -332,7 +335,7 @@ export default function FlooringCostCalculatorPage({
           {/* 2. QUICK ANSWER */}
           <section
             aria-labelledby="quick-answer-heading"
-            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 sm:p-5 shadow-sm"
+            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 shadow-sm sm:p-5"
           >
             <h2
               id="quick-answer-heading"
@@ -417,23 +420,28 @@ export default function FlooringCostCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">Material</th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Material
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Material $
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Installed $
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical Use
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         Carpet
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">$1–4</td>
                       <td className="p-3 text-slate-600">$2–8</td>
                       <td className="p-3 text-slate-600">
@@ -441,9 +449,12 @@ export default function FlooringCostCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         Laminate
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">$1–4</td>
                       <td className="p-3 text-slate-600">$2–8</td>
                       <td className="p-3 text-slate-600">
@@ -451,9 +462,12 @@ export default function FlooringCostCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         Vinyl (LVP / LVT)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">$1–6</td>
                       <td className="p-3 text-slate-600">$3–10</td>
                       <td className="p-3 text-slate-600">
@@ -461,9 +475,12 @@ export default function FlooringCostCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         Engineered Hardwood
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">$3–10</td>
                       <td className="p-3 text-slate-600">$5–12</td>
                       <td className="p-3 text-slate-600">
@@ -471,9 +488,12 @@ export default function FlooringCostCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         Ceramic / Porcelain Tile
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">$2–8</td>
                       <td className="p-3 text-slate-600">$5–15</td>
                       <td className="p-3 text-slate-600">
@@ -481,9 +501,12 @@ export default function FlooringCostCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         Solid Hardwood
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">$4–12</td>
                       <td className="p-3 text-slate-600">$8–15</td>
                       <td className="p-3 text-slate-600">
@@ -491,9 +514,12 @@ export default function FlooringCostCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         Natural Stone Tile
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">$5–20</td>
                       <td className="p-3 text-slate-600">$10–25</td>
                       <td className="p-3 text-slate-600">
@@ -520,7 +546,7 @@ export default function FlooringCostCalculatorPage({
                 laminate, 10% waste, $2.50/sq ft labor, $0.50/sq ft underlayment,
                 7% tax on goods, and 5% contingency:
               </p>
-              <ul className="list-disc pl-5 mt-3 space-y-2 leading-7 text-slate-700">
+              <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-slate-700">
                 <li>
                   <strong>Net Area:</strong> 12 × 10 = 120 sq ft.
                 </li>
@@ -650,7 +676,7 @@ export default function FlooringCostCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

@@ -26,9 +26,9 @@ export function FloorUnderlaymentCalculatorVisual() {
           <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
             UNDERLAYMENT GUIDE
           </p>
-          <h3 className="mt-1 text-lg font-bold text-slate-800">
+          <p className="mt-1 text-lg font-bold text-slate-800">
             Calculating Floor Underlayment
-          </h3>
+          </p>
         </div>
 
         {/* Figure 1 — Floor Plan with Roll Strips */}
@@ -559,7 +559,7 @@ export function FloorUnderlaymentCalculatorVisual() {
             {Array.from({ length: 20 }).map((_, i) => (
               <circle
                 key={i}
-                cx={365 + (i * 23) % 220}
+                cx={365 + ((i * 23) % 220)}
                 cy={165 + Math.floor(i / 10) * 18}
                 r="1.2"
                 fill="#94a3b8"
