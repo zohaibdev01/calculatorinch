@@ -27,8 +27,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE = "Concrete Bag Calculator: How Many Bags of Concrete Do I Need?";
 const DESCRIPTION =
-  "Free concrete bag calculator — enter slab, footing, post, or sonotube dimensions and bag size to get the exact number of bags you need. Supports 40/50/60/80/90 lb and 20/25/30/40/50 kg bags.";
-
+  "Free concrete bag calculator for slabs, footings, and posts. Calculate exact 40, 50, 60, or 80 lb (and 20–50 kg) bags needed with waste allowance.";
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,

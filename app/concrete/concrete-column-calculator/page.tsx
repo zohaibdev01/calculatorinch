@@ -27,8 +27,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 const TITLE =
   "Concrete Column Calculator: Volume, Bags, Cost & Formwork";
 const DESCRIPTION =
-  "Free concrete column calculator for square, rectangular, and round columns (Sonotube & piers) — get volume, 80 lb / 60 lb concrete bags, cement, cost, formwork area, and rebar guidance instantly.";
-
+  "Free concrete column calculator for square, rectangular, and Sonotube columns. Estimate cubic yards, bags, cement, cost, formwork, and rebar.";
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,

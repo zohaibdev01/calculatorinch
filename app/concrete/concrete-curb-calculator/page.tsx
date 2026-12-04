@@ -27,7 +27,7 @@ function resolveSiteUrl(): string {
   }
   const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
   if (vercelProd) return `https://${vercelProd.replace(/^https?:\/\//, "")}`;
-  return "https://www.calculatorinch.com";
+  return "https://calculatorinch.com";
 }
 
 const SITE_URL = resolveSiteUrl();
@@ -37,8 +37,7 @@ const PAGE_URL = `${SITE_URL}${CURRENT_PATH}`;
 const PAGE_TITLE =
   "Concrete Curb Calculator | Estimate Concrete for Curbs & Gutters";
 const PAGE_DESCRIPTION =
-  "Calculate concrete volume for barrier curbs, landscape edging, and curb-and-gutter sections in cubic yards, cubic feet, or cubic meters. Estimate bag quantities, dry mix ratios, and waste allowances.";
-
+  "Free concrete curb calculator for barrier curbs, landscape edging, and curb-and-gutter runs. Estimate cubic yards, bags, dry mix ratios, and waste.";
 export const metadata: Metadata = {
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,

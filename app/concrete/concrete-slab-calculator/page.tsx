@@ -27,8 +27,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 const TITLE =
   "Concrete Slab Calculator: Cubic Yards, Cement Bags & Materials";
 const DESCRIPTION =
-  "Free concrete slab calculator — enter slab length, width, and thickness (or choose patio, driveway, or garage presets) to get cubic yards, cement bags, sand, aggregate, water, and truckloads.";
-
+  "Free concrete slab calculator for patios, driveways, and garages. Estimate cubic yards, cement bags, sand, aggregate, water, and truckloads.";
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,

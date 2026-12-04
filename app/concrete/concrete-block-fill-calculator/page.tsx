@@ -29,7 +29,7 @@ function resolveSiteUrl(): string {
   }
   const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
   if (vercelProd) return `https://${vercelProd.replace(/^https?:\/\//, "")}`;
-  return "https://www.calculatorinch.com";
+  return "https://calculatorinch.com";
 }
 
 const SITE_URL = resolveSiteUrl();
@@ -39,7 +39,7 @@ const PAGE_URL = `${SITE_URL}${CURRENT_PATH}`;
 const PAGE_TITLE =
   "Concrete Block Fill Calculator | Estimate CMU Grout Volume";
 const PAGE_DESCRIPTION =
-  "Calculate concrete grout volume to fill concrete masonry unit (CMU) hollow block cores in cubic yards, cubic feet, or cubic meters. Estimate block counts, bag requirements, and dry mix ratios.";
+  "Calculate concrete grout volume to fill CMU hollow block cores in cubic yards, cubic feet, or cubic meters, plus block counts, bags, and mix ratios.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -52,13 +52,14 @@ export const metadata: Metadata = {
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     url: PAGE_URL,
-    siteName: "Optimus Calculators",
+    siteName: "Calculator Inch",
   },
   twitter: {
     card: "summary",
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
   },
+  robots: { index: true, follow: true },
 };
 
 const linkClass =
@@ -142,6 +143,7 @@ function buildJsonLd() {
   const webpageId = `${PAGE_URL}#webpage`;
   const calculatorId = `${PAGE_URL}#calculator`;
   const breadcrumbId = `${PAGE_URL}#breadcrumb`;
+  const faqId = `${PAGE_URL}#faq`;
   const websiteId = `${SITE_URL}/#website`;
 
   return {
@@ -154,6 +156,7 @@ function buildJsonLd() {
         name: PAGE_TITLE,
         description: PAGE_DESCRIPTION,
         inLanguage: "en",
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         breadcrumb: { "@id": breadcrumbId },
@@ -162,7 +165,7 @@ function buildJsonLd() {
         "@type": "WebSite",
         "@id": websiteId,
         url: `${SITE_URL}/`,
-        name: "Optimus Calculators",
+        name: "Calculator Inch",
       },
       {
         "@type": "SoftwareApplication",
@@ -199,6 +202,18 @@ function buildJsonLd() {
             item: PAGE_URL,
           },
         ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": faqId,
+        mainEntity: FAQS.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
       },
     ],
   };
@@ -243,7 +258,7 @@ export default function Page({
         }}
       />
 
-      <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="mb-5">
           <ol className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
@@ -287,8 +302,6 @@ export default function Page({
           </p>
         </header>
 
-
-
         {/* Calculator */}
         <section id="calculator" className="mb-12 scroll-mt-6">
           <Suspense
@@ -302,6 +315,7 @@ export default function Page({
             <CalculatorWithParams searchParams={searchParams} />
           </Suspense>
         </section>
+
         {/* Quick Answer */}
         <section
           aria-labelledby="quick-answer-heading"
@@ -317,6 +331,7 @@ export default function Page({
             A standard 8x8x16 CMU block wall requires roughly 34 cu ft of grout per 100 sq ft for solid fill (~0.34 cu ft/block). For a 50 ft × 8 ft wall (400 sq ft) with solid fill, you need ~136 cu ft (~5.0 cu yd base, or ~5.5 cu yd with 10% waste).
           </p>
         </section>
+
         {/* Content Article */}
         <article className="mb-12 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
           {/* How to Calculate */}
@@ -343,7 +358,7 @@ Cement (1:2:3 Grout) = Dry volume × (1/6)`}
               </pre>
             </div>
             <p className="mt-3 text-xs leading-relaxed text-slate-600">
-              <strong>Thickness conversion:</strong> 8" block baseline = 34 ft³/100 ft². <strong>Metric:</strong> wall area (m²) × grout rate gives cubic meters directly.
+              <strong>Thickness conversion:</strong> 8&quot; block baseline = 34 ft³/100 ft². <strong>Metric:</strong> wall area (m²) × grout rate gives cubic meters directly.
             </p>
           </section>
 
@@ -356,17 +371,17 @@ Cement (1:2:3 Grout) = Dry volume × (1/6)`}
               <table className="w-full text-left text-sm">
                 <thead className="bg-slate-50 text-slate-800">
                   <tr>
-                    <th className="border-b p-2.5">CMU Block Size</th>
-                    <th className="border-b p-2.5">Core Filling Spacing</th>
-                    <th className="border-b p-2.5">Grout Vol / 100 ft²</th>
-                    <th className="border-b p-2.5">Recommended Mix</th>
-                    <th className="border-b p-2.5">Notes</th>
+                    <th scope="col" className="border-b p-2.5">CMU Block Size</th>
+                    <th scope="col" className="border-b p-2.5">Core Filling Spacing</th>
+                    <th scope="col" className="border-b p-2.5">Grout Vol / 100 ft²</th>
+                    <th scope="col" className="border-b p-2.5">Recommended Mix</th>
+                    <th scope="col" className="border-b p-2.5">Notes</th>
                   </tr>
                 </thead>
                 <tbody className="text-slate-700">
                   <tr>
                     <th scope="row" className="border-b p-2.5 font-semibold">
-                      8" CMU (Standard)
+                      8&quot; CMU (Standard)
                     </th>
                     <td className="border-b p-2.5 font-mono text-red-600">
                       Full Solid Fill (100%)
@@ -381,10 +396,10 @@ Cement (1:2:3 Grout) = Dry volume × (1/6)`}
                   </tr>
                   <tr>
                     <th scope="row" className="border-b p-2.5 font-semibold">
-                      8" CMU (Standard)
+                      8&quot; CMU (Standard)
                     </th>
                     <td className="border-b p-2.5 font-mono text-red-600">
-                      Cores @ 16" o.c.
+                      Cores @ 16&quot; o.c.
                     </td>
                     <td className="border-b p-2.5 font-mono text-red-600">
                       18.0 ft³ / 0.51 m³
@@ -396,10 +411,10 @@ Cement (1:2:3 Grout) = Dry volume × (1/6)`}
                   </tr>
                   <tr>
                     <th scope="row" className="border-b p-2.5 font-semibold">
-                      8" CMU (Standard)
+                      8&quot; CMU (Standard)
                     </th>
                     <td className="border-b p-2.5 font-mono text-red-600">
-                      Cores @ 24" o.c.
+                      Cores @ 24&quot; o.c.
                     </td>
                     <td className="border-b p-2.5 font-mono text-red-600">
                       13.0 ft³ / 0.37 m³
@@ -411,7 +426,7 @@ Cement (1:2:3 Grout) = Dry volume × (1/6)`}
                   </tr>
                   <tr>
                     <th scope="row" className="border-b p-2.5 font-semibold">
-                      12" CMU (Heavy Duty)
+                      12&quot; CMU (Heavy Duty)
                     </th>
                     <td className="border-b p-2.5 font-mono text-red-600">
                       Full Solid Fill (100%)
@@ -445,7 +460,7 @@ Cement (1:2:3 Grout) = Dry volume × (1/6)`}
                 <strong>Lift height:</strong> low-lift grouting is placed in increments up to 5 ft high; high-lift grouting fills up to 24 ft walls in a single pour with cleanouts.
               </li>
               <li>
-                <strong>Slump &amp; fluidity:</strong> mix grout to an 8" to 11" slump so it flows around rebar without leaving voids.
+                <strong>Slump &amp; fluidity:</strong> mix grout to an 8&quot; to 11&quot; slump so it flows around rebar without leaving voids.
               </li>
               <li>
                 <strong>Consolidation:</strong> mechanical pencil vibrators or rodding are required within 10–15 minutes of placement to consolidate the mix as water absorbs into block webs.
@@ -462,11 +477,11 @@ Cement (1:2:3 Grout) = Dry volume × (1/6)`}
           {/* Worked Example */}
           <section id="worked-example" className="mb-10 scroll-mt-6">
             <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
-              <Calculator className="h-5 w-5 text-red-600" /> Worked example: 50 ft × 8 ft wall (8" CMU, Solid Fill)
+              <Calculator className="h-5 w-5 text-red-600" /> Worked example: 50 ft × 8 ft wall (8&quot; CMU, Solid Fill)
             </h2>
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
               <p className="mb-3 text-sm text-slate-700">
-                A 50 ft length × 8 ft height wall (400 ft²), 8" CMU block, solid grout fill, 10% waste:
+                A 50 ft length × 8 ft height wall (400 ft²), 8&quot; CMU block, solid grout fill, 10% waste:
               </p>
               <ul className="space-y-1.5 font-mono text-xs text-slate-800 sm:text-sm">
                 <li>• Wall Area = 50 × 8 = <strong>400 ft²</strong></li>
@@ -500,7 +515,7 @@ Cement (1:2:3 Grout) = Dry volume × (1/6)`}
                 <strong>Horizontal bond beams:</strong> place trough blocks with horizontal rebar every 4 ft to tie walls structurally.
               </li>
               <li>
-                <strong>Cleanouts:</strong> provide 3"×4" cleanout holes at the bottom of cores for high-lift pours to remove mortar droppings.
+                <strong>Cleanouts:</strong> provide 3&quot;×4&quot; cleanout holes at the bottom of cores for high-lift pours to remove mortar droppings.
               </li>
               <li>
                 <strong>Mortar joints:</strong> ensure bed joints are fully set (at least 24 hours old) before pouring grout to resist hydraulic pressure.
@@ -517,7 +532,7 @@ Cement (1:2:3 Grout) = Dry volume × (1/6)`}
               What affects concrete block fill cost?
             </h2>
             <p className="mb-3 text-sm leading-relaxed text-slate-700">
-              CMU grout fill costs depend on total wall area, core spacing selection (solid vs. 16"/24" o.c.), rebar density, ready-mix grout truck charges, and grout pump equipment rental.
+              CMU grout fill costs depend on total wall area, core spacing selection (solid vs. 16&quot;/24&quot; o.c.), rebar density, ready-mix grout truck charges, and grout pump equipment rental.
             </p>
             <p className="text-sm leading-relaxed text-slate-700">
               For complete project estimates, use our{" "}
@@ -540,6 +555,7 @@ Cement (1:2:3 Grout) = Dry volume × (1/6)`}
               {FAQS.map((faq, index) => (
                 <details
                   key={faq.question}
+                  open
                   className="group rounded-xl border border-slate-200 bg-white p-3 open:border-red-200 open:bg-red-50/30 sm:p-4"
                 >
                   <summary className="cursor-pointer list-none pr-6 text-sm font-bold text-slate-900 marker:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
@@ -589,7 +605,7 @@ Cement (1:2:3 Grout) = Dry volume × (1/6)`}
             </ul>
           </section>
         </article>
-      </main>
+      </div>
     </>
   );
 }

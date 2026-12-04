@@ -27,8 +27,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE = "Cement Calculator: How Many Bags of Cement Do I Need?";
 const DESCRIPTION =
-  "Free cement calculator — enter concrete dimensions, yardage, or plaster area to calculate cement bags, cement weight, sand, and aggregate instantly. Supports 1:2:3 concrete mixes and 1:3–1:6 mortar/plaster mixes.";
-
+  "Free cement calculator for concrete, plaster, and mortar. Calculate 94-lb or 50-kg cement bags, weight, sand, and aggregate by dimensions or area.";
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,

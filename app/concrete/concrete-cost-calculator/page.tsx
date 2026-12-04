@@ -35,9 +35,9 @@ const CURRENT_PATH = "/concrete/concrete-cost-calculator";
 const PAGE_URL = `${SITE_URL}${CURRENT_PATH}`;
 
 const PAGE_TITLE =
-  "Concrete Cost Calculator | Estimate Ready-Mix, Slab & Labor Cost";
+  "Concrete Cost Calculator | Estimate Slab, Ready-Mix & Labor";
 const PAGE_DESCRIPTION =
-  "Calculate total concrete project cost from slab dimensions or cubic yards/meters, including concrete material price, labor & finishing rates, delivery fees, and waste allowance.";
+  "Calculate concrete project cost from slab dimensions or cubic yards/meters, including material price, labor rates, delivery fees, and waste allowance.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -144,6 +144,7 @@ function buildJsonLd() {
         name: PAGE_TITLE,
         description: PAGE_DESCRIPTION,
         inLanguage: "en",
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         breadcrumb: { "@id": breadcrumbId },
@@ -249,7 +250,7 @@ export default function Page({
         }}
       />
 
-      <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
         <nav aria-label="Breadcrumb" className="mb-5">
           <ol className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
             <li>
@@ -359,10 +360,10 @@ Total Estimated Cost = Material Cost + Labor Cost + Delivery Fees`}
               <table className="w-full text-left text-sm">
                 <thead className="bg-slate-50 text-slate-800">
                   <tr>
-                    <th className="border-b p-2.5">Project Type</th>
-                    <th className="border-b p-2.5">Typical Thickness</th>
-                    <th className="border-b p-2.5">Installed Cost / ft²</th>
-                    <th className="border-b p-2.5">Notes</th>
+                    <th scope="col" className="border-b p-2.5">Project Type</th>
+                    <th scope="col" className="border-b p-2.5">Typical Thickness</th>
+                    <th scope="col" className="border-b p-2.5">Installed Cost / ft²</th>
+                    <th scope="col" className="border-b p-2.5">Notes</th>
                   </tr>
                 </thead>
                 <tbody className="text-slate-700">
@@ -560,7 +561,7 @@ Total Estimated Cost = Material Cost + Labor Cost + Delivery Fees`}
             </ul>
           </section>
         </article>
-      </main>
+      </div>
     </>
   );
 }

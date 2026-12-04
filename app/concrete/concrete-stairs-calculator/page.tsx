@@ -28,7 +28,7 @@ function resolveSiteUrl(): string {
   }
   const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
   if (vercelProd) return `https://${vercelProd.replace(/^https?:\/\//, "")}`;
-  return "https://www.calculatorinch.com";
+  return "https://calculatorinch.com";
 }
 
 const SITE_URL = resolveSiteUrl();
@@ -38,7 +38,7 @@ const PAGE_URL = `${SITE_URL}${CURRENT_PATH}`;
 const PAGE_TITLE =
   "Concrete Stairs Calculator: Volume, Bags, Cost & Formwork";
 const PAGE_DESCRIPTION =
-  "Calculate concrete volume for stairs and staircases in cubic yards, cubic feet, or cubic meters. Supports sloped carriage stairs and solid block fill, with bag counts, dry mix ratios, cost, and formwork area.";
+  "Free concrete stairs calculator for sloped carriage and solid block steps. Estimate cubic yards, concrete bags, 1:2:3 mix, cost, and formwork area.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -159,6 +159,7 @@ function buildJsonLd() {
         url: PAGE_URL,
         name: PAGE_TITLE,
         description: PAGE_DESCRIPTION,
+        dateModified: "2026-12-01",
         inLanguage: "en",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
@@ -266,7 +267,7 @@ export default function Page({
         }}
       />
 
-      <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
         <nav aria-label="Breadcrumb" className="mb-5">
           <ol className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
             <li>
@@ -394,11 +395,21 @@ export default function Page({
               <table className="w-full text-left text-sm">
                 <thead className="bg-slate-50 text-slate-800">
                   <tr>
-                    <th className="border-b p-2.5">Stair Type</th>
-                    <th className="border-b p-2.5">Typical Rise</th>
-                    <th className="border-b p-2.5">Typical Tread</th>
-                    <th className="border-b p-2.5">Recommended Mix</th>
-                    <th className="border-b p-2.5">Notes</th>
+                    <th scope="col" className="border-b p-2.5">
+                      Stair Type
+                    </th>
+                    <th scope="col" className="border-b p-2.5">
+                      Typical Rise
+                    </th>
+                    <th scope="col" className="border-b p-2.5">
+                      Typical Tread
+                    </th>
+                    <th scope="col" className="border-b p-2.5">
+                      Recommended Mix
+                    </th>
+                    <th scope="col" className="border-b p-2.5">
+                      Notes
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="text-slate-700">
@@ -585,6 +596,7 @@ export default function Page({
               {FAQS.map((faq, index) => (
                 <details
                   key={faq.question}
+                  open
                   className="group rounded-xl border border-slate-200 bg-white p-3 open:border-red-200 open:bg-red-50/30 sm:p-4"
                 >
                   <summary className="cursor-pointer list-none pr-6 text-sm font-bold text-slate-900 marker:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500">
@@ -633,7 +645,7 @@ export default function Page({
             </ul>
           </section>
         </article>
-      </main>
+      </div>
     </>
   );
 }

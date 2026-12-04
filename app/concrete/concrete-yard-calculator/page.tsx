@@ -26,9 +26,9 @@ const PAGE_PATH = "/concrete/concrete-yard-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE =
-  "Concrete Yard Calculator: Estimate Cubic Yards, Truckloads & Bags";
+  "Concrete Yard Calculator | Cubic Yards, Truckloads & Bags";
 const DESCRIPTION =
-  "Free concrete yard calculator — enter length, width, and thickness (or diameter and height) to calculate cubic yards, cubic meters, truckloads, bags, and weight.";
+  "Calculate cubic yards and cubic meters of concrete from length, width, and thickness (or round columns), plus ready-mix truckloads, bags, and weight.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -124,9 +124,19 @@ const relatedCalculators = [
 ];
 
 function jsonLd() {
-  const websiteId = `${SITE_URL}/#website`; const pageId = `${PAGE_URL}#webpage`;
-  const breadcrumbId = `${PAGE_URL}#breadcrumb`; const appId = `${PAGE_URL}#software`;
-  const faqId = `${PAGE_URL}#faq`;  return { "@context": "https://schema.org", "@graph": [ { "@type": "WebSite", "@id": websiteId, url: `${SITE_URL}/`,
+  const websiteId = `${SITE_URL}/#website`;
+  const pageId = `${PAGE_URL}#webpage`;
+  const breadcrumbId = `${PAGE_URL}#breadcrumb`;
+  const appId = `${PAGE_URL}#software`;
+  const faqId = `${PAGE_URL}#faq`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": websiteId,
+        url: `${SITE_URL}/`,
         name: "Calculator Inch",
       },
       {
@@ -135,6 +145,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -148,8 +159,11 @@ function jsonLd() {
         "@type": "SoftwareApplication",
         "@id": appId,
         name: "Concrete Yard Calculator",
-        applicationCategory: "UtilitiesApplication",
+        applicationCategory: "UtilityApplication",
+        applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
+        isAccessibleForFree: true,
+        browserRequirements: "Requires JavaScript",
         url: PAGE_URL,
         description: DESCRIPTION,
         offers: {
@@ -166,7 +180,13 @@ function jsonLd() {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: `${SITE_URL}/`, }, { "@type": "ListItem", position: 2, name: "Concrete", item: `${SITE_URL}/concrete`,
+            item: `${SITE_URL}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Concrete",
+            item: `${SITE_URL}/concrete`,
           },
           {
             "@type": "ListItem",
@@ -233,7 +253,7 @@ export default function ConcreteYardCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -377,39 +397,39 @@ export default function ConcreteYardCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Pour size
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Thickness
                       </th>
-                      <th className="p-3 font-bold text-slate-800">Volume</th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">Volume</th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Cubic yards
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th scope="row" className="p-3 text-left font-normal text-slate-700">
                         4 ft × 4 ft post pad
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">12 in</td>
                       <td className="p-3 font-mono text-slate-700">16.0 ft³</td>
                       <td className="p-3 font-mono text-slate-700">0.59 yd³</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th scope="row" className="p-3 text-left font-normal text-slate-700">
                         8 ft × 4 ft walkway
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">4 in</td>
                       <td className="p-3 font-mono text-slate-700">10.7 ft³</td>
                       <td className="p-3 font-mono text-slate-700">0.40 yd³</td>
                     </tr>
                     <tr className="bg-red-50/40">
-                      <td className="p-3 font-bold text-slate-800">
+                      <th scope="row" className="p-3 text-left font-bold text-slate-800">
                         10 ft × 10 ft patio
-                      </td>
+                      </th>
                       <td className="p-3 font-mono font-bold text-slate-800">
                         4 in
                       </td>
@@ -421,17 +441,17 @@ export default function ConcreteYardCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th scope="row" className="p-3 text-left font-normal text-slate-700">
                         12 ft × 12 ft garage pad
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">6 in</td>
                       <td className="p-3 font-mono text-slate-700">72.0 ft³</td>
                       <td className="p-3 font-mono text-slate-700">2.67 yd³</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th scope="row" className="p-3 text-left font-normal text-slate-700">
                         20 ft × 20 ft driveway
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">5 in</td>
                       <td className="p-3 font-mono text-slate-700">
                         166.7 ft³
@@ -439,9 +459,9 @@ export default function ConcreteYardCalculatorPage({
                       <td className="p-3 font-mono text-slate-700">6.17 yd³</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th scope="row" className="p-3 text-left font-normal text-slate-700">
                         30 ft × 40 ft shop floor
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">6 in</td>
                       <td className="p-3 font-mono text-slate-700">
                         600.0 ft³
@@ -504,23 +524,23 @@ export default function ConcreteYardCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Order size
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Ready‑mix delivery
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         80 lb bags (0.60 ft³)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical approach
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 text-slate-700">Under 0.5 yd³</td>
+                      <th scope="row" className="p-3 text-left font-normal text-slate-700">Under 0.5 yd³</th>
                       <td className="p-3 text-slate-700">
                         Usually below minimum load
                       </td>
@@ -530,7 +550,7 @@ export default function ConcreteYardCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">0.5 – 1.0 yd³</td>
+                      <th scope="row" className="p-3 text-left font-normal text-slate-700">0.5 – 1.0 yd³</th>
                       <td className="p-3 text-slate-700">
                         Short‑load fee typically applies
                       </td>
@@ -540,9 +560,9 @@ export default function ConcreteYardCalculatorPage({
                       </td>
                     </tr>
                     <tr className="bg-amber-50/40">
-                      <td className="p-3 font-semibold text-slate-800">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-800">
                         1.0 – 3.0 yd³
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-700">
                         Part load + short‑load fee
                       </td>
@@ -552,7 +572,7 @@ export default function ConcreteYardCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">3.0 – 8.0 yd³</td>
+                      <th scope="row" className="p-3 text-left font-normal text-slate-700">3.0 – 8.0 yd³</th>
                       <td className="p-3 text-slate-700">
                         Single standard truckload
                       </td>
@@ -564,7 +584,7 @@ export default function ConcreteYardCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">Over 8.0 yd³</td>
+                      <th scope="row" className="p-3 text-left font-normal text-slate-700">Over 8.0 yd³</th>
                       <td className="p-3 text-slate-700">
                         Multiple trucks scheduled
                       </td>
@@ -673,7 +693,7 @@ export default function ConcreteYardCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

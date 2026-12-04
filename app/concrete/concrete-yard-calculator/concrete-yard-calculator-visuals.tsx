@@ -62,9 +62,9 @@ export function ConcreteYardCalculatorVisual() {
           <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
             CONCRETE GUIDE
           </p>
-          <h3 className="mt-1 text-lg font-bold text-slate-800">
+          <p className="mt-1 text-lg font-bold text-slate-800">
             Concrete Yard Conversion
-          </h3>
+          </p>
         </div>
 
         {/* 01 — Volume → Cubic yards */}

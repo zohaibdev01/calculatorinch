@@ -37,7 +37,7 @@ const PAGE_URL = `${SITE_URL}${CURRENT_PATH}`;
 const PAGE_TITLE =
   "Sand Calculator | Estimate Sand Volume, Tons & Bags";
 const PAGE_DESCRIPTION =
-  "Calculate sand volume in cubic yards, cubic feet, or cubic meters, plus weight in tons or tonnes and estimated bags for paver bedding, concrete mixes, leveling, and sandboxes.";
+  "Calculate sand volume in cubic yards, cubic feet, or cubic meters, plus weight in tons or tonnes and bags for paver bedding, leveling, and sandboxes.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -154,6 +154,7 @@ function buildJsonLd() {
         name: PAGE_TITLE,
         description: PAGE_DESCRIPTION,
         inLanguage: "en",
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         breadcrumb: { "@id": breadcrumbId },
@@ -256,7 +257,7 @@ export default function Page({
         }}
       />
 
-      <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
         <nav aria-label="Breadcrumb" className="mb-5">
           <ol className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
             <li>
@@ -368,10 +369,10 @@ Estimated weight (tons) = Total cubic yards × Bulk density (tons/yd³)`}
               <table className="w-full text-left text-sm">
                 <thead className="bg-slate-50 text-slate-800">
                   <tr>
-                    <th className="border-b p-2.5">Project Type</th>
-                    <th className="border-b p-2.5">Typical Depth (Imperial)</th>
-                    <th className="border-b p-2.5">Typical Depth (Metric)</th>
-                    <th className="border-b p-2.5">Notes</th>
+                    <th scope="col" className="border-b p-2.5">Project Type</th>
+                    <th scope="col" className="border-b p-2.5">Typical Depth (Imperial)</th>
+                    <th scope="col" className="border-b p-2.5">Typical Depth (Metric)</th>
+                    <th scope="col" className="border-b p-2.5">Notes</th>
                   </tr>
                 </thead>
                 <tbody className="text-slate-700">
@@ -572,7 +573,7 @@ Estimated weight (tons) = Total cubic yards × Bulk density (tons/yd³)`}
             </ul>
           </section>
         </article>
-      </main>
+      </div>
     </>
   );
 }

@@ -27,7 +27,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 const TITLE =
   "Concrete Driveway Calculator: Volume, Bags & Cost Estimate (yd³, m³)";
 const DESCRIPTION =
-  "Free concrete driveway calculator — enter length, width, thickness, and optional unit prices to get volume in yd³ or m³, 80/60/40 lb or 25 kg bags, mix materials, and ready-mix vs bagged cost.";
+  "Free concrete driveway calculator. Estimate cubic yards, cubic meters, 80/60/40 lb bags, mix materials, and ready-mix vs bagged concrete cost.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -127,6 +127,7 @@ function jsonLd() {
   const pageId = `${PAGE_URL}#webpage`;
   const breadcrumbId = `${PAGE_URL}#breadcrumb`;
   const appId = `${PAGE_URL}#software`;
+  const faqId = `${PAGE_URL}#faq`;
 
   return {
     "@context": "https://schema.org",
@@ -143,6 +144,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-01",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -156,8 +158,10 @@ function jsonLd() {
         "@type": "SoftwareApplication",
         "@id": appId,
         name: "Concrete Driveway Calculator",
-        applicationCategory: "UtilitiesApplication",
+        applicationCategory: "UtilityApplication",
+        applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
+        isAccessibleForFree: true,
         url: PAGE_URL,
         description: DESCRIPTION,
         offers: {
@@ -189,6 +193,15 @@ function jsonLd() {
             item: PAGE_URL,
           },
         ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": faqId,
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
       },
     ],
   };
@@ -239,7 +252,7 @@ export default function ConcreteDrivewayCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -391,14 +404,16 @@ export default function ConcreteDrivewayCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">Use</th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Use
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical width
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Recommended thickness
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Concrete per 100 ft²
                       </th>
                     </tr>
@@ -647,7 +662,7 @@ export default function ConcreteDrivewayCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
-}
+} 

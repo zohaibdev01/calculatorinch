@@ -28,7 +28,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 const TITLE =
   "Concrete Wall Calculator: Volume, Cement, Cost & Formwork";
 const DESCRIPTION =
-  "Free concrete wall calculator — enter wall length, height, and thickness to get concrete volume, cement bags, material cost, formwork area, and lift count for retaining, basement, garden, and privacy walls.";
+  "Free concrete wall calculator for retaining, basement, and garden walls. Estimate cubic yards, cement bags, material cost, formwork area, and lifts.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -128,6 +128,7 @@ function jsonLd() {
   const websiteId = `${SITE_URL}/#website`;
   const pageId = `${PAGE_URL}#webpage`;
   const breadcrumbId = `${PAGE_URL}#breadcrumb`;
+  const appId = `${PAGE_URL}#software`;
   const faqId = `${PAGE_URL}#faq`;
 
   return {
@@ -145,14 +146,31 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-01",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
           name: "Concrete wall volume, cost, cement, and formwork estimation",
         },
         breadcrumb: { "@id": breadcrumbId },
-        mainEntity: { "@id": faqId },
+        mainEntity: { "@id": appId },
         inLanguage: "en",
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": appId,
+        name: "Concrete Wall Calculator",
+        applicationCategory: "UtilityApplication",
+        applicationSubCategory: "Construction Calculator",
+        operatingSystem: "Any",
+        isAccessibleForFree: true,
+        url: PAGE_URL,
+        description: DESCRIPTION,
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
       },
       {
         "@type": "BreadcrumbList",
@@ -240,7 +258,7 @@ export default function ConcreteWallCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -386,16 +404,18 @@ export default function ConcreteWallCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Wall type
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical thickness
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Recommended mix
                       </th>
-                      <th className="p-3 font-bold text-slate-800">Notes</th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Notes
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
@@ -628,7 +648,7 @@ export default function ConcreteWallCalculatorPage({
               </ul>
             </section>
 
-            {/* FAQ */}
+            {/* FAQ — ALL OPEN FOR AEO / GEO */}
             <section id="faq" className="mb-10 scroll-mt-6">
               <div className="mb-4 flex items-center gap-2">
                 <HelpCircle
@@ -643,6 +663,7 @@ export default function ConcreteWallCalculatorPage({
                 {faqs.map((faq) => (
                   <details
                     key={faq.question}
+                    open
                     className="group rounded-xl border border-slate-200 p-4"
                   >
                     <summary className="cursor-pointer font-semibold text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600">
@@ -688,7 +709,7 @@ export default function ConcreteWallCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

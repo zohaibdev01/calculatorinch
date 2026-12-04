@@ -27,7 +27,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 const TITLE =
   "Concrete Footing Calculator: Pad & Strip Footings (yd³, m³, Bags)";
 const DESCRIPTION =
-  "Free concrete footing calculator — enter pad or strip footing dimensions to get concrete volume in yd³ or m³, 80/60/40 lb bags, cement bags, sand, and aggregate instantly. Supports 1:2:3 and other mixes.";
+  "Free concrete footing calculator for pad and strip footings. Calculate cubic yards, cubic meters, 80/60/40 lb bags, cement, sand, and aggregate.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -127,6 +127,7 @@ function jsonLd() {
   const pageId = `${PAGE_URL}#webpage`;
   const breadcrumbId = `${PAGE_URL}#breadcrumb`;
   const appId = `${PAGE_URL}#software`;
+  const faqId = `${PAGE_URL}#faq`;
 
   return {
     "@context": "https://schema.org",
@@ -143,6 +144,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-01",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -156,8 +158,10 @@ function jsonLd() {
         "@type": "SoftwareApplication",
         "@id": appId,
         name: "Concrete Footing Calculator",
-        applicationCategory: "UtilitiesApplication",
+        applicationCategory: "UtilityApplication",
+        applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
+        isAccessibleForFree: true,
         url: PAGE_URL,
         description: DESCRIPTION,
         offers: {
@@ -189,6 +193,15 @@ function jsonLd() {
             item: PAGE_URL,
           },
         ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": faqId,
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
       },
     ],
   };
@@ -237,7 +250,7 @@ export default function ConcreteFootingCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -391,14 +404,16 @@ export default function ConcreteFootingCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">Type</th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Type
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical W × D
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Common use
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Concrete / footing
                       </th>
                     </tr>
@@ -663,7 +678,7 @@ export default function ConcreteFootingCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

@@ -140,6 +140,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -241,7 +242,7 @@ export default function ConcreteCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -389,23 +390,23 @@ export default function ConcreteCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">Bag size</th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">Bag size</th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Yield per bag
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Bags per 1 yd³
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Bags for 10×10×4&quot; slab (incl. 10% waste)
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr className="bg-red-50/40">
-                      <td className="p-3 font-semibold text-slate-800">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-800">
                         80 lb bag (US standard)
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">0.60 ft³</td>
                       <td className="p-3 font-mono font-bold text-slate-800">
                         45 bags
@@ -413,25 +414,25 @@ export default function ConcreteCalculatorPage({
                       <td className="p-3 font-mono text-slate-700">62 bags</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         60 lb bag
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">0.45 ft³</td>
                       <td className="p-3 font-mono text-slate-700">60 bags</td>
                       <td className="p-3 font-mono text-slate-700">82 bags</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         40 lb bag
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">0.30 ft³</td>
                       <td className="p-3 font-mono text-slate-700">90 bags</td>
                       <td className="p-3 font-mono text-slate-700">123 bags</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         25 kg bag (Metric)
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         0.0125 m³
                       </td>
@@ -460,31 +461,31 @@ export default function ConcreteCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">Mix ratio</th>
-                      <th className="p-3 font-bold text-slate-800">Grade</th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">Mix ratio</th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">Grade</th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Cement bags / yd³ (94 lb)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Cement bags / m³ (50 kg)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical use
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 font-mono text-slate-700">1 : 1 : 2</td>
+                      <th scope="row" className="p-3 text-left font-mono font-normal text-slate-700">1 : 1 : 2</th>
                       <td className="p-3 text-slate-700">M25</td>
                       <td className="p-3 font-mono text-slate-700">≈ 11.3</td>
                       <td className="p-3 font-mono text-slate-700">≈ 11.8</td>
                       <td className="p-3 text-slate-700">Heavy structural</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-mono text-slate-700">
+                      <th scope="row" className="p-3 text-left font-mono font-normal text-slate-700">
                         1 : 1.5 : 3
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-700">M20</td>
                       <td className="p-3 font-mono text-slate-700">≈ 8.0</td>
                       <td className="p-3 font-mono text-slate-700">≈ 8.3</td>
@@ -493,9 +494,9 @@ export default function ConcreteCalculatorPage({
                       </td>
                     </tr>
                     <tr className="bg-red-50/40">
-                      <td className="p-3 font-mono font-bold text-slate-800">
+                      <th scope="row" className="p-3 text-left font-mono font-bold text-slate-800">
                         1 : 2 : 3
-                      </td>
+                      </th>
                       <td className="p-3 font-bold text-slate-800">M15</td>
                       <td className="p-3 font-mono font-bold text-slate-800">
                         ≈ 6.9
@@ -508,7 +509,7 @@ export default function ConcreteCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-mono text-slate-700">1 : 2 : 4</td>
+                      <th scope="row" className="p-3 text-left font-mono font-normal text-slate-700">1 : 2 : 4</th>
                       <td className="p-3 text-slate-700">M10</td>
                       <td className="p-3 font-mono text-slate-700">≈ 5.6</td>
                       <td className="p-3 font-mono text-slate-700">≈ 6.0</td>
@@ -517,7 +518,7 @@ export default function ConcreteCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-mono text-slate-700">1 : 3 : 6</td>
+                      <th scope="row" className="p-3 text-left font-mono font-normal text-slate-700">1 : 3 : 6</th>
                       <td className="p-3 text-slate-700">M7.5</td>
                       <td className="p-3 font-mono text-slate-700">≈ 4.1</td>
                       <td className="p-3 font-mono text-slate-700">≈ 4.4</td>
@@ -670,7 +671,7 @@ export default function ConcreteCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }
