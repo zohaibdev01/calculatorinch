@@ -26,7 +26,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE = "Concrete Calculator: Yards, Bags & Mix Estimator";
 const DESCRIPTION =
-  "Free concrete calculator — enter length, width, and thickness (or Sonotube diameter) to calculate concrete cubic yards, cubic feet, cubic meters, 80-lb & 60-lb bags, concrete weight, and mix ratios instantly.";
+  "Free concrete calculator for slabs, footings, and Sonotubes. Instantly estimate cubic yards, 80-lb & 60-lb bags, weight, and mix ratios.";
 
 export const metadata: Metadata = {
   title: TITLE,
