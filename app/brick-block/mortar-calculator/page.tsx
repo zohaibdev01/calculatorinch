@@ -26,7 +26,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE = "Mortar Calculator: How Much Mortar Do I Need?";
 const DESCRIPTION =
-  "Use this free mortar calculator to estimate mortar volume and bags for brick and block walls. Enter wall dimensions, choose wall type and joint thickness, and add a waste allowance.";
+  "Estimate mortar volume and pre-blended bags for brick and block walls from wall dimensions, wall type, joint thickness, and waste allowance.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -106,6 +106,7 @@ function jsonLd() {
   const pageId = `${PAGE_URL}#webpage`;
   const calculatorId = `${PAGE_URL}#calculator`;
   const breadcrumbId = `${PAGE_URL}#breadcrumb`;
+  const faqId = `${PAGE_URL}#faq`;
 
   return {
     "@context": "https://schema.org",
@@ -122,6 +123,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -166,6 +168,15 @@ function jsonLd() {
             item: PAGE_URL,
           },
         ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": faqId,
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
       },
     ],
   };
@@ -212,7 +223,7 @@ export default function MortarCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Compact breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -344,62 +355,62 @@ export default function MortarCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">Wall type</th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">Wall type</th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Mortar rate (cu ft / sq ft)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Approx. bags per 100 sq ft
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th scope="row" className="p-3 text-left font-normal text-slate-700">
                         Brick — single wythe (3-5/8 in)
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">0.0204</td>
                       <td className="p-3 text-slate-600">~3</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th scope="row" className="p-3 text-left font-normal text-slate-700">
                         Brick — double wythe (8 in)
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">0.0410</td>
                       <td className="p-3 text-slate-600">~6</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th scope="row" className="p-3 text-left font-normal text-slate-700">
                         4&quot; CMU block
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">0.0150</td>
                       <td className="p-3 text-slate-600">~3</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th scope="row" className="p-3 text-left font-normal text-slate-700">
                         6&quot; CMU block
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">0.0200</td>
                       <td className="p-3 text-slate-600">~3</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th scope="row" className="p-3 text-left font-normal text-slate-700">
                         8&quot; CMU block (standard)
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">0.0240</td>
                       <td className="p-3 text-slate-600">~4</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th scope="row" className="p-3 text-left font-normal text-slate-700">
                         10&quot; CMU block
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">0.0280</td>
                       <td className="p-3 text-slate-600">~4</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th scope="row" className="p-3 text-left font-normal text-slate-700">
                         12&quot; CMU block
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">0.0320</td>
                       <td className="p-3 text-slate-600">~5</td>
                     </tr>
@@ -503,7 +514,7 @@ export default function MortarCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

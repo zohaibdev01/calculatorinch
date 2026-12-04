@@ -108,6 +108,7 @@ function jsonLd() {
   const pageId = `${PAGE_URL}#webpage`;
   const calculatorId = `${PAGE_URL}#calculator`;
   const breadcrumbId = `${PAGE_URL}#breadcrumb`;
+  const faqId = `${PAGE_URL}#faq`;
 
   return {
     "@context": "https://schema.org",
@@ -124,6 +125,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -168,6 +170,15 @@ function jsonLd() {
             item: PAGE_URL,
           },
         ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": faqId,
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
       },
     ],
   };
@@ -215,7 +226,7 @@ export default function BlockWallCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="mb-3">
             <ol className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 sm:text-sm">
@@ -353,24 +364,24 @@ export default function BlockWallCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">Wall type</th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">Wall type</th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical depth
                       </th>
-                      <th className="p-3 font-bold text-slate-800">Grouting</th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">Grouting</th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Reinforcement
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical use
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Partition
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">4 in (100 mm)</td>
                       <td className="p-3 text-slate-600">None (hollow)</td>
                       <td className="p-3 text-slate-600">Optional</td>
@@ -379,9 +390,9 @@ export default function BlockWallCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Standard CMU
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">8 in (200 mm)</td>
                       <td className="p-3 text-slate-600">Partial</td>
                       <td className="p-3 text-slate-600">
@@ -389,9 +400,9 @@ export default function BlockWallCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Retaining wall
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">8–12 in</td>
                       <td className="p-3 text-slate-600">Full or partial</td>
                       <td className="p-3 text-slate-600">
@@ -399,9 +410,9 @@ export default function BlockWallCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Fully reinforced
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">10–12 in</td>
                       <td className="p-3 text-slate-600">Full cores</td>
                       <td className="p-3 text-slate-600">
@@ -426,57 +437,57 @@ export default function BlockWallCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Block depth
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Blocks / sq ft
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Sq ft / 80-lb mortar bag
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Full grout / sq ft
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         4 in (100 mm)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">1.125</td>
                       <td className="p-3 text-slate-600">≈ 26.7 sq ft</td>
                       <td className="p-3 text-slate-600">≈ 0.15 cu ft</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         6 in (150 mm)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">1.125</td>
                       <td className="p-3 text-slate-600">≈ 24.9 sq ft</td>
                       <td className="p-3 text-slate-600">≈ 0.225 cu ft</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         8 in (200 mm)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">1.125</td>
                       <td className="p-3 text-slate-600">≈ 22.2 sq ft</td>
                       <td className="p-3 text-slate-600">≈ 0.30 cu ft</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         10 in (250 mm)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">1.125</td>
                       <td className="p-3 text-slate-600">≈ 19.6 sq ft</td>
                       <td className="p-3 text-slate-600">≈ 0.375 cu ft</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         12 in (300 mm)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">1.125</td>
                       <td className="p-3 text-slate-600">≈ 17.8 sq ft</td>
                       <td className="p-3 text-slate-600">≈ 0.45 cu ft</td>
@@ -593,7 +604,7 @@ export default function BlockWallCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

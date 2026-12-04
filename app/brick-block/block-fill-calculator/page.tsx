@@ -26,7 +26,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE = "Block Fill Calculator: Grout Volume & Bags for CMU Cores";
 const DESCRIPTION =
-  "Free block fill calculator estimates grout or concrete fill volume and bags for CMU, cinder block, and concrete block cores. Enter wall dimensions, block width, fill percentage, and waste to get cubic yards and bags.";
+  "Estimate grout volume and bags for CMU, cinder, and concrete block cores from wall dimensions, block width, fill percentage, and waste allowance.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -123,6 +123,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -222,7 +223,7 @@ export default function BlockFillCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -366,25 +367,25 @@ export default function BlockFillCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Block width
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Core volume / block
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Blocks per cu yd (full fill)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical use
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         4 in CMU
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         ≈ 0.12 cu ft
                       </td>
@@ -392,9 +393,9 @@ export default function BlockFillCalculatorPage({
                       <td className="p-3 text-slate-600">Thin partition</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         6 in CMU
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         ≈ 0.20 cu ft
                       </td>
@@ -404,9 +405,9 @@ export default function BlockFillCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         8 in CMU (standard)
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         ≈ 0.26 cu ft
                       </td>
@@ -416,9 +417,9 @@ export default function BlockFillCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         10 in CMU
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         ≈ 0.32 cu ft
                       </td>
@@ -428,9 +429,9 @@ export default function BlockFillCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         12 in CMU
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         ≈ 0.39 cu ft
                       </td>
@@ -569,7 +570,7 @@ export default function BlockFillCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

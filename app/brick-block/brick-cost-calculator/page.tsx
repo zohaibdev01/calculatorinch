@@ -26,7 +26,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE = "Brick Cost Calculator: Estimate Brick Wall Cost";
 const DESCRIPTION =
-  "Free brick cost calculator estimates bricks, mortar, and labor for a brick wall or house veneer. Enter wall dimensions, choose a brick size, set your price per brick or per 1,000, and get total cost and cost per square foot.";
+  "Estimate brick wall or veneer costs including bricks, mortar bags, and labor from wall dimensions, brick size, and price per brick or per 1,000.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -123,6 +123,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -225,7 +226,7 @@ export default function BrickCostCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -370,25 +371,25 @@ export default function BrickCostCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Brick type
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Nominal size (in)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Bricks / sq ft
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical use
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Modular
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         7⅝ × 2¼ × 3⅝
                       </td>
@@ -398,9 +399,9 @@ export default function BrickCostCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Queen
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         7⅝ × 2¾ × 3⅛
                       </td>
@@ -410,9 +411,9 @@ export default function BrickCostCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         King
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         9⅝ × 2¾ × 3
                       </td>
@@ -422,9 +423,9 @@ export default function BrickCostCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Roman
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         11⅝ × 1⅝ × 3⅝
                       </td>
@@ -434,9 +435,9 @@ export default function BrickCostCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Norman
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         11⅝ × 2¼ × 3⅝
                       </td>
@@ -446,9 +447,9 @@ export default function BrickCostCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Utility
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         11⅝ × 3⅝ × 3⅝
                       </td>
@@ -585,7 +586,7 @@ export default function BrickCostCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

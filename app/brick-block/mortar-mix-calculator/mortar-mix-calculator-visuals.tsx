@@ -95,9 +95,9 @@ export function MortarMixCalculatorVisual() {
           <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
             MORTAR MIX GUIDE
           </p>
-          <h3 className="mt-1 text-lg font-bold text-slate-800">
+          <p className="mt-1 text-lg font-bold text-slate-800">
             Mixing Your Own Mortar
-          </h3>
+          </p>
         </div>
 
         {/* 01 — Composition of Type N */}
@@ -196,10 +196,10 @@ export function MortarMixCalculatorVisual() {
             <table className="w-full text-left text-xs">
               <thead className="border-b border-slate-200 text-[10px] uppercase tracking-wider text-slate-500">
                 <tr>
-                  <th className="pb-2.5 pr-3 font-bold">Type</th>
-                  <th className="pb-2.5 pr-3 font-bold">Ratio</th>
-                  <th className="pb-2.5 pr-3 font-bold">Compressive Strength</th>
-                  <th className="pb-2.5 font-bold">Typical Application</th>
+                  <th scope="col" className="pb-2.5 pr-3 font-bold">Type</th>
+                  <th scope="col" className="pb-2.5 pr-3 font-bold">Ratio</th>
+                  <th scope="col" className="pb-2.5 pr-3 font-bold">Compressive Strength</th>
+                  <th scope="col" className="pb-2.5 font-bold">Typical Application</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -210,13 +210,13 @@ export function MortarMixCalculatorVisual() {
                       key={row.type}
                       className={isDefault ? "bg-blue-50/40" : undefined}
                     >
-                      <td className="py-2.5 pr-3 align-middle">
+                      <th scope="row" className="py-2.5 pr-3 text-left align-middle font-normal">
                         <span
                           className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-bold ${row.badgeClass}`}
                         >
                           {row.type}
                         </span>
-                      </td>
+                      </th>
                       <td className="py-2.5 pr-3 align-middle font-mono text-[11px] font-semibold text-slate-800 whitespace-nowrap">
                         {row.cement} : {row.lime} : {row.sand}
                       </td>

@@ -26,7 +26,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE = "Brick Calculator: How Many Bricks Do I Need for a Wall?";
 const DESCRIPTION =
-  "Free brick calculator to estimate how many bricks and mortar bags you need for a wall. Enter length, height, openings, brick size, joint thickness, bond pattern, and waste.";
+  "Estimate how many bricks and mortar bags you need for a wall from length, height, openings, brick size, joint thickness, bond pattern, and waste.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -107,6 +107,7 @@ function jsonLd() {
   const pageId = `${PAGE_URL}#webpage`;
   const calculatorId = `${PAGE_URL}#calculator`;
   const breadcrumbId = `${PAGE_URL}#breadcrumb`;
+  const faqId = `${PAGE_URL}#faq`;
 
   return {
     "@context": "https://schema.org",
@@ -123,6 +124,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -167,6 +169,15 @@ function jsonLd() {
             item: PAGE_URL,
           },
         ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": faqId,
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
       },
     ],
   };
@@ -214,7 +225,7 @@ export default function BrickCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -350,23 +361,23 @@ export default function BrickCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">Brick type</th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">Brick type</th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Face size (L × H, in)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Bricks / sq ft
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Bricks / sq m
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Modular
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         7⅝ × 2¼
                       </td>
@@ -374,15 +385,15 @@ export default function BrickCalculatorPage({
                       <td className="p-3 text-slate-600">≈ 73.8</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Standard
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">8 × 2¼</td>
                       <td className="p-3 text-slate-600">≈ 6.55</td>
                       <td className="p-3 text-slate-600">≈ 70.5</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">Queen</td>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">Queen</th>
                       <td className="p-3 font-mono text-slate-700">
                         7⅝ × 2¾
                       </td>
@@ -390,7 +401,7 @@ export default function BrickCalculatorPage({
                       <td className="p-3 text-slate-600">≈ 62.0</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">King</td>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">King</th>
                       <td className="p-3 font-mono text-slate-700">
                         9⅝ × 2¾
                       </td>
@@ -398,7 +409,7 @@ export default function BrickCalculatorPage({
                       <td className="p-3 text-slate-600">≈ 49.6</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">Roman</td>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">Roman</th>
                       <td className="p-3 font-mono text-slate-700">
                         11⅝ × 1⅝
                       </td>
@@ -406,9 +417,9 @@ export default function BrickCalculatorPage({
                       <td className="p-3 text-slate-600">≈ 64.6</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Norman
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         11⅝ × 2¼
                       </td>
@@ -416,9 +427,9 @@ export default function BrickCalculatorPage({
                       <td className="p-3 text-slate-600">≈ 49.2</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Utility
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         11⅝ × 3⅝
                       </td>
@@ -426,9 +437,9 @@ export default function BrickCalculatorPage({
                       <td className="p-3 text-slate-600">≈ 32.3</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Closure
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         7⅝ × 3⅝
                       </td>
@@ -544,7 +555,7 @@ export default function BrickCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

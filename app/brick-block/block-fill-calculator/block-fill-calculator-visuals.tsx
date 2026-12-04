@@ -26,9 +26,9 @@ export function BlockFillCalculatorVisual() {
           <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
             FILL GUIDE
           </p>
-          <h3 className="mt-1 text-lg font-bold text-slate-800">
+          <p className="mt-1 text-lg font-bold text-slate-800">
             Grout Fill in CMU Block Cores
-          </h3>
+          </p>
         </div>
 
         {/* Figure 1 — wall elevation with filled cores */}

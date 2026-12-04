@@ -26,9 +26,9 @@ export function BlockWallCalculatorVisual() {
           <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
             WALL GUIDE
           </p>
-          <h3 className="mt-1 text-lg font-bold text-slate-800">
+          <p className="mt-1 text-lg font-bold text-slate-800">
             Block Wall Assemblies &amp; Grouting
-          </h3>
+          </p>
         </div>
 
         {/* Four cross-sections */}

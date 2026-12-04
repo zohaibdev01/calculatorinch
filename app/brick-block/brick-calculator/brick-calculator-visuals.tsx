@@ -26,9 +26,9 @@ export function BrickCalculatorVisual() {
           <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
             BRICK GUIDE
           </p>
-          <h3 className="mt-1 text-lg font-bold text-slate-800">
+          <p className="mt-1 text-lg font-bold text-slate-800">
             Brick Count in a Wall
-          </h3>
+          </p>
         </div>
 
         {/* Figure 1 — wall elevation */}
@@ -203,4 +203,4 @@ export function BrickCalculatorVisual() {
       </div>
     </Figure>
   );
-}
+} 

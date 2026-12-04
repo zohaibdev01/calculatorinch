@@ -28,7 +28,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE = "Cinder Block Calculator: How Many Cinder Blocks Do I Need?";
 const DESCRIPTION =
-  "Estimate cinder blocks, half blocks, cap blocks, mortar, and wall weight. Specify wall height or number of courses. Free cinder block calculator for walls and garden walls.";
+  "Estimate cinder blocks, half blocks, cap blocks, mortar, and wall weight by wall height or courses for garden, partition, and exterior walls.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -118,6 +118,7 @@ function jsonLd() {
   const pageId = `${PAGE_URL}#webpage`;
   const calculatorId = `${PAGE_URL}#calculator`;
   const breadcrumbId = `${PAGE_URL}#breadcrumb`;
+  const faqId = `${PAGE_URL}#faq`;
 
   return {
     "@context": "https://schema.org",
@@ -134,6 +135,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -178,6 +180,15 @@ function jsonLd() {
             item: PAGE_URL,
           },
         ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": faqId,
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
       },
     ],
   };
@@ -229,7 +240,7 @@ export default function CinderBlockCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex flex-wrap items-center gap-2 text-sm text-slate-600">
@@ -375,40 +386,40 @@ export default function CinderBlockCalculatorPage({
                 <table className="w-full border-collapse text-sm">
                   <thead>
                     <tr className="border-b border-slate-200 text-left">
-                      <th className="py-2 pr-4 font-semibold text-slate-900">
+                      <th scope="col" className="py-2 pr-4 font-semibold text-slate-900">
                         Property
                       </th>
-                      <th className="py-2 pr-4 font-semibold text-slate-900">
+                      <th scope="col" className="py-2 pr-4 font-semibold text-slate-900">
                         Cinder block
                       </th>
-                      <th className="py-2 font-semibold text-slate-900">
+                      <th scope="col" className="py-2 font-semibold text-slate-900">
                         Concrete block (CMU)
                       </th>
                     </tr>
                   </thead>
                   <tbody className="text-slate-700">
                     <tr className="border-b border-slate-100">
-                      <td className="py-2 pr-4">Aggregate</td>
+                      <th scope="row" className="py-2 pr-4 text-left font-semibold">Aggregate</th>
                       <td className="py-2 pr-4">Cinders / fly ash</td>
                       <td className="py-2">Sand + gravel</td>
                     </tr>
                     <tr className="border-b border-slate-100">
-                      <td className="py-2 pr-4">Typical 8&quot; hollow weight</td>
+                      <th scope="row" className="py-2 pr-4 text-left font-semibold">Typical 8&quot; hollow weight</th>
                       <td className="py-2 pr-4">28–35 lb</td>
                       <td className="py-2">35–45 lb</td>
                     </tr>
                     <tr className="border-b border-slate-100">
-                      <td className="py-2 pr-4">Compressive strength</td>
+                      <th scope="row" className="py-2 pr-4 text-left font-semibold">Compressive strength</th>
                       <td className="py-2 pr-4">Lower</td>
                       <td className="py-2">Higher</td>
                     </tr>
                     <tr className="border-b border-slate-100">
-                      <td className="py-2 pr-4">Coverage (per sq ft)</td>
+                      <th scope="row" className="py-2 pr-4 text-left font-semibold">Coverage (per sq ft)</th>
                       <td className="py-2 pr-4">1.125 blocks</td>
                       <td className="py-2">1.125 blocks</td>
                     </tr>
                     <tr>
-                      <td className="py-2 pr-4">Common use</td>
+                      <th scope="row" className="py-2 pr-4 text-left font-semibold">Common use</th>
                       <td className="py-2 pr-4">
                         Interior, garden, light walls
                       </td>
@@ -579,7 +590,7 @@ export default function CinderBlockCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

@@ -118,6 +118,7 @@ function jsonLd() {
   const pageId = `${PAGE_URL}#webpage`;
   const calculatorId = `${PAGE_URL}#calculator`;
   const breadcrumbId = `${PAGE_URL}#breadcrumb`;
+  const faqId = `${PAGE_URL}#faq`;
 
   return {
     "@context": "https://schema.org",
@@ -134,6 +135,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -178,6 +180,15 @@ function jsonLd() {
             item: PAGE_URL,
           },
         ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": faqId,
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
       },
     ],
   };
@@ -227,7 +238,7 @@ export default function ConcreteBlockCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="mb-3">
             <ol className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 sm:text-sm">
@@ -373,48 +384,48 @@ export default function ConcreteBlockCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Block depth
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Nominal face
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical use
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 text-slate-700">
                     <tr>
-                      <td className="p-3 font-semibold">4 in (100 mm)</td>
+                      <th scope="row" className="p-3 text-left font-semibold">4 in (100 mm)</th>
                       <td className="p-3">8 × 16 in</td>
                       <td className="p-3">
                         Interior partitions, non-bearing walls
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold">6 in (150 mm)</td>
+                      <th scope="row" className="p-3 text-left font-semibold">6 in (150 mm)</th>
                       <td className="p-3">8 × 16 in</td>
                       <td className="p-3">
                         Interior walls, some exterior veneer
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold">8 in (200 mm)</td>
+                      <th scope="row" className="p-3 text-left font-semibold">8 in (200 mm)</th>
                       <td className="p-3">8 × 16 in</td>
                       <td className="p-3">
                         Most common — exterior and structural walls
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold">10 in (250 mm)</td>
+                      <th scope="row" className="p-3 text-left font-semibold">10 in (250 mm)</th>
                       <td className="p-3">8 × 16 in</td>
                       <td className="p-3">
                         Load-bearing, some retaining walls
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold">12 in (300 mm)</td>
+                      <th scope="row" className="p-3 text-left font-semibold">12 in (300 mm)</th>
                       <td className="p-3">8 × 16 in</td>
                       <td className="p-3">
                         Reinforced structural and retaining walls
@@ -585,7 +596,7 @@ export default function ConcreteBlockCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

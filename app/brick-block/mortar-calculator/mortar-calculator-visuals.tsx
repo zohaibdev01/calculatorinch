@@ -27,9 +27,9 @@ export function MortarCalculatorVisual() {
           <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
             MORTAR GUIDE
           </p>
-          <h3 className="mt-1 text-lg font-bold text-slate-800">
+          <p className="mt-1 text-lg font-bold text-slate-800">
             Mortar in Masonry Joints
-          </h3>
+          </p>
         </div>
 
         {/* Front Elevation with highlighted joints */}

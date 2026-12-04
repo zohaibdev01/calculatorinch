@@ -28,7 +28,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE = "Brick Paver Calculator: How Many Pavers, Base & Sand?";
 const DESCRIPTION =
-  "Free brick paver calculator to estimate pavers, pallets, compacted base gravel, bedding sand, polymeric sand, and edge restraint for patios, walkways, and driveways.";
+  "Estimate brick pavers, pallets, compacted base gravel, bedding sand, polymeric sand, and edge restraint for patios, walkways, and driveways.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -114,6 +114,7 @@ function jsonLd() {
   const pageId = `${PAGE_URL}#webpage`;
   const calculatorId = `${PAGE_URL}#calculator`;
   const breadcrumbId = `${PAGE_URL}#breadcrumb`;
+  const faqId = `${PAGE_URL}#faq`;
 
   return {
     "@context": "https://schema.org",
@@ -130,6 +131,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -174,6 +176,15 @@ function jsonLd() {
             item: PAGE_URL,
           },
         ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": faqId,
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
       },
     ],
   };
@@ -224,7 +235,7 @@ export default function BrickPaverCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="mb-3">
             <ol className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 sm:text-sm">
@@ -371,61 +382,61 @@ export default function BrickPaverCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Paver size
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Face area
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Pavers / sq ft
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         100 sq ft patio (base)
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 text-slate-700">
                     <tr>
-                      <td className="p-3 font-semibold">
+                      <th scope="row" className="p-3 text-left font-semibold">
                         4 × 8 in (standard brick)
-                      </td>
+                      </th>
                       <td className="p-3">0.222 sq ft</td>
                       <td className="p-3">4.50</td>
                       <td className="p-3">450 pavers</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold">6 × 6 in</td>
+                      <th scope="row" className="p-3 text-left font-semibold">6 × 6 in</th>
                       <td className="p-3">0.250 sq ft</td>
                       <td className="p-3">4.00</td>
                       <td className="p-3">400 pavers</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold">6 × 9 in</td>
+                      <th scope="row" className="p-3 text-left font-semibold">6 × 9 in</th>
                       <td className="p-3">0.375 sq ft</td>
                       <td className="p-3">2.67</td>
                       <td className="p-3">267 pavers</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold">8 × 8 in</td>
+                      <th scope="row" className="p-3 text-left font-semibold">8 × 8 in</th>
                       <td className="p-3">0.444 sq ft</td>
                       <td className="p-3">2.25</td>
                       <td className="p-3">225 pavers</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold">12 × 12 in</td>
+                      <th scope="row" className="p-3 text-left font-semibold">12 × 12 in</th>
                       <td className="p-3">1.000 sq ft</td>
                       <td className="p-3">1.00</td>
                       <td className="p-3">100 pavers</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold">12 × 18 in</td>
+                      <th scope="row" className="p-3 text-left font-semibold">12 × 18 in</th>
                       <td className="p-3">1.500 sq ft</td>
                       <td className="p-3">0.67</td>
                       <td className="p-3">67 pavers</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold">16 × 16 in</td>
+                      <th scope="row" className="p-3 text-left font-semibold">16 × 16 in</th>
                       <td className="p-3">1.778 sq ft</td>
                       <td className="p-3">0.56</td>
                       <td className="p-3">57 pavers</td>
@@ -589,7 +600,7 @@ export default function BrickPaverCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

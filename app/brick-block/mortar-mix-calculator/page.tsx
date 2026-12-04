@@ -26,7 +26,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE = "Mortar Mix Calculator: Cement, Sand & Lime for Mortar";
 const DESCRIPTION =
-  "Free mortar mix calculator estimates cement bags, sand volume, lime, and water for brick and block walls. Choose Type M, S, N, O, K or 4:1 cement:sand ratios and get exact ingredient quantities.";
+  "Estimate cement bags, sand volume, lime, and water for brick and block walls. Supports Type M, S, N, O, K and 4:1 cement-to-sand mortar mix ratios.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -123,6 +123,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -223,7 +224,7 @@ export default function MortarMixCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -366,23 +367,23 @@ export default function MortarMixCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">Mix type</th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">Mix type</th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Cement : Lime : Sand
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Approx. strength
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical use
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Type M
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         1 : 0.25 : 3.5
                       </td>
@@ -392,9 +393,9 @@ export default function MortarMixCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Type S
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         1 : 0.5 : 4.5
                       </td>
@@ -404,9 +405,9 @@ export default function MortarMixCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Type N
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">1 : 1 : 6</td>
                       <td className="p-3 text-slate-600">≈ 750 psi</td>
                       <td className="p-3 text-slate-600">
@@ -414,9 +415,9 @@ export default function MortarMixCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Type O
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">1 : 2 : 9</td>
                       <td className="p-3 text-slate-600">≈ 350 psi</td>
                       <td className="p-3 text-slate-600">
@@ -424,9 +425,9 @@ export default function MortarMixCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Type K
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         1 : 3 : 12
                       </td>
@@ -436,9 +437,9 @@ export default function MortarMixCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         4:1 Cement–Sand
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">1 : 0 : 4</td>
                       <td className="p-3 text-slate-600">Varies</td>
                       <td className="p-3 text-slate-600">
@@ -559,7 +560,7 @@ export default function MortarMixCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
-} 
+}

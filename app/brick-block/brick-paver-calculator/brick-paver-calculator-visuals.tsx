@@ -25,7 +25,7 @@ export function BrickPaverCalculatorVisual() {
           <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
             PAVER PROJECT GUIDE
           </p>
-          <h3 className="mt-1 text-lg font-bold text-slate-800">Layout, Base &amp; Materials</h3>
+          <p className="mt-1 text-lg font-bold text-slate-800">Layout, Base &amp; Materials</p>
         </div>
 
         {/* 01 — Project layout with paver pattern */}
