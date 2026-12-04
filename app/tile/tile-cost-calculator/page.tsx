@@ -25,8 +25,7 @@ const SITE_URL = (
 const PAGE_PATH = "/tile/tile-cost-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Tile Cost Calculator: Estimate Tile Material, Labor & Project Cost";
+const TITLE = "Tile Cost Calculator: Material, Labor & Project Cost";
 const DESCRIPTION =
   "Free tile cost calculator estimates tile boxes, labor cost, and thinset/grout materials. Enter dimensions, box price, coverage, and waste allowance.";
 
@@ -126,6 +125,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -139,8 +139,11 @@ function jsonLd() {
         "@type": "SoftwareApplication",
         "@id": appId,
         name: "Tile Cost Calculator",
-        applicationCategory: "UtilitiesApplication",
+        applicationCategory: "UtilityApplication",
+        applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
+        isAccessibleForFree: true,
+        browserRequirements: "Requires JavaScript",
         url: PAGE_URL,
         description: DESCRIPTION,
         offers: {
@@ -223,7 +226,7 @@ export default function TileCostCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -365,65 +368,65 @@ export default function TileCostCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Cost Category
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical Range (per sq ft)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">Notes</th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">Notes</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Ceramic / Porcelain Tile
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">$1 – $5+</td>
                       <td className="p-3 text-slate-600">
                         Tile material cost before waste/tax
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Natural Stone Tile
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">$5 – $15+</td>
                       <td className="p-3 text-slate-600">
                         Marble, travertine, slate, or specialty stone
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Labor (Floor)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">$4 – $10+</td>
                       <td className="p-3 text-slate-600">
                         Varies by pattern complexity and subfloor prep
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Labor (Shower / Wall)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">$8 – $14+</td>
                       <td className="p-3 text-slate-600">
                         Often higher due to vertical work and waterproofing
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Thinset &amp; Grout
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">$1 – $3+</td>
                       <td className="p-3 text-slate-600">
                         Mortar, grout, spacers, and setting supplies
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Old Floor Removal
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">$1 – $3+</td>
                       <td className="p-3 text-slate-600">
                         Separate demolition and disposal line item
@@ -563,7 +566,7 @@ export default function TileCostCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

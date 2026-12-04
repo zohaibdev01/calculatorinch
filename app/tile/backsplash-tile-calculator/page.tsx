@@ -25,10 +25,9 @@ const SITE_URL = (
 const PAGE_PATH = "/tile/backsplash-tile-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Backsplash Tile Calculator: How Many Backsplash Tiles & Boxes Do I Need?";
+const TITLE = "Backsplash Tile Calculator: Tiles & Boxes Needed";
 const DESCRIPTION =
-  "Free backsplash tile calculator estimates how many tiles and boxes you need for your kitchen backsplash. Measure length and height, deduct hood or window areas, and add waste.";
+  "Estimate how many tiles and boxes you need for your kitchen backsplash from length, height, deducted hood or window areas, and waste.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -126,6 +125,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -139,8 +139,11 @@ function jsonLd() {
         "@type": "SoftwareApplication",
         "@id": appId,
         name: "Backsplash Tile Calculator",
-        applicationCategory: "UtilitiesApplication",
+        applicationCategory: "UtilityApplication",
+        applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
+        isAccessibleForFree: true,
+        browserRequirements: "Requires JavaScript",
         url: PAGE_URL,
         description: DESCRIPTION,
         offers: {
@@ -224,7 +227,7 @@ export default function BacksplashTileCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -371,49 +374,49 @@ export default function BacksplashTileCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Tile Size (inches)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Area per Tile (sq ft)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Tiles per 100 sq ft
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical Use
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         3&quot; × 6&quot; (Subway)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">0.125</td>
                       <td className="p-3 text-slate-600">800</td>
                       <td className="p-3 text-slate-600">Classic backsplash</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         3&quot; × 12&quot; (Long Subway)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">0.25</td>
                       <td className="p-3 text-slate-600">400</td>
                       <td className="p-3 text-slate-600">Modern backsplash</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         4&quot; × 4&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">0.111</td>
                       <td className="p-3 text-slate-600">900</td>
                       <td className="p-3 text-slate-600">Square layouts</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         2&quot; × 8&quot; (Thin Subway)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">0.111</td>
                       <td className="p-3 text-slate-600">900</td>
                       <td className="p-3 text-slate-600">Contemporary looks</td>
@@ -546,7 +549,7 @@ export default function BacksplashTileCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

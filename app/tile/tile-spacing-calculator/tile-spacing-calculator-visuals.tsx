@@ -26,9 +26,9 @@ export function TileSpacingCalculatorVisual() {
           <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
             LAYOUT GUIDE
           </p>
-          <h3 className="mt-1 text-lg font-bold text-slate-800">
+          <p className="mt-1 text-lg font-bold text-slate-800">
             Tile Spacing &amp; Layout Comparison
-          </h3>
+          </p>
         </div>
 
         {/* Figure 1 — Edge Start Layout */}

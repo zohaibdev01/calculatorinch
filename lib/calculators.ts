@@ -55,7 +55,7 @@ export const categories: CalculatorCategory[] = [
       { name: "Mortar Calculator", href: "/brick-block/mortar-calculator" },//SEO done
       { name: "Mortar Mix Calculator", href: "/brick-block/mortar-mix-calculator" },//SEO done
       { name: "Brick Cost Calculator", href: "/brick-block/brick-cost-calculator" },//seo done
-      { name: "Block Fill Calculator", href: "/brick-block/block-fill-calculator" },
+      { name: "Block Fill Calculator", href: "/brick-block/block-fill-calculator" },//seo done
     ],
   },
   {

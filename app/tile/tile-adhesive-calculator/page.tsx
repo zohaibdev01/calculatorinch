@@ -25,10 +25,9 @@ const SITE_URL = (
 const PAGE_PATH = "/tile/tile-adhesive-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Tile Adhesive Calculator: How Much Thinset or Adhesive Do I Need?";
+const TITLE = "Tile Adhesive Calculator: Thinset Bags & Coverage Needed";
 const DESCRIPTION =
-  "Free tile adhesive calculator estimates how many bags of thinset or tile adhesive you need. Enter room or wall area, trowel notch size, waste allowance, and bag size.";
+  "Estimate how many bags of thinset or tile adhesive you need from room or wall area, trowel notch size, waste allowance, and bag size.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -126,6 +125,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -139,8 +139,11 @@ function jsonLd() {
         "@type": "SoftwareApplication",
         "@id": appId,
         name: "Tile Adhesive Calculator",
-        applicationCategory: "UtilitiesApplication",
+        applicationCategory: "UtilityApplication",
+        applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
+        isAccessibleForFree: true,
+        browserRequirements: "Requires JavaScript",
         url: PAGE_URL,
         description: DESCRIPTION,
         offers: {
@@ -221,7 +224,7 @@ export default function TileAdhesiveCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -360,22 +363,22 @@ export default function TileAdhesiveCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Trowel Size
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Coverage per 50 lb (22.7 kg) Bag
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical Tile Size
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         1/4&quot; × 1/4&quot; Square
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">
                         ~95 sq ft (~8.8 sq m)
                       </td>
@@ -384,9 +387,9 @@ export default function TileAdhesiveCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         1/4&quot; × 3/8&quot; Square
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">
                         ~65 sq ft (~6.0 sq m)
                       </td>
@@ -395,9 +398,9 @@ export default function TileAdhesiveCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         1/2&quot; × 1/2&quot; Square
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">
                         ~45 sq ft (~4.2 sq m)
                       </td>
@@ -406,9 +409,9 @@ export default function TileAdhesiveCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         3/4&quot; × 9/16&quot; U-Notch
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">
                         ~30 sq ft (~2.8 sq m)
                       </td>
@@ -547,7 +550,7 @@ export default function TileAdhesiveCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

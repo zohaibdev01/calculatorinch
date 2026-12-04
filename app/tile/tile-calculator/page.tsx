@@ -27,7 +27,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE = "Tile Calculator: How Many Tiles & Boxes Do I Need?";
 const DESCRIPTION =
-  "Free tile calculator estimates how many tiles and boxes you need for floors, walls, showers, and backsplashes. Enter room dimensions, tile size, and waste allowance.";
+  "Estimate how many tiles and boxes you need for floors, walls, showers, and backsplashes from room dimensions, tile size, and waste allowance.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -130,6 +130,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -143,8 +144,11 @@ function jsonLd() {
         "@type": "SoftwareApplication",
         "@id": appId,
         name: "Tile Calculator",
-        applicationCategory: "UtilitiesApplication",
+        applicationCategory: "UtilityApplication",
+        applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
+        isAccessibleForFree: true,
+        browserRequirements: "Requires JavaScript",
         url: PAGE_URL,
         description: DESCRIPTION,
         offers: {
@@ -227,7 +231,7 @@ export default function TileCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -370,25 +374,25 @@ export default function TileCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Tile Size (inches)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Area per Tile (sq ft)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Tiles per 100 sq ft
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical Use
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         12&quot; × 12&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">1.00</td>
                       <td className="p-3 text-slate-600">100</td>
                       <td className="p-3 text-slate-600">
@@ -396,9 +400,9 @@ export default function TileCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         12&quot; × 24&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">2.00</td>
                       <td className="p-3 text-slate-600">50</td>
                       <td className="p-3 text-slate-600">
@@ -406,9 +410,9 @@ export default function TileCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         24&quot; × 24&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">4.00</td>
                       <td className="p-3 text-slate-600">25</td>
                       <td className="p-3 text-slate-600">
@@ -416,17 +420,17 @@ export default function TileCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         18&quot; × 18&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">2.25</td>
                       <td className="p-3 text-slate-600">44.4</td>
                       <td className="p-3 text-slate-600">Floors, patios</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         6&quot; × 6&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">0.25</td>
                       <td className="p-3 text-slate-600">400</td>
                       <td className="p-3 text-slate-600">
@@ -434,9 +438,9 @@ export default function TileCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         3&quot; × 6&quot; (Subway)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">0.125</td>
                       <td className="p-3 text-slate-600">800</td>
                       <td className="p-3 text-slate-600">
@@ -574,8 +578,7 @@ export default function TileCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }
-

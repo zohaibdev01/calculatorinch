@@ -27,7 +27,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE = "Shower Tile Calculator: How Many Shower Tiles & Boxes Do I Need?";
 const DESCRIPTION =
-  "Free shower tile calculator estimates how many tiles and boxes you need for your shower floor and walls. Measure each wall and the floor, deduct openings, and add waste.";
+  "Estimate how many tiles and boxes you need for your shower floor and walls from floor and wall dimensions, deducted openings, and waste.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -125,6 +125,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -138,8 +139,11 @@ function jsonLd() {
         "@type": "SoftwareApplication",
         "@id": appId,
         name: "Shower Tile Calculator",
-        applicationCategory: "UtilitiesApplication",
+        applicationCategory: "UtilityApplication",
+        applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
+        isAccessibleForFree: true,
+        browserRequirements: "Requires JavaScript",
         url: PAGE_URL,
         description: DESCRIPTION,
         offers: {
@@ -229,7 +233,7 @@ export default function ShowerTileCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -499,7 +503,7 @@ export default function ShowerTileCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

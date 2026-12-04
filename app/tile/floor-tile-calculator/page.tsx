@@ -27,7 +27,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE = "Floor Tile Calculator: How Many Floor Tiles & Boxes Do I Need?";
 const DESCRIPTION =
-  "Free floor tile calculator estimates how many floor tiles and boxes you need for any room. Enter room dimensions, choose tile size, and add a waste allowance for cuts.";
+  "Estimate how many floor tiles and boxes you need for any room from room dimensions, tile size, and waste allowance for cuts and breakage.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -125,6 +125,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -138,8 +139,11 @@ function jsonLd() {
         "@type": "SoftwareApplication",
         "@id": appId,
         name: "Floor Tile Calculator",
-        applicationCategory: "UtilitiesApplication",
+        applicationCategory: "UtilityApplication",
+        applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
+        isAccessibleForFree: true,
+        browserRequirements: "Requires JavaScript",
         url: PAGE_URL,
         description: DESCRIPTION,
         offers: {
@@ -222,7 +226,7 @@ export default function FloorTileCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -365,33 +369,33 @@ export default function FloorTileCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Tile Size (inches)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Area per Tile (sq ft)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Tiles per 100 sq ft
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical Use
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         12&quot; × 12&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">1.00</td>
                       <td className="p-3 text-slate-600">100</td>
                       <td className="p-3 text-slate-600">Standard floors</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         12&quot; × 24&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">2.00</td>
                       <td className="p-3 text-slate-600">50</td>
                       <td className="p-3 text-slate-600">
@@ -399,17 +403,17 @@ export default function FloorTileCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         18&quot; × 18&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">2.25</td>
                       <td className="p-3 text-slate-600">44.4</td>
                       <td className="p-3 text-slate-600">Kitchens, patios</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         24&quot; × 24&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">4.00</td>
                       <td className="p-3 text-slate-600">25</td>
                       <td className="p-3 text-slate-600">
@@ -417,9 +421,9 @@ export default function FloorTileCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         6&quot; × 24&quot; (Plank)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">1.00</td>
                       <td className="p-3 text-slate-600">100</td>
                       <td className="p-3 text-slate-600">
@@ -556,7 +560,7 @@ export default function FloorTileCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

@@ -25,10 +25,9 @@ const SITE_URL = (
 const PAGE_PATH = "/tile/tile-grout-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Tile Grout Calculator: How Much Grout Do I Need & Coverage Guide";
+const TITLE = "Tile Grout Calculator: Weight, Coverage & Bags Needed";
 const DESCRIPTION =
-  "Free tile grout calculator estimates grout weight, coverage, and bags needed for floor or wall tiles. Enter room area, tile size, thickness, joint width, and waste.";
+  "Estimate grout weight, coverage, and bags needed for floor or wall tiles from room area, tile size, thickness, joint width, and waste.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -126,6 +125,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -139,8 +139,11 @@ function jsonLd() {
         "@type": "SoftwareApplication",
         "@id": appId,
         name: "Tile Grout Calculator",
-        applicationCategory: "UtilitiesApplication",
+        applicationCategory: "UtilityApplication",
+        applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
+        isAccessibleForFree: true,
+        browserRequirements: "Requires JavaScript",
         url: PAGE_URL,
         description: DESCRIPTION,
         offers: {
@@ -224,7 +227,7 @@ export default function TileGroutCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -370,49 +373,49 @@ export default function TileGroutCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Tile Size (inches)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         1/16&quot; Joint
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         1/8&quot; Joint
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         1/4&quot; Joint
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         12&quot; × 12&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">~300 sq ft</td>
                       <td className="p-3 text-slate-600">~150 sq ft</td>
                       <td className="p-3 text-slate-600">~75 sq ft</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         6&quot; × 6&quot;
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">~150 sq ft</td>
                       <td className="p-3 text-slate-600">~75 sq ft</td>
                       <td className="p-3 text-slate-600">~37 sq ft</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         3&quot; × 6&quot; (Subway)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">~80 sq ft</td>
                       <td className="p-3 text-slate-600">~40 sq ft</td>
                       <td className="p-3 text-slate-600">~20 sq ft</td>
                     </tr>
                     <tr>
-                      <td className="p-3 font-semibold text-slate-700">
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         2&quot; × 2&quot; (Mosaic)
-                      </td>
+                      </th>
                       <td className="p-3 text-slate-600">~40 sq ft</td>
                       <td className="p-3 text-slate-600">~20 sq ft</td>
                       <td className="p-3 text-slate-600">—</td>
@@ -556,7 +559,7 @@ export default function TileGroutCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

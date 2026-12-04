@@ -26,9 +26,9 @@ export function TileAdhesiveCalculatorVisual() {
           <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
             ADHESIVE GUIDE
           </p>
-          <h3 className="mt-1 text-lg font-bold text-slate-800">
+          <p className="mt-1 text-lg font-bold text-slate-800">
             Calculating Tile Adhesive (Thinset)
-          </h3>
+          </p>
         </div>
 
         {/* Figure 1 — Trowel Notches */}
@@ -94,7 +94,7 @@ export function TileAdhesiveCalculatorVisual() {
               fontWeight="700"
               fill="#0f766e"
             >
-              1/4" Notch
+              1/4&quot; Notch
             </text>
             <text
               x="117"
@@ -104,7 +104,7 @@ export function TileAdhesiveCalculatorVisual() {
               fontWeight="700"
               fill="#334155"
             >
-              Small Tiles (&lt; 8")
+              Small Tiles (&lt; 8&quot;)
             </text>
             <text
               x="117"
@@ -163,7 +163,7 @@ export function TileAdhesiveCalculatorVisual() {
               fontWeight="700"
               fill="#0f766e"
             >
-              3/8" Notch
+              3/8&quot; Notch
             </text>
             <text
               x="310"
@@ -173,7 +173,7 @@ export function TileAdhesiveCalculatorVisual() {
               fontWeight="700"
               fill="#334155"
             >
-              Medium Tiles (8"–15")
+              Medium Tiles (8&quot;–15&quot;)
             </text>
             <text
               x="310"
@@ -232,7 +232,7 @@ export function TileAdhesiveCalculatorVisual() {
               fontWeight="700"
               fill="#0f766e"
             >
-              1/2" Notch
+              1/2&quot; Notch
             </text>
             <text
               x="503"
@@ -242,7 +242,7 @@ export function TileAdhesiveCalculatorVisual() {
               fontWeight="700"
               fill="#334155"
             >
-              Large Tiles (16"+)
+              Large Tiles (16&quot;+)
             </text>
             <text
               x="503"
