@@ -25,9 +25,9 @@ export function CeilingPaintCalculatorVisual() {
           <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
             CEILING GUIDE
           </p>
-          <h3 className="mt-1 text-lg font-bold text-slate-800">
+          <p className="mt-1 text-lg font-bold text-slate-800">
             Ceiling Paint Measurement
-          </h3>
+          </p>
         </div>
 
         {/* 01 — Ceiling plan */}

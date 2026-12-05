@@ -33,9 +33,9 @@ export function PrimerCalculatorVisual() {
           <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
             PRIMER GUIDE
           </p>
-          <h3 className="mt-1 text-lg font-bold text-slate-800">
+          <p className="mt-1 text-lg font-bold text-slate-800">
             Primer Coverage by Surface
-          </h3>
+          </p>
         </div>
 
         {/* 01 — Surface comparison bars */}
@@ -91,34 +91,65 @@ export function PrimerCalculatorVisual() {
             <table className="w-full text-xs">
               <thead className="text-left text-[10px] uppercase tracking-wider text-slate-500">
                 <tr>
-                  <th className="pb-2 pr-2 font-bold">Surface</th>
-                  <th className="pb-2 pr-2 font-bold">Primer type</th>
-                  <th className="pb-2 font-bold">Notes</th>
+                  <th scope="col" className="pb-2 pr-2 font-bold">
+                    Surface
+                  </th>
+                  <th scope="col" className="pb-2 pr-2 font-bold">
+                    Primer type
+                  </th>
+                  <th scope="col" className="pb-2 font-bold">
+                    Notes
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 <tr>
-                  <td className="py-2 pr-2 font-semibold text-slate-800">New drywall</td>
+                  <th
+                    scope="row"
+                    className="py-2 pr-2 text-left font-semibold text-slate-800"
+                  >
+                    New drywall
+                  </th>
                   <td className="py-2 pr-2 text-slate-700">PVA or drywall primer</td>
                   <td className="py-2 text-slate-600">Seals porous paper face</td>
                 </tr>
                 <tr>
-                  <td className="py-2 pr-2 font-semibold text-slate-800">Bare wood</td>
+                  <th
+                    scope="row"
+                    className="py-2 pr-2 text-left font-semibold text-slate-800"
+                  >
+                    Bare wood
+                  </th>
                   <td className="py-2 pr-2 text-slate-700">Oil-based or shellac</td>
                   <td className="py-2 text-slate-600">Blocks tannin bleed</td>
                 </tr>
                 <tr>
-                  <td className="py-2 pr-2 font-semibold text-slate-800">Masonry</td>
+                  <th
+                    scope="row"
+                    className="py-2 pr-2 text-left font-semibold text-slate-800"
+                  >
+                    Masonry
+                  </th>
                   <td className="py-2 pr-2 text-slate-700">Masonry primer</td>
                   <td className="py-2 text-slate-600">Alkali-resistant formula</td>
                 </tr>
                 <tr>
-                  <td className="py-2 pr-2 font-semibold text-slate-800">Metal</td>
+                  <th
+                    scope="row"
+                    className="py-2 pr-2 text-left font-semibold text-slate-800"
+                  >
+                    Metal
+                  </th>
                   <td className="py-2 pr-2 text-slate-700">Bonding / DTM primer</td>
                   <td className="py-2 text-slate-600">Improves adhesion</td>
                 </tr>
                 <tr>
-                  <td className="py-2 pr-2 font-semibold text-slate-800">Previously painted</td>
+                  <th
+                    scope="row"
+                    className="py-2 pr-2 text-left font-semibold text-slate-800"
+                  >
+                    Previously painted
+                  </th>
                   <td className="py-2 pr-2 text-slate-700">Bonding primer</td>
                   <td className="py-2 text-slate-600">Usually one coat suffices</td>
                 </tr>

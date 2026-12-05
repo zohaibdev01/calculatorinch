@@ -25,9 +25,9 @@ export function PaintCoverageCalculatorVisual() {
           <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
             COVERAGE GUIDE
           </p>
-          <h3 className="mt-1 text-lg font-bold text-slate-800">
+          <p className="mt-1 text-lg font-bold text-slate-800">
             Understanding Paint Coverage
-          </h3>
+          </p>
         </div>
 
         {/* Two-direction diagram */}
@@ -89,39 +89,75 @@ export function PaintCoverageCalculatorVisual() {
             <table className="w-full text-xs">
               <thead className="text-left text-[10px] uppercase tracking-wider text-slate-500">
                 <tr>
-                  <th className="pb-2 pr-2 font-bold">Paint type</th>
-                  <th className="pb-2 pr-2 font-bold">sq ft/gal</th>
-                  <th className="pb-2 font-bold">sq m/L</th>
+                  <th scope="col" className="pb-2 pr-2 font-bold">
+                    Paint type
+                  </th>
+                  <th scope="col" className="pb-2 pr-2 font-bold">
+                    sq ft/gal
+                  </th>
+                  <th scope="col" className="pb-2 font-bold">
+                    sq m/L
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 <tr>
-                  <td className="py-2 pr-2 text-slate-700">Interior latex — flat / matte</td>
+                  <th
+                    scope="row"
+                    className="py-2 pr-2 text-left font-medium text-slate-700"
+                  >
+                    Interior latex — flat / matte
+                  </th>
                   <td className="py-2 pr-2 font-mono text-slate-700">350–400</td>
                   <td className="py-2 font-mono text-slate-700">8.6–9.8</td>
                 </tr>
                 <tr>
-                  <td className="py-2 pr-2 text-slate-700">Interior latex — eggshell / satin</td>
+                  <th
+                    scope="row"
+                    className="py-2 pr-2 text-left font-medium text-slate-700"
+                  >
+                    Interior latex — eggshell / satin
+                  </th>
                   <td className="py-2 pr-2 font-mono text-slate-700">350–375</td>
                   <td className="py-2 font-mono text-slate-700">8.6–9.2</td>
                 </tr>
                 <tr>
-                  <td className="py-2 pr-2 text-slate-700">Semi-gloss (trim &amp; doors)</td>
+                  <th
+                    scope="row"
+                    className="py-2 pr-2 text-left font-medium text-slate-700"
+                  >
+                    Semi-gloss (trim &amp; doors)
+                  </th>
                   <td className="py-2 pr-2 font-mono text-slate-700">300–350</td>
                   <td className="py-2 font-mono text-slate-700">7.4–8.6</td>
                 </tr>
                 <tr>
-                  <td className="py-2 pr-2 text-slate-700">Exterior acrylic — smooth siding</td>
+                  <th
+                    scope="row"
+                    className="py-2 pr-2 text-left font-medium text-slate-700"
+                  >
+                    Exterior acrylic — smooth siding
+                  </th>
                   <td className="py-2 pr-2 font-mono text-slate-700">300–350</td>
                   <td className="py-2 font-mono text-slate-700">7.4–8.6</td>
                 </tr>
                 <tr>
-                  <td className="py-2 pr-2 text-slate-700">Exterior — stucco / masonry</td>
+                  <th
+                    scope="row"
+                    className="py-2 pr-2 text-left font-medium text-slate-700"
+                  >
+                    Exterior — stucco / masonry
+                  </th>
                   <td className="py-2 pr-2 font-mono text-slate-700">200–250</td>
                   <td className="py-2 font-mono text-slate-700">4.9–6.1</td>
                 </tr>
                 <tr>
-                  <td className="py-2 pr-2 text-slate-700">Primer — sealed drywall</td>
+                  <th
+                    scope="row"
+                    className="py-2 pr-2 text-left font-medium text-slate-700"
+                  >
+                    Primer — sealed drywall
+                  </th>
                   <td className="py-2 pr-2 font-mono text-slate-700">400</td>
                   <td className="py-2 font-mono text-slate-700">9.8</td>
                 </tr>

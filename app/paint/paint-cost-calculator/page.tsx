@@ -24,10 +24,9 @@ const SITE_URL = (
 const PAGE_PATH = "/paint/paint-cost-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Paint Cost Calculator (Interior & House Painting Estimator) – Materials & Labor";
+const TITLE = "Paint Cost Calculator: Room & House Painting Estimator";
 const DESCRIPTION =
-  "Free paint cost calculator and painting estimate tool. Calculate interior wall, room, or house painting costs per square foot including paint gallons, primer, supplies, and labor.";
+  "Estimate interior wall, room, or house painting costs per square foot including paint gallons, primer, supplies, and labor.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -128,6 +127,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-05",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -141,8 +141,11 @@ function jsonLd() {
         "@type": "SoftwareApplication",
         "@id": appId,
         name: "Paint Cost Calculator",
-        applicationCategory: "UtilitiesApplication",
+        applicationCategory: "UtilityApplication",
+        applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
+        browserRequirements: "Requires JavaScript",
+        isAccessibleForFree: true,
         url: PAGE_URL,
         description: DESCRIPTION,
         offers: {
@@ -236,7 +239,7 @@ export default function PaintCostCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="mb-3">
             <ol className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 sm:text-sm">
@@ -369,25 +372,28 @@ export default function PaintCostCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Project Type
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         DIY Materials
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Professional (Materials + Labor)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Avg. Labor / sq ft
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Bathroom (5×8 ft, moisture-resistant)
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">$100–$250</td>
                       <td className="p-3 font-mono text-slate-700">$300–$850</td>
                       <td className="p-3 font-mono text-slate-700">
@@ -395,9 +401,12 @@ export default function PaintCostCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Single bedroom (12×10 ft)
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">$150–$400</td>
                       <td className="p-3 font-mono text-slate-700">
                         $400–$1,200
@@ -407,9 +416,12 @@ export default function PaintCostCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Large living room (15×20 ft)
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">$300–$700</td>
                       <td className="p-3 font-mono text-slate-700">
                         $800–$2,500
@@ -419,9 +431,12 @@ export default function PaintCostCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Whole-house interior (1,500–2,000 sq ft)
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         $1,000–$3,500
                       </td>
@@ -433,9 +448,12 @@ export default function PaintCostCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Exterior house (single story)
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         $600–$1,800
                       </td>
@@ -447,9 +465,12 @@ export default function PaintCostCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Exterior house (two story)
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         $1,000–$3,000
                       </td>
@@ -461,9 +482,12 @@ export default function PaintCostCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Commercial office / retail space
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         $0.40–$0.90/sq ft
                       </td>
@@ -499,21 +523,28 @@ export default function PaintCostCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Paint Tier
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Price per Gallon
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical Coats Needed
                       </th>
-                      <th className="p-3 font-bold text-slate-800">Best For</th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Best For
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 text-slate-700">Budget / Contractor</td>
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
+                        Budget / Contractor
+                      </th>
                       <td className="p-3 font-mono text-slate-700">$20–$30</td>
                       <td className="p-3 text-slate-700">2–3 coats</td>
                       <td className="p-3 text-slate-600">
@@ -521,9 +552,12 @@ export default function PaintCostCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Mid-Grade (Most Popular)
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">$35–$55</td>
                       <td className="p-3 text-slate-700">2 coats</td>
                       <td className="p-3 text-slate-600">
@@ -531,9 +565,12 @@ export default function PaintCostCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Premium / Paint + Primer
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">$60–$90</td>
                       <td className="p-3 text-slate-700">1–2 coats</td>
                       <td className="p-3 text-slate-600">
@@ -541,9 +578,12 @@ export default function PaintCostCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Primer (PVA / Bonding)
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">$20–$35</td>
                       <td className="p-3 text-slate-700">1 coat</td>
                       <td className="p-3 text-slate-600">
@@ -660,7 +700,7 @@ export default function PaintCostCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

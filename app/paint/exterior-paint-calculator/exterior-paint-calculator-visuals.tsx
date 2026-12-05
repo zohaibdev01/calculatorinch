@@ -25,9 +25,9 @@ export function ExteriorPaintCalculatorVisual() {
           <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
             EXTERIOR GUIDE
           </p>
-          <h3 className="mt-1 text-lg font-bold text-slate-800">
+          <p className="mt-1 text-lg font-bold text-slate-800">
             Exterior Wall Measurement
-          </h3>
+          </p>
         </div>
 
         {/* 01 — House elevation with gable */}

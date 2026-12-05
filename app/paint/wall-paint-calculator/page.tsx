@@ -24,10 +24,9 @@ const SITE_URL = (
 const PAGE_PATH = "/paint/wall-paint-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Wall Paint Calculator: How Much Paint for a Wall? (Accent & Multiple Walls)";
+const TITLE = "Wall Paint Calculator: Single, Accent & Multiple Walls";
 const DESCRIPTION =
-  "Free wall paint calculator to estimate paint for a single accent wall or multiple identical walls. Enter wall length, height, doors, windows, coats, and coverage rate.";
+  "Estimate wall paint in gallons or liters for a single accent wall or multiple identical walls with door, window, coat, and coverage inputs.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -137,6 +136,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-04",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -150,8 +150,11 @@ function jsonLd() {
         "@type": "SoftwareApplication",
         "@id": appId,
         name: "Wall Paint Calculator",
-        applicationCategory: "UtilitiesApplication",
+        applicationCategory: "UtilityApplication",
+        applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
+        isAccessibleForFree: true,
+        browserRequirements: "Requires JavaScript",
         url: PAGE_URL,
         description: DESCRIPTION,
         offers: {
@@ -239,7 +242,7 @@ export default function WallPaintCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           {/* Compact breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
@@ -368,41 +371,61 @@ export default function WallPaintCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Wall Size (Length × Height)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Gross Area (1 Wall)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Paint Needed (1 Wall)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         1-Gallon Cans (1 Wall)
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 text-slate-700">10 × 8 ft</td>
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
+                        10 × 8 ft
+                      </th>
                       <td className="p-3 font-mono text-slate-700">80 sq ft</td>
                       <td className="p-3 font-mono text-slate-700">0.50 gal</td>
                       <td className="p-3 font-mono text-slate-700">1 can</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">12 × 8 ft</td>
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
+                        12 × 8 ft
+                      </th>
                       <td className="p-3 font-mono text-slate-700">96 sq ft</td>
                       <td className="p-3 font-mono text-slate-700">0.60 gal</td>
                       <td className="p-3 font-mono text-slate-700">1 can</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">15 × 8 ft</td>
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
+                        15 × 8 ft
+                      </th>
                       <td className="p-3 font-mono text-slate-700">120 sq ft</td>
                       <td className="p-3 font-mono text-slate-700">0.75 gal</td>
                       <td className="p-3 font-mono text-slate-700">1 can</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">20 × 10 ft</td>
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
+                        20 × 10 ft
+                      </th>
                       <td className="p-3 font-mono text-slate-700">200 sq ft</td>
                       <td className="p-3 font-mono text-slate-700">1.26 gal</td>
                       <td className="p-3 font-mono text-slate-700">2 cans</td>
@@ -431,43 +454,55 @@ export default function WallPaintCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Paint type / sheen
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Coverage (sq ft/gal)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Coverage (sq m/L)
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         Flat / matte (interior)
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">350–400</td>
                       <td className="p-3 font-mono text-slate-700">8.6–9.8</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         Eggshell / satin (interior)
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">350–375</td>
                       <td className="p-3 font-mono text-slate-700">8.6–9.2</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         Semi-gloss (interior trim)
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">300–350</td>
                       <td className="p-3 font-mono text-slate-700">7.4–8.6</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         Exterior acrylic
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">300–350</td>
                       <td className="p-3 font-mono text-slate-700">7.4–8.6</td>
                     </tr>
@@ -565,7 +600,7 @@ export default function WallPaintCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

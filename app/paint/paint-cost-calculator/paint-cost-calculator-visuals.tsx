@@ -25,9 +25,9 @@ export function PaintCostCalculatorVisual() {
           <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
             COST GUIDE
           </p>
-          <h3 className="mt-1 text-lg font-bold text-slate-800">
+          <p className="mt-1 text-lg font-bold text-slate-800">
             Paint Project Cost Breakdown
-          </h3>
+          </p>
         </div>
 
         {/* 01 — Cost components */}
@@ -113,29 +113,55 @@ export function PaintCostCalculatorVisual() {
             <table className="w-full text-xs">
               <thead className="text-left text-[10px] uppercase tracking-wider text-slate-500">
                 <tr>
-                  <th className="pb-2 pr-2 font-bold">Tier</th>
-                  <th className="pb-2 pr-2 font-bold">Interior</th>
-                  <th className="pb-2 font-bold">Exterior</th>
+                  <th scope="col" className="pb-2 pr-2 font-bold">
+                    Tier
+                  </th>
+                  <th scope="col" className="pb-2 pr-2 font-bold">
+                    Interior
+                  </th>
+                  <th scope="col" className="pb-2 font-bold">
+                    Exterior
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 <tr>
-                  <td className="py-2 pr-2 font-semibold text-slate-800">Budget</td>
+                  <th
+                    scope="row"
+                    className="py-2 pr-2 text-left font-semibold text-slate-800"
+                  >
+                    Budget
+                  </th>
                   <td className="py-2 pr-2 font-mono text-slate-700">$20–30</td>
                   <td className="py-2 font-mono text-slate-700">$25–40</td>
                 </tr>
                 <tr>
-                  <td className="py-2 pr-2 font-semibold text-slate-800">Mid-range</td>
+                  <th
+                    scope="row"
+                    className="py-2 pr-2 text-left font-semibold text-slate-800"
+                  >
+                    Mid-range
+                  </th>
                   <td className="py-2 pr-2 font-mono text-slate-700">$35–55</td>
                   <td className="py-2 font-mono text-slate-700">$45–70</td>
                 </tr>
                 <tr>
-                  <td className="py-2 pr-2 font-semibold text-slate-800">Premium</td>
+                  <th
+                    scope="row"
+                    className="py-2 pr-2 text-left font-semibold text-slate-800"
+                  >
+                    Premium
+                  </th>
                   <td className="py-2 pr-2 font-mono text-slate-700">$60–90</td>
                   <td className="py-2 font-mono text-slate-700">$75–110</td>
                 </tr>
                 <tr>
-                  <td className="py-2 pr-2 font-semibold text-slate-800">Primer</td>
+                  <th
+                    scope="row"
+                    className="py-2 pr-2 text-left font-semibold text-slate-800"
+                  >
+                    Primer
+                  </th>
                   <td className="py-2 pr-2 font-mono text-slate-700">$18–35</td>
                   <td className="py-2 font-mono text-slate-700">$25–45</td>
                 </tr>

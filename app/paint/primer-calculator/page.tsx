@@ -26,7 +26,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE = "Primer Calculator: Paint Primer Needed by Surface Type";
 const DESCRIPTION =
-  "Free paint primer calculator to estimate primer for walls and ceilings. Choose drywall, bare wood, masonry, or metal to calculate gallons or liters with waste allowance.";
+  "Estimate paint primer in gallons or liters for walls and ceilings across drywall, bare wood, masonry, or metal with opening deductions and waste %.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -128,6 +128,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-05",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -141,8 +142,11 @@ function jsonLd() {
         "@type": "SoftwareApplication",
         "@id": appId,
         name: "Primer Calculator",
-        applicationCategory: "UtilitiesApplication",
+        applicationCategory: "UtilityApplication",
+        applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
+        browserRequirements: "Requires JavaScript",
+        isAccessibleForFree: true,
         url: PAGE_URL,
         description: DESCRIPTION,
         offers: {
@@ -233,7 +237,7 @@ export default function PrimerCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="mb-3">
             <ol className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 sm:text-sm">
@@ -350,48 +354,65 @@ export default function PrimerCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">Surface</th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Surface
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Coverage (sq ft/gal)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Coverage (sq m/L)
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Sealed / previously painted drywall
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">400</td>
                       <td className="p-3 font-mono text-slate-700">9.8</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Bare drywall / new drywall
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">350</td>
                       <td className="p-3 font-mono text-slate-700">8.6</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Bare wood / unfinished trim
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">275</td>
                       <td className="p-3 font-mono text-slate-700">6.7</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Metal / previously painted
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">350</td>
                       <td className="p-3 font-mono text-slate-700">8.6</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Masonry / concrete / brick
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">200</td>
                       <td className="p-3 font-mono text-slate-700">4.9</td>
                     </tr>
@@ -473,7 +494,7 @@ export default function PrimerCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

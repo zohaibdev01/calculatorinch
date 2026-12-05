@@ -27,7 +27,10 @@ function AnimatedKeypad404() {
   const showResult = step >= KEY_SEQUENCE.length;
 
   return (
-    <div className="mt-6 w-full max-w-[320px] rounded-2xl border border-[#e6dcd9] bg-[#fffaf9] p-4 shadow-xs">
+    <div
+      aria-hidden="true"
+      className="mt-6 w-full max-w-[320px] rounded-2xl border border-[#e6dcd9] bg-[#fffaf9] p-4 shadow-xs"
+    >
       <div className="rounded-xl border border-[#e5d8d5] bg-[#1e1b1a] px-3.5 py-2.5 text-right font-mono text-white">
         <div className="flex items-center justify-between text-[10px] tracking-wider text-[#b7a5a0] uppercase">
           <span className="inline-flex items-center gap-1 text-[#ff9b8a]">
@@ -98,7 +101,7 @@ export default function NotFound() {
             href="/"
             className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#d65f4d] px-5 text-sm font-semibold text-white transition hover:bg-[#bd4e3e]"
           >
-            <Home size={16} />
+            <Home aria-hidden="true" size={16} />
             <span>Back to Homepage</span>
           </Link>
 
@@ -106,7 +109,7 @@ export default function NotFound() {
             href="/contact"
             className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#e0d6d3] bg-white px-5 text-sm font-semibold text-[#333] transition hover:border-[#d65f4d] hover:text-[#d65f4d]"
           >
-            <MessageSquare size={15} />
+            <MessageSquare aria-hidden="true" size={15} />
             <span>Report Issue</span>
           </Link>
         </div>

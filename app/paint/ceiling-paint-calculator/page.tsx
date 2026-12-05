@@ -24,10 +24,9 @@ const SITE_URL = (
 const PAGE_PATH = "/paint/ceiling-paint-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Ceiling Paint Calculator (Gallons & Liters) – Paint Estimator for Ceilings";
+const TITLE = "Ceiling Paint Calculator: Gallons, Liters & Sq Ft Estimator";
 const DESCRIPTION =
-  "Free paint calculator for ceilings. Estimate how much ceiling paint you need in gallons or liters for flat, textured, or vaulted ceilings with fixture and skylight deductions.";
+  "Estimate ceiling paint in gallons or liters for flat, textured, or vaulted ceilings with fixture and skylight deductions and waste %.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -160,6 +159,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-05",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -173,8 +173,11 @@ function jsonLd() {
         "@type": "SoftwareApplication",
         "@id": appId,
         name: "Ceiling Paint Calculator",
-        applicationCategory: "UtilitiesApplication",
+        applicationCategory: "UtilityApplication",
+        applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
+        browserRequirements: "Requires JavaScript",
+        isAccessibleForFree: true,
         url: PAGE_URL,
         description: DESCRIPTION,
         offers: {
@@ -261,7 +264,7 @@ export default function CeilingPaintCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="mb-3">
             <ol className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 sm:text-sm">
@@ -356,13 +359,19 @@ export default function CeilingPaintCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Room / Ceiling Size
                       </th>
-                      <th className="p-3 font-bold text-slate-800">Area</th>
-                      <th className="p-3 font-bold text-slate-800">1 Coat</th>
-                      <th className="p-3 font-bold text-slate-800">2 Coats</th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Area
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        1 Coat
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        2 Coats
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Recommended Order
                       </th>
                     </tr>
@@ -370,9 +379,12 @@ export default function CeilingPaintCalculatorPage({
                   <tbody className="divide-y divide-slate-100">
                     {roomEstimates.map((row) => (
                       <tr key={row.room}>
-                        <td className="p-3 font-medium text-slate-800">
+                        <th
+                          scope="row"
+                          className="p-3 text-left font-medium text-slate-800"
+                        >
                           {row.room}
-                        </td>
+                        </th>
                         <td className="p-3 font-mono text-slate-700">
                           {row.area}
                         </td>
@@ -437,43 +449,55 @@ export default function CeilingPaintCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Ceiling Surface / Product
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Coverage (sq ft/gal)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Coverage (sq m/L)
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Smooth drywall — Flat ceiling white
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">350–400</td>
                       <td className="p-3 font-mono text-slate-700">8.6–9.8</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Orange peel / Knockdown texture
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">300–350</td>
                       <td className="p-3 font-mono text-slate-700">7.4–8.6</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Popcorn / Acoustic ceiling texture
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">250–300</td>
                       <td className="p-3 font-mono text-slate-700">6.1–7.4</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Moisture-resistant bathroom ceiling
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">325–375</td>
                       <td className="p-3 font-mono text-slate-700">8.0–9.2</td>
                     </tr>
@@ -564,7 +588,7 @@ export default function CeilingPaintCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }

@@ -24,10 +24,9 @@ const SITE_URL = (
 const PAGE_PATH = "/paint/paint-coverage-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Paint Coverage Calculator: Square Feet per Gallon & Paint Quantity";
+const TITLE = "Paint Coverage Calculator: Sq Ft per Gallon & Liters";
 const DESCRIPTION =
-  "Free paint coverage calculator to convert paint square footage to gallons or see how many sq ft 1 gallon or 5 gallons of paint will cover across 1, 2, or 3 coats.";
+  "Convert paint square footage to gallons or liters, or see how many sq ft 1 or 5 gallons of paint will cover across 1, 2, or 3 coats.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -129,6 +128,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-05",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -142,8 +142,11 @@ function jsonLd() {
         "@type": "SoftwareApplication",
         "@id": appId,
         name: "Paint Coverage Calculator",
-        applicationCategory: "UtilitiesApplication",
+        applicationCategory: "UtilityApplication",
+        applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
+        browserRequirements: "Requires JavaScript",
+        isAccessibleForFree: true,
         url: PAGE_URL,
         description: DESCRIPTION,
         offers: {
@@ -228,7 +231,7 @@ export default function PaintCoverageCalculatorPage({
         dangerouslySetInnerHTML={{ __html: structuredData }}
       />
 
-      <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="mb-3">
             <ol className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 sm:text-sm">
@@ -350,23 +353,28 @@ export default function PaintCoverageCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Container Size
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         1 Coat Coverage
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         2 Coats Coverage
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical Use
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 text-slate-700">1 Quart (0.25 gal)</td>
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
+                        1 Quart (0.25 gal)
+                      </th>
                       <td className="p-3 font-mono text-slate-700">~88 sq ft</td>
                       <td className="p-3 font-mono text-slate-700">~44 sq ft</td>
                       <td className="p-3 text-slate-600">
@@ -374,7 +382,12 @@ export default function PaintCoverageCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">1 Gallon</td>
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
+                        1 Gallon
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         ~350 sq ft
                       </td>
@@ -386,7 +399,12 @@ export default function PaintCoverageCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">2 Gallons</td>
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
+                        2 Gallons
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         ~700 sq ft
                       </td>
@@ -398,7 +416,12 @@ export default function PaintCoverageCalculatorPage({
                       </td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">5-Gallon Bucket</td>
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
+                        5-Gallon Bucket
+                      </th>
                       <td className="p-3 font-mono text-slate-700">
                         ~1,750 sq ft
                       </td>
@@ -422,55 +445,75 @@ export default function PaintCoverageCalculatorPage({
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
-                      <th className="p-3 font-bold text-slate-800">Paint type</th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Paint type
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Coverage (sq ft/gal)
                       </th>
-                      <th className="p-3 font-bold text-slate-800">
+                      <th scope="col" className="p-3 font-bold text-slate-800">
                         Coverage (sq m/L)
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Interior latex — flat / matte
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">350–400</td>
                       <td className="p-3 font-mono text-slate-700">8.6–9.8</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Interior latex — eggshell / satin
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">350–375</td>
                       <td className="p-3 font-mono text-slate-700">8.6–9.2</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Semi-gloss (trim &amp; doors)
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">300–350</td>
                       <td className="p-3 font-mono text-slate-700">7.4–8.6</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Exterior acrylic — smooth siding
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">300–350</td>
                       <td className="p-3 font-mono text-slate-700">7.4–8.6</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Exterior — stucco / masonry
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">200–250</td>
                       <td className="p-3 font-mono text-slate-700">4.9–6.1</td>
                     </tr>
                     <tr>
-                      <td className="p-3 text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
                         Primer — sealed drywall
-                      </td>
+                      </th>
                       <td className="p-3 font-mono text-slate-700">400</td>
                       <td className="p-3 font-mono text-slate-700">9.8</td>
                     </tr>
@@ -566,7 +609,7 @@ export default function PaintCoverageCalculatorPage({
             </section>
           </article>
         </div>
-      </main>
+      </div>
     </>
   );
 }
