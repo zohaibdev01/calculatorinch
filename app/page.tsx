@@ -351,6 +351,7 @@ export default function HomePage() {
                   <div>
                     <div className="mb-4 flex items-center justify-between">
                       <div
+                        role="img"
                         className="flex items-center gap-1 text-[#e89b3c]"
                         aria-label="5 out of 5 stars"
                       >
