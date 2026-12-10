@@ -337,6 +337,14 @@ export default function ConcreteWeightCalculatorClient({
   const inputClass =
     "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-mono text-slate-900 outline-none transition focus:border-red-600 focus:ring-2 focus:ring-red-100";
 
+  const numericDensity = Number(density);
+  const densityHelper =
+    Number.isFinite(numericDensity) && numericDensity > 0
+      ? unit === "imperial"
+        ? `≈ ${formatNumber(numericDensity / 27, 1)} lb/ft³`
+        : `≈ ${formatNumber(numericDensity * LB_PER_KG, 0)} lb/m³`
+      : null;
+
   return (
     <div className="grid gap-5 lg:grid-cols-12">
       <section
@@ -450,10 +458,36 @@ export default function ConcreteWeightCalculatorClient({
             <label htmlFor={`${id}-rho`} className="mb-1.5 flex justify-between gap-2 text-sm font-semibold text-slate-800">
               Density ({unit === "imperial" ? "lb/yd³" : "kg/m³"})
               <span className="text-[11px] font-normal text-slate-500">
-                Default: {unit === "imperial" ? "4,050 lb/yd³" : "2,400 kg/m³"}
+                {densityHelper ?? (unit === "imperial" ? "Default: 4,050 lb/yd³" : "Default: 2,400 kg/m³")}
               </span>
             </label>
             <input id={`${id}-rho`} type="number" min="1" step="any" value={density} onChange={(e) => { setDensity(e.target.value); setResult(null); }} className={inputClass} />
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              {(unit === "imperial"
+                ? [
+                    { label: "Standard (4,050)", val: "4050" },
+                    { label: "Reinforced (4,185)", val: "4185" },
+                    { label: "Lightweight (2,800)", val: "2800" },
+                  ]
+                : [
+                    { label: "Standard (2,400)", val: "2400" },
+                    { label: "Reinforced (2,500)", val: "2500" },
+                    { label: "Lightweight (1,750)", val: "1750" },
+                  ]
+              ).map((preset) => (
+                <button
+                  key={preset.label}
+                  type="button"
+                  onClick={() => {
+                    setDensity(preset.val);
+                    setResult(null);
+                  }}
+                  className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-700 transition hover:border-red-300 hover:text-red-700"
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div>

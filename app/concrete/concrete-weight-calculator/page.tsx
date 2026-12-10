@@ -21,12 +21,12 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 const SITE_URL = resolveSiteUrl();
 const CURRENT_PATH = "/concrete/concrete-weight-calculator";
 const PAGE_URL = `${SITE_URL}${CURRENT_PATH}`;
-const MODIFIED_DATE = new Date().toISOString().slice(0, 10);
+const MODIFIED_DATE = "2026-12-10";
 
 const PAGE_TITLE =
-  "Concrete Weight Calculator | Slab & Volume Weight (lb / kg)";
+  "Concrete Weight Calculator – Calculate Concrete Weight (lb, Tons & kg)";
 const PAGE_DESCRIPTION =
-  "Calculate the weight of a concrete slab, footing, or pour in pounds (lb) and kilograms (kg) using concrete density (~4,050 lb/yd³ or ~2,400 kg/m³).";
+  "Use our free concrete weight calculator to calculate concrete weight and calculate weight of concrete for slabs, footings, and pours in lb, tons, and kg.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
@@ -34,10 +34,16 @@ export const metadata: Metadata = buildPageMetadata({
   path: CURRENT_PATH,
   keywords: [
     "concrete weight calculator",
-    "weight of concrete slab",
+    "calculate concrete weight",
+    "calculate weight of concrete",
+    "weight of concrete calculator",
+    "calculating weight of concrete",
+    "how to calculate concrete weight",
+    "how do you calculate the weight of concrete",
+    "how to calculate unit weight of concrete",
+    "weight of 1 yard of concrete",
     "concrete density lb per cubic yard",
     "concrete weight in kg",
-    "how much does a cubic yard of concrete weigh",
   ],
 });
 
@@ -60,14 +66,19 @@ const RELATED_CALCULATORS = [
 
 const FAQS = [
   {
-    question: "How much does 1 cubic yard of concrete weigh?",
+    question: "How to calculate concrete weight and how do you calculate the weight of concrete?",
     answer:
-      "Standard normal-weight concrete weighs approximately 4,050 lb per cubic yard (about 150 lb per cubic foot or 2,400 kg per cubic meter), depending on mix proportions, aggregate density, and moisture content.",
+      "To calculate concrete weight, multiply the concrete volume by its density: Weight = Volume × Density. For a slab in feet and inches, find volume in cubic yards using [Length (ft) × Width (ft) × (Thickness in ÷ 12)] ÷ 27, then multiply by ~4,050 lb/yd³ for pounds.",
   },
   {
-    question: "How do I calculate the weight of a concrete slab?",
+    question: "How to calculate unit weight of concrete?",
     answer:
-      "Multiply slab length × width × thickness (in feet) and divide by 27 to get cubic yards, then multiply by ~4,050 lb/yd³ for pounds. In metric units, multiply length (m) × width (m) × thickness (m) by ~2,400 kg/m³ for kilograms.",
+      "Unit weight (density) of concrete is mass or weight per unit volume (such as lb/ft³, lb/yd³, or kg/m³). Standard normal-weight concrete has a unit weight of about 150 lb/ft³ (4,050 lb/yd³ or ~2,400 kg/m³), while lightweight concrete is lower depending on aggregate type and air content.",
+  },
+  {
+    question: "How much does 1 cubic yard of concrete weigh?",
+    answer:
+      "Standard normal-weight concrete weighs approximately 4,050 lb per cubic yard (about 2.025 short tons, 150 lb per cubic foot, or ~1,837 kg / ~2,400 kg per cubic meter), depending on mix proportions, aggregate density, and moisture.",
   },
   {
     question: "How much does a 4-inch concrete slab weigh per square foot?",
@@ -256,8 +267,9 @@ export default function Page({
             Concrete Weight Calculator
           </h1>
           <p className="text-base leading-relaxed text-slate-700">
-            Estimate concrete slab or pour weight in pounds (lb), short/metric tons, and
-            kilograms (kg) from dimensions or direct volume inputs.
+            Use this weight of concrete calculator to calculate concrete weight and
+            calculate weight of concrete for slabs, footings, and pours in pounds (lb),
+            short tons, and kilograms (kg).
           </p>
         </header>
 
@@ -293,11 +305,12 @@ export default function Page({
         <article className="mb-12 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
           <section id="how-to-calculate" className="mb-10 scroll-mt-6">
             <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
-              <Calculator className="h-5 w-5 text-red-600" /> How to calculate concrete weight
+              <Calculator className="h-5 w-5 text-red-600" /> How to Calculate Concrete Weight (Formula &amp; Examples)
             </h2>
             <p className="mb-4 text-sm leading-relaxed text-slate-700">
-              First compute concrete volume from slab or pour dimensions (or use a known volume),
-              apply any allowance percentage, and multiply by your density value.
+              When calculating weight of concrete, first find volume from slab or pour dimensions
+              (or enter a known volume), apply any allowance percentage, and multiply by your
+              concrete density or unit weight.
             </p>
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
               <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-700">
@@ -373,6 +386,58 @@ Weight (kg) = Weight (lb) ÷ 2.20462262`}
                     <td className="p-2.5">
                       Varies with lightweight aggregate and air entrainment
                     </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="common-weights" className="mb-10 scroll-mt-6">
+            <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
+              <Scale className="h-5 w-5 text-red-600" /> Quick Concrete Weight Reference Chart
+            </h2>
+            <div className="overflow-x-auto rounded-xl border border-slate-200">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-slate-50 text-slate-800">
+                  <tr>
+                    <th scope="col" className="border-b p-2.5">Pour / Slab Size</th>
+                    <th scope="col" className="border-b p-2.5">Volume</th>
+                    <th scope="col" className="border-b p-2.5">Weight (lb / Tons)</th>
+                    <th scope="col" className="border-b p-2.5">Weight (kg)</th>
+                  </tr>
+                </thead>
+                <tbody className="text-slate-700">
+                  <tr>
+                    <th scope="row" className="border-b p-2.5 font-semibold">
+                      1 Cubic Foot
+                    </th>
+                    <td className="border-b p-2.5 font-mono">1.00 ft³</td>
+                    <td className="border-b p-2.5 font-mono">150 lb (0.075 tons)</td>
+                    <td className="border-b p-2.5 font-mono">68.0 kg</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="border-b p-2.5 font-semibold">
+                      1 Cubic Yard
+                    </th>
+                    <td className="border-b p-2.5 font-mono">1.00 yd³</td>
+                    <td className="border-b p-2.5 font-mono">4,050 lb (2.025 tons)</td>
+                    <td className="border-b p-2.5 font-mono">1,837.0 kg</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="border-b p-2.5 font-semibold">
+                      10 × 10 ft Slab (4 in)
+                    </th>
+                    <td className="border-b p-2.5 font-mono">1.23 yd³</td>
+                    <td className="border-b p-2.5 font-mono">5,000 lb (2.50 tons)</td>
+                    <td className="border-b p-2.5 font-mono">2,268.0 kg</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="p-2.5 font-semibold">
+                      20 × 20 ft Driveway (4 in)
+                    </th>
+                    <td className="p-2.5 font-mono">4.94 yd³</td>
+                    <td className="p-2.5 font-mono">20,000 lb (10.0 tons)</td>
+                    <td className="p-2.5 font-mono">9,071.8 kg</td>
                   </tr>
                 </tbody>
               </table>
