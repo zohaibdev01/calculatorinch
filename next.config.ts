@@ -24,6 +24,18 @@ const nextConfig: NextConfig = {
         destination: "https://calculatorinch.com/:path*",
         permanent: true,
       },
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "header",
+            key: "x-forwarded-host",
+            value: "www.calculatorinch.com",
+          },
+        ],
+        destination: "https://calculatorinch.com/:path*",
+        permanent: true,
+      },
     ];
   },
 };
