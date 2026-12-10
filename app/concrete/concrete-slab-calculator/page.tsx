@@ -1,5 +1,4 @@
 // app/concrete/concrete-slab-calculator/page.tsx
-
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -23,11 +22,13 @@ const SITE_URL = (
 
 const PAGE_PATH = "/concrete/concrete-slab-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
+const MODIFIED_DATE = new Date().toISOString().slice(0, 10);
 
 const TITLE =
   "Concrete Slab Calculator: Cubic Yards, Cement Bags & Materials";
 const DESCRIPTION =
-  "Free concrete slab calculator for patios, driveways, and garages. Estimate cubic yards, cement bags, sand, aggregate, water, and truckloads.";
+  "Free concrete slab calculator for patios, driveways, and garages. Estimate cubic yards, cement bags, sand, aggregate, weight, and truckloads.";
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -100,25 +101,26 @@ const faqs = [
   },
 ];
 
-// Internal linking — concrete calculators only.
-// Concrete Slab Calculator itself is intentionally EXCLUDED.
+// Internal linking — verified concrete calculators only (excluding self).
 const relatedCalculators = [
   ["Concrete Calculator", "/concrete/concrete-calculator"],
   ["Concrete Bag Calculator", "/concrete/concrete-bag-calculator"],
   ["Concrete Yard Calculator", "/concrete/concrete-yard-calculator"],
+  ["Concrete Volume Calculator", "/concrete/concrete-volume-calculator"],
   ["Concrete Footing Calculator", "/concrete/concrete-footing-calculator"],
+  ["Concrete Driveway Calculator", "/concrete/concrete-driveway-calculator"],
+  ["Concrete Patio Calculator", "/concrete/concrete-patio-calculator"],
+  ["Concrete Wall Calculator", "/concrete/concrete-wall-calculator"],
   ["Concrete Column Calculator", "/concrete/concrete-column-calculator"],
   ["Concrete Stairs Calculator", "/concrete/concrete-stairs-calculator"],
+  ["Concrete Curb Calculator", "/concrete/concrete-curb-calculator"],
+  ["Concrete Block Fill Calculator", "/concrete/concrete-block-fill-calculator"],
   ["Concrete Mix Calculator", "/concrete/concrete-mix-calculator"],
+  ["Concrete Weight Calculator", "/concrete/concrete-weight-calculator"],
   ["Concrete Cost Calculator", "/concrete/concrete-cost-calculator"],
   ["Cement Calculator", "/concrete/cement-calculator"],
   ["Sand Calculator", "/concrete/sand-calculator"],
   ["Gravel Calculator", "/concrete/gravel-calculator"],
-  ["Rebar Calculator", "/concrete/rebar-calculator"],
-  ["Concrete Weight Calculator", "/concrete/concrete-weight-calculator"],
-  ["Concrete Driveway Calculator", "/concrete/concrete-driveway-calculator"],
-  ["Concrete Volume Calculator", "/concrete/concrete-volume-calculator"],
-  ["Concrete Patio Calculator", "/concrete/concrete-patio-calculator"],
 ];
 
 function jsonLd() {
@@ -143,10 +145,11 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: MODIFIED_DATE,
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
-          name: "Concrete slab volume, yardage, and material estimation",
+          name: "Concrete slab volume, yardage, weight, mix ratios, and material estimation",
         },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": appId },
@@ -157,6 +160,7 @@ function jsonLd() {
         "@id": appId,
         name: "Concrete Slab Calculator",
         applicationCategory: "UtilitiesApplication",
+        applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
         url: PAGE_URL,
         description: DESCRIPTION,
@@ -247,7 +251,6 @@ export default function ConcreteSlabCalculatorPage({
 
       <main className="min-h-screen bg-slate-50 text-slate-900">
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
-          {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-3">
             <ol className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 sm:text-sm">
               <li>
@@ -279,7 +282,6 @@ export default function ConcreteSlabCalculatorPage({
             </ol>
           </nav>
 
-          {/* Header */}
           <header className="mb-4 max-w-3xl">
             <p className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-red-700">
               Free construction calculator
@@ -288,13 +290,12 @@ export default function ConcreteSlabCalculatorPage({
               Concrete Slab Calculator
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              Calculate concrete volume, cubic yards, ready‑mix truckloads, and
-              cement, sand, aggregate, and water quantities for patios,
-              walkways, driveways, shed floors, and garage slabs.
+              Calculate concrete volume, cubic yards, slab weight, ready‑mix
+              truckloads, and cement, sand, aggregate, and water quantities for
+              patios, walkways, driveways, shed floors, and garage slabs.
             </p>
           </header>
 
-          {/* Calculator */}
           <section
             id="calculator"
             aria-label="Concrete slab quantity and material calculator"
@@ -315,7 +316,6 @@ export default function ConcreteSlabCalculatorPage({
             </Suspense>
           </section>
 
-          {/* Quick answer */}
           <section
             aria-labelledby="quick-answer-heading"
             className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 sm:p-5"
@@ -340,7 +340,6 @@ export default function ConcreteSlabCalculatorPage({
           </section>
 
           <article className="mb-12 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
-            {/* How to calculate */}
             <section id="how-to-calculate" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <Calculator
@@ -384,7 +383,6 @@ export default function ConcreteSlabCalculatorPage({
               </p>
             </section>
 
-            {/* Thickness guide */}
             <section id="thickness-guide" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
                 Recommended slab thickness and mix by project type
@@ -494,7 +492,6 @@ export default function ConcreteSlabCalculatorPage({
               </p>
             </section>
 
-            {/* Mix ratios */}
             <section id="mix-ratios" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
                 Concrete mix ratios for slabs
@@ -577,7 +574,6 @@ export default function ConcreteSlabCalculatorPage({
               </div>
             </section>
 
-            {/* Worked example */}
             <section id="worked-example" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <Ruler aria-hidden="true" className="h-5 w-5 text-red-700" />
@@ -618,7 +614,6 @@ export default function ConcreteSlabCalculatorPage({
               </ul>
             </section>
 
-            {/* Slab checklist */}
             <section id="planning-tips" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
                 Concrete slab preparation checklist
@@ -647,7 +642,6 @@ export default function ConcreteSlabCalculatorPage({
               </ul>
             </section>
 
-            {/* FAQ — ALL OPEN FOR AEO / GEO */}
             <section id="faq" className="mb-10 scroll-mt-6">
               <div className="mb-4 flex items-center gap-2">
                 <HelpCircle
@@ -676,7 +670,6 @@ export default function ConcreteSlabCalculatorPage({
               </div>
             </section>
 
-            {/* Related calculators */}
             <section id="related-calculators" className="scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <BookOpen
@@ -687,7 +680,7 @@ export default function ConcreteSlabCalculatorPage({
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
                 Explore these related tools for footings, columns, materials,
-                reinforcement, and project costs.
+                weight, mix ratios, and project costs.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (
