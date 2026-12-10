@@ -2,6 +2,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { buildPageMetadata, resolveSiteUrl } from "@/lib/seo";
 import ConcreteCostCalculatorClient from "./concrete-cost-calculator-client";
 import { ConcreteCostVisual } from "./concrete-cost-calculator-visuals";
 
@@ -16,49 +17,29 @@ import {
   Ruler,
 } from "lucide-react";
 
-function resolveSiteUrl(): string {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
-  if (configured) {
-    try {
-      const parsed = new URL(configured);
-      if (parsed.protocol === "https:" || parsed.protocol === "http:")
-        return parsed.origin;
-    } catch {}
-  }
-  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
-  if (vercelProd) return `https://${vercelProd.replace(/^https?:\/\//, "")}`;
-  return "https://calculatorinch.com";
-}
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 const SITE_URL = resolveSiteUrl();
 const CURRENT_PATH = "/concrete/concrete-cost-calculator";
 const PAGE_URL = `${SITE_URL}${CURRENT_PATH}`;
+const MODIFIED_DATE = new Date().toISOString().slice(0, 10);
 
 const PAGE_TITLE =
   "Concrete Cost Calculator | Estimate Slab, Ready-Mix & Labor";
 const PAGE_DESCRIPTION =
   "Calculate concrete project cost from slab dimensions or cubic yards/meters, including material price, labor rates, delivery fees, and waste allowance.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
-  alternates: {
-    canonical: PAGE_URL,
-  },
-  openGraph: {
-    type: "website",
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-    url: PAGE_URL,
-    siteName: "Calculator Inch",
-  },
-  twitter: {
-    card: "summary",
-    title: PAGE_TITLE,
-    description: PAGE_DESCRIPTION,
-  },
-  robots: { index: true, follow: true },
-};
+  path: CURRENT_PATH,
+  keywords: [
+    "concrete cost calculator",
+    "ready mix concrete cost",
+    "concrete slab cost per sq ft",
+    "concrete yard cost calculator",
+  ],
+});
 
 const linkClass =
   "font-semibold text-red-600 underline decoration-red-300 underline-offset-2 hover:text-red-800";
@@ -149,7 +130,7 @@ function buildJsonLd() {
         name: PAGE_TITLE,
         description: PAGE_DESCRIPTION,
         inLanguage: "en",
-        dateModified: "2026-12-10",
+        dateModified: MODIFIED_DATE,
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         breadcrumb: { "@id": breadcrumbId },
@@ -212,28 +193,36 @@ function buildJsonLd() {
   };
 }
 
+function getParam(
+  params: Record<string, string | string[] | undefined>,
+  key: string,
+  max = 20,
+): string {
+  const val = params[key];
+  if (typeof val === "string") return val.slice(0, max);
+  if (Array.isArray(val) && typeof val[0] === "string") return val[0].slice(0, max);
+  return "";
+}
+
 async function CalculatorWithParams({
   searchParams,
 }: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
+  searchParams: SearchParams;
 }) {
-  const resolvedParams = await searchParams;
-  const params = resolvedParams || {};
-  const trim = (v: unknown, max = 20) =>
-    typeof v === "string" ? v.slice(0, max) : "";
+  const resolvedParams = (await searchParams) || {};
 
   return (
     <ConcreteCostCalculatorClient
-      initialMode={trim(params.mode)}
-      initialDim1={trim(params.l)}
-      initialDim2={trim(params.w)}
-      initialDim3={trim(params.d)}
-      initialVol={trim(params.vol)}
-      initialPrice={trim(params.price)}
-      initialLabor={trim(params.labor)}
-      initialDelivery={trim(params.del)}
-      initialWaste={trim(params.waste)}
-      initialUnit={trim(params.u)}
+      initialMode={getParam(resolvedParams, "mode")}
+      initialDim1={getParam(resolvedParams, "l")}
+      initialDim2={getParam(resolvedParams, "w")}
+      initialDim3={getParam(resolvedParams, "d")}
+      initialVol={getParam(resolvedParams, "vol")}
+      initialPrice={getParam(resolvedParams, "price")}
+      initialLabor={getParam(resolvedParams, "labor")}
+      initialDelivery={getParam(resolvedParams, "del")}
+      initialWaste={getParam(resolvedParams, "waste")}
+      initialUnit={getParam(resolvedParams, "u")}
       visual={<ConcreteCostVisual />}
     />
   );
@@ -242,7 +231,7 @@ async function CalculatorWithParams({
 export default function Page({
   searchParams,
 }: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
+  searchParams: SearchParams;
 }) {
   const jsonLd = buildJsonLd();
 
@@ -287,7 +276,7 @@ export default function Page({
           <p className="mb-2 text-xs font-bold uppercase tracking-wider text-red-600">
             Free Construction Calculator
           </p>
-            
+
           <h1 className="mb-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
             Concrete Cost Calculator
           </h1>

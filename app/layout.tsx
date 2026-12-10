@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Roboto_Slab } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import { resolveSiteUrl } from "@/lib/seo";
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -14,19 +15,6 @@ const robotoSlab = Roboto_Slab({
   variable: "--font-roboto-slab",
 });
 
-function resolveSiteUrl(): string {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
-  if (configured) {
-    try {
-      const parsed = new URL(configured);
-      if (parsed.protocol === "https:" || parsed.protocol === "http:") {
-        return parsed.origin;
-      }
-    } catch {}
-  }
-  return "https://calculatorinch.com";
-}
-
 const SITE_URL = resolveSiteUrl();
 
 export const metadata: Metadata = {
@@ -37,9 +25,6 @@ export const metadata: Metadata = {
   },
   description:
     "Free online calculators for concrete, brick and block masonry, tiles, flooring, and paint projects.",
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     siteName: "Calculator Inch",

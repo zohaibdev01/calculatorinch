@@ -1,4 +1,3 @@
-// app/sitemap.ts
 import type { MetadataRoute } from "next";
 import { allCalculators, categories } from "@/lib/calculators";
 
@@ -15,8 +14,17 @@ function resolveSiteUrl(): string {
   return "https://calculatorinch.com";
 }
 
+function toPathname(hrefOrPath: string): string {
+  try {
+    if (/^https?:\/\//i.test(hrefOrPath)) {
+      return new URL(hrefOrPath).pathname;
+    }
+  } catch {}
+  return hrefOrPath;
+}
+
 const SITE_URL = resolveSiteUrl();
-const LAST_MODIFIED = new Date("2026-12-10");
+const BUILD_DATE = new Date();
 
 const guidePages = [
   { path: "/guides", changeFrequency: "weekly" as const, priority: 0.75 },
@@ -44,11 +52,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
 
   const addEntry = (
-    path: string,
+    rawPath: string,
     changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"],
     priority: number,
+    lastModified: Date = BUILD_DATE,
   ) => {
-    const withLeadingSlash = path.startsWith("/") ? path : `/${path}`;
+    const cleanInput = toPathname(rawPath).trim();
+    const withLeadingSlash = cleanInput.startsWith("/")
+      ? cleanInput
+      : `/${cleanInput}`;
     const normalizedPath =
       withLeadingSlash === "/" ? "/" : withLeadingSlash.replace(/\/+$/, "");
     const fullUrl = `${SITE_URL}${normalizedPath}`;
@@ -58,7 +70,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     entries.push({
       url: fullUrl,
-      lastModified: LAST_MODIFIED,
+      lastModified,
       changeFrequency,
       priority,
     });

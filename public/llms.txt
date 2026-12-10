@@ -1,0 +1,84 @@
+# Calculator Inch
+
+> Free online construction and material calculators for concrete, brick and block masonry, tiles, flooring, and paint projects.
+
+Calculator Inch provides browser-based calculators, formulas, worked examples, and practical guides for homeowners, DIYers, and contractors.
+
+## Main Categories
+- [Concrete Calculators](https://calculatorinch.com/concrete): Concrete volume, slabs, footings, driveways, patios, walls, columns, stairs, curbs, bags, cement, gravel, sand, and cost estimation.
+- [Brick & Block Calculators](https://calculatorinch.com/brick-block): Bricks, brick walls, brick pavers, concrete blocks, cinder blocks, block walls, mortar, mortar mix, block fill, and masonry cost.
+- [Tile Calculators](https://calculatorinch.com/tile): Floor tile, wall tile, bathroom tile, shower tile, backsplash tile, grout, adhesive, tile spacing, and tile cost.
+- [Flooring Calculators](https://calculatorinch.com/flooring): Laminate, vinyl, hardwood, carpet, floor area, floor underlayment, and flooring cost.
+- [Paint Calculators](https://calculatorinch.com/paint): Wall paint, room paint, ceiling paint, exterior paint, primer, paint coverage, and paint cost.
+
+## Concrete Calculators
+- [Concrete Calculator](https://calculatorinch.com/concrete/concrete-calculator)
+- [Cement Calculator](https://calculatorinch.com/concrete/cement-calculator)
+- [Concrete Bag Calculator](https://calculatorinch.com/concrete/concrete-bag-calculator)
+- [Concrete Yard Calculator](https://calculatorinch.com/concrete/concrete-yard-calculator)
+- [Concrete Slab Calculator](https://calculatorinch.com/concrete/concrete-slab-calculator)
+- [Concrete Volume Calculator](https://calculatorinch.com/concrete/concrete-volume-calculator)
+- [Concrete Footing Calculator](https://calculatorinch.com/concrete/concrete-footing-calculator)
+- [Concrete Driveway Calculator](https://calculatorinch.com/concrete/concrete-driveway-calculator)
+- [Concrete Patio Calculator](https://calculatorinch.com/concrete/concrete-patio-calculator)
+- [Concrete Wall Calculator](https://calculatorinch.com/concrete/concrete-wall-calculator)
+- [Concrete Column Calculator](https://calculatorinch.com/concrete/concrete-column-calculator)
+- [Concrete Stairs Calculator](https://calculatorinch.com/concrete/concrete-stairs-calculator)
+- [Concrete Curb Calculator](https://calculatorinch.com/concrete/concrete-curb-calculator)
+- [Concrete Block Fill Calculator](https://calculatorinch.com/concrete/concrete-block-fill-calculator)
+- [Gravel Calculator](https://calculatorinch.com/concrete/gravel-calculator)
+- [Sand Calculator](https://calculatorinch.com/concrete/sand-calculator)
+- [Concrete Cost Calculator](https://calculatorinch.com/concrete/concrete-cost-calculator)
+
+## Brick & Block Calculators
+- [Brick Calculator](https://calculatorinch.com/brick-block/brick-calculator)
+- [Brick Wall Calculator](https://calculatorinch.com/brick-block/brick-wall-calculator)
+- [Brick Paver Calculator](https://calculatorinch.com/brick-block/brick-paver-calculator)
+- [Concrete Block Calculator](https://calculatorinch.com/brick-block/concrete-block-calculator)
+- [Cinder Block Calculator](https://calculatorinch.com/brick-block/cinder-block-calculator)
+- [Block Wall Calculator](https://calculatorinch.com/brick-block/block-wall-calculator)
+- [Mortar Calculator](https://calculatorinch.com/brick-block/mortar-calculator)
+- [Mortar Mix Calculator](https://calculatorinch.com/brick-block/mortar-mix-calculator)
+- [Brick Cost Calculator](https://calculatorinch.com/brick-block/brick-cost-calculator)
+- [Block Fill Calculator](https://calculatorinch.com/brick-block/block-fill-calculator)
+
+## Tile Calculators
+- [Tile Calculator](https://calculatorinch.com/tile/tile-calculator)
+- [Floor Tile Calculator](https://calculatorinch.com/tile/floor-tile-calculator)
+- [Wall Tile Calculator](https://calculatorinch.com/tile/wall-tile-calculator)
+- [Bathroom Tile Calculator](https://calculatorinch.com/tile/bathroom-tile-calculator)
+- [Shower Tile Calculator](https://calculatorinch.com/tile/shower-tile-calculator)
+- [Backsplash Tile Calculator](https://calculatorinch.com/tile/backsplash-tile-calculator)
+- [Tile Grout Calculator](https://calculatorinch.com/tile/tile-grout-calculator)
+- [Tile Adhesive Calculator](https://calculatorinch.com/tile/tile-adhesive-calculator)
+- [Tile Spacing Calculator](https://calculatorinch.com/tile/tile-spacing-calculator)
+- [Tile Cost Calculator](https://calculatorinch.com/tile/tile-cost-calculator)
+
+## Flooring Calculators
+- [Flooring Calculator](https://calculatorinch.com/flooring/flooring-calculator)
+- [Laminate Flooring Calculator](https://calculatorinch.com/flooring/laminate-flooring-calculator)
+- [Vinyl Flooring Calculator](https://calculatorinch.com/flooring/vinyl-flooring-calculator)
+- [Hardwood Flooring Calculator](https://calculatorinch.com/flooring/hardwood-flooring-calculator)
+- [Carpet Calculator](https://calculatorinch.com/flooring/carpet-calculator)
+- [Floor Area Calculator](https://calculatorinch.com/flooring/floor-area-calculator)
+- [Floor Underlayment Calculator](https://calculatorinch.com/flooring/floor-underlayment-calculator)
+- [Flooring Cost Calculator](https://calculatorinch.com/flooring/flooring-cost-calculator)
+
+## Paint Calculators
+- [Paint Calculator](https://calculatorinch.com/paint/paint-calculator)
+- [Wall Paint Calculator](https://calculatorinch.com/paint/wall-paint-calculator)
+- [Room Paint Calculator](https://calculatorinch.com/paint/room-paint-calculator)
+- [Ceiling Paint Calculator](https://calculatorinch.com/paint/ceiling-paint-calculator)
+- [Exterior Paint Calculator](https://calculatorinch.com/paint/exterior-paint-calculator)
+- [Primer Calculator](https://calculatorinch.com/paint/primer-calculator)
+- [Paint Coverage Calculator](https://calculatorinch.com/paint/paint-coverage-calculator)
+- [Paint Cost Calculator](https://calculatorinch.com/paint/paint-cost-calculator)
+
+## Guides & Site Info
+- [Construction Guides](https://calculatorinch.com/guides): Practical step-by-step material estimation guides.
+- [80lb Concrete Bags for a Fence Post](https://calculatorinch.com/guides/how-many-80lb-bags-of-concrete-for-a-fence-post): Guide on estimating concrete bags per post.
+- [About](https://calculatorinch.com/about): About Calculator Inch and its calculation methodology.
+- [Contact](https://calculatorinch.com/contact): Contact details and support.
+- [Privacy Policy](https://calculatorinch.com/privacy-policy)
+- [Terms and Conditions](https://calculatorinch.com/terms-and-conditions)
+- [Disclaimer](https://calculatorinch.com/disclaimer)
