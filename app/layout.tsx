@@ -1,6 +1,7 @@
 // app/layout.tsx
 import type { Metadata, Viewport } from "next";
 import { Roboto_Slab } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 import Header from "@/components/Header";
@@ -73,6 +74,18 @@ export default function RootLayout({
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-533Q5BTC"
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
       </body>
     </html>
   );
