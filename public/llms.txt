@@ -5,7 +5,7 @@
 Calculator Inch provides browser-based calculators, formulas, worked examples, and practical guides for homeowners, DIYers, and contractors.
 
 ## Main Categories
-- [Concrete Calculators](https://calculatorinch.com/concrete): Concrete volume, slabs, footings, driveways, patios, walls, columns, stairs, curbs, bags, cement, gravel, sand, and cost estimation.
+- [Concrete Calculators](https://calculatorinch.com/concrete): Concrete volume, slabs, footings, driveways, patios, walls, columns, stairs, curbs, mix ratios, weight, bags, cement, gravel, sand, and cost estimation.
 - [Brick & Block Calculators](https://calculatorinch.com/brick-block): Bricks, brick walls, brick pavers, concrete blocks, cinder blocks, block walls, mortar, mortar mix, block fill, and masonry cost.
 - [Tile Calculators](https://calculatorinch.com/tile): Floor tile, wall tile, bathroom tile, shower tile, backsplash tile, grout, adhesive, tile spacing, and tile cost.
 - [Flooring Calculators](https://calculatorinch.com/flooring): Laminate, vinyl, hardwood, carpet, floor area, floor underlayment, and flooring cost.
@@ -29,6 +29,8 @@ Calculator Inch provides browser-based calculators, formulas, worked examples, a
 - [Gravel Calculator](https://calculatorinch.com/concrete/gravel-calculator)
 - [Sand Calculator](https://calculatorinch.com/concrete/sand-calculator)
 - [Concrete Cost Calculator](https://calculatorinch.com/concrete/concrete-cost-calculator)
+- [Concrete Mix Calculator](https://calculatorinch.com/concrete/concrete-mix-calculator)
+- [Concrete Weight Calculator](https://calculatorinch.com/concrete/concrete-weight-calculator)
 
 ## Brick & Block Calculators
 - [Brick Calculator](https://calculatorinch.com/brick-block/brick-calculator)
@@ -74,11 +76,8 @@ Calculator Inch provides browser-based calculators, formulas, worked examples, a
 - [Paint Coverage Calculator](https://calculatorinch.com/paint/paint-coverage-calculator)
 - [Paint Cost Calculator](https://calculatorinch.com/paint/paint-cost-calculator)
 
-## Guides & Site Info
-- [Construction Guides](https://calculatorinch.com/guides): Practical step-by-step material estimation guides.
-- [80lb Concrete Bags for a Fence Post](https://calculatorinch.com/guides/how-many-80lb-bags-of-concrete-for-a-fence-post): Guide on estimating concrete bags per post.
-- [About](https://calculatorinch.com/about): About Calculator Inch and its calculation methodology.
-- [Contact](https://calculatorinch.com/contact): Contact details and support.
-- [Privacy Policy](https://calculatorinch.com/privacy-policy)
-- [Terms and Conditions](https://calculatorinch.com/terms-and-conditions)
-- [Disclaimer](https://calculatorinch.com/disclaimer)
+## Guides & Information
+- [Guides](https://calculatorinch.com/guides)
+- [How Many 80lb Bags of Concrete for a Fence Post](https://calculatorinch.com/guides/how-many-80lb-bags-of-concrete-for-a-fence-post)
+- [About](https://calculatorinch.com/about)
+- [Contact](https://calculatorinch.com/contact)

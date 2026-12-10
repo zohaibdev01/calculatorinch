@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { allCalculators, categories } from "@/lib/calculators";
 
+export const dynamic = "force-dynamic";
+
 function resolveSiteUrl(): string {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
   if (configured) {
@@ -24,7 +26,6 @@ function toPathname(hrefOrPath: string): string {
 }
 
 const SITE_URL = resolveSiteUrl();
-const BUILD_DATE = new Date();
 
 const guidePages = [
   { path: "/guides", changeFrequency: "weekly" as const, priority: 0.75 },
@@ -50,12 +51,13 @@ const staticInfoPages = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const seenUrls = new Set<string>();
   const entries: MetadataRoute.Sitemap = [];
+  const currentDate = new Date();
 
   const addEntry = (
     rawPath: string,
     changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"],
     priority: number,
-    lastModified: Date = BUILD_DATE,
+    lastModified: Date = currentDate,
   ) => {
     const cleanInput = toPathname(rawPath).trim();
     const withLeadingSlash = cleanInput.startsWith("/")
