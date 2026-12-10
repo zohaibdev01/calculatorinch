@@ -1,8 +1,6 @@
 import type { MetadataRoute } from "next";
 import { allCalculators, categories } from "@/lib/calculators";
 
-export const dynamic = "force-dynamic";
-
 function resolveSiteUrl(): string {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
   if (configured) {
