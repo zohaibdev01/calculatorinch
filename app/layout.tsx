@@ -76,14 +76,15 @@ export default function RootLayout({
         <Footer />
 
         <Script
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-533Q5BTC"
+          src="https://www.googletagmanager.com/gtag/js?id=G-KXXCXQL4W3"
           strategy="afterInteractive"
         />
-        <Script id="google-tag" strategy="afterInteractive">
+        <Script id="google-analytics" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
+            gtag('config', 'G-KXXCXQL4W3');
           `}
         </Script>
       </body>
