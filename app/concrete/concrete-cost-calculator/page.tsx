@@ -125,6 +125,11 @@ const FAQS = [
     answer:
       "Yes. Switch the Input Method toggle to Known Volume and enter your total cubic yards or cubic meters directly, then add your unit price, labor rate, and delivery fee.",
   },
+  {
+    question: "How many 80lb bags of concrete do I need for a slab?",
+    answer:
+      "Each 80 lb bag of concrete yields 0.60 cubic feet (about 45 bags per cubic yard). For example, a 10×10 ft slab at 4 inches thick requires 33.3 cubic feet (1.23 cubic yards), or about 56 bags of 80 lb concrete plus 5%–10% extra for waste.",
+  },
 ];
 
 function buildJsonLd() {
@@ -144,7 +149,7 @@ function buildJsonLd() {
         name: PAGE_TITLE,
         description: PAGE_DESCRIPTION,
         inLanguage: "en",
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-10",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         breadcrumb: { "@id": breadcrumbId },
@@ -282,6 +287,7 @@ export default function Page({
           <p className="mb-2 text-xs font-bold uppercase tracking-wider text-red-600">
             Free Construction Calculator
           </p>
+            
           <h1 className="mb-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
             Concrete Cost Calculator
           </h1>
