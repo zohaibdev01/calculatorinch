@@ -10,6 +10,7 @@ const calculatorLinks = [
 ];
 
 const companyLinks = [
+  { label: "Guides", href: "/guides" },
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
 ];

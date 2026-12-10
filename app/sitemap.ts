@@ -16,7 +16,16 @@ function resolveSiteUrl(): string {
 }
 
 const SITE_URL = resolveSiteUrl();
-const LAST_MODIFIED = new Date("2026-12-01");
+const LAST_MODIFIED = new Date("2026-12-10");
+
+const guidePages = [
+  { path: "/guides", changeFrequency: "weekly" as const, priority: 0.75 },
+  {
+    path: "/guides/how-many-80lb-bags-of-concrete-for-a-fence-post",
+    changeFrequency: "monthly" as const,
+    priority: 0.75,
+  },
+];
 
 const staticInfoPages = [
   { path: "/about", changeFrequency: "monthly" as const, priority: 0.5 },
@@ -63,6 +72,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const calculator of allCalculators) {
     addEntry(calculator.href, "monthly", 0.8);
+  }
+
+  for (const guide of guidePages) {
+    addEntry(guide.path, guide.changeFrequency, guide.priority);
   }
 
   for (const page of staticInfoPages) {
