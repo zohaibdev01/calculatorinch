@@ -25,10 +25,9 @@ const SITE_URL = (
 const PAGE_PATH = "/tile/tile-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Tile Calculator: How Many Tiles & Boxes Do I Need?";
+const TITLE = "Tile Calculator | Free Floor, Wall & Shower Tile Estimator";
 const DESCRIPTION =
-  "Estimate how many tiles and boxes you need for floors, walls, showers, and backsplashes from room dimensions, tile size, and waste allowance.";
-
+  "Free tile calculator for floors, bathroom walls, showers, and backsplashes. Estimate exact tiles, boxes needed, square footage, and 10%–15% cutting waste.";
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -94,6 +93,11 @@ const faqs = [
     answer:
       "Yes. Switch to Metric (m) to enter room dimensions in metres, custom tile sizes in centimetres, and box coverage in square metres.",
   },
+  {
+    question: "How many 3x3 tiles are in a square foot?",
+    answer:
+      "It takes 16 tiles of 3×3 inches to cover 1 square foot (144 sq in ÷ 9 sq in = 16). With a 10% waste allowance for cuts, plan for about 18 tiles per square foot (or 1,600 base tiles per 100 sq ft).",
+  },
 ];
 
 const relatedCalculators = [
@@ -130,7 +134,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-11",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -446,6 +450,16 @@ export default function TileCalculatorPage({
                       <td className="p-3 text-slate-600">
                         Kitchen backsplashes, shower walls
                       </td>
+                      <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        3&quot; × 3&quot;
+                      </th>
+                      <td className="p-3 text-slate-600">0.0625</td>
+                      <td className="p-3 text-slate-600">1,600</td>
+                      <td className="p-3 text-slate-600">
+                        Shower floors, mosaic accents
+                      </td>
+                    </tr>
                     </tr>
                   </tbody>
                 </table>
