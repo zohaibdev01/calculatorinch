@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Clock, HelpCircle, Mail } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Calculator Inch",
+  title: "Contact Us",
   description:
     "Contact Calculator Inch with questions, feedback, or suggestions about the website and its calculators.",
   alternates: {
@@ -35,7 +35,7 @@ export default function ContactPage() {
           <section className="contact-card">
             <Mail size={25} />
             <h2>Email Support</h2>
-            <p>calculatorinch@gmail.com</p>
+            <p>contact@calculatorinch.com</p>
             <a href="mailto:contact@calculatorinch.com">Send an email</a>
           </section>
 
