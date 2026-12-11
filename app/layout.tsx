@@ -46,6 +46,35 @@ export const viewport: Viewport = {
   themeColor: "#d65f4d",
 };
 
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
+  name: "Calculator Inch",
+  alternateName: "CalculatorInch",
+  url: SITE_URL,
+  description:
+    "Free online construction and DIY material calculators for concrete, brick and block masonry, tiles, flooring, and paint.",
+  email: "calculatorinch@gmail.com",
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: "calculatorinch@gmail.com",
+      url: `${SITE_URL}/contact`,
+      availableLanguage: ["English"],
+    },
+  ],
+  sameAs: [
+    "https://www.pinterest.com/calculatorinch/",
+    "https://medium.com/@calculatorinch",
+    "https://dev.to/calculatorinch",
+    "https://alternativeto.net/software/calculator-inch/",
+    "https://www.saashub.com/calculator-inch",
+    "https://www.reddit.com/user/CalculatorInch/",
+  ],
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -56,6 +85,12 @@ export default function RootLayout({
       <body
         className={`${robotoSlab.className} flex min-h-screen flex-col bg-white text-slate-900 antialiased`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c"),
+          }}
+        />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
