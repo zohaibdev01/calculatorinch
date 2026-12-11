@@ -1,9 +1,7 @@
-﻿export const dynamic = "force-static";
-
+// app/robots.txt/route.ts
 const SITE_URL = "https://calculatorinch.com";
 
-// AI training allow nahi karni to false rehne dein
-const ALLOW_AI_TRAINING = false;
+const ALLOW_AI_TRAINING = true;
 
 const SIGNALS = `search=yes, ai-input=yes, ai-train=${ALLOW_AI_TRAINING ? "yes" : "no"}`;
 const TRAINING_BOTS = ["GPTBot", "ClaudeBot", "anthropic-ai", "Google-Extended"];
