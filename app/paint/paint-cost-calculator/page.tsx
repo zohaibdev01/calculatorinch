@@ -24,10 +24,9 @@ const SITE_URL = (
 const PAGE_PATH = "/paint/paint-cost-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Paint Cost Calculator: Room & House Painting Estimator";
+const TITLE = "Paint Cost Calculator | House & Interior Painting Cost";
 const DESCRIPTION =
-  "Estimate interior wall, room, or house painting costs per square foot including paint gallons, primer, supplies, and labor.";
-
+  "Free interior house painting cost calculator. Estimate room and whole-house paint gallons, primer, supplies, and contractor labor cost per square foot.";
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -94,6 +93,11 @@ const faqs = [
     answer:
       "Yes. Select Metric to enter room dimensions in metres, coverage in sq m/L, and prices per 4-liter bucket. The calculator reports paint volume in liters and total cost in your input currency.",
   },
+  {
+    question: "How much should I charge to paint a house?",
+    answer:
+      "Painters typically charge $2.00–$6.00 per square foot of wall area for interior jobs ($40–$85 per hour per painter), or $1.50–$5.50 per square foot for exterior siding. For a 1,500–2,000 sq ft home interior, full quotes generally range from $4,000 to $10,000 depending on prep work, ceiling height, and trim.",
+  },
 ];
 
 const relatedCalculators = [
@@ -127,7 +131,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-05",
+        dateModified: "2026-12-11",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -276,10 +280,10 @@ export default function PaintCostCalculatorPage({
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
               Paint Cost Calculator
             </h1>
-            <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              Estimate interior wall, room, or whole-house painting costs. Enter
-              dimensions, paint price per gallon, primer, supplies, and labor to
-              get a complete cost breakdown and price per square foot.
+<p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
+              Use this free interior house painting cost calculator to estimate
+              room or whole-house paint gallons, primer, supplies, labor rates,
+              and cost per square foot.
             </p>
           </header>
 

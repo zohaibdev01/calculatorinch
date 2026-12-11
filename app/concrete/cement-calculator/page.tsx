@@ -25,10 +25,10 @@ const SITE_URL = (
 const PAGE_PATH = "/concrete/cement-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Cement Calculator: How Many Bags of Cement Do I Need?";
+  const TITLE = "Cement Calculator: Free Cement Bag, Sand & Aggregate Estimator";
 const DESCRIPTION =
-  "Free cement calculator for concrete, plaster, and mortar. Calculate 94-lb or 50-kg cement bags, weight, sand, and aggregate by dimensions or area.";
-export const metadata: Metadata = {
+  "Free cement bag calculator for concrete, plaster, and mortar. Calculate 94-lb or 50-kg Portland cement bags, cubic yards, sand, and aggregate instantly.";
+  export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
@@ -98,6 +98,21 @@ const faqs = [
     answer:
       "Yes. Switch to Metric (m) to enter dimensions in metres, thickness in centimetres, and area in square metres. The calculator outputs 50 kg cement bags, cement weight in kg, and sand and aggregate in m³ and kg.",
   },
+  {
+    question: "How many cubic feet are in a bag of cement?",
+    answer:
+      "One standard 94-lb bag of Portland cement equals about 1 cubic foot (1 ft³) of dry cement. For pre-mixed concrete bags, an 80-lb bag yields about 0.60 ft³, a 60-lb bag yields about 0.45 ft³, and a 40-lb bag yields about 0.30 ft³.",
+  },
+  {
+    question: "How many bags of cement are on a pallet?",
+    answer:
+      "A standard pallet typically holds 35 to 40 bags of 94-lb Portland cement (or 40 bags of 50-kg metric cement, equal to 2 metric tons). For pre-mixed concrete, pallets usually hold 42 bags of 80-lb mix, 56 bags of 60-lb mix, or 80 bags of 40-lb mix depending on the supplier.",
+  },
+  {
+    question: "How many bags of cement are in 1 ton or 1 cubic meter of concrete?",
+    answer:
+      "One metric ton (1,000 kg) equals exactly 20 bags of 50-kg cement, while one US short ton (2,000 lb) equals about 21.3 bags of 94-lb Portland cement. For 1 m³ of M20 (1:1.5:3) concrete, dry volume is 1.54 m³, cement volume is 1.54 ÷ 5.5 = 0.28 m³, which equals about 403 kg or 8.1 bags (9 bags rounded up) of 50-kg cement.",
+  },
 ];
 
 const relatedCalculators = [
@@ -109,14 +124,14 @@ const relatedCalculators = [
   ["Concrete Column Calculator", "/concrete/concrete-column-calculator"],
   ["Concrete Stairs Calculator", "/concrete/concrete-stairs-calculator"],
   ["Concrete Volume Calculator", "/concrete/concrete-volume-calculator"],
-  ["Concrete Mix Calculator", "/concrete/concrete-mix-calculator"],
+  ["Concrete Curb Calculator", "/concrete/concrete-curb-calculator"],
+  ["Concrete Block Fill Calculator", "/concrete/concrete-block-fill-calculator"],
   ["Concrete Cost Calculator", "/concrete/concrete-cost-calculator"],
   ["Sand Calculator", "/concrete/sand-calculator"],
   ["Gravel Calculator", "/concrete/gravel-calculator"],
-  ["Rebar Calculator", "/concrete/rebar-calculator"],
-  ["Concrete Weight Calculator", "/concrete/concrete-weight-calculator"],
   ["Concrete Driveway Calculator", "/concrete/concrete-driveway-calculator"],
   ["Concrete Patio Calculator", "/concrete/concrete-patio-calculator"],
+  ["Mortar Calculator", "/brick-block/mortar-calculator"],
 ];
 
 function jsonLd() {
