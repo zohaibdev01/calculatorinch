@@ -37,9 +37,9 @@ const CURRENT_PATH = "/concrete/concrete-block-fill-calculator";
 const PAGE_URL = `${SITE_URL}${CURRENT_PATH}`;
 
 const PAGE_TITLE =
-  "Concrete Block Fill Calculator | Estimate CMU Grout Volume";
+  "Concrete Block Fill Calculator | CMU Grout & Cinder Block Core Estimator";
 const PAGE_DESCRIPTION =
-  "Calculate concrete grout volume to fill CMU hollow block cores in cubic yards, cubic feet, or cubic meters, plus block counts, bags, and mix ratios.";
+  "Calculate how much concrete or grout to fill CMU cinder block cores in cubic yards, cubic feet, cubic meters, and 60 lb / 80 lb bags for 6\", 8\", 10\", and 12\" blocks.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -88,54 +88,54 @@ const RELATED_CALCULATORS = [
 
 const FAQS = [
   {
-    question: "How much concrete grout do I need to fill CMU blocks?",
+    question: "How much concrete do I need to fill a CMU block?",
     answer:
-      "For a standard 8x8x16 concrete block, full solid grout fill requires approximately 0.34 cubic feet of grout per block (34 cubic feet per 100 sq ft of wall). Partial filling (such as 16 in or 24 in on-center) requires proportionately less.",
+      "A standard 8x8x16 CMU concrete block has roughly 0.25 to 0.34 cubic feet of core void depending on web and faceshell thickness. For wall estimating with full solid fill, plan on ~34 cubic feet (1.26 cubic yards) of masonry grout per 100 sq ft of wall, or ~0.34 cu ft per block.",
+  },
+  {
+    question: "How many 80 lb or 60 lb bags of concrete to fill a cinder block?",
+    answer:
+      "One 80 lb bag yields about 0.60 cu ft, which fills roughly 1.7 to 2.4 standard 8x8x16 blocks (about 57 bags per 100 sq ft of solid-grouted wall). One 60 lb bag yields about 0.45 cu ft, filling roughly 1.3 to 1.8 blocks (about 76 bags per 100 sq ft).",
   },
   {
     question: "How do I calculate grout volume for a CMU block wall?",
     answer:
-      "Multiply wall length by height to get total square footage. Determine the block count (1.125 blocks per sq ft for standard CMUs). Multiply total wall area by the grout rate for your block thickness and core spacing, then divide by 27 for cubic yards.",
+      "Multiply wall length by height to get wall area in square feet, multiply by 1.125 to find the block count, and apply the grout rate for your block thickness and rebar spacing (solid, 16\" o.c., or 24\" o.c.). Divide cubic feet by 27 to convert to cubic yards, and add 10% waste.",
   },
   {
     question: "How many CMU blocks are in a square foot of wall?",
     answer:
-      "Standard 8x8x16 CMU blocks (with 3/8-inch mortar joints) average 1.125 blocks per square foot of wall face area (or 112.5 blocks per 100 square feet).",
+      "Standard 8x8x16 CMU blocks (actual size 7-5/8\" × 7-5/8\" × 15-5/8\" with 3/8-inch mortar joints) average 1.125 blocks per square foot of wall face area, or 112.5 blocks per 100 square feet.",
   },
   {
     question: "What is the difference between concrete mix and masonry grout?",
     answer:
-      "Masonry grout has a higher slump (8 to 11 inches) and smaller aggregate sizes (fine sand or coarse pea gravel) so it flows easily into core cells without creating air voids around rebar.",
+      "Masonry grout (ASTM C476) is mixed to a higher slump (8 to 11 inches) with smaller aggregate (sand or pea gravel) so it flows freely around vertical rebar inside narrow block cores without leaving honeycombing or air voids.",
+  },
+  {
+    question: "How much grout does a 12-inch CMU block take?",
+    answer:
+      "A standard 12x8x16 CMU block requires about 51 cubic feet (1.89 cubic yards) of grout per 100 sq ft for 100% solid fill, or roughly 0.45 cubic feet per block (around 85 bags of 80 lb mix per 100 sq ft).",
   },
   {
     question: "Do I need high-lift or low-lift grouting?",
     answer:
-      "Low-lift grouting is poured in lifts up to 5 feet high as wall construction progresses. High-lift grouting is poured in lifts up to 24 feet high after the wall is built to full height, requiring cleanout openings at the base.",
+      "Low-lift grouting is poured in lifts up to 5 feet high as the wall is built. High-lift grouting is poured in lifts up to 24 feet high after the full wall cures, requiring cleanout openings at the bottom course.",
   },
   {
-    question: "How much waste allowance should I add for core filling?",
+    question: "How much waste allowance should I add for block core filling?",
     answer:
-      "Add 10% to 15% waste allowance to cover grout leakage into web cavities, bottom bed joints, and pour spillage.",
+      "Add 10% to 15% waste allowance to cover grout seeping into mortar bed joints, web cavities, pump hose priming, and pour spillage.",
   },
   {
-    question: "Should all cores in a retain wall be filled solid?",
+    question: "Should all cores in a retaining wall be filled solid?",
     answer:
-      "Retaining walls and below-grade foundation walls are generally grouted 100% solid for maximum flexural strength. Non-bearing partition walls may only grout cores containing rebar.",
-  },
-  {
-    question: "How many 80 lb bags of mix do I need per CMU block?",
-    answer:
-      "One 80 lb bag yields about 0.60 cu ft of mixed grout, which is enough to fill roughly 1.7 to 1.8 cores in a standard 8-inch CMU block.",
-  },
-  {
-    question: "Can I use this calculator for metric measurements?",
-    answer:
-      "Yes. Switch to Metric (m) to enter wall length and height in meters, getting volume results in cubic meters and 50 kg / 25 kg bag requirements.",
+      "Yes, retaining walls and below-grade foundation walls are typically grouted 100% solid for maximum shear and flexural strength. Above-grade non-bearing or lightly loaded walls often grout only reinforced cores at 16\", 24\", or 48\" on center.",
   },
   {
     question: "What mix ratio is recommended for site-mixed core grout?",
     answer:
-      "A standard coarse grout mix uses 1 part Portland cement, 2.25 to 3 parts sand, and 1 to 2 parts pea gravel (or a pre-blended ASTM C476 masonry grout mix).",
+      "A standard ASTM C476 coarse grout mix uses 1 part Portland cement, 2.25 to 3 parts masonry sand, and 1 to 2 parts pea gravel by volume, mixed with enough water for an 8\" to 11\" slump.",
   },
 ];
 
@@ -156,7 +156,7 @@ function buildJsonLd() {
         name: PAGE_TITLE,
         description: PAGE_DESCRIPTION,
         inLanguage: "en",
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-12",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         breadcrumb: { "@id": breadcrumbId },
@@ -170,7 +170,7 @@ function buildJsonLd() {
       {
         "@type": "SoftwareApplication",
         "@id": calculatorId,
-        name: "Concrete Block Fill Calculator",
+        name: "Concrete Block Fill & CMU Grout Calculator",
         url: PAGE_URL,
         description: PAGE_DESCRIPTION,
         applicationCategory: "UtilityApplication",
@@ -293,12 +293,12 @@ export default function Page({
             Free Construction Calculator
           </p>
           <h1 className="mb-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
-            Concrete Block Fill Calculator
+            Concrete Block Fill &amp; CMU Grout Calculator
           </h1>
           <p className="text-base leading-relaxed text-slate-700">
-            Estimate masonry grout volume to fill concrete block (CMU) hollow cores in cubic yards,
-            cubic feet, or cubic meters. Calculate total block counts, core filling frequencies,
-            bag quantities, and dry mix proportions.
+            Calculate how much concrete or masonry grout you need to fill CMU and cinder block
+            cores in cubic yards, cubic feet, or cubic meters. Estimate block counts, partial or
+            solid core fill spacing, 60 lb / 80 lb bag counts, and dry mix proportions.
           </p>
         </header>
 
@@ -325,10 +325,10 @@ export default function Page({
             id="quick-answer-heading"
             className="mb-2 flex items-center gap-2 text-base font-bold text-slate-950"
           >
-            <CheckCircle2 className="h-4 w-4 text-red-600" /> How much concrete grout do I need for block fill?
+            <CheckCircle2 className="h-4 w-4 text-red-600" /> How much concrete to fill a CMU block?
           </h2>
           <p className="text-base font-medium leading-relaxed text-slate-800">
-            A standard 8x8x16 CMU block wall requires roughly 34 cu ft of grout per 100 sq ft for solid fill (~0.34 cu ft/block). For a 50 ft × 8 ft wall (400 sq ft) with solid fill, you need ~136 cu ft (~5.0 cu yd base, or ~5.5 cu yd with 10% waste).
+            A standard 8×8×16 CMU cinder block wall requires about <strong>34 cu ft (1.26 cu yd) of grout per 100 sq ft</strong> for solid fill (~0.34 cu ft per block, or ~57 bags of 80 lb mix). One 80 lb bag (0.60 cu ft) fills roughly <strong>1.8 to 2.4 standard 8&quot; block cores</strong>. For a 50 ft × 8 ft wall (400 sq ft) with solid fill, plan on ~136 cu ft (~5.04 cu yd base, or ~5.54 cu yd with 10% waste).
           </p>
         </section>
 
@@ -337,14 +337,14 @@ export default function Page({
           {/* How to Calculate */}
           <section id="how-to-calculate" className="mb-10 scroll-mt-6">
             <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
-              <Calculator className="h-5 w-5 text-red-600" /> How to calculate concrete for block fill
+              <Calculator className="h-5 w-5 text-red-600" /> How to calculate concrete for block core fill
             </h2>
             <p className="mb-4 text-sm leading-relaxed text-slate-700">
-              Block fill calculations depend on CMU core volume, core spacing (solid fill vs. reinforced vertical cells), and total wall surface area. High slump masonry grout is poured into cores after vertical rebar is installed.
+              Block core fill calculations depend on CMU block width (6&quot;, 8&quot;, 10&quot;, or 12&quot;), core spacing (100% solid fill vs. grouting only reinforced vertical rebar cells), and total wall face area. High-slump masonry grout is poured into cores after vertical rebar is positioned.
             </p>
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
               <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-700">
-                Basic formula
+                Block core fill formula
               </p>
               <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-slate-800 sm:text-sm">
 {`Wall Area (ft²) = Length (ft) × Height (ft)
@@ -352,33 +352,48 @@ Block Count ≈ Wall Area × 1.125 blocks/ft²
 Base Grout Volume (ft³) = (Wall Area ÷ 100) × Grout Rate per 100 ft²
 Volume with waste = Base volume × (1 + Waste %)
 Cubic yards = Volume with waste ÷ 27
-Formwork / Wall Face Area = 2 × Wall Area
-Dry volume = Volume with waste × 1.54 (bulking factor)
-Cement (1:2:3 Grout) = Dry volume × (1/6)`}
+80 lb Bags = Volume with waste ÷ 0.60
+60 lb Bags = Volume with waste ÷ 0.45
+Dry volume = Volume with waste × 1.54 (bulking factor)`}
               </pre>
             </div>
             <p className="mt-3 text-xs leading-relaxed text-slate-600">
-              <strong>Thickness conversion:</strong> 8&quot; block baseline = 34 ft³/100 ft². <strong>Metric:</strong> wall area (m²) × grout rate gives cubic meters directly.
+              <strong>Methodology note:</strong> Wall grout rates follow standard ASTM C476 / NCMA estimating allowances (8&quot; solid fill = 34 ft³/100 ft²). Individual 2-core hollow voids typically hold ~0.25 to 0.34 ft³ per 8&quot; block depending on faceshell thickness and bond beam cavities.
             </p>
           </section>
 
           {/* Dimensions & Mix Guide */}
           <section id="dimensions-guide" className="mb-10 scroll-mt-6">
             <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
-              <Ruler className="h-5 w-5 text-red-600" /> CMU block fill guide — grout rates &amp; core spacing
+              <Ruler className="h-5 w-5 text-red-600" /> CMU block fill guide — grout volume &amp; bag rates
             </h2>
             <div className="overflow-x-auto rounded-xl border border-slate-200">
               <table className="w-full text-left text-sm">
                 <thead className="bg-slate-50 text-slate-800">
                   <tr>
                     <th scope="col" className="border-b p-2.5">CMU Block Size</th>
-                    <th scope="col" className="border-b p-2.5">Core Filling Spacing</th>
+                    <th scope="col" className="border-b p-2.5">Core Fill Pattern</th>
                     <th scope="col" className="border-b p-2.5">Grout Vol / 100 ft²</th>
-                    <th scope="col" className="border-b p-2.5">Recommended Mix</th>
-                    <th scope="col" className="border-b p-2.5">Notes</th>
+                    <th scope="col" className="border-b p-2.5">80 lb Bags / 100 ft²</th>
+                    <th scope="col" className="border-b p-2.5">Typical Use</th>
                   </tr>
                 </thead>
                 <tbody className="text-slate-700">
+                  <tr>
+                    <th scope="row" className="border-b p-2.5 font-semibold">
+                      6&quot; CMU Block
+                    </th>
+                    <td className="border-b p-2.5 font-mono text-red-600">
+                      Full Solid Fill (100%)
+                    </td>
+                    <td className="border-b p-2.5 font-mono text-red-600">
+                      24.0 ft³ / 0.89 yd³
+                    </td>
+                    <td className="border-b p-2.5 font-mono">~40 bags</td>
+                    <td className="border-b p-2.5">
+                      Partition walls, light privacy &amp; garden walls
+                    </td>
+                  </tr>
                   <tr>
                     <th scope="row" className="border-b p-2.5 font-semibold">
                       8&quot; CMU (Standard)
@@ -387,11 +402,11 @@ Cement (1:2:3 Grout) = Dry volume × (1/6)`}
                       Full Solid Fill (100%)
                     </td>
                     <td className="border-b p-2.5 font-mono text-red-600">
-                      34.0 ft³ / 0.96 m³
+                      34.0 ft³ / 1.26 yd³
                     </td>
-                    <td className="border-b p-2.5 font-mono">ASTM C476 Grout</td>
+                    <td className="border-b p-2.5 font-mono">~57 bags</td>
                     <td className="border-b p-2.5">
-                      Retaining walls, foundation basements, shear walls
+                      Retaining walls, basement foundations, shear walls
                     </td>
                   </tr>
                   <tr>
@@ -402,11 +417,11 @@ Cement (1:2:3 Grout) = Dry volume × (1/6)`}
                       Cores @ 16&quot; o.c.
                     </td>
                     <td className="border-b p-2.5 font-mono text-red-600">
-                      18.0 ft³ / 0.51 m³
+                      18.0 ft³ / 0.67 yd³
                     </td>
-                    <td className="border-b p-2.5 font-mono">ASTM C476 Grout</td>
+                    <td className="border-b p-2.5 font-mono">~30 bags</td>
                     <td className="border-b p-2.5">
-                      Grout every 2nd core with vertical rebar
+                      Reinforced structural walls (every 2nd core)
                     </td>
                   </tr>
                   <tr>
@@ -417,11 +432,26 @@ Cement (1:2:3 Grout) = Dry volume × (1/6)`}
                       Cores @ 24&quot; o.c.
                     </td>
                     <td className="border-b p-2.5 font-mono text-red-600">
-                      13.0 ft³ / 0.37 m³
+                      13.0 ft³ / 0.48 yd³
                     </td>
-                    <td className="border-b p-2.5 font-mono">ASTM C476 Grout</td>
+                    <td className="border-b p-2.5 font-mono">~22 bags</td>
                     <td className="border-b p-2.5">
-                      Grout every 3rd core with vertical rebar
+                      Lightly reinforced walls (every 3rd core)
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="border-b p-2.5 font-semibold">
+                      10&quot; CMU Block
+                    </th>
+                    <td className="border-b p-2.5 font-mono text-red-600">
+                      Full Solid Fill (100%)
+                    </td>
+                    <td className="border-b p-2.5 font-mono text-red-600">
+                      42.0 ft³ / 1.56 yd³
+                    </td>
+                    <td className="border-b p-2.5 font-mono">~70 bags</td>
+                    <td className="border-b p-2.5">
+                      Commercial exterior walls, taller retaining walls
                     </td>
                   </tr>
                   <tr>
@@ -432,18 +462,18 @@ Cement (1:2:3 Grout) = Dry volume × (1/6)`}
                       Full Solid Fill (100%)
                     </td>
                     <td className="border-b p-2.5 font-mono text-red-600">
-                      51.0 ft³ / 1.44 m³
+                      51.0 ft³ / 1.89 yd³
                     </td>
-                    <td className="border-b p-2.5 font-mono">Coarse Grout</td>
+                    <td className="border-b p-2.5 font-mono">~85 bags</td>
                     <td className="border-b p-2.5">
-                      High load-bearing walls, structural columns
+                      High load-bearing walls, structural pilasters
                     </td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <p className="mt-2.5 text-xs text-slate-600">
-              Structural block walls must comply with local building codes, rebar placement schedules, and masonry engineering plans.
+              Bag counts assume 0.60 cu ft yield per 80 lb bag before waste. Structural block walls must comply with local building codes and engineered rebar schedules.
             </p>
           </section>
 
@@ -490,14 +520,13 @@ Cement (1:2:3 Grout) = Dry volume × (1/6)`}
                 <li>• Base Volume = (400 ÷ 100) × 34.0 = <strong>136.0 ft³</strong></li>
                 <li>• Base Cubic Yards = 136.0 ÷ 27 = <strong>5.037 yd³</strong></li>
                 <li>• With 10% waste = 5.037 × 1.10 = <strong>5.541 yd³</strong> (<strong>149.6 ft³</strong>)</li>
-                <li>• Wall Face Area ≈ <strong>800 ft²</strong></li>
+                <li>• 80 lb Bags (0.60 ft³ each) = 149.6 ÷ 0.60 ≈ <strong>250 bags</strong></li>
                 <li>• Dry volume = 149.6 × 1.54 = <strong>230.38 ft³</strong></li>
                 <li>• Cement at 1:2:3 = 230.38 × (1/6) = <strong>38.40 ft³</strong> ≈ <strong>38.4 bags (94 lb)</strong></li>
-                <li>• Sand = 230.38 × (2/6) = <strong>76.79 ft³</strong></li>
-                <li>• Aggregate = 230.38 × (3/6) = <strong>115.19 ft³</strong></li>
+                <li>• Sand = 230.38 × (2/6) = <strong>76.79 ft³</strong> | Aggregate = <strong>115.19 ft³</strong></li>
               </ul>
               <p className="mt-3 text-xs text-slate-600">
-                Illustrative only. Ensure vertical rebar positioning matches engineered details. Order ready-mix grout or appropriate bag quantities.
+                Illustrative only. Ensure vertical rebar positioning matches engineered details. Order ready-mix grout for pours over 1 cubic yard to save mixing labor.
               </p>
             </div>
           </section>
@@ -532,14 +561,18 @@ Cement (1:2:3 Grout) = Dry volume × (1/6)`}
               What affects concrete block fill cost?
             </h2>
             <p className="mb-3 text-sm leading-relaxed text-slate-700">
-              CMU grout fill costs depend on total wall area, core spacing selection (solid vs. 16&quot;/24&quot; o.c.), rebar density, ready-mix grout truck charges, and grout pump equipment rental.
+              CMU grout fill costs depend on total wall area, core spacing selection (solid vs. 16&quot;/24&quot; o.c.), rebar density, ready-mix grout delivery ($160–$195/cu yd plus short-load fees under 7 cu yd), or pre-blended bag mix (~$6–$8 per 80 lb bag).
             </p>
             <p className="text-sm leading-relaxed text-slate-700">
               For complete project estimates, use our{" "}
               <Link href="/concrete/concrete-cost-calculator" className={linkClass}>
                 Concrete Cost Calculator
               </Link>{" "}
-              to budget material delivery and labor costs.
+              or{" "}
+              <Link href="/brick-block/mortar-calculator" className={linkClass}>
+                Mortar Calculator
+              </Link>{" "}
+              to budget material delivery and laying mortar together.
             </p>
           </section>
 

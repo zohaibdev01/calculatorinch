@@ -24,9 +24,9 @@ const SITE_URL = (
 const PAGE_PATH = "/brick-block/mortar-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Mortar Calculator: How Much Mortar Do I Need?";
+const TITLE = "Mortar Calculator for Brick & Block | Bags & Volume Estimator";
 const DESCRIPTION =
-  "Estimate mortar volume and pre-blended bags for brick and block walls from wall dimensions, wall type, joint thickness, and waste allowance.";
+  "Calculate how many bags of mortar you need for brick and CMU block walls. Estimate mortar volume, 80 lb pre-blended bags, and bags per 1,000 bricks or 100 blocks.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -49,44 +49,54 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
+    question: "How many bags of mortar per 1,000 bricks?",
+    answer:
+      "For pre-blended 80 lb mortar mix (yielding ~0.65–0.70 cu ft, laying ~35–37 standard bricks), you need roughly 28 to 30 bags per 1,000 bricks at 3/8-inch joints. For site-mixed mortar using 70 lb masonry cement plus sand (1 bag lays ~130–145 bricks), you need about 7 to 8 bags of masonry cement plus ~1 ton (20 cu ft) of masonry sand.",
+  },
+  {
+    question: "How many bags of mortar do I need for 100 concrete blocks?",
+    answer:
+      "An 80 lb bag of pre-blended mortar mix lays roughly 12 to 13 standard 8×8×16 CMU blocks with 3/8-inch joints, so plan on 8 to 10 bags per 100 blocks (including waste). If mixing site-batched masonry cement and sand, budget about 3 bags of 70 lb masonry cement per 100 blocks.",
+  },
+  {
     question: "How much mortar do I need for a brick wall?",
     answer:
-      "For a single-wythe brick wall (3-5/8 inches thick) with 3/8-inch joints, budget roughly 0.0204 cubic feet of mortar per square foot of wall face. Multiply the net wall area by this rate and add a waste allowance. Bagged pre-blended mortar yields about 0.7 cu ft per 80-lb bag.",
+      "For a single-wythe brick wall (3-5/8 inches thick) with 3/8-inch joints, budget roughly 0.0204 cubic feet of mortar per square foot of wall face (or ~3 bags of 80 lb pre-blended mortar per 100 sq ft). Multiply the net wall area by this rate and add a 10% waste allowance.",
   },
   {
     question: "How much mortar does a concrete block wall need?",
     answer:
-      "For a standard 8-inch CMU block wall with 3/8-inch joints, budget roughly 0.024 cubic feet of mortar per square foot of wall face. Thin 4-inch blocks use less (~0.015 cu ft/sq ft), while 12-inch blocks use more (~0.032 cu ft/sq ft).",
+      "For a standard 8-inch CMU block wall with 3/8-inch joints, budget roughly 0.024 cubic feet of mortar per square foot of wall face (~4 bags of 80 lb pre-blended mortar per 100 sq ft). Thin 4-inch blocks use ~0.015 cu ft/sq ft, while 12-inch blocks use ~0.032 cu ft/sq ft.",
   },
   {
     question: "How many bags of mortar mix do I need?",
     answer:
-      "Divide the total mortar volume by the bag yield. An 80-lb bag of pre-blended mortar makes about 0.7 cubic feet of mortar, and a 25-kg bag makes about 0.0136 cubic meters. Round up to the next whole bag.",
+      "Divide the total mortar volume (with waste) by the bag yield. An 80 lb bag of pre-blended mortar yields about 0.65 to 0.70 cubic feet of mortar, a 60 lb bag yields about 0.50 cubic feet, and a 25 kg bag yields about 0.0136 cubic meters. Always round up to the next whole bag.",
   },
   {
     question: "What is mortar made of, and how do Type N and Type S differ?",
     answer:
-      "Masonry mortar is made of cementitious binder (portland cement and/or masonry cement), hydrated lime, clean masonry sand, and water. Type N is medium-strength mortar common for general above-grade walls and veneers; Type S provides higher flexural and compressive strength for below-grade, retaining, or higher-load masonry.",
+      "Masonry mortar is made of cementitious binder (portland cement and/or masonry cement), hydrated lime, clean masonry sand, and water. Type N (~750 PSI) is medium-strength mortar for general above-grade walls, chimneys, and brick veneers; Type S (~1,800 PSI) provides higher flexural and compressive strength for below-grade, retaining, and structural CMU walls.",
   },
   {
     question: "Should I use pre-blended mortar mix or site-mix (cement + sand)?",
     answer:
-      "Pre-blended mortar mix is convenient, consistent, and easy for small to medium projects. Site-mixed mortar is more economical for large projects and lets you control the cement:lime:sand ratio (for example, Type N ≈ 1:1:6, Type S ≈ 2:1:8.5). This calculator reports pre-blended bag counts.",
+      "Pre-blended mortar mix (just add water) is convenient and consistent for small to medium DIY projects. Site-mixed mortar (masonry cement + sand, or Type N 1:1:6 / Type S 2:1:8.5) is more economical for large jobs over 500+ bricks or blocks.",
   },
   {
     question: "Does joint thickness affect how much mortar I need?",
     answer:
-      "Yes. Thicker joints contain more mortar volume and require more bags. This calculator scales the mortar rate linearly with joint thickness relative to the 3/8-inch standard.",
+      "Yes. Thicker joints (such as 1/2-inch) consume about 25% to 33% more mortar than standard 3/8-inch joints. This calculator scales the mortar rate linearly with joint thickness relative to 3/8 inch.",
   },
   {
     question: "Does wall thickness affect mortar usage?",
     answer:
-      "Yes. A double-wythe brick wall (8 inches) uses roughly twice the mortar of a single-wythe wall (3-5/8 inches). Similarly, thicker CMU blocks use more mortar per square foot of wall face.",
+      "Yes. A double-wythe brick wall (8 inches) uses roughly twice the mortar of a single-wythe wall (3-5/8 inches) plus collar joint fill. Similarly, 10-inch and 12-inch CMU blocks require deeper mortar beds than 6-inch or 8-inch blocks.",
   },
   {
     question: "Can I use metric measurements?",
     answer:
-      "Yes. Select Metric to enter wall length and height in metres. The calculator converts the wall area to square metres, reports mortar volume in cubic metres, and estimates bags of 25-kg pre-blended mortar mix.",
+      "Yes. Select Metric to enter wall length and height in meters. The calculator converts wall area to square meters, reports mortar volume in cubic meters, and estimates 25 kg pre-blended mortar bags.",
   },
 ];
 
@@ -99,6 +109,7 @@ const relatedCalculators = [
   ["Block Wall Calculator", "/brick-block/block-wall-calculator"],
   ["Mortar Mix Calculator", "/brick-block/mortar-mix-calculator"],
   ["Brick Cost Calculator", "/brick-block/brick-cost-calculator"],
+  ["Concrete Block Fill Calculator", "/concrete/concrete-block-fill-calculator"],
 ];
 
 function jsonLd() {
@@ -123,12 +134,12 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-12",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
           "@type": "Thing",
-          name: "Mortar volume estimation for brick and concrete block walls",
+          name: "Mortar volume and bag estimation for brick and concrete block walls",
         },
         breadcrumb: { "@id": breadcrumbId },
         inLanguage: "en",
@@ -136,7 +147,7 @@ function jsonLd() {
       {
         "@type": "SoftwareApplication",
         "@id": calculatorId,
-        name: "Mortar Calculator",
+        name: "Mortar Calculator for Brick and Block",
         url: PAGE_URL,
         description: DESCRIPTION,
         applicationCategory: "UtilityApplication",
@@ -260,12 +271,12 @@ export default function MortarCalculatorPage({
               Free construction calculator
             </p>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
-              Mortar Calculator
+              Mortar Calculator for Brick &amp; Block
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              Estimate how much mortar you need for a brick or block wall.
-              Enter your wall dimensions, choose wall type and joint thickness,
-              and calculate volume and bags instantly.
+              Estimate how much mortar you need for a brick or concrete block wall.
+              Enter wall dimensions, subtract openings, pick wall type and joint
+              thickness, and calculate cubic volume and bag counts instantly.
             </p>
           </header>
 
@@ -303,14 +314,15 @@ export default function MortarCalculatorPage({
                 aria-hidden="true"
                 className="h-5 w-5 text-red-700"
               />
-              How much mortar do I need?
+              How much mortar do I need for brick or block?
             </h2>
             <p className="leading-7 text-slate-800">
-              Multiply the net wall area by a mortar rate that depends on wall
-              type and joint thickness. A single-wythe brick wall with 3/8-inch
-              joints uses about 0.0204 cu ft per sq ft; an 8-inch CMU block
-              wall uses about 0.024 cu ft per sq ft. Divide the total volume by
-              0.7 cu ft per 80-lb bag of pre-blended mortar to estimate bags.
+              One 80-lb bag of pre-blended mortar mix (yielding ~0.70 cu ft) lays about{" "}
+              <strong>35 to 37 standard bricks</strong> or{" "}
+              <strong>12 to 13 standard 8×8×16 CMU blocks</strong> at 3/8-inch joints.
+              That works out to roughly <strong>28–30 pre-blended 80-lb bags per 1,000 bricks</strong>{" "}
+              (or <strong>7–8 bags of 70-lb masonry cement + 20 cu ft sand</strong> for site-mixed mortar)
+              and <strong>8–10 pre-blended bags per 100 blocks</strong>.
             </p>
           </section>
 
@@ -321,35 +333,33 @@ export default function MortarCalculatorPage({
                   aria-hidden="true"
                   className="h-5 w-5 text-red-700"
                 />
-                How to calculate mortar for a wall
+                How to calculate mortar for a brick or block wall
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                A mortar estimate starts with the net wall area and the mortar
-                rate for your wall type and joint thickness.
+                A mortar estimate starts with the net wall area (gross area minus doors
+                and windows) multiplied by the mortar rate for your masonry unit and joint thickness.
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
-                <p className="font-semibold text-slate-900">Basic formula</p>
+                <p className="font-semibold text-slate-900">Mortar estimation formula</p>
                 <p className="mt-2 font-mono text-sm leading-7 text-slate-800">
-                  Net wall area = Wall length × Wall height − Opening area
+                  Net wall area = (Wall length × Wall height) − Opening area
                   <br />
-                  Mortar volume = Net wall area × Mortar rate × (1 + Waste % ÷
-                  100)
+                  Mortar volume = Net wall area × Mortar rate × (1 + Waste % ÷ 100)
                   <br />
-                  Bags = Mortar volume ÷ Bag yield
+                  80-lb Pre-blended bags = Mortar volume ÷ 0.70 cu ft per bag
                 </p>
               </div>
               <p className="mt-4 leading-7 text-slate-700">
                 Mortar rate depends on the masonry type (brick vs. block), the
-                wall thickness (single-wythe vs. double-wythe brick, block
-                thickness), and the joint thickness. The standard 3/8-inch
-                joint is a common reference; thicker or thinner joints scale
-                the rate proportionally.
+                wall thickness (single-wythe vs. double-wythe brick, or 4&quot; to 12&quot; block),
+                and joint thickness. The 3/8-inch joint is standard; thicker 1/2-inch joints
+                increase consumption proportionally.
               </p>
             </section>
 
             <section id="typical-rates" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
-                Typical mortar rates (3/8-inch joints)
+                Typical mortar rates &amp; bag coverage (3/8-inch joints)
               </h2>
               <div className="overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full text-sm">
@@ -360,7 +370,10 @@ export default function MortarCalculatorPage({
                         Mortar rate (cu ft / sq ft)
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        Approx. bags per 100 sq ft
+                        80-lb bags / 100 sq ft
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Typical unit yield / 80-lb bag
                       </th>
                     </tr>
                   </thead>
@@ -370,91 +383,104 @@ export default function MortarCalculatorPage({
                         Brick — single wythe (3-5/8 in)
                       </th>
                       <td className="p-3 font-mono text-slate-700">0.0204</td>
-                      <td className="p-3 text-slate-600">~3</td>
+                      <td className="p-3 text-slate-600">~3 bags</td>
+                      <td className="p-3 text-slate-600">~35–37 bricks</td>
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-normal text-slate-700">
                         Brick — double wythe (8 in)
                       </th>
                       <td className="p-3 font-mono text-slate-700">0.0410</td>
-                      <td className="p-3 text-slate-600">~6</td>
+                      <td className="p-3 text-slate-600">~6 bags</td>
+                      <td className="p-3 text-slate-600">~18 bricks</td>
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-normal text-slate-700">
                         4&quot; CMU block
                       </th>
                       <td className="p-3 font-mono text-slate-700">0.0150</td>
-                      <td className="p-3 text-slate-600">~3</td>
+                      <td className="p-3 text-slate-600">~3 bags</td>
+                      <td className="p-3 text-slate-600">~16 blocks</td>
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-normal text-slate-700">
                         6&quot; CMU block
                       </th>
                       <td className="p-3 font-mono text-slate-700">0.0200</td>
-                      <td className="p-3 text-slate-600">~3</td>
+                      <td className="p-3 text-slate-600">~3 bags</td>
+                      <td className="p-3 text-slate-600">~14 blocks</td>
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-normal text-slate-700">
                         8&quot; CMU block (standard)
                       </th>
                       <td className="p-3 font-mono text-slate-700">0.0240</td>
-                      <td className="p-3 text-slate-600">~4</td>
+                      <td className="p-3 text-slate-600">~4 bags</td>
+                      <td className="p-3 text-slate-600">~12–13 blocks</td>
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-normal text-slate-700">
                         10&quot; CMU block
                       </th>
                       <td className="p-3 font-mono text-slate-700">0.0280</td>
-                      <td className="p-3 text-slate-600">~4</td>
+                      <td className="p-3 text-slate-600">~4 bags</td>
+                      <td className="p-3 text-slate-600">~10–11 blocks</td>
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-normal text-slate-700">
                         12&quot; CMU block
                       </th>
                       <td className="p-3 font-mono text-slate-700">0.0320</td>
-                      <td className="p-3 text-slate-600">~5</td>
+                      <td className="p-3 text-slate-600">~5 bags</td>
+                      <td className="p-3 text-slate-600">~9–10 blocks</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
               <p className="mt-3 text-sm leading-6 text-slate-600">
                 Values shown are for estimating only. Actual mortar use depends
-                on the mix, workmanship, and product yield.
+                on brand yield (e.g., Sakrete, QUIKRETE, Spec Mix), tooling, and workmanship.
               </p>
             </section>
 
             <section id="worked-example" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <Ruler aria-hidden="true" className="h-5 w-5 text-red-700" />
-                Worked example: estimating mortar
+                Worked example: estimating mortar for a brick wall
               </h2>
               <p className="leading-7 text-slate-700">
                 Suppose a 20 ft × 8 ft single-wythe brick wall has no openings.
-                Its net area is 160 sq ft. With 3/8-inch joints, the base
-                mortar rate is 0.0204 cu ft/sq ft, so mortar volume is 3.26 cu
-                ft. Adding 10% waste gives 3.59 cu ft, which rounds up to 6
-                bags of 80-lb pre-blended mortar mix (3.59 ÷ 0.7 = 5.13 → 6).
+                Its net area is 160 sq ft (~1,080 modular bricks). With 3/8-inch joints,
+                the base mortar rate is 0.0204 cu ft/sq ft, so base mortar volume is 3.26 cu ft.
+                Adding 10% waste gives 3.59 cu ft, which rounds up to <strong>6 bags</strong> of
+                80-lb pre-blended mortar mix (3.59 ÷ 0.7 = 5.13 → 6) based on net wall volume,
+                or check your manufacturer bag yield (~35 bricks/bag) for heavy full-bed masonry.
               </p>
               <p className="mt-3 text-sm leading-6 text-slate-600">
-                This is an illustrative example. Confirm the mortar rate using
-                the actual wall construction, product yield, and project
-                specification.
+                If you are filling hollow block cores with grout after laying blocks, calculate
+                that separately with our{" "}
+                <Link
+                  href="/concrete/concrete-block-fill-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  Concrete Block Fill Calculator
+                </Link>
+                .
               </p>
             </section>
 
             <section id="planning-tips" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
-                What affects mortar quantity?
+                What affects mortar quantity &amp; selection?
               </h2>
               <ul className="list-disc space-y-2 pl-5 leading-7 text-slate-700">
-                <li>Wall type — brick vs. block, single vs. double wythe.</li>
-                <li>Block thickness — thicker blocks consume more mortar.</li>
-                <li>Joint thickness — thicker joints require more mortar.</li>
-                <li>Wall area, minus doors, windows, and other openings.</li>
-                <li>Waste allowance for mixing loss, spillage, and cleanup.</li>
+                <li><strong>Wall type:</strong> brick vs. block, and single vs. double wythe.</li>
+                <li><strong>Mortar grade:</strong> Type N for above-grade veneer and general brick; Type S for below-grade, retaining, and structural CMU block walls.</li>
+                <li><strong>Joint thickness:</strong> 1/2-inch joints require roughly 33% more mortar than 3/8-inch joints.</li>
+                <li><strong>Openings:</strong> subtract doors, windows, and vents from gross wall area.</li>
+                <li><strong>Waste allowance:</strong> budget 5%–10% extra for mixing board loss, head-joint trimming, and cleanup.</li>
                 <li>
-                  Grout for reinforced, core-filled walls is measured
-                  separately and is not included here.
+                  <strong>Core grout:</strong> structural concrete grout inside hollow CMU cores is measured separately and is not included in laying mortar.
                 </li>
               </ul>
             </section>
@@ -492,8 +518,7 @@ export default function MortarCalculatorPage({
                 Related Brick &amp; Block Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other masonry and construction
-                estimates.
+                Explore these related tools for brick counts, mortar mix ratios, and masonry cost estimates.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (
