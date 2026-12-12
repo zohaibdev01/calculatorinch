@@ -24,9 +24,9 @@ const SITE_URL = (
 const PAGE_PATH = "/paint/paint-coverage-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Paint Coverage Calculator: Sq Ft per Gallon & Liters";
+const TITLE = "Paint Coverage Calculator: Sq Ft per Gallon, Quart & Liter";
 const DESCRIPTION =
-  "Convert paint square footage to gallons or liters, or see how many sq ft 1 or 5 gallons of paint will cover across 1, 2, or 3 coats.";
+  "Free paint coverage calculator: find how many gallons, quarts, or liters you need for any area—or see how many sq ft 1 quart, 1 gallon, or 5 gallons cover.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -67,7 +67,13 @@ const faqs = [
   {
     question: "How much area does a quart of paint cover?",
     answer:
-      "A quart is one quarter of a gallon, so it covers about 87–100 sq ft per coat on smooth, primed surfaces. Quarts are typically used for small touch-ups, trim, doors, or accent areas rather than full rooms.",
+      "A quart of paint (0.25 gallon or 32 fl oz) covers about 87.5 to 100 square feet per coat on smooth, primed drywall—or roughly 44 to 50 sq ft for two coats. That is enough for an accent wall, a standard door, or room trim.",
+  },
+  {
+    question:
+      "How many oz of paint per square inch or square foot do you need?",
+    answer:
+      "At a standard rate of 350 sq ft per gallon (128 fl oz), you need about 0.37 fl oz of paint per square foot—which equals roughly 0.0025 fl oz per square inch (1 fl oz covers about 2.73 sq ft or 394 sq in per coat). For small crafts or touch-ups, multiply your area in sq ft by 0.37 to get fluid ounces.",
   },
   {
     question: "How much area does a 5-gallon bucket cover?",
@@ -128,11 +134,11 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-05",
+        dateModified: "2026-12-12",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
-          name: "Paint coverage conversions between square footage and gallons or liters",
+          name: "Paint coverage conversions between square footage and gallons, quarts, or liters",
         },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": appId },
@@ -270,8 +276,9 @@ export default function PaintCoverageCalculatorPage({
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
               Convert between paint square footage and paint volume in either
-              direction. Find how many gallons you need for any area, or how
-              far 1 gallon or 5 gallons of paint will go.
+              direction. Find how many gallons, quarts, or liters you need for
+              any area, or how far 1 quart, 1 gallon, or 5 gallons of paint will
+              go.
             </p>
           </header>
 
@@ -304,14 +311,15 @@ export default function PaintCoverageCalculatorPage({
               className="mb-2 flex items-center gap-2 font-bold text-slate-950"
             >
               <CheckCircle2 aria-hidden="true" className="h-5 w-5 text-red-700" />
-              How far does a gallon of paint go?
+              How far does a gallon or quart of paint go?
             </h2>
             <p className="leading-7 text-slate-800">
               A gallon of interior latex paint covers about 350 sq ft per coat
-              on smooth, primed drywall. Two coats on the same surface use the
-              same gallon for about 175 sq ft. Coverage drops to 200–250 sq ft
-              per gallon on textured, porous, or unpainted surfaces. Always
-              check the product label for the manufacturer&apos;s stated rate.
+              on smooth, primed drywall (and about 175 sq ft for two coats). A
+              quart covers roughly 87.5 to 100 sq ft per coat. Coverage drops to
+              200–250 sq ft per gallon on textured, porous, or unpainted surfaces.
+              Always check the product label for the manufacturer&apos;s stated
+              rate.
             </p>
           </section>
 
@@ -373,7 +381,7 @@ export default function PaintCoverageCalculatorPage({
                         scope="row"
                         className="p-3 text-left font-medium text-slate-700"
                       >
-                        1 Quart (0.25 gal)
+                        1 Quart (0.25 gal / 32 fl oz)
                       </th>
                       <td className="p-3 font-mono text-slate-700">~88 sq ft</td>
                       <td className="p-3 font-mono text-slate-700">~44 sq ft</td>
@@ -386,7 +394,7 @@ export default function PaintCoverageCalculatorPage({
                         scope="row"
                         className="p-3 text-left font-medium text-slate-700"
                       >
-                        1 Gallon
+                        1 Gallon (128 fl oz)
                       </th>
                       <td className="p-3 font-mono text-slate-700">
                         ~350 sq ft
@@ -554,6 +562,29 @@ export default function PaintCoverageCalculatorPage({
                     larger room.
                   </p>
                 </div>
+              </div>
+            </section>
+
+            <section id="methodology" className="mb-10 scroll-mt-6">
+              <h2 className="mb-3 text-xl font-bold text-slate-950">
+                Assumptions &amp; unit conversions
+              </h2>
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-7 text-slate-700">
+                <ul className="list-disc space-y-1.5 pl-5">
+                  <li>
+                    <strong>Baseline rate:</strong> 350 sq ft/gallon (8.6 sq
+                    m/L) on smooth, primed drywall.
+                  </li>
+                  <li>
+                    <strong>Gallon, quart &amp; fluid ounce math:</strong> 1 US
+                    gallon = 4 quarts = 128 fl oz (~0.37 fl oz per sq ft, or
+                    ~0.0025 fl oz per sq in at 350 sq ft/gal).
+                  </li>
+                  <li>
+                    <strong>Waste allowance:</strong> Default 10% accounts for
+                    roller/brush absorption and cut-in loss.
+                  </li>
+                </ul>
               </div>
             </section>
 

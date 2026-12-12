@@ -25,9 +25,9 @@ const SITE_URL = (
 const PAGE_PATH = "/tile/shower-tile-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Shower Tile Calculator: How Many Shower Tiles & Boxes Do I Need?";
+const TITLE = "Shower Tile Calculator: Wall, Floor, Square Footage & Cost";
 const DESCRIPTION =
-  "Estimate how many tiles and boxes you need for your shower floor and walls from floor and wall dimensions, deducted openings, and waste.";
+  "Free shower tile calculator for walk-in showers and tub surrounds. Estimate wall & floor square footage, exact tiles, boxes, 10%–15% waste, and 2026 installation cost.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -53,6 +53,16 @@ const faqs = [
     question: "How do I calculate how many tiles I need for a shower?",
     answer:
       "Measure the shower floor (length × width) and each tiled shower wall (length × height), add the floor and wall areas together, deduct any door or window openings, divide by single tile area for base tiles, multiply by (1 + waste % ÷ 100), and round up.",
+  },
+  {
+    question: "How much does it cost to tile a shower in 2026?",
+    answer:
+      "DIY shower tile materials typically cost $3 to $8 per sq ft for ceramic or porcelain tile plus mortar, grout, and waterproofing. Professional shower tile installation averages $12 to $25+ per sq ft (roughly $1,200 to $3,000+ for a standard walk-in shower) depending on waterproofing system, tile format, niches, and local labor rates.",
+  },
+  {
+    question: "How much tile do I need for a tub surround?",
+    answer:
+      "A standard 60-inch (5 ft) tub surround with 30-inch side walls tiled to 6 ft high above the tub rim covers about 60 sq ft gross. With a 10% to 15% waste allowance for plumbing cutouts and edges, plan to buy 66 to 69 sq ft of wall tile.",
   },
   {
     question: "Should I use different tiles for the shower floor and walls?",
@@ -125,11 +135,11 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-12",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
-          name: "Shower floor and wall tile quantity and box estimation",
+          name: "Shower floor and wall tile quantity, square footage, and installation cost estimation",
         },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": appId },
@@ -270,15 +280,16 @@ export default function ShowerTileCalculatorPage({
           {/* Header */}
           <header className="mb-4 max-w-3xl">
             <p className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-red-700">
-              Free construction calculator
+              Free shower wall &amp; floor tile estimator
             </p>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
               Shower Tile Calculator
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              Estimate how many tiles and boxes you need for your shower floor
-              and walls. Enter floor and wall dimensions, deduct door or window
-              openings, choose a tile size, and add a waste allowance.
+              Calculate shower wall and floor square footage, exact tile count,
+              and boxes needed for walk-in showers and tub surrounds. Supports
+              custom tile sizes, deducted openings, 10%–15% waste, and metric or
+              imperial units.
             </p>
           </header>
 
@@ -321,11 +332,10 @@ export default function ShowerTileCalculatorPage({
             <p className="leading-7 text-slate-800">
               Multiply shower floor length by width to get floor area, add each
               tiled shower wall (length × height) minus any door or window
-              opening to get net wall area, combine them for total area, divide
-              by single tile area, multiply by 1 plus your waste percentage
-              (typically 10% for straight lays or 15% for diagonal layouts),
-              round up to a whole tile, and divide total area with waste by box
-              coverage to find boxes needed.
+              opening to get net wall area, combine them for total square
+              footage, divide by single tile area, and add 10%–15% waste. A
+              standard walk-in shower typically needs 80–115 sq ft of tile,
+              while a tub surround needs 60–70 sq ft.
             </p>
           </section>
 
@@ -368,6 +378,84 @@ export default function ShowerTileCalculatorPage({
                 enough tile for roughly 108 sq ft (rounded up by whole tile or
                 box).
               </p>
+            </section>
+
+            {/* Common shower sizes & 2026 installation cost table */}
+            <section id="shower-sizes-cost" className="mb-10 scroll-mt-6">
+              <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
+                <Grid3X3
+                  aria-hidden="true"
+                  className="h-5 w-5 text-red-700"
+                />
+                Common shower dimensions &amp; 2026 installation cost
+              </h2>
+              <p className="mb-4 text-sm leading-6 text-slate-600">
+                Use these benchmarks to estimate tile square footage and typical
+                US installed costs (including waterproofing, mortar, grout, and
+                labor). For a full price breakdown, try our{" "}
+                <Link
+                  href="/tile/tile-cost-calculator"
+                  className="font-semibold text-red-700 hover:underline"
+                >
+                  Tile Cost Calculator
+                </Link>
+                .
+              </p>
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Shower Type
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Typical Area (+10% Waste)
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        DIY Material Est.
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Pro Installed Est. (2026)
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    <tr>
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
+                        Tub Surround (5&apos;×30&quot; walls, 6&apos; high)
+                      </th>
+                      <td className="p-3 font-mono text-slate-700">~66 sq ft</td>
+                      <td className="p-3 font-mono text-slate-700">$250–$550</td>
+                      <td className="p-3 font-mono text-slate-700">$900–$1,800</td>
+                    </tr>
+                    <tr>
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
+                        Walk-In Shower (3&apos;×4&apos;, 8&apos; walls)
+                      </th>
+                      <td className="p-3 font-mono text-slate-700">~92 sq ft</td>
+                      <td className="p-3 font-mono text-slate-700">$400–$850</td>
+                      <td className="p-3 font-mono text-slate-700">$1,400–$2,600</td>
+                    </tr>
+                    <tr>
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
+                        Large Walk-In (4&apos;×5&apos;, 8&apos; walls)
+                      </th>
+                      <td className="p-3 font-mono text-slate-700">~125 sq ft</td>
+                      <td className="p-3 font-mono text-slate-700">$550–$1,150</td>
+                      <td className="p-3 font-mono text-slate-700">$1,900–$3,500+</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </section>
 
             {/* Worked example */}
@@ -419,7 +507,7 @@ export default function ShowerTileCalculatorPage({
             {/* Planning tips */}
             <section id="planning-tips" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
-                Tips for buying shower tile
+                Tips for buying shower tile &amp; setting materials
               </h2>
               <ul className="list-disc space-y-2 pl-5 leading-7 text-slate-700">
                 <li>
@@ -432,8 +520,21 @@ export default function ShowerTileCalculatorPage({
                   separately when sizes differ.
                 </li>
                 <li>
-                  Verify that shower waterproofing is completed before laying
-                  tile.
+                  Estimate your{" "}
+                  <Link
+                    href="/tile/tile-grout-calculator"
+                    className="font-semibold text-red-700 hover:underline"
+                  >
+                    shower tile grout
+                  </Link>{" "}
+                  and{" "}
+                  <Link
+                    href="/tile/tile-adhesive-calculator"
+                    className="font-semibold text-red-700 hover:underline"
+                  >
+                    thinset mortar
+                  </Link>{" "}
+                  separately so you buy the right bag count on trip one.
                 </li>
                 <li>
                   Keep a few spare tiles from the same production lot for future

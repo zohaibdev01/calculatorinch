@@ -9,7 +9,6 @@ import {
   Calculator,
   CheckCircle2,
   ChevronRight,
-  Grid3X3,
   HelpCircle,
   Home,
   Ruler,
@@ -25,9 +24,9 @@ const SITE_URL = (
 const PAGE_PATH = "/tile/bathroom-tile-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Bathroom Tile Calculator: Floor & Wall Tiles Needed";
+const TITLE = "Bathroom Tile Calculator: Floor, Wall Tiles, Dimensions & Cost";
 const DESCRIPTION =
-  "Estimate how many tiles and boxes you need for bathroom floors and walls from room dimensions, deducted openings, tile size, and waste.";
+  "Calculate how many tiles and boxes you need for bathroom floors and walls. Enter bathroom dimensions, deduct doors or vanities, add 10%–15% waste, and check 2026 cost estimates.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -53,6 +52,16 @@ const faqs = [
     question: "How do I calculate how many tiles I need for a bathroom?",
     answer:
       "Measure bathroom floor area (length × width) and any wall area you plan to tile (length × height), deduct doors, windows, or large openings, add floor and net wall areas together, divide by single tile area for base tiles, multiply by (1 + waste % ÷ 100), and round up.",
+  },
+  {
+    question: "How much does it cost to tile a bathroom floor in 2026?",
+    answer:
+      "DIY ceramic or porcelain bathroom floor tile materials typically cost $3 to $8 per sq ft (plus thinset mortar and grout). Professional bathroom floor tile installation averages $10 to $20 per sq ft—or roughly $400 to $900 for a standard 40 sq ft (5×8 ft) bathroom floor.",
+  },
+  {
+    question: "What are standard bathroom tile dimensions?",
+    answer:
+      "Popular bathroom floor tile dimensions include 12×12, 12×24, and 24×24 inches for main floors, while 2×2-inch mosaic sheets are standard for wet shower floors. For bathroom walls, 3×6 subway tiles and 12×24 porcelain panels are most common.",
   },
   {
     question: "How do I measure a bathroom floor and walls for tile?",
@@ -125,11 +134,11 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-12",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
-          name: "Bathroom floor and wall tile quantity and box estimation",
+          name: "Bathroom floor and wall tile quantity, dimensions, and box estimation",
         },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": appId },

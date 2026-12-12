@@ -25,9 +25,9 @@ const SITE_URL = (
 const PAGE_PATH = "/tile/tile-grout-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Tile Grout Calculator: Weight, Coverage & Bags Needed";
+const TITLE = "Tile Grout Calculator: 10 lb & 25 lb Bag Coverage (Metric & Imperial)";
 const DESCRIPTION =
-  "Estimate grout weight, coverage, and bags needed for floor or wall tiles from room area, tile size, thickness, joint width, and waste.";
+  "Free tile grout calculator: estimate grout weight, 10 lb or 25 lb bags needed, and coverage for 12×12, 18×18, 4×4, subway, and 2-inch hex tiles in inches or metric (mm/kg).";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -55,9 +55,24 @@ const faqs = [
       "Multiply tiled area by tile thickness and joint width, multiply by (Tile Length + Tile Width) ÷ (Tile Length × Tile Width) to account for joint linear length per unit area, multiply by grout density (about 100 lb/cu ft or 1,600 kg/m³ for cementitious grout), add waste allowance, and divide by bag weight.",
   },
   {
+    question: "How much does a 25 lb bag of grout cover?",
+    answer:
+      "With 3/8-inch thick tiles and a 1/8-inch grout joint, a 25 lb bag of grout covers roughly 375 sq ft of 12×12 tiles, 560 sq ft of 18×18 tiles, 185 sq ft of 6×6 tiles, or about 100 sq ft of 3×6 subway tiles.",
+  },
+  {
     question: "How many square feet does a 10 lb bag of grout cover?",
     answer:
       "Coverage depends heavily on tile size, thickness, and grout joint width. For 3/8-inch thick tiles with a 1/8-inch joint, a 10 lb bag roughly covers about 150 sq ft for 12×12 tiles, about 75 sq ft for 6×6 tiles, and about 40 sq ft for 3×6 subway tiles because smaller tiles create more grout lines per square foot.",
+  },
+  {
+    question: "What grout line size should I use for 18x18 or 4-inch tiles?",
+    answer:
+      "For 18×18 rectified porcelain tiles, a 1/8-inch grout line is most common (use 3/16-inch if edges are non-rectified). For 4×4 ceramic wall tiles, a 1/8-inch joint is standard, while hand-made or rustic 4-inch tiles often use 3/16-inch spacing.",
+  },
+  {
+    question: "How do you calculate grout for 2-inch hex mosaic tiles?",
+    answer:
+      "Small 2-inch hex tiles have very dense grout lines. At 1/4-inch to 3/8-inch tile thickness and a 1/8-inch joint, a 10 lb bag typically covers only 15 to 25 sq ft—so always enter 2×2 dimensions (or use the mosaic row) and add 10%–15% waste.",
   },
   {
     question: "Does tile thickness affect how much grout I need?",
@@ -125,7 +140,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-12",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -270,9 +285,9 @@ export default function TileGroutCalculatorPage({
               Tile Grout Calculator
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              Estimate how much grout you need for your floor or wall tiles.
-              Enter room dimensions, tile size, tile thickness, joint width,
-              waste allowance, and bag size to find grout weight and bags.
+              Estimate how much grout you need for floor, wall, subway, or
+              mosaic tiles. Enter room dimensions, tile size, tile thickness,
+              joint width, waste allowance, and bag size (10 lb, 25 lb, or kg).
             </p>
           </header>
 
@@ -313,12 +328,11 @@ export default function TileGroutCalculatorPage({
               How much grout do I need?
             </h2>
             <p className="leading-7 text-slate-800">
-              Grout quantity depends on total tiled area, tile length and width,
-              tile thickness, joint width, and waste allowance. Smaller tiles
-              create more grout lines per square foot, while thicker tiles and
-              wider joints increase grout volume. Calculate total grout weight
-              and divide by your bag weight (such as 10 lbs or 25 lbs), then
-              round up to whole bags.
+              Grout quantity depends on total tiled area, tile size, tile
+              thickness, joint width, and waste allowance. For 3/8&quot; thick
+              tiles with a 1/8&quot; joint, a 10 lb bag covers roughly 150 sq ft
+              of 12×12 tiles or 40 sq ft of 3×6 subway tiles (a 25 lb bag covers
+              2.5× as much: ~375 sq ft for 12×12 tiles).
             </p>
           </section>
 
@@ -367,7 +381,7 @@ export default function TileGroutCalculatorPage({
             <section id="coverage" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <Layers aria-hidden="true" className="h-5 w-5 text-red-700" />
-                Approximate Grout Coverage (per 10 lbs)
+                Approximate Grout Coverage (per 10 lb Bag)
               </h2>
               <div className="overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full text-sm">
@@ -390,6 +404,14 @@ export default function TileGroutCalculatorPage({
                   <tbody className="divide-y divide-slate-100">
                     <tr>
                       <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        18&quot; × 18&quot;
+                      </th>
+                      <td className="p-3 text-slate-600">~450 sq ft</td>
+                      <td className="p-3 text-slate-600">~225 sq ft</td>
+                      <td className="p-3 text-slate-600">~112 sq ft</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         12&quot; × 12&quot;
                       </th>
                       <td className="p-3 text-slate-600">~300 sq ft</td>
@@ -406,6 +428,14 @@ export default function TileGroutCalculatorPage({
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        4&quot; × 4&quot;
+                      </th>
+                      <td className="p-3 text-slate-600">~100 sq ft</td>
+                      <td className="p-3 text-slate-600">~50 sq ft</td>
+                      <td className="p-3 text-slate-600">~25 sq ft</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         3&quot; × 6&quot; (Subway)
                       </th>
                       <td className="p-3 text-slate-600">~80 sq ft</td>
@@ -414,7 +444,7 @@ export default function TileGroutCalculatorPage({
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-semibold text-slate-700">
-                        2&quot; × 2&quot; (Mosaic)
+                        2&quot; × 2&quot; (Mosaic / Hex)
                       </th>
                       <td className="p-3 text-slate-600">~40 sq ft</td>
                       <td className="p-3 text-slate-600">~20 sq ft</td>
@@ -424,9 +454,9 @@ export default function TileGroutCalculatorPage({
                 </table>
               </div>
               <p className="mt-3 text-sm leading-6 text-slate-600">
-                Assumes approximately 3/8-inch tile thickness. Always verify the
-                manufacturer&apos;s coverage chart printed on your grout
-                package.
+                Assumes approximately 3/8-inch tile thickness. For a 25 lb bag,
+                multiply the 10 lb coverage figures above by 2.5×. Always verify
+                the manufacturer&apos;s chart printed on your grout package.
               </p>
             </section>
 
