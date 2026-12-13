@@ -24,9 +24,10 @@ const SITE_URL = (
 const PAGE_PATH = "/paint/paint-coverage-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Paint Coverage Calculator: Sq Ft per Gallon, Quart & Liter";
+const TITLE =
+  "Paint Coverage Calculator: Sq Ft per Gallon, Quart, Pint & Liter";
 const DESCRIPTION =
-  "Free paint coverage calculator: find how many gallons, quarts, or liters you need for any area—or see how many sq ft 1 quart, 1 gallon, or 5 gallons cover.";
+  "Free paint coverage calculator: find how many gallons, quarts, or liters you need for any area—or see how many sq ft 1 pint, 1 quart, 1 gallon, 5L, 18L, or 5 gallons cover.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -55,19 +56,14 @@ const faqs = [
       "Divide the total paint area (surface area × number of coats) by the paint's coverage rate. For example, covering 1,000 sq ft with 2 coats at 350 sq ft/gal requires 5.71 gallons — round up to 6 gallons. Or in reverse, if you have 2 gallons at 350 sq ft/gal, you can cover 700 sq ft with 1 coat, or 350 sq ft with 2 coats.",
   },
   {
-    question: "Does 1 gallon of paint cover 400 square feet?",
+    question: "How much area does a quart or pint of paint cover?",
     answer:
-      "Often yes, but it depends on the paint and surface. Premium interior latex can cover 400 sq ft/gal on smooth, primed drywall. Flat paints tend to cover slightly better than gloss. Rough, textured, or unpainted surfaces cut coverage significantly — sometimes by half.",
+      "A quart of paint (0.25 gallon or 32 fl oz) covers about 87.5 to 100 square feet per coat on smooth, primed drywall—or roughly 44 to 50 sq ft for two coats. A pint of paint (16 fl oz) covers half as much: about 44 to 50 sq ft for 1 coat, or 22 to 25 sq ft for 2 coats.",
   },
   {
-    question: "How many coats does one gallon of paint give?",
+    question: "How much area does 1 liter, 5 liters, or 18 liters of paint cover?",
     answer:
-      "One gallon paints about 350 sq ft with one coat. For two coats on the same surface, that same gallon covers about 175 sq ft. Two coats is standard for most interior painting, so plan to buy roughly twice the one-coat volume.",
-  },
-  {
-    question: "How much area does a quart of paint cover?",
-    answer:
-      "A quart of paint (0.25 gallon or 32 fl oz) covers about 87.5 to 100 square feet per coat on smooth, primed drywall—or roughly 44 to 50 sq ft for two coats. That is enough for an accent wall, a standard door, or room trim.",
+      "At the standard rate of 8.6 sq m/L (350 sq ft/gal), 1 liter of paint covers ~8.6 sq m (~92 sq ft) for 1 coat, a 5-liter can covers ~43 sq m (~463 sq ft) for 1 coat, and an 18-liter bucket covers ~155 sq m (~1,665 sq ft) for 1 coat (or ~77 sq m / ~832 sq ft for 2 coats).",
   },
   {
     question:
@@ -79,6 +75,16 @@ const faqs = [
     question: "How much area does a 5-gallon bucket cover?",
     answer:
       "A 5-gallon bucket covers about 1,750 sq ft per coat at 350 sq ft/gal (or 2,000 sq ft at 400 sq ft/gal). For two coats, that's about 875–1,000 sq ft. Large buckets are economical for whole-house or exterior projects where you use a lot of the same color.",
+  },
+  {
+    question: "Does 1 gallon of paint cover 400 square feet?",
+    answer:
+      "Often yes, but it depends on the paint and surface. Premium interior latex can cover 400 sq ft/gal on smooth, primed drywall. Flat paints tend to cover slightly better than gloss. Rough, textured, or unpainted surfaces cut coverage significantly — sometimes by half.",
+  },
+  {
+    question: "How many coats does one gallon of paint give?",
+    answer:
+      "One gallon paints about 350 sq ft with one coat. For two coats on the same surface, that same gallon covers about 175 sq ft. Two coats is standard for most interior painting, so plan to buy roughly twice the one-coat volume.",
   },
   {
     question: "Does paint color affect coverage?",
@@ -110,6 +116,7 @@ const relatedCalculators = [
   ["Ceiling Paint Calculator", "/paint/ceiling-paint-calculator"],
   ["Exterior Paint Calculator", "/paint/exterior-paint-calculator"],
   ["Primer Calculator", "/paint/primer-calculator"],
+  ["House Painting Cost Calculator", "/paint/house-painting-cost-calculator"],
   ["Paint Cost Calculator", "/paint/paint-cost-calculator"],
 ];
 
@@ -134,11 +141,11 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-12",
+        dateModified: "2026-12-13",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
-          name: "Paint coverage conversions between square footage and gallons, quarts, or liters",
+          name: "Paint coverage conversions between square footage and gallons, quarts, pints, or liters",
         },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": appId },
@@ -277,8 +284,8 @@ export default function PaintCoverageCalculatorPage({
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
               Convert between paint square footage and paint volume in either
               direction. Find how many gallons, quarts, or liters you need for
-              any area, or how far 1 quart, 1 gallon, or 5 gallons of paint will
-              go.
+              any area, or how far 1 pint, 1 quart, 1 gallon, 5 liters, or 5
+              gallons of paint will cover.
             </p>
           </header>
 
@@ -311,15 +318,15 @@ export default function PaintCoverageCalculatorPage({
               className="mb-2 flex items-center gap-2 font-bold text-slate-950"
             >
               <CheckCircle2 aria-hidden="true" className="h-5 w-5 text-red-700" />
-              How far does a gallon or quart of paint go?
+              How far does a gallon, quart, or liter of paint go?
             </h2>
             <p className="leading-7 text-slate-800">
-              A gallon of interior latex paint covers about 350 sq ft per coat
-              on smooth, primed drywall (and about 175 sq ft for two coats). A
-              quart covers roughly 87.5 to 100 sq ft per coat. Coverage drops to
-              200–250 sq ft per gallon on textured, porous, or unpainted surfaces.
-              Always check the product label for the manufacturer&apos;s stated
-              rate.
+              At 350 sq ft/gal (8.6 sq m/L), <strong>1 gallon</strong> covers
+              ~350 sq ft for 1 coat (~175 sq ft for 2 coats),{" "}
+              <strong>1 quart</strong> covers ~88 sq ft,{" "}
+              <strong>1 pint</strong> covers ~44 sq ft, and{" "}
+              <strong>1 liter</strong> covers ~8.6 sq m (~92 sq ft). Textured or
+              porous surfaces reduce coverage to 200–250 sq ft/gal.
             </p>
           </section>
 
@@ -355,7 +362,8 @@ export default function PaintCoverageCalculatorPage({
 
             <section id="container-coverage-chart" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
-                Quick coverage chart by container size (at 350 sq ft/gal)
+                Quick coverage chart by container size (350 sq ft/gal · 8.6 sq
+                m/L)
               </h2>
               <div className="overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full text-sm">
@@ -381,12 +389,12 @@ export default function PaintCoverageCalculatorPage({
                         scope="row"
                         className="p-3 text-left font-medium text-slate-700"
                       >
-                        1 Quart (0.25 gal / 32 fl oz)
+                        1 Pint (16 fl oz / 0.125 gal)
                       </th>
-                      <td className="p-3 font-mono text-slate-700">~88 sq ft</td>
                       <td className="p-3 font-mono text-slate-700">~44 sq ft</td>
+                      <td className="p-3 font-mono text-slate-700">~22 sq ft</td>
                       <td className="p-3 text-slate-600">
-                        Doors, trim, small touch-ups
+                        Touch-ups, furniture, small trim
                       </td>
                     </tr>
                     <tr>
@@ -394,7 +402,37 @@ export default function PaintCoverageCalculatorPage({
                         scope="row"
                         className="p-3 text-left font-medium text-slate-700"
                       >
-                        1 Gallon (128 fl oz)
+                        1 Quart (32 fl oz / 0.25 gal)
+                      </th>
+                      <td className="p-3 font-mono text-slate-700">~88 sq ft</td>
+                      <td className="p-3 font-mono text-slate-700">~44 sq ft</td>
+                      <td className="p-3 text-slate-600">
+                        Doors, trim, half bath accent wall
+                      </td>
+                    </tr>
+                    <tr>
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
+                        1 Liter (1,000 mL)
+                      </th>
+                      <td className="p-3 font-mono text-slate-700">
+                        ~8.6 sq m (~92 sq ft)
+                      </td>
+                      <td className="p-3 font-mono text-slate-700">
+                        ~4.3 sq m (~46 sq ft)
+                      </td>
+                      <td className="p-3 text-slate-600">
+                        Small feature wall or trim
+                      </td>
+                    </tr>
+                    <tr>
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
+                        1 Gallon (3.785 L / 128 fl oz)
                       </th>
                       <td className="p-3 font-mono text-slate-700">
                         ~350 sq ft
@@ -411,13 +449,13 @@ export default function PaintCoverageCalculatorPage({
                         scope="row"
                         className="p-3 text-left font-medium text-slate-700"
                       >
-                        2 Gallons
+                        5 Liters (1.32 gal)
                       </th>
                       <td className="p-3 font-mono text-slate-700">
-                        ~700 sq ft
+                        ~43 sq m (~463 sq ft)
                       </td>
                       <td className="p-3 font-mono text-slate-700">
-                        ~350 sq ft
+                        ~21.5 sq m (~231 sq ft)
                       </td>
                       <td className="p-3 text-slate-600">
                         Standard bedroom walls
@@ -428,7 +466,7 @@ export default function PaintCoverageCalculatorPage({
                         scope="row"
                         className="p-3 text-left font-medium text-slate-700"
                       >
-                        5-Gallon Bucket
+                        5-Gallon Bucket (18.9 L)
                       </th>
                       <td className="p-3 font-mono text-slate-700">
                         ~1,750 sq ft
@@ -438,6 +476,23 @@ export default function PaintCoverageCalculatorPage({
                       </td>
                       <td className="p-3 text-slate-600">
                         Multi-room interior or exterior siding
+                      </td>
+                    </tr>
+                    <tr>
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
+                        18-Liter Pail (4.76 gal)
+                      </th>
+                      <td className="p-3 font-mono text-slate-700">
+                        ~155 sq m (~1,665 sq ft)
+                      </td>
+                      <td className="p-3 font-mono text-slate-700">
+                        ~77 sq m (~832 sq ft)
+                      </td>
+                      <td className="p-3 text-slate-600">
+                        Whole-house &amp; commercial repaints
                       </td>
                     </tr>
                   </tbody>
@@ -576,9 +631,10 @@ export default function PaintCoverageCalculatorPage({
                     m/L) on smooth, primed drywall.
                   </li>
                   <li>
-                    <strong>Gallon, quart &amp; fluid ounce math:</strong> 1 US
-                    gallon = 4 quarts = 128 fl oz (~0.37 fl oz per sq ft, or
-                    ~0.0025 fl oz per sq in at 350 sq ft/gal).
+                    <strong>Gallon, quart, pint &amp; liter math:</strong> 1 US
+                    gallon = 4 quarts = 8 pints = 128 fl oz = 3.785 liters (~0.37
+                    fl oz per sq ft, or ~0.0025 fl oz per sq in at 350 sq
+                    ft/gal).
                   </li>
                   <li>
                     <strong>Waste allowance:</strong> Default 10% accounts for

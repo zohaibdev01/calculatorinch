@@ -25,9 +25,9 @@ const PAGE_PATH = "/flooring/vinyl-flooring-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE =
-  "Vinyl Flooring Calculator: Boxes, Planks, Sq Ft & Install Cost";
+  "Vinyl Flooring & LVP Cost Calculator: Boxes, Planks & Sq Ft";
 const DESCRIPTION =
-  "Estimate LVP or LVT planks, boxes, square footage, underlayment rolls, and installation cost with waste allowance and measuring guide.";
+  "Free vinyl plank (LVP), LVT, and linoleum flooring calculator. Estimate square footage, boxes needed, underlayment rolls, and installation cost per sq ft.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -40,11 +40,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
   },
-  twitter: {
-    card: "summary",
-    title: TITLE,
-    description: DESCRIPTION,
-  },
+  twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
   robots: { index: true, follow: true },
 };
 
@@ -55,14 +51,24 @@ const faqs = [
       "Measure the length and width of the room in feet and multiply them to get square footage. Subtract any areas you won't cover (like a kitchen island). Add 10% for waste, then divide by the square footage per box printed on the vinyl flooring package. Round up to the next whole box.",
   },
   {
+    question: "How much vinyl flooring do I need for a 12x12 room?",
+    answer:
+      "A 12 × 12 ft room is 144 sq ft. Adding 10% waste brings the total to 158.4 sq ft. With standard LVP boxes covering 20–24 sq ft per box, you need 7 to 8 boxes (or about 68 standard 7\" × 48\" planks).",
+  },
+  {
+    question: "How many square feet are in a box of vinyl flooring?",
+    answer:
+      "Most luxury vinyl plank (LVP) boxes cover 18 to 25 sq ft per box, with 20 sq ft and 24 sq ft being the most common retail sizes. Luxury vinyl tile (LVT) boxes typically cover 15 to 22 sq ft. Always check the exact coverage printed on the carton before ordering.",
+  },
+  {
+    question: "How much does LVP installation cost per square foot?",
+    answer:
+      "Professional LVP (luxury vinyl plank) installation typically costs $2.00 to $5.00 per sq ft for labor alone, or $4.00 to $10.00+ per sq ft including materials. For a 1,200 sq ft home, expect $2,400–$6,000 for DIY materials or $4,800–$12,000 installed depending on plank thickness, subfloor prep, and trim.",
+  },
+  {
     question: "How do you measure a floor or room for flooring square footage?",
     answer:
       "Measure the longest length and widest width of the room in feet (including closets getting matching vinyl). Multiply Length × Width for rectangular rooms. For L-shaped rooms, divide the space into rectangles, find each area, and add them together.",
-  },
-  {
-    question: "How much does it cost to install vinyl plank or tile flooring?",
-    answer:
-      "Vinyl plank (LVP) and tile (LVT) installation typically costs around $2.00 to $5.50+ per sq ft depending on labor rates, subfloor leveling, trim/molding, and whether it is click-lock or glue-down. Enter your rate per sq ft in the calculator above to estimate your total.",
   },
   {
     question: "How much waste should I add for vinyl flooring?",
@@ -73,6 +79,11 @@ const faqs = [
     question: "What is the difference between LVP and LVT?",
     answer:
       "LVP (Luxury Vinyl Plank) is manufactured in long plank shapes that mimic hardwood, and is typically installed as a floating click-lock floor. LVT (Luxury Vinyl Tile) is manufactured in square or rectangular tile shapes that mimic stone or ceramic tile, and can be click-lock or glue-down. The math is the same — only the piece size and coverage per box changes.",
+  },
+  {
+    question: "What is the difference between vinyl flooring and linoleum?",
+    answer:
+      "Vinyl flooring (LVP/LVT/sheet vinyl) is synthetic, 100% waterproof, and requires minimal maintenance, making it ideal for bathrooms, kitchens, and basements. Linoleum is made from natural linseed oil and wood flour, is biodegradable, and usually comes in sheets or tiles that require periodic sealing. Both use the same room square footage and waste math.",
   },
   {
     question: "What is the difference between vinyl flooring and laminate flooring?",
@@ -95,9 +106,9 @@ const faqs = [
       "It depends on the product. Click-lock LVP and LVT usually require a separate underlayment unless the plank has an attached pad (check the label for 'attached underlayment' or 'pre-attached pad'). Glue-down vinyl tile does not need underlayment. Sheet vinyl usually needs a smooth, level subfloor.",
   },
   {
-    question: "Can I use this calculator for sheet vinyl?",
+    question: "Can I use this calculator for sheet vinyl or linoleum rolls?",
     answer:
-      "Sheet vinyl is sold by the linear foot or square yard from a wide roll (often 6 ft, 12 ft, or 15 ft wide). To estimate sheet vinyl, measure the room's length and width, add 3–6 inches to each dimension for trimming, and multiply. Divide by 9 to convert square feet to square yards, then round up to the nearest roll width the store sells. This calculator is best for plank or tile vinyl (LVP/LVT).",
+      "Sheet vinyl and linoleum rolls are sold by the linear foot or square yard from a wide roll (often 6 ft, 12 ft, or 15 ft wide). To estimate sheet vinyl, measure the room's length and width, add 3–6 inches to each dimension for trimming, and multiply. Divide by 9 to convert square feet to square yards, then round up to the nearest roll width the store sells. This calculator is best for plank or tile vinyl (LVP/LVT).",
   },
   {
     question: "Can I install vinyl flooring over an existing floor?",
@@ -108,6 +119,10 @@ const faqs = [
 
 const relatedCalculators = [
   { name: "Flooring Calculator", href: "/flooring/flooring-calculator" },
+  {
+    name: "Flooring Cost Calculator",
+    href: "/flooring/flooring-cost-calculator",
+  },
   {
     name: "Laminate Flooring Calculator",
     href: "/flooring/laminate-flooring-calculator",
@@ -124,10 +139,6 @@ const relatedCalculators = [
   {
     name: "Floor Underlayment Calculator",
     href: "/flooring/floor-underlayment-calculator",
-  },
-  {
-    name: "Flooring Cost Calculator",
-    href: "/flooring/flooring-cost-calculator",
   },
 ];
 
@@ -153,11 +164,11 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-13",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
-          name: "Vinyl flooring plank, box, square footage, and underlayment estimation",
+          name: "Vinyl flooring (LVP/LVT) plank, box, square footage, underlayment, and installation cost estimation",
         },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": appId },
@@ -166,7 +177,7 @@ function jsonLd() {
       {
         "@type": "SoftwareApplication",
         "@id": appId,
-        name: "Vinyl Flooring Calculator",
+        name: "Vinyl Flooring & LVP Cost Calculator",
         applicationCategory: "UtilityApplication",
         applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
@@ -299,23 +310,22 @@ export default function VinylFlooringCalculatorPage({
           {/* Header */}
           <header className="mb-4 max-w-3xl">
             <p className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-red-700">
-              Free construction calculator
+              Free LVP, LVT &amp; vinyl plank calculator
             </p>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
-              Vinyl Flooring Calculator
+              Vinyl Flooring &amp; LVP Cost Calculator
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              Estimate how many LVP or LVT planks, boxes, square footage, and
-              underlayment rolls you need for your vinyl flooring project. Enter
-              the room dimensions, choose your plank or tile size, add a waste
-              allowance, and calculate.
+              Calculate square footage, boxes needed, LVP or LVT plank counts,
+              underlayment rolls, and installation cost per square foot for
+              vinyl plank, vinyl tile, and linoleum rooms.
             </p>
           </header>
 
           {/* 1. CALCULATOR */}
           <section
             id="calculator"
-            aria-label="Vinyl flooring quantity calculator"
+            aria-label="Vinyl flooring quantity and cost calculator"
             className="mb-10 scroll-mt-6"
           >
             <Suspense
@@ -349,11 +359,13 @@ export default function VinylFlooringCalculatorPage({
               How many boxes of vinyl flooring do I need?
             </h2>
             <p className="leading-7 text-slate-800">
-              Multiply the room length by the width to get square footage.
-              Subtract the area of islands or cabinets you won&apos;t cover.
-              Add 10% for waste (15% diagonal), then divide by the square
-              footage per box printed on the vinyl flooring package. Round up to
-              the next whole box.
+              Multiply room length by width to get square footage, subtract
+              islands or fixed cabinets, and add <strong>10% waste</strong>{" "}
+              (15% diagonal). Divide by the{" "}
+              <strong>square feet per box</strong> (typically 18–25 sq ft/box)
+              and round up. A 12×12 room (144 sq ft) needs about{" "}
+              <strong>7–8 boxes</strong> of LVP; professional LVP installation
+              averages <strong>$4.00–$10.00 per sq ft</strong> installed.
             </p>
           </section>
 
@@ -365,39 +377,159 @@ export default function VinylFlooringCalculatorPage({
                   aria-hidden="true"
                   className="h-5 w-5 text-red-700"
                 />
-                How to calculate vinyl flooring &amp; measure room square feet
+                How to calculate the floor size for vinyl flooring
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                A vinyl flooring estimate is straightforward. Measure the length
-                and width of the room in feet, multiply them to get square
-                footage, subtract any obstructions like kitchen islands or fixed
-                cabinets, and add a waste allowance for cuts and future repairs.
-                Then divide by the square footage per box.
+                Measuring a room for luxury vinyl plank (LVP), vinyl tile (LVT),
+                or linoleum takes three steps: multiply room length by width in
+                feet, subtract fixed obstructions (kitchen islands, vanities,
+                cabinets), and add a 10%–15% waste factor before dividing by box
+                coverage.
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">
-                  Basic formulas
+                  Vinyl &amp; LVP formulas
                 </p>
                 <p className="mt-2 font-mono text-sm leading-7 text-slate-800">
-                  Net Area = (Room Length × Width) − Deductions
+                  Net Area (sq ft) = (Room Length × Width) − Deductions
                   <br />
                   Area with Waste = Net Area × (1 + Waste % ÷ 100)
                   <br />
                   Plank Area (sq ft) = (Plank Width in inches × Length in
                   inches) ÷ 144
                   <br />
-                  Planks Needed = Net Area ÷ Plank Area × (1 + Waste %)
+                  Boxes Needed = ceil(Area with Waste ÷ Sq Ft per Box)
                   <br />
-                  Boxes Needed = Area with Waste ÷ Box Coverage
-                  <br />
-                  Underlayment Rolls = ceil(Net Area ÷ Roll Coverage)
+                  Est. Install Cost = Billed Sq Ft × Rate per Sq Ft
                 </p>
               </div>
               <p className="mt-4 leading-7 text-slate-700">
-                For example, a 12 ft × 10 ft room has 120 sq ft. With 7&quot; ×
-                48&quot; LVP planks (2.33 sq ft each), you need 52 planks. Add
-                10% for waste and order 57 planks. If a box covers 24 sq ft,
-                you need 6 boxes (120 × 1.1 ÷ 24 = 5.5, rounded up).
+                For example, a 12 ft × 10 ft room is 120 sq ft. With 7&quot; ×
+                48&quot; LVP planks (2.33 sq ft each) and 10% waste, you need 57
+                planks. If each box covers 24 sq ft, order 6 boxes (120 × 1.1 ÷
+                24 = 5.5, rounded up).
+              </p>
+            </section>
+
+            {/* 2026 LVP & Vinyl Installation Cost Table */}
+            <section id="vinyl-cost-guide" className="mb-10 scroll-mt-6">
+              <h2 className="mb-3 text-xl font-bold text-slate-950">
+                Vinyl &amp; LVP flooring installation cost by room size (2026)
+              </h2>
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Project / Floor Size
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Boxes Needed (20–24 sq ft/box)
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        DIY Materials ($2–$5/sq ft)
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Pro Installed ($4–$10/sq ft)
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    <tr>
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
+                        12×12 bedroom (144 sq ft)
+                      </th>
+                      <td className="p-3 text-slate-600">7–8 boxes</td>
+                      <td className="p-3 font-mono text-slate-600">
+                        $320–$800
+                      </td>
+                      <td className="p-3 font-mono text-slate-600">
+                        $640–$1,600
+                      </td>
+                    </tr>
+                    <tr>
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
+                        Living room (300 sq ft)
+                      </th>
+                      <td className="p-3 text-slate-600">14–17 boxes</td>
+                      <td className="p-3 font-mono text-slate-600">
+                        $660–$1,650
+                      </td>
+                      <td className="p-3 font-mono text-slate-600">
+                        $1,320–$3,300
+                      </td>
+                    </tr>
+                    <tr>
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
+                        Main floor (600 sq ft)
+                      </th>
+                      <td className="p-3 text-slate-600">28–33 boxes</td>
+                      <td className="p-3 font-mono text-slate-600">
+                        $1,320–$3,300
+                      </td>
+                      <td className="p-3 font-mono text-slate-600">
+                        $2,640–$6,600
+                      </td>
+                    </tr>
+                    <tr>
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
+                        1,000 sq ft area
+                      </th>
+                      <td className="p-3 text-slate-600">46–55 boxes</td>
+                      <td className="p-3 font-mono text-slate-600">
+                        $2,200–$5,500
+                      </td>
+                      <td className="p-3 font-mono text-slate-600">
+                        $4,400–$11,000
+                      </td>
+                    </tr>
+                    <tr>
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
+                        1,200 sq ft home
+                      </th>
+                      <td className="p-3 text-slate-600">55–66 boxes</td>
+                      <td className="p-3 font-mono text-slate-600">
+                        $2,640–$6,600
+                      </td>
+                      <td className="p-3 font-mono text-slate-600">
+                        $5,280–$13,200
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 text-sm leading-6 text-slate-600">
+                Estimates include a 10% waste allowance. Comparing materials? Try
+                our{" "}
+                <Link
+                  href="/flooring/flooring-cost-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  Flooring Cost Calculator
+                </Link>{" "}
+                or{" "}
+                <Link
+                  href="/flooring/laminate-flooring-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  Laminate Flooring Calculator
+                </Link>
+                .
               </p>
             </section>
 
@@ -447,9 +579,7 @@ export default function VinylFlooringCalculatorPage({
                       </th>
                       <td className="p-3 text-slate-600">2.33</td>
                       <td className="p-3 text-slate-600">43</td>
-                      <td className="p-3 text-slate-600">
-                        Standard LVP
-                      </td>
+                      <td className="p-3 text-slate-600">Standard LVP</td>
                     </tr>
                     <tr>
                       <th
@@ -460,9 +590,7 @@ export default function VinylFlooringCalculatorPage({
                       </th>
                       <td className="p-3 text-slate-600">2.50</td>
                       <td className="p-3 text-slate-600">40</td>
-                      <td className="p-3 text-slate-600">
-                        Wide LVP plank
-                      </td>
+                      <td className="p-3 text-slate-600">Wide LVP plank</td>
                     </tr>
                     <tr>
                       <th
@@ -486,9 +614,7 @@ export default function VinylFlooringCalculatorPage({
                       </th>
                       <td className="p-3 text-slate-600">1.00</td>
                       <td className="p-3 text-slate-600">100</td>
-                      <td className="p-3 text-slate-600">
-                        LVT / VCT square
-                      </td>
+                      <td className="p-3 text-slate-600">LVT / VCT square</td>
                     </tr>
                     <tr>
                       <th
@@ -499,9 +625,7 @@ export default function VinylFlooringCalculatorPage({
                       </th>
                       <td className="p-3 text-slate-600">2.00</td>
                       <td className="p-3 text-slate-600">50</td>
-                      <td className="p-3 text-slate-600">
-                        LVT rectangle
-                      </td>
+                      <td className="p-3 text-slate-600">LVT rectangle</td>
                     </tr>
                   </tbody>
                 </table>
@@ -512,36 +636,33 @@ export default function VinylFlooringCalculatorPage({
             <section id="worked-example" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <Ruler aria-hidden="true" className="h-5 w-5 text-red-700" />
-                Worked example: 12 ft × 10 ft vinyl room
+                Worked example: 12 ft × 12 ft vinyl room
               </h2>
               <p className="leading-7 text-slate-700">
-                Let&apos;s say you have a 12 ft × 10 ft room and you&apos;re
-                using 7&quot; × 48&quot; LVP planks with a 10% waste allowance,
-                24 sq ft per box, and a 100 sq ft underlayment roll.
+                Suppose you have a 12 ft × 12 ft bedroom and you&apos;re
+                installing 7&quot; × 48&quot; LVP planks with 10% waste, 20 sq
+                ft per box, and a 100 sq ft underlayment roll:
               </p>
               <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-slate-700">
                 <li>
-                  <strong>Total Area:</strong> 12 ft × 10 ft = 120 sq ft.
+                  <strong>Net Floor Area:</strong> 12 ft × 12 ft = 144 sq ft.
                 </li>
                 <li>
-                  <strong>Plank Area:</strong> 7&quot; × 48&quot; = 336 sq
-                  inches. Divide by 144 = 2.33 sq ft per plank.
+                  <strong>Area with 10% Waste:</strong> 144 × 1.10 = 158.4 sq
+                  ft.
                 </li>
                 <li>
-                  <strong>Base Planks:</strong> 120 sq ft ÷ 2.33 sq ft ≈ 51.5
-                  planks.
+                  <strong>Plank Count:</strong> 158.4 sq ft ÷ 2.33 sq ft/plank
+                  = <strong>68 planks</strong>.
                 </li>
                 <li>
-                  <strong>Add Waste:</strong> 51.5 × 1.10 = 56.7 → round up to{" "}
-                  <strong>57 planks</strong>.
+                  <strong>Boxes Needed:</strong> 158.4 ÷ 20 = 7.92 → round up
+                  to <strong>8 boxes</strong> (160 billed sq ft).
                 </li>
                 <li>
-                  <strong>Boxes:</strong> 120 × 1.10 ÷ 24 = 5.5. Round up to{" "}
-                  <strong>6 boxes</strong>.
-                </li>
-                <li>
-                  <strong>Underlayment Rolls:</strong> 120 ÷ 100 = 1.2. Round up
-                  to <strong>2 rolls</strong>.
+                  <strong>Underlayment Rolls:</strong> 144 ÷ 100 = 1.44 → round
+                  up to <strong>2 rolls</strong> (skip if planks have an
+                  attached pad).
                 </li>
               </ul>
             </section>

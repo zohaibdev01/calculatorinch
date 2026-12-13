@@ -24,9 +24,9 @@ const SITE_URL = (
 const PAGE_PATH = "/paint/primer-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Primer Calculator: Paint Primer Needed by Surface Type";
+const TITLE = "Primer Calculator: How Much Paint Primer Do I Need? (Sq Ft)";
 const DESCRIPTION =
-  "Estimate paint primer in gallons or liters for walls and ceilings across drywall, bare wood, masonry, or metal with opening deductions and waste %.";
+  "Free paint primer calculator. Estimate gallons or liters of primer needed for drywall, bare wood, masonry, or 1,000+ sq ft walls and ceilings with waste %.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -50,9 +50,14 @@ const faqs = [
       "Primer quantity depends on surface area, surface type, and number of coats. Calculate total wall and ceiling area, deduct doors and windows, multiply by primer coats (usually 1), then divide by the primer's coverage rate — typically 400 sq ft/gal on sealed drywall, 350 sq ft/gal on bare drywall, 275 on bare wood, and 200 on masonry.",
   },
   {
-    question: "How much does a gallon of primer cover?",
+    question: "How many sq ft does a gallon of primer cover?",
     answer:
-      "A gallon of PVA or drywall primer covers around 350–400 sq ft on sealed or painted surfaces. On bare wood or porous masonry, coverage drops to 200–275 sq ft/gal because those surfaces absorb more primer. Always check the product label — coverage varies by brand and formula.",
+      "A gallon of PVA or drywall primer typically covers 350 to 400 sq ft on sealed or painted drywall. On bare wood, coverage drops to ~275 sq ft/gal, and on porous masonry or brick it drops to ~200 sq ft/gal. Always check the primer can label for the exact rate.",
+  },
+  {
+    question: "How much primer do I need for 1,000 square feet?",
+    answer:
+      "For 1,000 sq ft of bare drywall (350 sq ft/gal) with 10% waste, you need about 3.14 gallons — order 3 to 4 gallons for 1 coat. On sealed drywall (400 sq ft/gal), 1,000 sq ft needs ~2.75 gallons (3 gallons). On porous masonry (200 sq ft/gal), plan for 5.5 to 6 gallons.",
   },
   {
     question: "Do I need one coat or two coats of primer?",
@@ -104,6 +109,7 @@ const relatedCalculators = [
   ["Ceiling Paint Calculator", "/paint/ceiling-paint-calculator"],
   ["Exterior Paint Calculator", "/paint/exterior-paint-calculator"],
   ["Paint Coverage Calculator", "/paint/paint-coverage-calculator"],
+  ["House Painting Cost Calculator", "/paint/house-painting-cost-calculator"],
   ["Paint Cost Calculator", "/paint/paint-cost-calculator"],
 ];
 
@@ -128,7 +134,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-05",
+        dateModified: "2026-12-13",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -275,9 +281,9 @@ export default function PrimerCalculatorPage({
               Primer Calculator
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              Estimate paint primer for walls and ceilings. Choose your surface
-              type — drywall, bare wood, masonry, or metal — and get gallons or
-              liters instantly.
+              Estimate how much paint primer you need for walls and ceilings.
+              Choose your surface type — sealed drywall, bare drywall, bare
+              wood, masonry, or metal — and get gallons or liters instantly.
             </p>
           </header>
 
@@ -313,11 +319,12 @@ export default function PrimerCalculatorPage({
               How much primer do I need?
             </h2>
             <p className="leading-7 text-slate-800">
-              Multiply room perimeter by wall height, deduct openings, add
-              ceiling area if priming ceilings, then divide by the primer
-              coverage rate — 400 sq ft/gal on sealed drywall, 350 on bare
-              drywall, 275 on bare wood, or 200 on masonry. One coat is standard;
-              add a second for porous surfaces.
+              One gallon of primer covers <strong>350–400 sq ft</strong> on
+              drywall, <strong>275 sq ft</strong> on bare wood, and{" "}
+              <strong>200 sq ft</strong> on masonry. Multiply net wall and
+              ceiling area by coats (usually 1), divide by coverage, and add
+              10% waste—for 1,000 sq ft of bare drywall, order{" "}
+              <strong>3–4 gallons</strong>.
             </p>
           </section>
 
@@ -325,7 +332,7 @@ export default function PrimerCalculatorPage({
             <section id="how-to-calculate" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <Calculator aria-hidden="true" className="h-5 w-5 text-red-700" />
-                How to calculate primer
+                How to calculate primer required per sq ft
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
                 Primer calculation is like paint calculation, but coverage
@@ -363,6 +370,9 @@ export default function PrimerCalculatorPage({
                       <th scope="col" className="p-3 font-bold text-slate-800">
                         Coverage (sq m/L)
                       </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Gal for 1,000 sq ft (+10%)
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
@@ -375,6 +385,7 @@ export default function PrimerCalculatorPage({
                       </th>
                       <td className="p-3 font-mono text-slate-700">400</td>
                       <td className="p-3 font-mono text-slate-700">9.8</td>
+                      <td className="p-3 font-mono text-slate-700">3 gal</td>
                     </tr>
                     <tr>
                       <th
@@ -385,6 +396,7 @@ export default function PrimerCalculatorPage({
                       </th>
                       <td className="p-3 font-mono text-slate-700">350</td>
                       <td className="p-3 font-mono text-slate-700">8.6</td>
+                      <td className="p-3 font-mono text-slate-700">4 gal</td>
                     </tr>
                     <tr>
                       <th
@@ -395,6 +407,7 @@ export default function PrimerCalculatorPage({
                       </th>
                       <td className="p-3 font-mono text-slate-700">275</td>
                       <td className="p-3 font-mono text-slate-700">6.7</td>
+                      <td className="p-3 font-mono text-slate-700">4 gal</td>
                     </tr>
                     <tr>
                       <th
@@ -405,6 +418,7 @@ export default function PrimerCalculatorPage({
                       </th>
                       <td className="p-3 font-mono text-slate-700">350</td>
                       <td className="p-3 font-mono text-slate-700">8.6</td>
+                      <td className="p-3 font-mono text-slate-700">4 gal</td>
                     </tr>
                     <tr>
                       <th
@@ -415,14 +429,14 @@ export default function PrimerCalculatorPage({
                       </th>
                       <td className="p-3 font-mono text-slate-700">200</td>
                       <td className="p-3 font-mono text-slate-700">4.9</td>
+                      <td className="p-3 font-mono text-slate-700">6 gal</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
               <p className="mt-3 text-sm leading-6 text-slate-600">
-                Values are typical. Premium primers sometimes cover more;
-                rough-textured surfaces cover less. Always check the product
-                label.
+                Values are typical for 1 coat. Rough-textured or heavy stain
+                surfaces cover less; always check the product label.
               </p>
             </section>
 

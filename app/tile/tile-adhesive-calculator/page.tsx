@@ -25,9 +25,10 @@ const SITE_URL = (
 const PAGE_PATH = "/tile/tile-adhesive-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Tile Adhesive Calculator: Thinset Bags & Coverage Needed";
+const TITLE =
+  "Tile Adhesive & Thinset Calculator: 50 lb & 20 kg Bag Coverage";
 const DESCRIPTION =
-  "Estimate how many bags of thinset or tile adhesive you need from room or wall area, trowel notch size, waste allowance, and bag size.";
+  "Free tile adhesive, thinset, and tile glue calculator. Estimate 50 lb or 20 kg bags needed by room area, trowel notch size, and waste allowance.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -40,11 +41,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
   },
-  twitter: {
-    card: "summary",
-    title: TITLE,
-    description: DESCRIPTION,
-  },
+  twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
   robots: { index: true, follow: true },
 };
 
@@ -57,12 +54,27 @@ const faqs = [
   {
     question: "How much tile adhesive do I need per square foot or square metre?",
     answer:
-      "Coverage depends on trowel notch size, substrate flatness, and mortar type. Typical 50 lb (22.7 kg) thinset bags often cover roughly 95 sq ft (~8.8 sq m) with a 1/4\" × 1/4\" notch, ~65 sq ft (~6.0 sq m) with a 1/4\" × 3/8\" notch, ~45 sq ft (~4.2 sq m) with a 1/2\" × 1/2\" notch, and ~30 sq ft (~2.8 sq m) with a 3/4\" × 9/16\" U-notch.",
+      "Coverage depends on trowel notch size, substrate flatness, and mortar type. Typical 50 lb (22.7 kg) thinset bags cover roughly 95 sq ft (~8.8 sq m) with a 1/4\" × 1/4\" notch, ~65 sq ft (~6.0 sq m) with a 1/4\" × 3/8\" notch, ~45 sq ft (~4.2 sq m) with a 1/2\" × 1/2\" notch, and ~30 sq ft (~2.8 sq m) with a 3/4\" × 9/16\" U-notch.",
+  },
+  {
+    question: "How much area does a 20 kg bag of tile adhesive cover?",
+    answer:
+      "A 20 kg (44 lb) bag of tile adhesive typically covers ~7.8 sq m (84 sq ft) with a 6 mm (1/4\") notch, ~5.3 sq m (57 sq ft) with a 10 mm (3/8\") notch, and ~3.7 sq m (40 sq ft) with a 12 mm (1/2\") notch, assuming a flat substrate and single-side troweling.",
+  },
+  {
+    question: "How many bags of thinset do I need for 100 sq ft?",
+    answer:
+      "For 100 sq ft with 10% waste (110 sq ft total), you need 2 bags of 50 lb thinset using a 1/4\" × 1/4\" or 1/4\" × 3/8\" trowel, or 3 bags if using a 1/2\" × 1/2\" trowel for large-format tiles.",
   },
   {
     question: "What size trowel should I use for my tile?",
     answer:
       "Smaller tiles (such as mosaics or up to 6×6 inches) commonly use a 1/4\" × 1/4\" square notch, medium tiles (such as 8×8 to 12×12 inches) often use a 1/4\" × 3/8\" square notch, and larger or heavy tiles (16×16 inches and up) or uneven substrates typically need a 1/2\" × 1/2\" or larger notch.",
+  },
+  {
+    question: "Can I use this as a tile glue or mastic calculator?",
+    answer:
+      "Yes. Multiply your wall or backsplash area by (1 + waste %) and divide by the coverage printed on your tile glue or mastic bucket (typically 40–60 sq ft per gallon with a 3/16\" V-notch or 1/4\" square notch).",
   },
   {
     question: "Should I back-butter large tiles?",
@@ -125,11 +137,11 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-13",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
-          name: "Tile adhesive and thinset mortar quantity and bag estimation",
+          name: "Tile adhesive, thinset mortar, and tile glue quantity and bag estimation",
         },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": appId },
@@ -138,7 +150,7 @@ function jsonLd() {
       {
         "@type": "SoftwareApplication",
         "@id": appId,
-        name: "Tile Adhesive Calculator",
+        name: "Tile Adhesive & Thinset Calculator",
         applicationCategory: "UtilityApplication",
         applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
@@ -261,15 +273,15 @@ export default function TileAdhesiveCalculatorPage({
           {/* Header */}
           <header className="mb-4 max-w-3xl">
             <p className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-red-700">
-              Free construction calculator
+              Free thinset &amp; tile glue calculator
             </p>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
-              Tile Adhesive Calculator
+              Tile Adhesive &amp; Thinset Calculator
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              Estimate how many bags of thinset or tile adhesive you need for
-              your floor or wall project. Enter dimensions, trowel notch size,
-              waste allowance, and bag size for an instant estimate.
+              Estimate how many 50 lb or 20 kg bags of tile adhesive, thinset
+              mortar, or tile glue you need for your floor or wall project by
+              trowel notch size and waste allowance.
             </p>
           </header>
 
@@ -297,7 +309,7 @@ export default function TileAdhesiveCalculatorPage({
           {/* 2. QUICK ANSWER */}
           <section
             aria-labelledby="quick-answer-heading"
-            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 sm:p-5 shadow-sm"
+            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 shadow-sm sm:p-5"
           >
             <h2
               id="quick-answer-heading"
@@ -310,11 +322,13 @@ export default function TileAdhesiveCalculatorPage({
               How much tile adhesive do I need?
             </h2>
             <p className="leading-7 text-slate-800">
-              Multiply room or wall length by width to find total area, multiply
-              by 1 plus your waste percentage (commonly 10% for standard jobs or
-              15% for uneven substrates or large tiles), divide by the area
-              covered per bag for your trowel notch size, and round up to a
-              whole bag.
+              Multiply room or wall length by width, add{" "}
+              <strong>10% waste</strong> (15% for uneven floors or large tiles),
+              and divide by your trowel coverage rate: a standard{" "}
+              <strong>50 lb (22.7 kg) bag</strong> covers ~95 sq ft (1/4&quot;
+              notch), ~65 sq ft (3/8&quot; notch), or ~45 sq ft (1/2&quot;
+              notch). A <strong>20 kg bag</strong> covers roughly 88% of those
+              figures (~3.7–7.8 sq m).
             </p>
           </section>
 
@@ -326,7 +340,7 @@ export default function TileAdhesiveCalculatorPage({
                   aria-hidden="true"
                   className="h-5 w-5 text-red-700"
                 />
-                How to calculate tile adhesive (thinset)
+                How to calculate tile adhesive coverage
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
                 Tile adhesive consumption depends primarily on total area, trowel
@@ -348,7 +362,7 @@ export default function TileAdhesiveCalculatorPage({
               <p className="mt-4 leading-7 text-slate-700">
                 For example, a 10 ft × 12 ft room equals 120 sq ft. With a
                 1/4&quot; × 3/8&quot; square-notch trowel covering roughly 65 sq
-                ft per bag, base usage is 120 ÷ 65 ≈ 1.85 bags. Adding 10%
+                ft per 50 lb bag, base usage is 120 ÷ 65 ≈ 1.85 bags. Adding 10%
                 waste brings it to ~2.03 bags, which rounds up to 3 bags.
               </p>
             </section>
@@ -357,7 +371,7 @@ export default function TileAdhesiveCalculatorPage({
             <section id="coverage" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <Layers aria-hidden="true" className="h-5 w-5 text-red-700" />
-                Trowel sizes and coverage rates
+                Trowel sizes and coverage rates (50 lb &amp; 20 kg bags)
               </h2>
               <div className="overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full text-sm">
@@ -367,7 +381,10 @@ export default function TileAdhesiveCalculatorPage({
                         Trowel Size
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        Coverage per 50 lb (22.7 kg) Bag
+                        50 lb (22.7 kg) Bag
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        20 kg (44 lb) Bag
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical Tile Size
@@ -376,44 +393,68 @@ export default function TileAdhesiveCalculatorPage({
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
-                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
-                        1/4&quot; × 1/4&quot; Square
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
+                        1/4&quot; × 1/4&quot; Square (6 mm)
                       </th>
                       <td className="p-3 text-slate-600">
                         ~95 sq ft (~8.8 sq m)
+                      </td>
+                      <td className="p-3 text-slate-600">
+                        ~84 sq ft (~7.8 sq m)
                       </td>
                       <td className="p-3 text-slate-600">
                         Mosaic to 6&quot; × 6&quot;
                       </td>
                     </tr>
                     <tr>
-                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
-                        1/4&quot; × 3/8&quot; Square
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
+                        1/4&quot; × 3/8&quot; Square (10 mm)
                       </th>
                       <td className="p-3 text-slate-600">
                         ~65 sq ft (~6.0 sq m)
+                      </td>
+                      <td className="p-3 text-slate-600">
+                        ~57 sq ft (~5.3 sq m)
                       </td>
                       <td className="p-3 text-slate-600">
                         8&quot; × 8&quot; to 12&quot; × 12&quot;
                       </td>
                     </tr>
                     <tr>
-                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
-                        1/2&quot; × 1/2&quot; Square
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
+                        1/2&quot; × 1/2&quot; Square (12 mm)
                       </th>
                       <td className="p-3 text-slate-600">
                         ~45 sq ft (~4.2 sq m)
+                      </td>
+                      <td className="p-3 text-slate-600">
+                        ~40 sq ft (~3.7 sq m)
                       </td>
                       <td className="p-3 text-slate-600">
                         16&quot; × 16&quot; and larger
                       </td>
                     </tr>
                     <tr>
-                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
                         3/4&quot; × 9/16&quot; U-Notch
                       </th>
                       <td className="p-3 text-slate-600">
                         ~30 sq ft (~2.8 sq m)
+                      </td>
+                      <td className="p-3 text-slate-600">
+                        ~26 sq ft (~2.5 sq m)
                       </td>
                       <td className="p-3 text-slate-600">
                         Extra large format &amp; uneven floors
@@ -423,8 +464,9 @@ export default function TileAdhesiveCalculatorPage({
                 </table>
               </div>
               <p className="mt-3 text-sm leading-6 text-slate-600">
-                Coverage rates vary by product formula, trowel angle, and
-                substrate flatness. Always check the bag label for exact yield.
+                Coverage rates vary by product formula, trowel angle, back-buttering,
+                and substrate flatness. Always check the bag label for exact
+                yield.
               </p>
             </section>
 
@@ -439,7 +481,7 @@ export default function TileAdhesiveCalculatorPage({
                 12&quot; tiles using a 1/4&quot; × 3/8&quot; trowel, 10% waste
                 allowance, and 50 lb bags:
               </p>
-              <ul className="list-disc pl-5 mt-3 space-y-2 leading-7 text-slate-700">
+              <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-slate-700">
                 <li>
                   <strong>Total Area:</strong> 10 ft × 12 ft = 120 sq ft.
                 </li>

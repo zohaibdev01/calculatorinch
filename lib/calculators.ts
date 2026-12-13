@@ -94,7 +94,6 @@ export const categories: CalculatorCategory[] = [
       { name: "Floor Area Calculator", href: "/flooring/floor-area-calculator" },
       { name: "Floor Underlayment Calculator", href: "/flooring/floor-underlayment-calculator" },
       { name: "Flooring Cost Calculator", href: "/flooring/flooring-cost-calculator" },
-      { name: "House Painting Cost Calculator", href: "/paint/house-painting-cost-calculator" },
     ],
   },
   {
@@ -112,6 +111,7 @@ export const categories: CalculatorCategory[] = [
       { name: "Primer Calculator", href: "/paint/primer-calculator" },
       { name: "Paint Coverage Calculator", href: "/paint/paint-coverage-calculator" },
       { name: "Paint Cost Calculator", href: "/paint/paint-cost-calculator" },
+      { name: "House Painting Cost Calculator", href: "/paint/house-painting-cost-calculator" },
     ],
   },
 ];
