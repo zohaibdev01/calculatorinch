@@ -9,6 +9,7 @@ import {
   Calculator,
   CheckCircle2,
   ChevronRight,
+  DollarSign,
   HelpCircle,
   Home,
   Layers,
@@ -26,9 +27,10 @@ const SITE_URL = (
 const PAGE_PATH = "/brick-block/cinder-block-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Cinder Block Calculator: How Many Cinder Blocks Do I Need?";
+const TITLE =
+  "Cinder Block Calculator: Blocks, Half/Cap Blocks, Weight & Cost";
 const DESCRIPTION =
-  "Estimate cinder blocks, half blocks, cap blocks, mortar, and wall weight by wall height or courses for garden, partition, and exterior walls.";
+  "Free cinder block calculator to estimate cinder blocks, half blocks, cap blocks, mortar bags, wall weight, and 2026 material costs by wall height or courses.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -54,6 +56,11 @@ const faqs = [
     question: "How many cinder blocks do I need per square foot?",
     answer:
       "For standard 8 × 8 × 16 inch cinder blocks with 3/8 inch mortar joints, you need 1.125 blocks per square foot of wall face. That is the same coverage as concrete block (CMU) because both are nominally 8 × 16 inch on the face. Coverage stays 1.125 per sq ft regardless of block depth (4, 6, 8, 10, or 12 inch).",
+  },
+  {
+    question: "How much do cinder blocks cost in 2026?",
+    answer:
+      "Standard 8 × 8 × 16 inch hollow cinder blocks typically cost $1.80 to $3.00 per block in 2026 (about $2.05 to $3.40 per sq ft of wall face for blocks alone). Adding mortar ($7–$10 per 80-lb bag), cap blocks, and delivery puts DIY material costs around $3.00 to $4.50 per sq ft, while professional masonry installation ranges from $12 to $25+ per sq ft.",
   },
   {
     question: "How much does a cinder block weigh?",
@@ -103,13 +110,14 @@ const faqs = [
 ];
 
 const relatedCalculators: [string, string][] = [
-  ["Brick Calculator", "/brick-block/brick-calculator"],
-  ["Brick Wall Calculator", "/brick-block/brick-wall-calculator"],
-  ["Brick Paver Calculator", "/brick-block/brick-paver-calculator"],
   ["Concrete Block Calculator", "/brick-block/concrete-block-calculator"],
+  ["Block Fill Calculator", "/brick-block/block-fill-calculator"],
+  ["Concrete Block Fill Calculator", "/concrete/concrete-block-fill-calculator"],
   ["Block Wall Calculator", "/brick-block/block-wall-calculator"],
   ["Mortar Calculator", "/brick-block/mortar-calculator"],
   ["Mortar Mix Calculator", "/brick-block/mortar-mix-calculator"],
+  ["Brick Calculator", "/brick-block/brick-calculator"],
+  ["Brick Wall Calculator", "/brick-block/brick-wall-calculator"],
   ["Brick Cost Calculator", "/brick-block/brick-cost-calculator"],
 ];
 
@@ -135,12 +143,12 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-13",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
           "@type": "Thing",
-          name: "Cinder block quantity, cap block, and wall weight estimation",
+          name: "Cinder block quantity, cap block, wall weight, and cost estimation",
         },
         breadcrumb: { "@id": breadcrumbId },
         inLanguage: "en",
@@ -374,6 +382,109 @@ export default function CinderBlockCalculatorPage({
                 height equals courses × 8 inches. This is handy for garden walls,
                 where &quot;4 courses&quot; or &quot;6 courses&quot; is more
                 natural than &quot;32 inches&quot; or &quot;48 inches.&quot;
+              </p>
+            </section>
+
+            {/* 2026 Cinder Block Wall Sizes & Material Cost */}
+            <section id="wall-size-chart" className="mb-10 scroll-mt-6">
+              <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
+                <DollarSign
+                  aria-hidden="true"
+                  className="h-5 w-5 text-red-700"
+                />
+                2026 Cinder block wall sizes, quantities &amp; material cost
+              </h2>
+              <p className="mb-4 text-sm leading-6 text-slate-600">
+                Quick estimates for standard 8 × 8 × 16 inch hollow cinder
+                blocks (including +5% waste, 80-lb mortar bags, and typical 2026
+                DIY material costs before delivery or footing concrete).
+              </p>
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Wall Size (Courses)
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Wall Area
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Blocks (+5% Waste)
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Half / Cap &amp; Mortar
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Est. Material Cost
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-slate-700">
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        10 × 4 ft Garden (6 courses)
+                      </th>
+                      <td className="p-3 font-mono">40 sq ft</td>
+                      <td className="p-3 font-mono">48 blocks</td>
+                      <td className="p-3 font-mono">5 half / 8 cap · 2 bags</td>
+                      <td className="p-3 font-mono">$110–$160</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        20 × 4 ft Garden (6 courses)
+                      </th>
+                      <td className="p-3 font-mono">80 sq ft</td>
+                      <td className="p-3 font-mono">95 blocks</td>
+                      <td className="p-3 font-mono">10 half / 15 cap · 4 bags</td>
+                      <td className="p-3 font-mono">$210–$310</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        10 × 8 ft Partition (12 courses)
+                      </th>
+                      <td className="p-3 font-mono">80 sq ft</td>
+                      <td className="p-3 font-mono">95 blocks</td>
+                      <td className="p-3 font-mono">10 half · 4 bags</td>
+                      <td className="p-3 font-mono">$200–$290</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        20 × 8 ft Shed Wall (12 courses)
+                      </th>
+                      <td className="p-3 font-mono">160 sq ft</td>
+                      <td className="p-3 font-mono">189 blocks</td>
+                      <td className="p-3 font-mono">19 half · 8 bags</td>
+                      <td className="p-3 font-mono">$400–$580</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        30 × 8 ft Perimeter (12 courses)
+                      </th>
+                      <td className="p-3 font-mono">240 sq ft</td>
+                      <td className="p-3 font-mono">284 blocks</td>
+                      <td className="p-3 font-mono">28 half · 11 bags</td>
+                      <td className="p-3 font-mono">$600–$870</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 text-sm leading-6 text-slate-600">
+                Need core-fill grout or rebar estimates? Use our{" "}
+                <Link
+                  href="/brick-block/concrete-block-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  Concrete Block &amp; CMU Grout Calculator
+                </Link>{" "}
+                or{" "}
+                <Link
+                  href="/brick-block/block-fill-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  Block Fill Calculator
+                </Link>
+                .
               </p>
             </section>
 

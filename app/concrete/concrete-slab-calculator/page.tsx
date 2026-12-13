@@ -8,6 +8,7 @@ import {
   Calculator,
   CheckCircle2,
   ChevronRight,
+  DollarSign,
   HelpCircle,
   Home,
   Ruler,
@@ -22,12 +23,12 @@ const SITE_URL = (
 
 const PAGE_PATH = "/concrete/concrete-slab-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
-const MODIFIED_DATE = new Date().toISOString().slice(0, 10);
+const MODIFIED_DATE = "2026-12-13";
 
 const TITLE =
-  "Concrete Slab Calculator: Cubic Yards, Cement Bags & Materials";
+  "Concrete Slab Calculator: Cubic Yards, Cement Bags & 2026 Cost";
 const DESCRIPTION =
-  "Free concrete slab calculator for patios, driveways, and garages. Estimate cubic yards, cement bags, sand, aggregate, weight, and truckloads.";
+  "Free concrete slab calculator for patios, driveways, and garages. Estimate cubic yards, 80-lb bags, cement, sand, aggregate, weight, truckloads, and 2026 slab cost.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -53,6 +54,11 @@ const faqs = [
     question: "How much concrete do I need for a slab?",
     answer:
       "Multiply slab length × width × thickness (all in feet), multiply by the number of identical slabs, add your waste allowance (commonly 10%), and divide by 27 for cubic yards. A 10 ft × 10 ft × 4 in slab is 33.3 ft³ (1.23 yd³), or 1.36 yd³ with 10% waste.",
+  },
+  {
+    question: "How much does a concrete slab cost in 2026?",
+    answer:
+      "In 2026, a poured concrete slab typically costs $6 to $12 per sq ft installed ($600–$1,200 for a 10×10 patio or $2,400–$4,800 for a 20×20 driveway), including basic formwork, 4–5 inch concrete (~$150–$190/yd³), and finishing. Adding rebar, thickened edges, or stamped finishes increases cost to $12–$18+ per sq ft.",
   },
   {
     question: "How thick should a concrete slab be?",
@@ -150,7 +156,7 @@ function jsonLd() {
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
-          name: "Concrete slab volume, yardage, weight, mix ratios, and material estimation",
+          name: "Concrete slab volume, yardage, weight, mix ratios, and cost estimation",
         },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": appId },
@@ -381,6 +387,118 @@ export default function ConcreteSlabCalculatorPage({
                 12 to get feet (4 in ÷ 12 = 0.333 ft). In Metric mode, enter
                 length and width in metres and thickness in centimetres (cm ÷
                 100 = m) to get cubic metres directly.
+              </p>
+            </section>
+
+            {/* 2026 Common Slab Sizes, Yardage & Cost */}
+            <section id="slab-size-chart" className="mb-10 scroll-mt-6">
+              <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
+                <DollarSign
+                  aria-hidden="true"
+                  className="h-5 w-5 text-red-700"
+                />
+                2026 Concrete slab yardage, bag &amp; cost reference
+              </h2>
+              <p className="mb-4 text-sm leading-6 text-slate-600">
+                Quick estimates for popular residential slab dimensions,
+                including 10% waste and typical 2026 installed concrete costs
+                ($6–$12/sq ft).
+              </p>
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Slab Size &amp; Thickness
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Net Yardage
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        With +10% Waste
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        80-lb Bags / Trucks
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Est. Installed Cost
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-slate-700">
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        10 × 10 ft Patio (4&quot;)
+                      </th>
+                      <td className="p-3 font-mono">1.23 yd³</td>
+                      <td className="p-3 font-mono">1.36 yd³</td>
+                      <td className="p-3 font-mono">~62 bags (80 lb)</td>
+                      <td className="p-3 font-mono">$650–$1,200</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        12 × 12 ft Shed Pad (4&quot;)
+                      </th>
+                      <td className="p-3 font-mono">1.78 yd³</td>
+                      <td className="p-3 font-mono">1.96 yd³</td>
+                      <td className="p-3 font-mono">~89 bags (80 lb)</td>
+                      <td className="p-3 font-mono">$900–$1,700</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        20 × 20 ft Driveway (4&quot;)
+                      </th>
+                      <td className="p-3 font-mono">4.94 yd³</td>
+                      <td className="p-3 font-mono">5.43 yd³</td>
+                      <td className="p-3 font-mono">1 Ready-mix truck</td>
+                      <td className="p-3 font-mono">$2,400–$4,800</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        20 × 20 ft Driveway (5&quot;)
+                      </th>
+                      <td className="p-3 font-mono">6.17 yd³</td>
+                      <td className="p-3 font-mono">6.79 yd³</td>
+                      <td className="p-3 font-mono">1 Ready-mix truck</td>
+                      <td className="p-3 font-mono">$2,800–$5,600</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        24 × 24 ft Garage (6&quot;)
+                      </th>
+                      <td className="p-3 font-mono">10.67 yd³</td>
+                      <td className="p-3 font-mono">11.73 yd³</td>
+                      <td className="p-3 font-mono">2 Ready-mix trucks</td>
+                      <td className="p-3 font-mono">$4,500–$8,500</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        30 × 40 ft Shop Slab (4&quot;)
+                      </th>
+                      <td className="p-3 font-mono">14.81 yd³</td>
+                      <td className="p-3 font-mono">16.30 yd³</td>
+                      <td className="p-3 font-mono">2 Ready-mix trucks</td>
+                      <td className="p-3 font-mono">$7,200–$14,000</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 text-sm leading-6 text-slate-600">
+                For detailed pricing by cubic yard or bag count, use our{" "}
+                <Link
+                  href="/concrete/concrete-cost-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  Concrete Cost Calculator
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href="/concrete/concrete-bag-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  Concrete Bag Calculator
+                </Link>
+                .
               </p>
             </section>
 

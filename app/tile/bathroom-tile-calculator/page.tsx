@@ -9,6 +9,7 @@ import {
   Calculator,
   CheckCircle2,
   ChevronRight,
+  DollarSign,
   HelpCircle,
   Home,
   Ruler,
@@ -134,7 +135,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-12",
+        dateModified: "2026-12-13",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -311,7 +312,7 @@ export default function BathroomTileCalculatorPage({
           {/* 2. QUICK ANSWER */}
           <section
             aria-labelledby="quick-answer-heading"
-            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 sm:p-5 shadow-sm"
+            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 shadow-sm sm:p-5"
           >
             <h2
               id="quick-answer-heading"
@@ -451,9 +452,112 @@ export default function BathroomTileCalculatorPage({
                         Shower walls, backsplashes
                       </td>
                     </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        2&quot; × 2&quot; Mosaic (12&quot;×12&quot; Sheet)
+                      </th>
+                      <td className="p-3 text-slate-600">1.00 / sheet</td>
+                      <td className="p-3 text-slate-600">100 sheets</td>
+                      <td className="p-3 text-slate-600">
+                        Sloped shower floors, niches
+                      </td>
+                    </tr>
                   </tbody>
                 </table>
               </div>
+            </section>
+
+            {/* 2026 Bathroom Quantity & Cost Reference */}
+            <section id="bathroom-cost-guide" className="mb-10 scroll-mt-6">
+              <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
+                <DollarSign
+                  aria-hidden="true"
+                  className="h-5 w-5 text-red-700"
+                />
+                2026 Bathroom tile quantity &amp; cost reference
+              </h2>
+              <p className="mb-4 text-sm leading-6 text-slate-600">
+                Quick estimates using 12&quot; × 24&quot; porcelain tile (2 sq
+                ft/tile, 10% waste, 15 sq ft/box) for common bathroom layouts.
+              </p>
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Bathroom Scope
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Net Area
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        12&quot;×24&quot; Tiles (+10%)
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Boxes (15 sq ft)
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Est. Cost (DIY / Pro)
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-slate-700">
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        5×8 ft Bath Floor Only
+                      </th>
+                      <td className="p-3 font-mono">40 sq ft</td>
+                      <td className="p-3 font-mono">22 tiles</td>
+                      <td className="p-3 font-mono">3 boxes</td>
+                      <td className="p-3 font-mono">$200–$400 / $450–$900</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        5×8 ft Floor + Tub Surround
+                      </th>
+                      <td className="p-3 font-mono">110 sq ft</td>
+                      <td className="p-3 font-mono">61 tiles</td>
+                      <td className="p-3 font-mono">9 boxes</td>
+                      <td className="p-3 font-mono">$550–$1,100 / $1,400–$2,600</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        8×10 ft Master Floor Only
+                      </th>
+                      <td className="p-3 font-mono">80 sq ft</td>
+                      <td className="p-3 font-mono">44 tiles</td>
+                      <td className="p-3 font-mono">6 boxes</td>
+                      <td className="p-3 font-mono">$400–$750 / $900–$1,800</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        8×10 ft Floor + Walk-In Shower
+                      </th>
+                      <td className="p-3 font-mono">200 sq ft</td>
+                      <td className="p-3 font-mono">110 tiles</td>
+                      <td className="p-3 font-mono">15 boxes</td>
+                      <td className="p-3 font-mono">$1,000–$2,000 / $2,600–$5,000+</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 text-sm leading-6 text-slate-600">
+                Need exact material and labor pricing? Try our{" "}
+                <Link
+                  href="/tile/tile-cost-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  Tile Cost Calculator
+                </Link>{" "}
+                or{" "}
+                <Link
+                  href="/tile/tile-adhesive-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  Tile Adhesive Calculator
+                </Link>
+                .
+              </p>
             </section>
 
             {/* Worked example */}
@@ -467,7 +571,7 @@ export default function BathroomTileCalculatorPage({
                 wall is 10 ft long × 8 ft high, using 12&quot; × 24&quot; tiles
                 (2.00 sq ft each) with a 10% waste allowance:
               </p>
-              <ul className="list-disc pl-5 mt-3 space-y-2 leading-7 text-slate-700">
+              <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-slate-700">
                 <li>
                   <strong>Floor Area:</strong> 5 ft × 8 ft = 40 sq ft.
                 </li>
