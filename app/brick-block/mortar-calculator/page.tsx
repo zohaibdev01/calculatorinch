@@ -24,9 +24,10 @@ const SITE_URL = (
 const PAGE_PATH = "/brick-block/mortar-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Mortar Calculator for Brick & Block | Bags & Volume Estimator";
+const TITLE =
+  "Mortar Calculator for Brick & Block | Bags, Volume & 2026 Cost";
 const DESCRIPTION =
-  "Calculate how many bags of mortar you need for brick and CMU block walls. Estimate mortar volume, 80 lb pre-blended bags, and bags per 1,000 bricks or 100 blocks.";
+  "Calculate how many bags of mortar you need for brick and CMU block walls. Estimate mortar volume, 80 lb pre-blended bags, 2026 material costs, and bags per 1,000 bricks or 100 blocks.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -69,6 +70,11 @@ const faqs = [
       "For a standard 8-inch CMU block wall with 3/8-inch joints, budget roughly 0.024 cubic feet of mortar per square foot of wall face (~4 bags of 80 lb pre-blended mortar per 100 sq ft). Thin 4-inch blocks use ~0.015 cu ft/sq ft, while 12-inch blocks use ~0.032 cu ft/sq ft.",
   },
   {
+    question: "How much does mortar cost for brick or block in 2026?",
+    answer:
+      "In 2026, an 80-lb bag of pre-blended Type N or Type S mortar mix costs roughly $7–$10, putting material cost around $21–$30 per 100 sq ft of single-wythe brick (~3 bags) or $28–$40 per 100 sq ft of 8-inch CMU block (~4 bags). For 1,000 bricks, pre-blended mortar runs ~$210–$300 (28–30 bags), while site-mixing 7–8 bags of 70-lb masonry cement ($14–$18 each) with 1 ton of masonry sand ($50–$75) cuts mortar cost to ~$150–$220.",
+  },
+  {
     question: "How many bags of mortar mix do I need?",
     answer:
       "Divide the total mortar volume (with waste) by the bag yield. An 80 lb bag of pre-blended mortar yields about 0.65 to 0.70 cubic feet of mortar, a 60 lb bag yields about 0.50 cubic feet, and a 25 kg bag yields about 0.0136 cubic meters. Always round up to the next whole bag.",
@@ -107,6 +113,7 @@ const relatedCalculators = [
   ["Concrete Block Calculator", "/brick-block/concrete-block-calculator"],
   ["Cinder Block Calculator", "/brick-block/cinder-block-calculator"],
   ["Block Wall Calculator", "/brick-block/block-wall-calculator"],
+  ["Block Fill Calculator", "/brick-block/block-fill-calculator"],
   ["Mortar Mix Calculator", "/brick-block/mortar-mix-calculator"],
   ["Brick Cost Calculator", "/brick-block/brick-cost-calculator"],
   ["Concrete Block Fill Calculator", "/concrete/concrete-block-fill-calculator"],
@@ -134,12 +141,12 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-12",
+        dateModified: "2026-12-13",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
           "@type": "Thing",
-          name: "Mortar volume and bag estimation for brick and concrete block walls",
+          name: "Mortar volume, bag count, and 2026 cost estimation for brick and concrete block walls",
         },
         breadcrumb: { "@id": breadcrumbId },
         inLanguage: "en",
@@ -317,7 +324,7 @@ export default function MortarCalculatorPage({
               How much mortar do I need for brick or block?
             </h2>
             <p className="leading-7 text-slate-800">
-              One 80-lb bag of pre-blended mortar mix (yielding ~0.70 cu ft) lays about{" "}
+              One 80-lb bag of pre-blended mortar mix (yielding ~0.70 cu ft, ~$7–$10 in 2026) lays about{" "}
               <strong>35 to 37 standard bricks</strong> or{" "}
               <strong>12 to 13 standard 8×8×16 CMU blocks</strong> at 3/8-inch joints.
               That works out to roughly <strong>28–30 pre-blended 80-lb bags per 1,000 bricks</strong>{" "}
@@ -359,7 +366,7 @@ export default function MortarCalculatorPage({
 
             <section id="typical-rates" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
-                Typical mortar rates &amp; bag coverage (3/8-inch joints)
+                Typical mortar rates, bag coverage &amp; 2026 cost (3/8-inch joints)
               </h2>
               <div className="overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full text-sm">
@@ -373,7 +380,10 @@ export default function MortarCalculatorPage({
                         80-lb bags / 100 sq ft
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        Typical unit yield / 80-lb bag
+                        Typical yield / 80-lb bag
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Est. cost / 100 sq ft (2026)
                       </th>
                     </tr>
                   </thead>
@@ -385,6 +395,7 @@ export default function MortarCalculatorPage({
                       <td className="p-3 font-mono text-slate-700">0.0204</td>
                       <td className="p-3 text-slate-600">~3 bags</td>
                       <td className="p-3 text-slate-600">~35–37 bricks</td>
+                      <td className="p-3 font-mono text-slate-700">~$21–$30</td>
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-normal text-slate-700">
@@ -393,6 +404,7 @@ export default function MortarCalculatorPage({
                       <td className="p-3 font-mono text-slate-700">0.0410</td>
                       <td className="p-3 text-slate-600">~6 bags</td>
                       <td className="p-3 text-slate-600">~18 bricks</td>
+                      <td className="p-3 font-mono text-slate-700">~$42–$60</td>
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-normal text-slate-700">
@@ -401,6 +413,7 @@ export default function MortarCalculatorPage({
                       <td className="p-3 font-mono text-slate-700">0.0150</td>
                       <td className="p-3 text-slate-600">~3 bags</td>
                       <td className="p-3 text-slate-600">~16 blocks</td>
+                      <td className="p-3 font-mono text-slate-700">~$21–$30</td>
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-normal text-slate-700">
@@ -409,6 +422,7 @@ export default function MortarCalculatorPage({
                       <td className="p-3 font-mono text-slate-700">0.0200</td>
                       <td className="p-3 text-slate-600">~3 bags</td>
                       <td className="p-3 text-slate-600">~14 blocks</td>
+                      <td className="p-3 font-mono text-slate-700">~$21–$30</td>
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-normal text-slate-700">
@@ -417,6 +431,7 @@ export default function MortarCalculatorPage({
                       <td className="p-3 font-mono text-slate-700">0.0240</td>
                       <td className="p-3 text-slate-600">~4 bags</td>
                       <td className="p-3 text-slate-600">~12–13 blocks</td>
+                      <td className="p-3 font-mono text-slate-700">~$28–$40</td>
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-normal text-slate-700">
@@ -425,6 +440,7 @@ export default function MortarCalculatorPage({
                       <td className="p-3 font-mono text-slate-700">0.0280</td>
                       <td className="p-3 text-slate-600">~4 bags</td>
                       <td className="p-3 text-slate-600">~10–11 blocks</td>
+                      <td className="p-3 font-mono text-slate-700">~$28–$40</td>
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-normal text-slate-700">
@@ -433,13 +449,15 @@ export default function MortarCalculatorPage({
                       <td className="p-3 font-mono text-slate-700">0.0320</td>
                       <td className="p-3 text-slate-600">~5 bags</td>
                       <td className="p-3 text-slate-600">~9–10 blocks</td>
+                      <td className="p-3 font-mono text-slate-700">~$35–$50</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
               <p className="mt-3 text-sm leading-6 text-slate-600">
-                Values shown are for estimating only. Actual mortar use depends
-                on brand yield (e.g., Sakrete, QUIKRETE, Spec Mix), tooling, and workmanship.
+                Values shown are for estimating only ($7–$10 per 80-lb pre-blended
+                bag in 2026). Actual mortar use depends on brand yield (e.g.,
+                Sakrete, QUIKRETE, Spec Mix), tooling, and workmanship.
               </p>
             </section>
 

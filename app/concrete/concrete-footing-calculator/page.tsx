@@ -25,9 +25,9 @@ const PAGE_PATH = "/concrete/concrete-footing-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE =
-  "Concrete Footing Calculator: Pad & Strip Footings (yd³, m³, Bags)";
+  "Concrete Footing Calculator: Pad & Strip Footings (yd³, Bags & 2026 Cost)";
 const DESCRIPTION =
-  "Free concrete footing calculator for pad and strip footings. Calculate cubic yards, cubic meters, 80/60/40 lb bags, cement, sand, and aggregate.";
+  "Free concrete footing calculator for pad and strip footings. Estimate cubic yards, cubic meters, 80/60/40 lb bags, frost depth planning, and 2026 concrete costs.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -90,9 +90,9 @@ const faqs = [
       "A strip footing (or continuous wall footer) runs under a wall to spread the wall load over a wider area. A pad (isolated) footing is a discrete concrete block under a single column or post. Strip footings are measured by linear length; pad footings by count. Both calculate volume using length × width × depth × count.",
   },
   {
-    question: "How much does concrete for a footing cost?",
+    question: "How much does a concrete footing cost in 2026 (materials & installed)?",
     answer:
-      "Ready-mix concrete costs roughly $120–$200 per cubic yard delivered, depending on region and mix. Bagged concrete costs about $4–$7 per 80 lb bag — but you need 45 bags per yard, so bagged is only economical for small jobs. Rebar, formwork, and labor add significantly to the total installed cost.",
+      "In 2026, ready-mix concrete costs roughly $120–$200 per cubic yard delivered, while bagged concrete runs $5–$7 per 80-lb bag (45 bags per yard). Including excavation, formwork, rebar, and labor, installed residential strip footings typically cost $10–$25 per linear foot, and individual deck pier footings run $150–$400 each.",
   },
   {
     question: "How do I account for frost depth in my footing?",
@@ -123,7 +123,7 @@ const relatedCalculators = [
   ["Concrete Wall Calculator", "/concrete/concrete-wall-calculator"],
   ["Concrete Curb Calculator", "/concrete/concrete-curb-calculator"],
   ["Concrete Block Fill Calculator", "/concrete/concrete-block-fill-calculator"],
-  ["Flow Fill Calculator", "/concrete/flow-fill-calculator"]
+  ["Flow Fill Calculator", "/concrete/flow-fill-calculator"],
 ];
 
 function jsonLd() {
@@ -148,11 +148,11 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-01",
+        dateModified: "2026-12-13",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
-          name: "Concrete footing and foundation volume and material estimation",
+          name: "Concrete footing and foundation volume, bag count, and 2026 cost estimation",
         },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": appId },
@@ -342,10 +342,10 @@ export default function ConcreteFootingCalculatorPage({
               Multiply <strong>length × width × depth</strong> (in feet) by the
               number of footings, then divide by <strong>27</strong> for cubic
               yards. For example, four 24 in × 24 in × 12 in pad footings = 4 ×
-              4 ft³ = 16 ft³ = <strong>0.59 yd³</strong> (about 28 bags of 80
-              lb concrete). For a strip footing, enter total linear length in the
-              length field and use count = 1. Always add{" "}
-              <strong>5–10% waste</strong> before ordering.
+              4 ft³ = 16 ft³ = <strong>0.59 yd³</strong> (about 28–30 bags of 80
+              lb concrete, or ~$140–$210 in bagged mix). For a strip footing,
+              enter total linear length in the length field and use count = 1.
+              Always add <strong>5–10% waste</strong> before ordering.
             </p>
           </section>
 
@@ -399,10 +399,10 @@ export default function ConcreteFootingCalculatorPage({
               </p>
             </section>
 
-            {/* Typical footing sizes */}
+            {/* Typical footing sizes & 2026 cost */}
             <section id="footing-sizes" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
-                Typical footing sizes and footer dimensions by application
+                Typical footing sizes, 80-lb bags &amp; 2026 material cost
               </h2>
               <div className="overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full text-sm">
@@ -418,7 +418,13 @@ export default function ConcreteFootingCalculatorPage({
                         Common use
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        Concrete / footing
+                        Net concrete
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        80-lb bags (+10%)
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Est. material cost (2026)
                       </th>
                     </tr>
                   </thead>
@@ -434,6 +440,8 @@ export default function ConcreteFootingCalculatorPage({
                       <td className="p-3 font-mono text-slate-700">
                         1.0 ft³
                       </td>
+                      <td className="p-3 font-mono text-slate-700">2 bags</td>
+                      <td className="p-3 font-mono text-slate-700">$10–$14</td>
                     </tr>
                     <tr>
                       <td className="p-3 text-slate-700">Deck pier pad</td>
@@ -446,6 +454,8 @@ export default function ConcreteFootingCalculatorPage({
                       <td className="p-3 font-mono text-slate-700">
                         1.78 ft³
                       </td>
+                      <td className="p-3 font-mono text-slate-700">4 bags</td>
+                      <td className="p-3 font-mono text-slate-700">$20–$28</td>
                     </tr>
                     <tr>
                       <td className="p-3 text-slate-700">Shed corner pad</td>
@@ -458,6 +468,22 @@ export default function ConcreteFootingCalculatorPage({
                       <td className="p-3 font-mono text-slate-700">
                         2.25 ft³
                       </td>
+                      <td className="p-3 font-mono text-slate-700">5 bags</td>
+                      <td className="p-3 font-mono text-slate-700">$25–$35</td>
+                    </tr>
+                    <tr>
+                      <td className="p-3 text-slate-700">Garage pad</td>
+                      <td className="p-3 font-mono text-slate-700">
+                        24&quot; × 24&quot; × 12&quot;
+                      </td>
+                      <td className="p-3 text-slate-700">
+                        Garage columns, heavy posts
+                      </td>
+                      <td className="p-3 font-mono text-slate-700">
+                        4.0 ft³
+                      </td>
+                      <td className="p-3 font-mono text-slate-700">8 bags</td>
+                      <td className="p-3 font-mono text-slate-700">$40–$56</td>
                     </tr>
                     <tr>
                       <td className="p-3 text-slate-700">Strip (light)</td>
@@ -469,6 +495,12 @@ export default function ConcreteFootingCalculatorPage({
                       </td>
                       <td className="p-3 font-mono text-slate-700">
                         0.67 ft³/ft
+                      </td>
+                      <td className="p-3 font-mono text-slate-700">
+                        ~1.3 bags/ft
+                      </td>
+                      <td className="p-3 font-mono text-slate-700">
+                        $6–$9 / ft
                       </td>
                     </tr>
                     <tr>
@@ -484,6 +516,30 @@ export default function ConcreteFootingCalculatorPage({
                       <td className="p-3 font-mono text-slate-700">
                         0.89 ft³/ft
                       </td>
+                      <td className="p-3 font-mono text-slate-700">
+                        ~1.7 bags/ft
+                      </td>
+                      <td className="p-3 font-mono text-slate-700">
+                        $8–$12 / ft
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="p-3 text-slate-700">
+                        Strip (20 ft run)
+                      </td>
+                      <td className="p-3 font-mono text-slate-700">
+                        20 ft × 16&quot; × 8&quot;
+                      </td>
+                      <td className="p-3 text-slate-700">
+                        Typical 20 ft wall footer
+                      </td>
+                      <td className="p-3 font-mono text-slate-700">
+                        17.8 ft³ (0.66 yd³)
+                      </td>
+                      <td className="p-3 font-mono text-slate-700">33 bags</td>
+                      <td className="p-3 font-mono text-slate-700">
+                        $165–$230
+                      </td>
                     </tr>
                     <tr>
                       <td className="p-3 text-slate-700">Strip (heavy)</td>
@@ -496,27 +552,34 @@ export default function ConcreteFootingCalculatorPage({
                       <td className="p-3 font-mono text-slate-700">
                         1.39 ft³/ft
                       </td>
-                    </tr>
-                    <tr>
-                      <td className="p-3 text-slate-700">Garage pad</td>
                       <td className="p-3 font-mono text-slate-700">
-                        24&quot; × 24&quot; × 12&quot;
-                      </td>
-                      <td className="p-3 text-slate-700">
-                        Garage columns, heavy posts
+                        ~2.6 bags/ft
                       </td>
                       <td className="p-3 font-mono text-slate-700">
-                        4.0 ft³
+                        $13–$18 / ft
                       </td>
                     </tr>
                   </tbody>
                 </table>
               </div>
               <p className="mt-3 text-sm leading-6 text-slate-600">
-                These are typical prescriptive sizes for residential work. For
-                structural or non-standard loads, get footing sizes from a
-                licensed engineer. Local building codes may require larger
-                minimum sizes and depths below the frost line.
+                Material estimates reflect ~$5–$7 per 80-lb bag in 2026 (bulk
+                ready-mix ~$120–$200/yd³). Need rebar or full installed pricing?
+                Check our{" "}
+                <Link
+                  href="/concrete/rebar-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  Rebar Calculator
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href="/concrete/concrete-cost-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  Concrete Cost Calculator
+                </Link>
+                .
               </p>
             </section>
 

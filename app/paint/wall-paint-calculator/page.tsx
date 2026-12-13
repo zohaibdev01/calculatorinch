@@ -24,9 +24,10 @@ const SITE_URL = (
 const PAGE_PATH = "/paint/wall-paint-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Wall Paint Calculator: Single, Accent & Multiple Walls";
+const TITLE =
+  "Wall Paint Calculator: Single, Accent & Multiple Walls (Gallons & 2026 Cost)";
 const DESCRIPTION =
-  "Estimate wall paint in gallons or liters for a single accent wall or multiple identical walls with door, window, coat, and coverage inputs.";
+  "Estimate wall paint in gallons or liters and 2026 paint cost for a single accent wall or multiple identical walls with door, window, coat, and coverage inputs.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -57,6 +58,11 @@ const faqs = [
     question: "How much paint does an accent wall need?",
     answer:
       "An accent wall is usually one full wall painted a contrasting color. Use the single wall dimensions (length × height) and select 2 coats. A typical 10 × 8 ft to 15 × 8 ft accent wall needs about 1 gallon with 10% waste. Buy the same brand and finish as the adjacent walls so future touch-ups match.",
+  },
+  {
+    question: "How much does it cost to paint a wall or accent wall in 2026?",
+    answer:
+      "For DIY, a single 10×8 to 15×8 ft accent wall needs 1 gallon of quality interior paint ($35–$85) plus ~$20–$40 for a roller, tray, and painter's tape, totaling roughly $55–$125. Hiring a professional painter for a single accent wall typically costs $150–$450 depending on wall height, prep work, and extra coats for dark or bold colors.",
   },
   {
     question: "How much paint is needed per square foot of wall?",
@@ -113,6 +119,7 @@ const relatedCalculators = [
   ["Primer Calculator", "/paint/primer-calculator"],
   ["Paint Coverage Calculator", "/paint/paint-coverage-calculator"],
   ["Paint Cost Calculator", "/paint/paint-cost-calculator"],
+  ["House Painting Cost Calculator", "/paint/house-painting-cost-calculator"],
 ];
 
 function jsonLd() {
@@ -136,11 +143,11 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-13",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
-          name: "Wall paint quantity estimation for single walls and identical wall sets",
+          name: "Wall paint quantity and 2026 cost estimation for single walls and identical wall sets",
         },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": appId },
@@ -326,8 +333,10 @@ export default function WallPaintCalculatorPage({
               doors (21 sq ft each) and windows (15 sq ft each), then multiply
               by the number of coats. Divide by the coverage rate — about{" "}
               <strong>350 sq ft per gallon</strong> (8.6 sq m/L) — and add a
-              10% waste allowance. For several identical walls, multiply the
-              wall area by the wall count before deducting openings.
+              10% waste allowance. A standard 10×8 to 15×8 ft accent wall takes{" "}
+              <strong>1 gallon</strong> (~$35–$85 for paint in 2026). For
+              several identical walls, multiply the wall area by the wall count
+              before deducting openings.
             </p>
           </section>
 
@@ -365,7 +374,7 @@ export default function WallPaintCalculatorPage({
 
             <section id="wall-size-table" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
-                Quick paint guide by wall size (2 coats, 350 sq ft/gal, +10% waste)
+                Quick paint &amp; 2026 cost guide by wall size (2 coats, 350 sq ft/gal, +10% waste)
               </h2>
               <div className="overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full text-sm">
@@ -375,13 +384,16 @@ export default function WallPaintCalculatorPage({
                         Wall Size (Length × Height)
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        Gross Area (1 Wall)
+                        Gross Area
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        Paint Needed (1 Wall)
+                        Paint Needed
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        1-Gallon Cans (1 Wall)
+                        1-Gallon Cans
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Est. Paint Cost (2026)
                       </th>
                     </tr>
                   </thead>
@@ -391,56 +403,80 @@ export default function WallPaintCalculatorPage({
                         scope="row"
                         className="p-3 text-left font-semibold text-slate-700"
                       >
-                        10 × 8 ft
+                        10 × 8 ft (1 wall)
                       </th>
                       <td className="p-3 font-mono text-slate-700">80 sq ft</td>
                       <td className="p-3 font-mono text-slate-700">0.50 gal</td>
                       <td className="p-3 font-mono text-slate-700">1 can</td>
+                      <td className="p-3 font-mono text-slate-700">$35–$85</td>
                     </tr>
                     <tr>
                       <th
                         scope="row"
                         className="p-3 text-left font-semibold text-slate-700"
                       >
-                        12 × 8 ft
+                        12 × 8 ft (1 wall)
                       </th>
                       <td className="p-3 font-mono text-slate-700">96 sq ft</td>
                       <td className="p-3 font-mono text-slate-700">0.60 gal</td>
                       <td className="p-3 font-mono text-slate-700">1 can</td>
+                      <td className="p-3 font-mono text-slate-700">$35–$85</td>
                     </tr>
                     <tr>
                       <th
                         scope="row"
                         className="p-3 text-left font-semibold text-slate-700"
                       >
-                        15 × 8 ft
+                        15 × 8 ft (1 wall)
                       </th>
                       <td className="p-3 font-mono text-slate-700">120 sq ft</td>
                       <td className="p-3 font-mono text-slate-700">0.75 gal</td>
                       <td className="p-3 font-mono text-slate-700">1 can</td>
+                      <td className="p-3 font-mono text-slate-700">$35–$85</td>
                     </tr>
                     <tr>
                       <th
                         scope="row"
                         className="p-3 text-left font-semibold text-slate-700"
                       >
-                        20 × 10 ft
+                        20 × 10 ft (1 wall)
                       </th>
                       <td className="p-3 font-mono text-slate-700">200 sq ft</td>
                       <td className="p-3 font-mono text-slate-700">1.26 gal</td>
                       <td className="p-3 font-mono text-slate-700">2 cans</td>
+                      <td className="p-3 font-mono text-slate-700">$70–$170</td>
+                    </tr>
+                    <tr>
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-semibold text-slate-700"
+                      >
+                        4 Walls (12 × 12 × 8 ft room)
+                      </th>
+                      <td className="p-3 font-mono text-slate-700">384 sq ft</td>
+                      <td className="p-3 font-mono text-slate-700">2.42 gal</td>
+                      <td className="p-3 font-mono text-slate-700">3 cans</td>
+                      <td className="p-3 font-mono text-slate-700">$105–$255</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
               <p className="mt-3 text-sm leading-6 text-slate-600">
-                Before deducting openings. Painting all four walls of a room?
-                Use the{" "}
+                Paint cost assumes $35–$85 per gallon in 2026 before deducting
+                openings. Painting all four walls of a room or pricing a full
+                interior? Use the{" "}
                 <Link
                   href="/paint/room-paint-calculator"
                   className="font-semibold text-red-700 underline hover:text-red-800"
                 >
                   Room Paint Calculator
+                </Link>{" "}
+                or{" "}
+                <Link
+                  href="/paint/house-painting-cost-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  House Painting Cost Calculator
                 </Link>
                 .
               </p>
