@@ -575,15 +575,15 @@ export default function ConcreteBlockCalculatorPage({
               </div>
               <p className="mt-3 text-sm leading-6 text-slate-600">
                 One 80-lb bag of masonry core-fill grout yields roughly
-                0.60–0.65 cu ft (about 45–46 bags per cubic yard). For exact
-                cell-by-cell fill volumes, try our{" "}
+                0.60–0.65 cu ft (about 45–46 bags per cubic yard). To calculate{" "}
                 <Link
                   href="/concrete/concrete-block-fill-calculator"
                   className="font-semibold text-red-700 underline hover:text-red-800"
                 >
-                  Concrete Block Fill Calculator
-                </Link>
-                .
+                  how much concrete to fill a concrete block
+                </Link>{" "}
+                cell-by-cell (in cu yd or 60-lb / 80-lb bags), use our Concrete
+                Block Fill Calculator.
               </p>
             </section>
 
