@@ -24,9 +24,9 @@ const SITE_URL = (
 const PAGE_PATH = "/brick-block/block-fill-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Block Fill Calculator: Grout Volume & Bags for CMU Cores";
+const TITLE = "Block Fill Calculator: CMU Core-Fill Grout Volume & Bags";
 const DESCRIPTION =
-  "Estimate grout volume and bags for CMU, cinder, and concrete block cores from wall dimensions, block width, fill percentage, and waste allowance.";
+  "Estimate ASTM C476 masonry core-fill grout volume and 80-lb grout bags for CMU and cinder block walls by wall dimensions, block width, and fill percentage.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
-    question: "How much grout or concrete do I need to fill concrete blocks?",
+    question: "How much masonry grout do I need to fill CMU block cores?",
     answer:
       "Multiply the number of blocks by the core volume per block, the fill percentage, and a waste allowance. A standard 8×8×16 CMU has two cores holding about 0.26 cu ft of grout when fully filled. A 160 sq ft wall (≈180 blocks) fully filled with 10% waste needs about 51.5 cu ft — roughly 1.9 cu yd or 80 bags of 80-lb core-fill grout.",
   },
@@ -91,6 +91,7 @@ const faqs = [
 ];
 
 const relatedCalculators = [
+  ["Concrete Block Fill Calculator", "/concrete/concrete-block-fill-calculator"],
   ["Concrete Block Calculator", "/brick-block/concrete-block-calculator"],
   ["Cinder Block Calculator", "/brick-block/cinder-block-calculator"],
   ["Block Wall Calculator", "/brick-block/block-wall-calculator"],
@@ -123,7 +124,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-13",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -257,16 +258,22 @@ export default function BlockFillCalculatorPage({
           {/* Header */}
           <header className="mb-4 max-w-3xl">
             <p className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-red-700">
-              Free construction calculator
+              Free masonry grout calculator
             </p>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
               Block Fill Calculator
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              Estimate grout volume and bag count for filling the hollow cores
-              of a CMU, cinder block, or concrete block wall. Enter wall
-              dimensions, choose block width and fill percentage, and calculate
-              cubic yards and bags instantly.
+              Estimate core-fill masonry grout volume and 80-lb grout bag count
+              for filling the hollow cores of a CMU or cinder block wall.
+              Looking for 60-lb / 80-lb concrete bag mix? See{" "}
+              <Link
+                href="/concrete/concrete-block-fill-calculator"
+                className="font-semibold text-red-700 underline hover:text-red-800"
+              >
+                how much concrete to fill a concrete block
+              </Link>
+              .
             </p>
           </header>
 
@@ -312,8 +319,15 @@ export default function BlockFillCalculatorPage({
               holds about 0.26 cu ft of grout in both cores. For a 160 sq ft
               wall (≈180 blocks) fully filled with 10% waste, budget about
               51.5 cu ft — roughly 1.9 cu yd or 80 bags of 80-lb core-fill
-              grout. Use the calculator above for your exact wall and fill
-              pattern.
+              grout. Need to estimate{" "}
+              <Link
+                href="/concrete/concrete-block-fill-calculator"
+                className="font-semibold text-red-700 underline hover:text-red-800"
+              >
+                how much concrete to fill a concrete block
+              </Link>{" "}
+              with 60-lb or 80-lb concrete bags? Use our dedicated Concrete Block
+              Fill Calculator.
             </p>
           </section>
 
