@@ -25,9 +25,10 @@ const SITE_URL = (
 const PAGE_PATH = "/tile/tile-cost-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Tile Cost Calculator: Material, Labor & Project Cost";
+const TITLE =
+  "Tile Cost Calculator: Floor & Wall Installation Cost (2026)";
 const DESCRIPTION =
-  "Free tile cost calculator estimates tile boxes, labor cost, and thinset/grout materials. Enter dimensions, box price, coverage, and waste allowance.";
+  "Free tile floor installation cost calculator estimates tile boxes, tile labor cost per square foot, and thinset/grout materials with waste allowance.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -53,6 +54,11 @@ const faqs = [
     question: "How do I calculate the cost of tile and tile installation?",
     answer:
       "Multiply area length by width to get net area, multiply by (1 + waste % ÷ 100), divide by square footage or square metres per box, and round up to whole boxes. Multiply boxes by price per box for tile cost, then add labor and setting material costs based on your area and local rates.",
+  },
+  {
+    question: "How much does it cost to tile 600 square feet?",
+    answer:
+      "Tiling 600 square feet (660 sq ft ordered with 10% waste) typically costs $1,800 to $4,800 for DIY materials (ceramic or porcelain tile plus thinset and grout), or $4,200 to $10,800+ professionally installed ($7 to $18 per sq ft total depending on tile grade and subfloor prep).",
   },
   {
     question: "How much does tile installation labor typically cost?",
@@ -125,7 +131,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-13",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -269,9 +275,9 @@ export default function TileCostCalculatorPage({
               Tile Cost Calculator
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              Estimate tile material, labor, and setting material costs for your
-              project. Enter room dimensions, box pricing and coverage, waste
-              allowance, and labor or material rates.
+              Estimate tile floor and wall installation cost including tile
+              boxes, tile labor cost per square foot, and thinset/grout
+              materials with waste allowance.
             </p>
           </header>
 
@@ -299,7 +305,7 @@ export default function TileCostCalculatorPage({
           {/* 2. QUICK ANSWER */}
           <section
             aria-labelledby="quick-answer-heading"
-            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 sm:p-5 shadow-sm"
+            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 shadow-sm sm:p-5"
           >
             <h2
               id="quick-answer-heading"
@@ -315,8 +321,9 @@ export default function TileCostCalculatorPage({
               Multiply room length by width to find net area, apply your waste
               allowance (commonly 10% for standard layouts or 15% for angled
               patterns), divide by box coverage and round up to whole boxes,
-              multiply by price per box, and add labor and setting material
-              costs based on your area and rates.
+              multiply by price per box, and add labor (typically{" "}
+              <strong>$4–$14/sq ft</strong>) and setting material costs
+              ($1–$3/sq ft).
             </p>
           </section>
 
@@ -362,9 +369,9 @@ export default function TileCostCalculatorPage({
                   aria-hidden="true"
                   className="h-5 w-5 text-red-700"
                 />
-                Typical Tile Cost Categories (Reference Ranges)
+                Typical Tile Cost Categories &amp; Project Totals (2026)
               </h2>
-              <div className="overflow-x-auto rounded-xl border border-slate-200">
+              <div className="mb-5 overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
@@ -435,6 +442,69 @@ export default function TileCostCalculatorPage({
                   </tbody>
                 </table>
               </div>
+
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Project Size
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        With 10% Waste
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        DIY Materials Only
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Pro Installed Total
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        100 sq ft (Bathroom Floor)
+                      </th>
+                      <td className="p-3 text-slate-600">110 sq ft</td>
+                      <td className="p-3 text-slate-600">$300 – $800</td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $700 – $1,800
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        300 sq ft (Kitchen / Living)
+                      </th>
+                      <td className="p-3 text-slate-600">330 sq ft</td>
+                      <td className="p-3 text-slate-600">$900 – $2,400</td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $2,100 – $5,400
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        600 sq ft (Open Floor Area)
+                      </th>
+                      <td className="p-3 text-slate-600">660 sq ft</td>
+                      <td className="p-3 text-slate-600">$1,800 – $4,800</td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $4,200 – $10,800
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        1,000 sq ft (Main Level)
+                      </th>
+                      <td className="p-3 text-slate-600">1,100 sq ft</td>
+                      <td className="p-3 text-slate-600">$3,000 – $8,000</td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $7,000 – $18,000
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
               <p className="mt-3 text-sm leading-6 text-slate-600">
                 Reference ranges are illustrative and vary by local market,
                 product grade, and contractor quotes.
@@ -452,7 +522,7 @@ export default function TileCostCalculatorPage({
                 and covers 10 sq ft, waste is 10%, labor is $6/sq ft, and
                 setting materials are $2/sq ft:
               </p>
-              <ul className="list-disc pl-5 mt-3 space-y-2 leading-7 text-slate-700">
+              <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-slate-700">
                 <li>
                   <strong>Net Area:</strong> 10 ft × 12 ft = 120 sq ft.
                 </li>

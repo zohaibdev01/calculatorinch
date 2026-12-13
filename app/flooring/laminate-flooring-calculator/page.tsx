@@ -9,6 +9,7 @@ import {
   Calculator,
   CheckCircle2,
   ChevronRight,
+  DollarSign,
   HelpCircle,
   Home,
   Ruler,
@@ -24,9 +25,10 @@ const SITE_URL = (
 const PAGE_PATH = "/flooring/laminate-flooring-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Laminate Flooring Calculator: Boxes, Planks & Sq Ft Needed";
+const TITLE =
+  "Laminate Flooring Calculator: Boxes, Planks & 2026 Cost";
 const DESCRIPTION =
-  "Estimate laminate planks, boxes, square footage, underlayment rolls, and installation cost with waste allowance and 40-plank coverage.";
+  "Calculate laminate planks, boxes, square footage, underlayment rolls, and installation cost with waste allowance and 40-plank coverage.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -54,6 +56,11 @@ const faqs = [
       "Measure the length and width of the room in feet and multiply them to get the square footage. Subtract any areas you won't cover (like a kitchen island). Add 10% for waste, then divide by the square footage per box printed on the laminate package. Round up to the next whole box.",
   },
   {
+    question: "How much does laminate flooring cost for 1,000 sq ft?",
+    answer:
+      "For 1,000 sq ft (1,100 sq ft ordered with 10% waste, or 55 boxes at 20 sq ft/box), laminate planks and underlayment typically cost $2,200 to $4,950 for DIY materials, or $4,500 to $9,000+ professionally installed including labor and trim.",
+  },
+  {
     question: "How do you measure square footage for flooring?",
     answer:
       "Measure the longest length and widest width of the room in feet (including closets that will get matching laminate). Multiply Length × Width for rectangular rooms. For L-shaped rooms, split the floor into two or more rectangles, calculate each rectangle's area, and add them together.",
@@ -66,7 +73,7 @@ const faqs = [
   {
     question: "How much does it cost to install laminate flooring?",
     answer:
-      "Laminate flooring installation typically costs around $2.00 to $5.00+ per sq ft depending on labor rates, subfloor prep, stair/molding work, and whether you buy materials separately or as a full package. Enter your rate per sq ft in the calculator above to estimate your total.",
+      "Laminate flooring installation labor typically costs around $2.00 to $5.00+ per sq ft depending on subfloor prep, stair/molding work, and local rates. Total installed cost (planks, underlayment, and labor) commonly ranges from $4.50 to $9.00 per sq ft.",
   },
   {
     question: "How much waste should I add when buying laminate flooring?",
@@ -147,11 +154,11 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-13",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
-          name: "Laminate flooring plank, box, square footage, and underlayment estimation",
+          name: "Laminate flooring plank, box, square footage, underlayment, and cost estimation",
         },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": appId },
@@ -299,10 +306,9 @@ export default function LaminateFlooringCalculatorPage({
               Laminate Flooring Calculator
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              Estimate how many planks, boxes, square footage, and
-              underlayment rolls you need for your laminate flooring project.
-              Enter the room dimensions, choose your plank size, add a waste %,
-              and calculate.
+              Estimate how many planks, boxes, square footage, underlayment
+              rolls, and installed cost you need for your laminate flooring
+              project.
             </p>
           </header>
 
@@ -343,11 +349,12 @@ export default function LaminateFlooringCalculatorPage({
               How many boxes of laminate flooring do I need?
             </h2>
             <p className="leading-7 text-slate-800">
-              Multiply the room length by the width in feet to get square
-              footage. Subtract the area of islands or cabinets you won&apos;t
-              cover. Add 10% for waste (15% diagonal), then divide by the square
-              footage per box printed on the laminate package. Round up to the
-              next whole box.
+              Multiply room length by width in feet, subtract fixed islands or
+              cabinets, add <strong>10% waste</strong> (15% diagonal), and
+              divide by the square footage per box (typically 20 sq ft/box).
+              For 2026 budgeting, expect{" "}
+              <strong>$2.00–$4.50/sq ft</strong> for DIY materials or{" "}
+              <strong>$4.50–$9.00/sq ft</strong> professionally installed.
             </p>
           </section>
 
@@ -394,6 +401,84 @@ export default function LaminateFlooringCalculatorPage({
                 10% for waste and order 54 planks. If a box covers 20 sq ft,
                 you need 7 boxes (120 × 1.1 ÷ 20 = 6.6, rounded up).
               </p>
+            </section>
+
+            {/* 2026 Laminate Cost Table */}
+            <section id="laminate-cost" className="mb-10 scroll-mt-6">
+              <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
+                <DollarSign
+                  aria-hidden="true"
+                  className="h-5 w-5 text-red-700"
+                />
+                Laminate flooring cost &amp; box estimate by room size (2026)
+              </h2>
+              <p className="mb-4 text-sm leading-6 text-slate-700">
+                Quick reference assuming 10% waste, 20 sq ft per box, and 100 sq
+                ft underlayment rolls (DIY materials $2.00–$4.50/sq ft; Pro
+                installed $4.50–$9.00/sq ft):
+              </p>
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Room Size
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Boxes (+10% Waste)
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        DIY Material Cost
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Pro Installed Cost
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        120 sq ft (10×12 Bedroom)
+                      </th>
+                      <td className="p-3 text-slate-600">7 boxes</td>
+                      <td className="p-3 text-slate-600">$265 – $595</td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $540 – $1,080
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        300 sq ft (Living Room)
+                      </th>
+                      <td className="p-3 text-slate-600">17 boxes</td>
+                      <td className="p-3 text-slate-600">$660 – $1,485</td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $1,350 – $2,700
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        500 sq ft (Open Area)
+                      </th>
+                      <td className="p-3 text-slate-600">28 boxes</td>
+                      <td className="p-3 text-slate-600">$1,100 – $2,475</td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $2,250 – $4,500
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        1,000 sq ft (Whole Level)
+                      </th>
+                      <td className="p-3 text-slate-600">55 boxes</td>
+                      <td className="p-3 text-slate-600">$2,200 – $4,950</td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $4,500 – $9,000
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </section>
 
             {/* Laminate sizes table */}

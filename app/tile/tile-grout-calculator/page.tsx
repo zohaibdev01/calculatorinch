@@ -25,7 +25,8 @@ const SITE_URL = (
 const PAGE_PATH = "/tile/tile-grout-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Tile Grout Calculator: 10 lb & 25 lb Bag Coverage (Metric & Imperial)";
+const TITLE =
+  "Tile Grout Calculator: 10 lb & 25 lb Bag Coverage (Metric & Imperial)";
 const DESCRIPTION =
   "Free tile grout calculator: estimate grout weight, 10 lb or 25 lb bags needed, and coverage for 12×12, 18×18, 4×4, subway, and 2-inch hex tiles in inches or metric (mm/kg).";
 
@@ -53,6 +54,11 @@ const faqs = [
     question: "How do I calculate how much grout I need for tiles?",
     answer:
       "Multiply tiled area by tile thickness and joint width, multiply by (Tile Length + Tile Width) ÷ (Tile Length × Tile Width) to account for joint linear length per unit area, multiply by grout density (about 100 lb/cu ft or 1,600 kg/m³ for cementitious grout), add waste allowance, and divide by bag weight.",
+  },
+  {
+    question: "How much grout do I need for 30 square feet?",
+    answer:
+      "For 30 sq ft with 3/8-inch thick tiles and 1/8-inch joints (including 10% waste), you need roughly 2.2 lbs for 12×12 tiles, 5.5 to 8.5 lbs for 3×6 subway tiles, or 12 to 15 lbs for dense 2-inch hex mosaics. One 10 lb bag is enough for most 30 sq ft subway or floor jobs, while small mosaics may need two 10 lb bags or one 25 lb bag.",
   },
   {
     question: "How much does a 25 lb bag of grout cover?",
@@ -140,7 +146,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-12",
+        dateModified: "2026-12-13",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -315,7 +321,7 @@ export default function TileGroutCalculatorPage({
           {/* 2. QUICK ANSWER */}
           <section
             aria-labelledby="quick-answer-heading"
-            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 sm:p-5 shadow-sm"
+            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 shadow-sm sm:p-5"
           >
             <h2
               id="quick-answer-heading"
@@ -381,7 +387,7 @@ export default function TileGroutCalculatorPage({
             <section id="coverage" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <Layers aria-hidden="true" className="h-5 w-5 text-red-700" />
-                Approximate Grout Coverage (per 10 lb Bag)
+                Approximate Grout Coverage (10 lb &amp; 25 lb Bags)
               </h2>
               <div className="overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full text-sm">
@@ -391,13 +397,16 @@ export default function TileGroutCalculatorPage({
                         Tile Size (inches)
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        1/16&quot; Joint
+                        1/16&quot; Joint (10 lb)
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        1/8&quot; Joint
+                        1/8&quot; Joint (10 lb)
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        1/4&quot; Joint
+                        1/8&quot; Joint (25 lb)
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        1/4&quot; Joint (10 lb)
                       </th>
                     </tr>
                   </thead>
@@ -408,6 +417,7 @@ export default function TileGroutCalculatorPage({
                       </th>
                       <td className="p-3 text-slate-600">~450 sq ft</td>
                       <td className="p-3 text-slate-600">~225 sq ft</td>
+                      <td className="p-3 font-semibold text-slate-800">~560 sq ft</td>
                       <td className="p-3 text-slate-600">~112 sq ft</td>
                     </tr>
                     <tr>
@@ -416,6 +426,7 @@ export default function TileGroutCalculatorPage({
                       </th>
                       <td className="p-3 text-slate-600">~300 sq ft</td>
                       <td className="p-3 text-slate-600">~150 sq ft</td>
+                      <td className="p-3 font-semibold text-slate-800">~375 sq ft</td>
                       <td className="p-3 text-slate-600">~75 sq ft</td>
                     </tr>
                     <tr>
@@ -424,6 +435,7 @@ export default function TileGroutCalculatorPage({
                       </th>
                       <td className="p-3 text-slate-600">~150 sq ft</td>
                       <td className="p-3 text-slate-600">~75 sq ft</td>
+                      <td className="p-3 font-semibold text-slate-800">~185 sq ft</td>
                       <td className="p-3 text-slate-600">~37 sq ft</td>
                     </tr>
                     <tr>
@@ -432,6 +444,7 @@ export default function TileGroutCalculatorPage({
                       </th>
                       <td className="p-3 text-slate-600">~100 sq ft</td>
                       <td className="p-3 text-slate-600">~50 sq ft</td>
+                      <td className="p-3 font-semibold text-slate-800">~125 sq ft</td>
                       <td className="p-3 text-slate-600">~25 sq ft</td>
                     </tr>
                     <tr>
@@ -440,6 +453,7 @@ export default function TileGroutCalculatorPage({
                       </th>
                       <td className="p-3 text-slate-600">~80 sq ft</td>
                       <td className="p-3 text-slate-600">~40 sq ft</td>
+                      <td className="p-3 font-semibold text-slate-800">~100 sq ft</td>
                       <td className="p-3 text-slate-600">~20 sq ft</td>
                     </tr>
                     <tr>
@@ -448,15 +462,18 @@ export default function TileGroutCalculatorPage({
                       </th>
                       <td className="p-3 text-slate-600">~40 sq ft</td>
                       <td className="p-3 text-slate-600">~20 sq ft</td>
+                      <td className="p-3 font-semibold text-slate-800">~50 sq ft</td>
                       <td className="p-3 text-slate-600">—</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
               <p className="mt-3 text-sm leading-6 text-slate-600">
-                Assumes approximately 3/8-inch tile thickness. For a 25 lb bag,
-                multiply the 10 lb coverage figures above by 2.5×. Always verify
-                the manufacturer&apos;s chart printed on your grout package.
+                Assumes approximately 3/8-inch tile thickness. In metric units,
+                1 kg of grout covers roughly 1.4 sq m for 300×300 mm (12×12)
+                tiles with 3 mm joints (so a 5 kg bag covers ~7 sq m). Always
+                verify the manufacturer&apos;s chart printed on your grout
+                package.
               </p>
             </section>
 
@@ -472,7 +489,7 @@ export default function TileGroutCalculatorPage({
                 1/8&quot; (0.125&quot;) joint width, 10% waste allowance, and 10
                 lb bags:
               </p>
-              <ul className="list-disc pl-5 mt-3 space-y-2 leading-7 text-slate-700">
+              <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-slate-700">
                 <li>
                   <strong>Area:</strong> 100 sq ft = 14,400 sq in.
                 </li>
