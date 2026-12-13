@@ -9,6 +9,7 @@ import {
   Calculator,
   CheckCircle2,
   ChevronRight,
+  DollarSign,
   HelpCircle,
   Home,
   Ruler,
@@ -24,9 +25,9 @@ const SITE_URL = (
 const PAGE_PATH = "/brick-block/brick-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Brick Calculator: How Many Bricks Do I Need for a Wall?";
+const TITLE = "Brick Calculator: How Many Bricks Do I Need & Wall Cost?";
 const DESCRIPTION =
-  "Estimate how many bricks and mortar bags you need for a wall from length, height, openings, brick size, joint thickness, bond pattern, and waste.";
+  "Estimate how many bricks, mortar bags, and budget you need for a single or 9-inch brick wall from length, height, openings, brick size, and waste.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -52,6 +53,26 @@ const faqs = [
     question: "How many bricks do I need for a wall?",
     answer:
       "Multiply the net wall area by the bricks-per-square-foot rate for your brick size and joint thickness, apply any bond-pattern correction, then add a waste allowance. A 20 ft × 8 ft wall using modular brick with 3/8-inch joints needs about 1,097 bricks before waste — roughly 1,208 bricks with 10% waste.",
+  },
+  {
+    question: "How many bricks are in 1 square foot of a 9-inch wall?",
+    answer:
+      "A 9-inch double-wythe brick wall uses two brick layers side-by-side. With US modular bricks (3/8-inch joints), that equals about 13.7 bricks per sq ft (2 × 6.86). In regions using standard 9×4.5×3-inch clay bricks, a 9-inch wall requires roughly 10 to 11 bricks per square foot.",
+  },
+  {
+    question: "How much does a brick cost (and what is the cost of 1,000 bricks)?",
+    answer:
+      "Standard clay facing bricks typically cost $0.50 to $1.10 per brick, or $500 to $1,100 per 1,000 bricks for materials alone. Installed brickwork (bricks, mortar, and mason labor) commonly runs $12 to $30+ per square foot of wall area.",
+  },
+  {
+    question: "How many bricks are in a cube?",
+    answer:
+      "A standard cube of modular clay bricks usually contains 500 bricks (roughly 70–75 sq ft of single-wythe wall coverage). Larger brick formats like Norman or Utility often ship with 350 to 450 bricks per cube.",
+  },
+  {
+    question: "How many bricks do I need for a 10x10 room?",
+    answer:
+      "A 10×10 ft room with 8 ft walls has 320 sq ft of gross wall area (about 284 sq ft net after subtracting 1 door and 1 window). Using modular brick at 6.86 bricks/sq ft plus 10% waste, you need roughly 2,143 bricks for single-wythe walls (or ~4,285 for double-wythe 9-inch walls).",
   },
   {
     question: "How many bricks are in a square foot?",
@@ -124,12 +145,12 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-13",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
           "@type": "Thing",
-          name: "Brick quantity estimation for walls",
+          name: "Brick quantity and wall cost estimation",
         },
         breadcrumb: { "@id": breadcrumbId },
         inLanguage: "en",
@@ -265,9 +286,9 @@ export default function BrickCalculatorPage({
               Brick Calculator
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              Estimate how many bricks you need for a wall. Enter wall
-              dimensions, choose brick size, joint thickness, and bond pattern,
-              and get the brick count with waste.
+              Estimate how many bricks and mortar bags you need for a wall. Enter
+              wall dimensions, choose brick size, joint thickness, and bond
+              pattern, and review 2026 brick cost benchmarks.
             </p>
           </header>
 
@@ -305,15 +326,14 @@ export default function BrickCalculatorPage({
                 aria-hidden="true"
                 className="h-5 w-5 text-red-700"
               />
-              How many bricks do I need?
+              How many bricks do I need &amp; how much do bricks cost?
             </h2>
             <p className="leading-7 text-slate-800">
-              Multiply the net wall area by the bricks-per-square-foot rate for
-              your brick size and joint thickness, apply any bond correction,
-              then add 5%–10% waste. A 20 ft × 8 ft wall with modular brick and
-              3/8-inch joints needs about 1,097 bricks before waste — roughly
-              1,208 bricks with 10% waste. Use the calculator above for your
-              exact wall.
+              Multiply net wall area by bricks per square foot (<strong>~6.86</strong>{" "}
+              for modular brick single-wythe, or <strong>~13.7</strong> for a 9-inch
+              double-wythe wall) and add 5%–10% waste. Standard clay bricks cost{" "}
+              <strong>$0.50 to $1.10 each</strong> ($500–$1,100 per 1,000 bricks),
+              or $12 to $30+/sq ft professionally installed.
             </p>
           </section>
 
@@ -455,6 +475,83 @@ export default function BrickCalculatorPage({
                 C216 and common manufacturer data. Confirm exact dimensions with
                 your brick supplier.
               </p>
+            </section>
+
+            {/* Brick cost & project benchmarks */}
+            <section id="brick-cost-guide" className="mb-10 scroll-mt-6">
+              <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
+                <DollarSign
+                  aria-hidden="true"
+                  className="h-5 w-5 text-red-700"
+                />
+                Brick cost &amp; common wall quantity benchmarks (2026)
+              </h2>
+              <p className="mb-4 text-sm leading-6 text-slate-700">
+                Need a custom material and labor quote? Enter your exact brick
+                price in our{" "}
+                <Link
+                  href="/brick-block/brick-cost-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  Brick Cost Calculator
+                </Link>
+                , or use these 2026 reference figures (based on modular brick
+                with 10% waste):
+              </p>
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Project / Quantity Reference
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Bricks Needed (+10% Waste)
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Brick Material Cost ($0.50–$1.10/brick)
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        1 sq ft of 9-inch (Double-Wythe) Wall
+                      </th>
+                      <td className="p-3 text-slate-600">~13.7 modular (10–11 std 9&quot;)</td>
+                      <td className="p-3 font-semibold text-slate-900">$7 – $15 / sq ft</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        10×10 ft Wall (100 sq ft, single-wythe)
+                      </th>
+                      <td className="p-3 text-slate-600">755 bricks</td>
+                      <td className="p-3 font-semibold text-slate-900">$378 – $830</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        10×10 Room (4 walls × 8 ft, net 284 sq ft)
+                      </th>
+                      <td className="p-3 text-slate-600">2,143 bricks</td>
+                      <td className="p-3 font-semibold text-slate-900">$1,072 – $2,357</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        1 Cube of Modular Bricks
+                      </th>
+                      <td className="p-3 text-slate-600">500 bricks (~73 sq ft)</td>
+                      <td className="p-3 font-semibold text-slate-900">$250 – $550</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        1,000 Bricks Bulk Order
+                      </th>
+                      <td className="p-3 text-slate-600">1,000 bricks (~145 sq ft)</td>
+                      <td className="p-3 font-semibold text-slate-900">$500 – $1,100</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </section>
 
             {/* Worked example */}

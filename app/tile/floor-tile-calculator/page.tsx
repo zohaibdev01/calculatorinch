@@ -9,7 +9,7 @@ import {
   Calculator,
   CheckCircle2,
   ChevronRight,
-  Grid3X3,
+  DollarSign,
   HelpCircle,
   Home,
   Ruler,
@@ -25,9 +25,10 @@ const SITE_URL = (
 const PAGE_PATH = "/tile/floor-tile-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Floor Tile Calculator: How Many Floor Tiles & Boxes Do I Need?";
+const TITLE =
+  "Floor Tile Calculator: Tiles, Boxes & Installation Cost Estimate";
 const DESCRIPTION =
-  "Estimate how many floor tiles and boxes you need for any room from room dimensions, tile size, and waste allowance for cuts and breakage.";
+  "Calculate how many floor tiles and boxes you need, use the floor tiles calculation formula, and estimate porcelain or ceramic tile installation cost.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -50,9 +51,25 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
+    question: "How do I calculate floor area for tiles?",
+    answer:
+      "Measure the room's longest length and widest width in feet and multiply them together (Floor Area = Length × Width). For L-shaped rooms, break the floor into separate rectangles, calculate each area, add them together, and subtract fixed islands or tubs you are tiling around.",
+  },
+  {
     question: "How do I calculate how many floor tiles I need?",
     answer:
       "Multiply room length by width to get total floor area, find the area of one floor tile (in sq ft or sq m), divide total floor area by single tile area for the base tile count, multiply by (1 + waste % ÷ 100), and round up to the next whole tile.",
+  },
+  {
+    question: "How many 3x3 tiles are in a square foot?",
+    answer:
+      "There are 16 tiles of 3\" × 3\" in 1 square foot before waste. Each 3\" × 3\" tile covers 9 square inches (9 ÷ 144 = 0.0625 sq ft), and 144 ÷ 9 = 16 tiles per sq ft. With 10% waste, plan for about 18 tiles per sq ft.",
+  },
+  {
+    question:
+      "How much does floor tile installation cost per square foot (and for 500 sq ft)?",
+    answer:
+      "Floor tile installation labor typically costs $5 to $12 per sq ft for standard ceramic or porcelain and $8 to $18 per sq ft for large-format, natural stone, or herringbone layouts. Including tile, thinset, and grout, total installed costs run $7 to $22+ per sq ft — roughly $3,500 to $11,000 for 500 sq ft.",
   },
   {
     question: "What is the standard waste allowance for floor tiles?",
@@ -125,11 +142,11 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-13",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
-          name: "Floor tile quantity, square footage, and box estimation",
+          name: "Floor tile quantity, square footage, box, and installation cost estimation",
         },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": appId },
@@ -269,10 +286,10 @@ export default function FloorTileCalculatorPage({
               Floor Tile Calculator
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              Calculate how many floor tiles and boxes you need for a room.
-              Enter room length and width, select a standard or custom floor
-              tile size, and include a waste allowance for cuts around edges and
-              corners.
+              Calculate how many floor tiles and boxes you need for any room.
+              Enter room length and width, choose standard or custom tile sizes,
+              apply waste allowance, and benchmark 2026 floor tile installation
+              costs.
             </p>
           </header>
 
@@ -300,7 +317,7 @@ export default function FloorTileCalculatorPage({
           {/* 2. QUICK ANSWER (Below Calculator, Above Article) */}
           <section
             aria-labelledby="quick-answer-heading"
-            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 sm:p-5 shadow-sm"
+            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 shadow-sm sm:p-5"
           >
             <h2
               id="quick-answer-heading"
@@ -315,9 +332,10 @@ export default function FloorTileCalculatorPage({
             <p className="leading-7 text-slate-800">
               Multiply room length by width to get total floor area, divide by
               single tile area to get base tiles, multiply by 1 plus your waste
-              percentage (typically 10% for straight lays or 15% for diagonal
-              or herringbone patterns), round up to a whole tile, and divide
-              area with waste by box coverage to find how many boxes to buy.
+              percentage (typically <strong>10%</strong> for straight lays or{" "}
+              <strong>15%</strong> for diagonal or herringbone patterns), round
+              up to a whole tile, and divide area with waste by box coverage to
+              find how many boxes to buy.
             </p>
           </section>
 
@@ -329,16 +347,19 @@ export default function FloorTileCalculatorPage({
                   aria-hidden="true"
                   className="h-5 w-5 text-red-700"
                 />
-                How to calculate floor tiles for a room
+                How to calculate floor area for tiles (floor tiles calculation
+                formula)
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                A floor tile takeoff starts with the total floor area of the
-                room. Divide that area by the coverage of one tile, then add a
-                waste percentage for perimeter cuts, doorway trim, and
-                breakage.
+                A floor tile takeoff starts with measuring your room&apos;s
+                total floor area. Divide that area by the coverage of one tile,
+                then add a waste percentage for perimeter cuts, doorway trim,
+                and breakage.
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
-                <p className="font-semibold text-slate-900">Basic formulas</p>
+                <p className="font-semibold text-slate-900">
+                  Floor tiles calculation formula
+                </p>
                 <p className="mt-2 font-mono text-sm leading-7 text-slate-800">
                   Room Area = Length × Width
                   <br />
@@ -384,6 +405,16 @@ export default function FloorTileCalculatorPage({
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        3&quot; × 3&quot;
+                      </th>
+                      <td className="p-3 text-slate-600">0.0625 (16/sq ft)</td>
+                      <td className="p-3 text-slate-600">1,600</td>
+                      <td className="p-3 text-slate-600">
+                        Bathroom mosaics, vintage floors
+                      </td>
+                    </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         12&quot; × 12&quot;
@@ -439,6 +470,86 @@ export default function FloorTileCalculatorPage({
               </p>
             </section>
 
+            {/* 2026 Floor Tile Installation Cost Table */}
+            <section id="floor-tile-cost" className="mb-10 scroll-mt-6">
+              <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
+                <DollarSign
+                  aria-hidden="true"
+                  className="h-5 w-5 text-red-700"
+                />
+                Floor tile installation cost &amp; labor benchmarks (2026)
+              </h2>
+              <p className="mb-4 text-sm leading-6 text-slate-700">
+                Once you know your square footage and box count, use these 2026
+                material and tile labor cost per square foot ranges (or run a
+                detailed itemized estimate in our{" "}
+                <Link
+                  href="/tile/tile-cost-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  Tile Cost Calculator
+                </Link>
+                ).
+              </p>
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Tile Material
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Tile / sq ft
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Labor / sq ft
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        500 sq ft Installed Est.
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        Ceramic Floor Tile
+                      </th>
+                      <td className="p-3 text-slate-600">$2.00 – $6.00</td>
+                      <td className="p-3 text-slate-600">$5.00 – $10.00</td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $3,500 – $8,000
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        Porcelain Floor Tile
+                      </th>
+                      <td className="p-3 text-slate-600">$3.00 – $10.00</td>
+                      <td className="p-3 text-slate-600">$6.00 – $12.00</td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $4,500 – $11,000
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        Natural Stone (Marble / Slate)
+                      </th>
+                      <td className="p-3 text-slate-600">$6.00 – $18.00+</td>
+                      <td className="p-3 text-slate-600">$8.00 – $18.00</td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $7,000 – $18,000+
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 text-xs leading-5 text-slate-600">
+                Installed totals include standard thinset and grout. Subfloor
+                leveling, crack isolation membrane, or old tile demo typically
+                adds $2 to $5 per sq ft.
+              </p>
+            </section>
+
             {/* Worked example */}
             <section id="worked-example" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
@@ -449,7 +560,7 @@ export default function FloorTileCalculatorPage({
                 Suppose you are tiling a 10 ft × 12 ft floor with
                 12&quot; × 24&quot; tiles and a 10% waste allowance:
               </p>
-              <ul className="list-disc pl-5 mt-3 space-y-2 leading-7 text-slate-700">
+              <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-slate-700">
                 <li>
                   <strong>Total Floor Area:</strong> 10 ft × 12 ft = 120 sq ft.
                 </li>

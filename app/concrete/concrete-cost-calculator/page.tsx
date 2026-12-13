@@ -25,9 +25,9 @@ const PAGE_URL = `${SITE_URL}${CURRENT_PATH}`;
 const MODIFIED_DATE = new Date().toISOString().slice(0, 10);
 
 const PAGE_TITLE =
-  "Concrete Cost Calculator | Estimate Slab, Ready-Mix & Labor";
+  "Concrete Cost Calculator | Slab, Pad & Ready-Mix Estimator";
 const PAGE_DESCRIPTION =
-  "Calculate concrete project cost from slab dimensions or cubic yards/meters, including material price, labor rates, delivery fees, and waste allowance.";
+  "Free concrete slab cost calculator and concrete cost estimator. Price 4\" or 6\" pads, fiber-reinforced concrete per cubic yard, labor, and delivery fees.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
@@ -35,7 +35,11 @@ export const metadata: Metadata = buildPageMetadata({
   path: CURRENT_PATH,
   keywords: [
     "concrete cost calculator",
+    "concrete slab cost calculator",
+    "concrete cost estimator",
+    "concrete pad cost calculator",
     "ready mix concrete cost",
+    "fiber reinforced concrete cost per cubic yard",
     "concrete slab cost per sq ft",
     "concrete yard cost calculator",
   ],
@@ -69,7 +73,17 @@ const FAQS = [
   {
     question: "How much does concrete cost per cubic yard or cubic meter?",
     answer:
-      "Standard ready-mix concrete typically costs around $135 to $185 per cubic yard (or roughly $175 to $240 per cubic meter), depending on PSI strength, local aggregate prices, delivery distance, and order size.",
+      "Standard ready-mix concrete typically costs around $135 to $185 per cubic yard (or roughly $175 to $240 per cubic meter), depending on PSI strength, local aggregate prices, delivery distance, and order size. For example, 40 yards of concrete costs roughly $5,400 to $7,400 for material alone, while 15 cubic meters runs about $2,625 to $3,600.",
+  },
+  {
+    question: "How much does a 12x20 concrete slab cost?",
+    answer:
+      "A 12×20 ft concrete slab (240 sq ft) at 4 inches thick needs 2.96 cubic yards (3.26 yd³ with 10% waste). Ready-mix concrete material alone costs around $450 to $600 (plus any short-load fee), while full professional installation (prep, forms, rebar/mesh, pour, and finish) typically totals $1,440 to $2,400+ ($6 to $10/sq ft).",
+  },
+  {
+    question: "How much does fiber-reinforced concrete cost per cubic yard?",
+    answer:
+      "Microfiber or macro-fiber reinforcement typically adds $8 to $15 per cubic yard on top of standard ready-mix concrete ($135–$185/yd³), bringing total material cost to roughly $145 to $200 per cubic yard.",
   },
   {
     question: "How do I estimate the total cost of a concrete slab?",
@@ -80,6 +94,11 @@ const FAQS = [
     question: "How much does a concrete slab cost per square foot?",
     answer:
       "Installed concrete slabs typically range from $6 to $14+ per square foot depending on slab thickness (4 in vs. 6 in), site grading, rebar or wire mesh reinforcement, and decorative finishes like stamping or coloring.",
+  },
+  {
+    question: "How much does concrete grinding or polishing cost?",
+    answer:
+      "Concrete floor grinding typically costs $3 to $8 per square foot depending on slab condition, glue or epoxy coating removal, and whether you stop at a basic grind-and-seal or full mechanical polish.",
   },
   {
     question: "What is a short-load fee in ready-mix concrete delivery?",
@@ -281,9 +300,9 @@ export default function Page({
             Concrete Cost Calculator
           </h1>
           <p className="text-base leading-relaxed text-slate-700">
-            Estimate ready-mix concrete material cost, labor and finishing expenses,
-            delivery fees, and cost per square foot or meter from slab dimensions or
-            direct volume inputs.
+            Use this concrete slab cost calculator and ready-mix estimator to
+            price concrete pads, slabs, driveways, labor rates, delivery fees,
+            and cost per square foot or cubic yard.
           </p>
         </header>
 
@@ -311,8 +330,9 @@ export default function Page({
             <CheckCircle2 className="h-4 w-4 text-red-600" /> How much does concrete cost?
           </h2>
           <p className="text-base font-medium leading-relaxed text-slate-800">
-            Ready-mix concrete typically costs around $155 per cubic yard ($200 per cubic meter)
-            for material alone, or $6 to $14+ per square foot fully installed with site prep,
+            Ready-mix concrete typically costs around <strong>$155 per cubic yard</strong>{" "}
+            ($145–$200/yd³ with fiber reinforcement; ~$200/m³) for material alone,
+            or <strong>$6 to $14+ per square foot</strong> fully installed with site prep,
             forming, reinforcement, and finishing labor.
           </p>
         </section>
@@ -346,12 +366,12 @@ Total Estimated Cost = Material Cost + Labor Cost + Delivery Fees`}
 
           <section id="dimensions-guide" className="mb-10 scroll-mt-6">
             <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
-              <Ruler className="h-5 w-5 text-red-600" /> Typical Concrete Cost Benchmarks by Project
+              <Ruler className="h-5 w-5 text-red-600" /> Typical Concrete Slab &amp; Pad Cost Benchmarks (2026)
             </h2>
             <p className="mb-4 text-sm leading-relaxed text-slate-700">
               Installed costs vary by thickness, PSI mix rating, site accessibility, and decorative finish options.
             </p>
-            <div className="overflow-x-auto rounded-xl border border-slate-200">
+            <div className="mb-5 overflow-x-auto rounded-xl border border-slate-200">
               <table className="w-full text-left text-sm">
                 <thead className="bg-slate-50 text-slate-800">
                   <tr>
@@ -416,6 +436,71 @@ Total Estimated Cost = Material Cost + Labor Cost + Delivery Fees`}
                     </td>
                     <td className="border-b p-2.5">
                       Integral color, release agent, stamping mats, and acrylic sealer
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div className="overflow-x-auto rounded-xl border border-slate-200">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-slate-50 text-slate-800">
+                  <tr>
+                    <th scope="col" className="border-b p-2.5">Slab Size / Volume</th>
+                    <th scope="col" className="border-b p-2.5">Order Vol (+10% Waste)</th>
+                    <th scope="col" className="border-b p-2.5">Ready-Mix Material Only</th>
+                    <th scope="col" className="border-b p-2.5">Est. Installed Total</th>
+                  </tr>
+                </thead>
+                <tbody className="text-slate-700">
+                  <tr>
+                    <th scope="row" className="border-b p-2.5 font-semibold">
+                      10×10 ft Pad (4&quot; thick)
+                    </th>
+                    <td className="border-b p-2.5 font-mono">1.36 yd³</td>
+                    <td className="border-b p-2.5 font-mono">$210 + short-load</td>
+                    <td className="border-b p-2.5 font-semibold text-slate-900">
+                      $600 – $1,000
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="border-b p-2.5 font-semibold">
+                      12×20 ft Slab (4&quot; thick)
+                    </th>
+                    <td className="border-b p-2.5 font-mono">3.26 yd³</td>
+                    <td className="border-b p-2.5 font-mono">$505</td>
+                    <td className="border-b p-2.5 font-semibold text-slate-900">
+                      $1,440 – $2,400
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="border-b p-2.5 font-semibold">
+                      20×20 ft Patio / Garage (4&quot; thick)
+                    </th>
+                    <td className="border-b p-2.5 font-mono">5.43 yd³</td>
+                    <td className="border-b p-2.5 font-mono">$842</td>
+                    <td className="border-b p-2.5 font-semibold text-slate-900">
+                      $2,400 – $4,000
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="border-b p-2.5 font-semibold">
+                      40 Cubic Yards (Bulk Pour)
+                    </th>
+                    <td className="border-b p-2.5 font-mono">40 yd³</td>
+                    <td className="border-b p-2.5 font-mono">$5,400 – $7,400</td>
+                    <td className="border-b p-2.5 font-semibold text-slate-900">
+                      $19,000 – $32,000
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="p-2.5 font-semibold">
+                      15 Cubic Meters (Metric Pour)
+                    </th>
+                    <td className="p-2.5 font-mono">15 m³</td>
+                    <td className="p-2.5 font-mono">$2,625 – $3,600</td>
+                    <td className="p-2.5 font-semibold text-slate-900">
+                      $9,000 – $15,000
                     </td>
                   </tr>
                 </tbody>

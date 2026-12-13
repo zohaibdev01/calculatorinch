@@ -9,6 +9,7 @@ import {
   Calculator,
   CheckCircle2,
   ChevronRight,
+  DollarSign,
   HelpCircle,
   Home,
   Ruler,
@@ -24,9 +25,10 @@ const SITE_URL = (
 const PAGE_PATH = "/paint/ceiling-paint-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Ceiling Paint Calculator: Gallons, Liters & Sq Ft Estimator";
+const TITLE =
+  "Ceiling Paint Calculator: Gallons, Liters & Cost Estimator";
 const DESCRIPTION =
-  "Estimate ceiling paint in gallons or liters for flat, textured, or vaulted ceilings with fixture and skylight deductions and waste %.";
+  "Estimate ceiling paint in gallons or liters and ceiling painting cost for flat, textured, or vaulted ceilings with fixture deductions and waste %.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -50,6 +52,7 @@ const roomEstimates = [
     oneCoat: "0.31 gal (1.2 L)",
     twoCoats: "0.63 gal (2.4 L)",
     order: "1 gallon (1 can)",
+    costEst: "$35–$60 DIY / $150–$300 Pro",
   },
   {
     room: "Standard Bedroom (12 × 12 ft)",
@@ -57,6 +60,7 @@ const roomEstimates = [
     oneCoat: "0.45 gal (1.7 L)",
     twoCoats: "0.91 gal (3.4 L)",
     order: "1 gallon (1 can)",
+    costEst: "$35–$60 DIY / $200–$400 Pro",
   },
   {
     room: "Living Room (15 × 20 ft)",
@@ -64,6 +68,7 @@ const roomEstimates = [
     oneCoat: "0.94 gal (3.6 L)",
     twoCoats: "1.89 gal (7.1 L)",
     order: "2 gallons (2 cans)",
+    costEst: "$70–$120 DIY / $350–$800 Pro",
   },
   {
     room: "Open Floor Plan / Basement (1,000 sq ft)",
@@ -71,6 +76,7 @@ const roomEstimates = [
     oneCoat: "3.14 gal (11.9 L)",
     twoCoats: "6.29 gal (23.8 L)",
     order: "7 gallons (7 cans)",
+    costEst: "$210–$350 DIY / $1,100–$2,500 Pro",
   },
 ];
 
@@ -79,6 +85,11 @@ const faqs = [
     question: "How much paint do I need for a ceiling?",
     answer:
       "Multiply ceiling length by ceiling width to get the area, deduct fixtures and skylights, then multiply by the number of coats and divide by the coverage rate — typically 350 sq ft per gallon (8.6 sq m/L) for flat ceiling paint. Add a 10% waste allowance and round up to whole cans.",
+  },
+  {
+    question: "How much does it cost to paint a ceiling?",
+    answer:
+      "Flat ceiling paint costs $25 to $45 per gallon, so DIY ceiling painting runs $35 to $120 per room including rollers and drop cloths. Hiring a professional painter typically costs $1.00 to $2.50 per sq ft for smooth flat ceilings, or $1.50 to $3.50+ per sq ft for popcorn, textured, or vaulted ceilings.",
   },
   {
     question: "How to calculate ceiling area for painting?",
@@ -159,11 +170,11 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-05",
+        dateModified: "2026-12-13",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
-          name: "Ceiling paint quantity estimation in gallons and liters",
+          name: "Ceiling paint quantity and cost estimation in gallons and liters",
         },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": appId },
@@ -302,9 +313,9 @@ export default function CeilingPaintCalculatorPage({
               Ceiling Paint Calculator
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              Calculate how much paint you need for a single ceiling or multiple
-              identical ceilings. Deduct light fixtures and skylights to get exact
-              gallons or liters instantly.
+              Calculate how much paint and budget you need for a single ceiling
+              or multiple identical ceilings. Deduct light fixtures and
+              skylights to get exact gallons, liters, and 2026 cost estimates.
             </p>
           </header>
 
@@ -337,23 +348,22 @@ export default function CeilingPaintCalculatorPage({
               className="mb-2 flex items-center gap-2 font-bold text-slate-950"
             >
               <CheckCircle2 aria-hidden="true" className="h-5 w-5 text-red-700" />
-              How much paint does a ceiling need?
+              How much paint &amp; budget does a ceiling need?
             </h2>
             <p className="leading-7 text-slate-800">
               Most ceilings need <strong>1 gallon of paint per 350 sq ft</strong>{" "}
-              (8.6 sq m per liter) per coat. Multiply ceiling length by width,
-              subtract skylights or fixtures, multiply by the number of coats
-              (usually 2), divide by 350, and add 10% for roller waste. A standard
-              12 × 12 ft ceiling needs <strong>1 gallon</strong> for two coats,
-              while a 15 × 20 ft living room ceiling needs{" "}
-              <strong>2 gallons</strong>.
+              (8.6 sq m per liter) per coat. A standard 12 × 12 ft ceiling needs{" "}
+              <strong>1 gallon</strong> for two coats (~$35–$60 DIY or $200–$400
+              installed), while a 15 × 20 ft living room ceiling needs{" "}
+              <strong>2 gallons</strong> (~$70–$120 DIY or $350–$800 installed).
             </p>
           </section>
 
           <article className="mb-12 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
             <section id="quick-chart" className="mb-10 scroll-mt-6">
-              <h2 className="mb-3 text-xl font-bold text-slate-950">
-                Ceiling paint chart by room size (includes 10% waste)
+              <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
+                <DollarSign aria-hidden="true" className="h-5 w-5 text-red-700" />
+                Ceiling paint &amp; cost chart by room size (2026)
               </h2>
               <div className="overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full text-sm">
@@ -372,7 +382,10 @@ export default function CeilingPaintCalculatorPage({
                         2 Coats
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        Recommended Order
+                        Order
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Est. Cost (DIY / Pro)
                       </th>
                     </tr>
                   </thead>
@@ -397,6 +410,9 @@ export default function CeilingPaintCalculatorPage({
                         <td className="p-3 font-semibold text-red-700">
                           {row.order}
                         </td>
+                        <td className="p-3 font-semibold text-slate-900">
+                          {row.costEst}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -404,7 +420,8 @@ export default function CeilingPaintCalculatorPage({
               </div>
               <p className="mt-2 text-xs text-slate-500">
                 Calculated at standard flat ceiling paint coverage of 350 sq
-                ft/gal (8.6 sq m/L) plus 10% waste allowance.
+                ft/gal (8.6 sq m/L) plus 10% waste allowance. Pro estimates
+                assume $1.00–$2.50/sq ft for flat drywall ceilings.
               </p>
             </section>
 

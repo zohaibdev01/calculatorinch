@@ -98,6 +98,11 @@ const faqs = [
     answer:
       "Painters typically charge $2.00–$6.00 per square foot of wall area for interior jobs ($40–$85 per hour per painter), or $1.50–$5.50 per square foot for exterior siding. For a 1,500–2,000 sq ft home interior, full quotes generally range from $4,000 to $10,000 depending on prep work, ceiling height, and trim.",
   },
+  {
+    question: "How much does it cost to paint a 700 sq ft or 2,700 sq ft house?",
+    answer:
+      "For a 700 sq ft small home or apartment interior, expect $500–$1,100 in DIY materials or $1,500–$3,200 professionally painted. For a 2,700 sq ft two-story house interior, professional painting typically totals $5,500–$13,500+ ($2,000–$4,500 DIY) depending on ceiling height, trim, and prep work.",
+  },
 ];
 
 const relatedCalculators = [
@@ -108,6 +113,7 @@ const relatedCalculators = [
   ["Exterior Paint Calculator", "/paint/exterior-paint-calculator"],
   ["Primer Calculator", "/paint/primer-calculator"],
   ["Paint Coverage Calculator", "/paint/paint-coverage-calculator"],
+  ["House Painting Cost Calculator", "/paint/house-painting-cost-calculator"],
 ];
 
 function jsonLd() {
@@ -131,7 +137,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-11",
+        dateModified: "2026-12-13",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",

@@ -9,6 +9,7 @@ import {
   Calculator,
   CheckCircle2,
   ChevronRight,
+  DollarSign,
   HelpCircle,
   Home,
   Ruler,
@@ -25,9 +26,9 @@ const PAGE_PATH = "/flooring/hardwood-flooring-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE =
-  "Hardwood Flooring Calculator: Boxes, Linear Feet, Sq Ft & Cost";
+  "Hardwood Flooring Calculator: Free Online Hardwood Floor Quote & Cost";
 const DESCRIPTION =
-  "Estimate square footage, boxes, linear feet, and installation cost for solid or engineered hardwood with waste allowance and measuring guide.";
+  "Get an instant online hardwood flooring quote and wood floor estimate. Calculate square footage, boxes, linear feet, and 2026 installation cost with waste.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -50,6 +51,16 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
+    question: "How do I get an accurate online hardwood flooring quote?",
+    answer:
+      "Measure your room length and width in feet, subtract fixed islands or cabinets, add 10% waste (15% for diagonal), and multiply the total square footage by your material plus labor rate per sq ft. Most 2026 residential quotes fall between $6.50 and $16.50+ per sq ft installed depending on solid vs. engineered wood and subfloor prep.",
+  },
+  {
+    question: "How much does 1,000 sq ft of hardwood flooring cost installed?",
+    answer:
+      "For 1,000 sq ft (1,100 sq ft ordered with 10% waste, or 55 boxes at 20 sq ft/box), engineered hardwood typically totals $6,500 to $12,000 installed, while solid oak or maple ranges from $8,000 to $16,500 installed including materials and professional labor.",
+  },
+  {
     question: "How do I calculate how much hardwood flooring I need?",
     answer:
       "Measure the length and width of the room in feet and multiply them to get square footage. Subtract any areas you won't cover (like a kitchen island). Add 10% for waste, then divide by the square footage per box printed on the hardwood carton. Round up to the next whole box. You can also use the linear-feet estimate to know how much board length to look for.",
@@ -62,12 +73,12 @@ const faqs = [
   {
     question: "How much does hardwood floor installation cost per square foot?",
     answer:
-      "Hardwood floor installation typically costs around $3.00 to $8.00+ per sq ft for labor depending on subfloor prep, staple/nail vs glue-down or floating method, stairs, and trim. Total project cost (materials plus installation) commonly ranges from roughly $6.00 to $14.00+ per sq ft depending on wood species and finish.",
+      "Hardwood floor installation typically costs around $3.00 to $8.00+ per sq ft for labor depending on subfloor prep, staple/nail vs glue-down or floating method, stairs, and trim. Total project cost (materials plus installation) commonly ranges from roughly $6.50 to $16.50+ per sq ft depending on wood species and finish.",
   },
   {
     question: "How much does it cost to replace carpet with hardwood?",
     answer:
-      "Replacing carpet with hardwood adds carpet removal and disposal (plus subfloor leveling or tack-strip removal if needed) on top of hardwood material and installation costs. Enter your rate per sq ft in the calculator above to estimate your project total.",
+      "Replacing carpet with hardwood adds carpet removal and disposal ($1.00 to $2.00 per sq ft, plus subfloor leveling or tack-strip removal if needed) on top of hardwood material and installation costs. Enter your rate per sq ft in the calculator above to estimate your project total.",
   },
   {
     question: "How much waste should I add for hardwood flooring?",
@@ -158,11 +169,11 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-13",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
-          name: "Hardwood flooring square footage, box, and linear foot estimation",
+          name: "Hardwood flooring quote, square footage, box, linear foot, and installation cost estimation",
         },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": appId },
@@ -308,10 +319,10 @@ export default function HardwoodFlooringCalculatorPage({
               Hardwood Flooring Calculator
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              Estimate how many square feet, boxes, linear feet, and estimated
-              installation cost you need for solid or engineered hardwood. Enter
-              the room dimensions, choose your board width, add a waste
-              allowance, and calculate.
+              Build an instant online hardwood flooring quote and wood floor
+              estimate. Calculate square footage, boxes, linear feet, and
+              installation cost for solid or engineered hardwood with waste
+              allowance.
             </p>
           </header>
 
@@ -349,15 +360,16 @@ export default function HardwoodFlooringCalculatorPage({
                 aria-hidden="true"
                 className="h-5 w-5 text-red-700"
               />
-              How much hardwood flooring do I need?
+              How much hardwood flooring &amp; budget do I need?
             </h2>
             <p className="leading-7 text-slate-800">
-              Multiply the room length by the width to get square footage.
-              Subtract the area of islands or cabinets you won&apos;t cover.
-              Add 10% for waste, then divide by the square footage per box
-              printed on the hardwood carton. Round up to the next whole box.
-              Use the linear-feet estimate to know how much board length to
-              look for.
+              Multiply room length by width, subtract fixed islands or cabinets,
+              and add <strong>10% waste</strong> (15% for diagonal), then divide
+              by box coverage (typically 20 sq ft/box) and round up. For a 2026
+              installed hardwood flooring quote, budget{" "}
+              <strong>$6.50 to $12.00/sq ft</strong> for engineered wood or{" "}
+              <strong>$8.00 to $16.50+/sq ft</strong> for solid hardwood
+              (materials + labor).
             </p>
           </section>
 
@@ -394,6 +406,8 @@ export default function HardwoodFlooringCalculatorPage({
                   Linear Feet with Waste = Linear Feet × (1 + Waste %)
                   <br />
                   Boxes Needed = ceil(Area with Waste ÷ Box Coverage)
+                  <br />
+                  Estimated Cost = Area with Waste × Cost per Sq Ft
                 </p>
               </div>
               <p className="mt-4 leading-7 text-slate-700">
@@ -403,6 +417,148 @@ export default function HardwoodFlooringCalculatorPage({
                 487 linear feet — or, if the carton covers 20 sq ft, order 7
                 boxes (120 × 1.1 ÷ 20 = 6.6, rounded up).
               </p>
+            </section>
+
+            {/* 2026 Hardwood Flooring Quote & Cost Table */}
+            <section id="hardwood-cost-quote" className="mb-10 scroll-mt-6">
+              <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
+                <DollarSign
+                  aria-hidden="true"
+                  className="h-5 w-5 text-red-700"
+                />
+                Online hardwood flooring quote &amp; cost guide (2026)
+              </h2>
+              <p className="mb-4 text-sm leading-6 text-slate-700">
+                Use these 2026 national cost benchmarks (per sq ft and by room
+                size, assuming 10% waste and 20 sq ft/box) to sanity-check your
+                wood floor estimate before requesting contractor bids.
+              </p>
+
+              <div className="mb-5 overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Hardwood Type
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Material / sq ft
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Labor / sq ft
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Total Installed / sq ft
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        Engineered Hardwood
+                      </th>
+                      <td className="p-3 text-slate-600">$3.50 – $6.50</td>
+                      <td className="p-3 text-slate-600">$3.00 – $5.50</td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $6.50 – $12.00
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        Solid Oak / Maple (Domestic)
+                      </th>
+                      <td className="p-3 text-slate-600">$4.50 – $9.00</td>
+                      <td className="p-3 text-slate-600">$3.50 – $7.50</td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $8.00 – $16.50
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        Wide-Plank / Exotic Species
+                      </th>
+                      <td className="p-3 text-slate-600">$7.00 – $14.00+</td>
+                      <td className="p-3 text-slate-600">$4.00 – $8.50</td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $11.00 – $22.50+
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Room / Project Size
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        With 10% Waste
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Boxes (20 sq ft)
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Est. Installed Quote ($8–$14/sq ft)
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        120 sq ft (10×12 Bedroom)
+                      </th>
+                      <td className="p-3 text-slate-600">132 sq ft</td>
+                      <td className="p-3 text-slate-600">7 boxes</td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $1,056 – $1,848
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        300 sq ft (Living Room)
+                      </th>
+                      <td className="p-3 text-slate-600">330 sq ft</td>
+                      <td className="p-3 text-slate-600">17 boxes</td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $2,640 – $4,620
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        500 sq ft (Open Living/Dining)
+                      </th>
+                      <td className="p-3 text-slate-600">550 sq ft</td>
+                      <td className="p-3 text-slate-600">28 boxes</td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $4,400 – $7,700
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        1,000 sq ft (Main Level)
+                      </th>
+                      <td className="p-3 text-slate-600">1,100 sq ft</td>
+                      <td className="p-3 text-slate-600">55 boxes</td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $8,800 – $15,400
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        1,500 sq ft (Whole Home)
+                      </th>
+                      <td className="p-3 text-slate-600">1,650 sq ft</td>
+                      <td className="p-3 text-slate-600">83 boxes</td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $13,200 – $23,100
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </section>
 
             {/* Board widths table */}

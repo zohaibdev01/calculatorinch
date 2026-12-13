@@ -24,9 +24,9 @@ const PAGE_URL = `${SITE_URL}${CURRENT_PATH}`;
 const MODIFIED_DATE = new Date().toISOString().slice(0, 10);
 
 const PAGE_TITLE =
-  "Concrete Mix Calculator | Cement, Sand & Gravel Ratio";
+  "Concrete Mix Calculator | Cement, Sand & Gravel Ratio by Volume";
 const PAGE_DESCRIPTION =
-  "Calculate exact cement, sand, and gravel quantities for slabs and pours using concrete mix ratios (1:2:4, 1:1.5:3, 1:3:6), waste allowance, and 1.54 dry volume.";
+  "Calculate exact cement, sand, and gravel quantities using concrete mix ratio by volume (1:2:3, 1:2:4, 1:1.5:3, 1:3:6), 1.54 dry volume factor, and waste.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
@@ -34,7 +34,9 @@ export const metadata: Metadata = buildPageMetadata({
   path: CURRENT_PATH,
   keywords: [
     "concrete mix calculator",
-    "cement sand gravel ratio calculator",
+    "cement sand gravel ratio",
+    "concrete mix ratio by volume",
+    "1 2 3 concrete mix ratio",
     "1 2 4 concrete mix ratio",
     "1 1.5 3 concrete mix ratio",
     "concrete dry volume factor 1.54",
@@ -67,7 +69,13 @@ const FAQS = [
   {
     question: "What is the best concrete mix ratio for slabs, patios, and footings?",
     answer:
-      "A 1:2:4 mix ratio (1 part cement, 2 parts sand, and 4 parts coarse aggregate/gravel by volume) is widely used for general concrete slabs, patios, walkways, and standard footings. For heavier structural beams, columns, or driveways, a richer 1:1.5:3 mix is commonly selected, while 1:3:6 suits lean concrete and sub-bases.",
+      "A 1:2:3 cement, sand, and gravel ratio (~3,000 PSI) is the most popular general-purpose structural mix for residential slabs, driveways, and garage floors. A 1:2:4 mix (~2,500 PSI) is widely used for patios, walkways, and standard footings, while 1:1.5:3 (~3,500–4,000 PSI) suits heavy beams and columns, and 1:3:6 is used for lean sub-bases.",
+  },
+  {
+    question:
+      "What is the standard cement, sand, and gravel ratio by volume for 1 cubic yard of concrete?",
+    answer:
+      "Using the 1.54 dry volume factor (41.58 ft³ dry materials per 1 yd³ wet concrete), a 1:2:3 mix needs 6.93 ft³ cement (~7.0 bags of 94 lb), 13.86 ft³ sand (0.51 yd³), and 20.79 ft³ gravel (0.77 yd³). A 1:2:4 mix needs 5.94 ft³ cement (~6.0 bags), 11.88 ft³ sand (0.44 yd³), and 23.76 ft³ gravel (0.88 yd³).",
   },
   {
     question: "Why is dry volume multiplied by 1.54 in concrete mix calculations?",
@@ -92,7 +100,7 @@ const FAQS = [
   {
     question: "Should I use volume proportions or weight proportions for concrete?",
     answer:
-      "Volume batching (such as 1:2:4) is practical for small site mixes and estimating material quantities, while structural specifications and ready-mix batch plants rely on weight-based mix designs and water-cement ratios for consistent strength.",
+      "Volume batching (such as 1:2:3 or 1:2:4) is practical for small site mixes and estimating material quantities, while structural specifications and ready-mix batch plants rely on weight-based mix designs and water-cement ratios for consistent strength.",
   },
   {
     question: "How many bags of cement do I need for a concrete mix?",
@@ -271,9 +279,9 @@ export default function Page({
             Concrete Mix Calculator
           </h1>
           <p className="text-base leading-relaxed text-slate-700">
-            Calculate cement, sand, and gravel quantities for slabs and pours from
-            dimensions or volume using standard mix ratios, waste allowance, and the
-            1.54 dry-volume factor.
+            Calculate cement, sand, and gravel quantities for slabs and pours
+            using standard concrete mix ratios by volume (1:2:3, 1:2:4,
+            1:1.5:3, 1:3:6), waste allowance, and the 1.54 dry-volume factor.
           </p>
         </header>
 
@@ -298,27 +306,33 @@ export default function Page({
             id="quick-answer-heading"
             className="mb-2 flex items-center gap-2 text-base font-bold text-slate-950"
           >
-            <CheckCircle2 className="h-4 w-4 text-red-600" /> How do you calculate concrete mix ratios?
+            <CheckCircle2 className="h-4 w-4 text-red-600" /> How do you
+            calculate cement, sand, and gravel ratio by volume?
           </h2>
           <p className="text-base font-medium leading-relaxed text-slate-800">
-            Find your wet concrete volume (including waste), multiply by <strong>1.54</strong> for
-            dry material volume, add the ratio parts together, and multiply dry volume by each
-            ingredient&apos;s share (for example, 1/7 cement, 2/7 sand, and 4/7 gravel for a 1:2:4 mix).
+            Find your wet concrete volume (including waste), multiply by{" "}
+            <strong>1.54</strong> for dry material volume, add the ratio parts
+            together, and multiply dry volume by each ingredient&apos;s share
+            (for example, 1/6 cement, 2/6 sand, and 3/6 gravel for a{" "}
+            <strong>1:2:3 mix</strong>, or 1/7, 2/7, and 4/7 for a{" "}
+            <strong>1:2:4 mix</strong>).
           </p>
         </section>
 
         <article className="mb-12 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
           <section id="how-to-calculate" className="mb-10 scroll-mt-6">
             <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
-              <Calculator className="h-5 w-5 text-red-600" /> How to calculate cement, sand, and gravel
+              <Calculator className="h-5 w-5 text-red-600" /> How to calculate
+              cement, sand, and gravel
             </h2>
             <p className="mb-4 text-sm leading-relaxed text-slate-700">
-              Dry ingredients occupy more total volume before mixing than cured concrete because
-              sand and gravel pack tightly and cement fills remaining voids.
+              Dry ingredients occupy more total volume before mixing than cured
+              concrete because sand and gravel pack tightly and cement fills
+              remaining voids.
             </p>
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
               <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-700">
-                Mix calculation formula
+                Concrete mix ratio by volume formula
               </p>
               <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-slate-800 sm:text-sm">
 {`Wet Volume (yd³) = [Length (ft) × Width (ft) × (Thickness in ÷ 12) ÷ 27] × (1 + Waste %)
@@ -330,16 +344,20 @@ Gravel Volume = Dry Volume × (Gravel Part ÷ Total Parts)`}
               </pre>
             </div>
             <p className="mt-3 text-xs leading-relaxed text-slate-600">
-              <strong>Metric formula:</strong> Wet Volume (m³) = Length (m) × Width (m) × (Thickness cm ÷ 100) × (1 + Waste %), and Dry Volume (m³) = Wet Volume × 1.54.
+              <strong>Metric formula:</strong> Wet Volume (m³) = Length (m) ×
+              Width (m) × (Thickness cm ÷ 100) × (1 + Waste %), and Dry Volume
+              (m³) = Wet Volume × 1.54.
             </p>
           </section>
 
           <section id="mix-ratios-guide" className="mb-10 scroll-mt-6">
             <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
-              <Ruler className="h-5 w-5 text-red-600" /> Standard Concrete Mix Ratios &amp; Applications
+              <Ruler className="h-5 w-5 text-red-600" /> Standard Cement, Sand
+              &amp; Gravel Ratios (By Volume)
             </h2>
             <p className="mb-4 text-sm leading-relaxed text-slate-700">
-              Match your mix ratio to structural demands, exposure conditions, and element thickness.
+              Match your concrete mix ratio to structural demands, exposure
+              conditions, and element thickness.
             </p>
             <div className="overflow-x-auto rounded-xl border border-slate-200">
               <table className="w-full text-left text-sm">
@@ -348,16 +366,29 @@ Gravel Volume = Dry Volume × (Gravel Part ÷ Total Parts)`}
                     <th scope="col" className="border-b p-2.5">Mix Ratio</th>
                     <th scope="col" className="border-b p-2.5">Total Parts</th>
                     <th scope="col" className="border-b p-2.5">Cement Share</th>
+                    <th scope="col" className="border-b p-2.5">Approx. Strength</th>
                     <th scope="col" className="border-b p-2.5">Typical Application</th>
                   </tr>
                 </thead>
                 <tbody className="text-slate-700">
                   <tr>
                     <th scope="row" className="border-b p-2.5 font-mono font-semibold text-red-600">
+                      1 : 2 : 3
+                    </th>
+                    <td className="border-b p-2.5 font-mono">6</td>
+                    <td className="border-b p-2.5 font-mono">16.7%</td>
+                    <td className="border-b p-2.5">~3,000 PSI (M20)</td>
+                    <td className="border-b p-2.5">
+                      Structural slabs, driveways, garage floors, exterior patios
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="border-b p-2.5 font-mono font-semibold text-red-600">
                       1 : 2 : 4
                     </th>
                     <td className="border-b p-2.5 font-mono">7</td>
                     <td className="border-b p-2.5 font-mono">14.3%</td>
+                    <td className="border-b p-2.5">~2,500 PSI (M15)</td>
                     <td className="border-b p-2.5">
                       Standard slabs, patios, walkways, and general footings
                     </td>
@@ -368,8 +399,9 @@ Gravel Volume = Dry Volume × (Gravel Part ÷ Total Parts)`}
                     </th>
                     <td className="border-b p-2.5 font-mono">5.5</td>
                     <td className="border-b p-2.5 font-mono">18.2%</td>
+                    <td className="border-b p-2.5">~3,500–4,000 PSI (M25)</td>
                     <td className="border-b p-2.5">
-                      Higher-strength structural beams, lintels, columns, and driveways
+                      Heavy-duty structural beams, lintels, columns, and driveways
                     </td>
                   </tr>
                   <tr>
@@ -378,6 +410,7 @@ Gravel Volume = Dry Volume × (Gravel Part ÷ Total Parts)`}
                     </th>
                     <td className="p-2.5 font-mono">10</td>
                     <td className="p-2.5 font-mono">10.0%</td>
+                    <td className="p-2.5">~1,500–2,000 PSI (M10)</td>
                     <td className="p-2.5">
                       Lean concrete, blinding layers, and non-structural sub-base fill
                     </td>
@@ -387,43 +420,130 @@ Gravel Volume = Dry Volume × (Gravel Part ÷ Total Parts)`}
             </div>
           </section>
 
+          <section id="per-yard-quantities" className="mb-10 scroll-mt-6">
+            <h2 className="mb-3 text-xl font-bold text-slate-950">
+              Cement, sand &amp; gravel per 1 cubic yard (1 yd³) and 1 cubic
+              meter (1 m³)
+            </h2>
+            <p className="mb-4 text-sm leading-relaxed text-slate-700">
+              Quick dry-material reference per unit of wet concrete (using the
+              1.54 dry volume factor, before site waste):
+            </p>
+            <div className="overflow-x-auto rounded-xl border border-slate-200">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-slate-50 text-slate-800">
+                  <tr>
+                    <th scope="col" className="border-b p-2.5">Ratio (C:S:G)</th>
+                    <th scope="col" className="border-b p-2.5">
+                      Per 1 yd³ (94 lb Bags / Sand / Gravel)
+                    </th>
+                    <th scope="col" className="border-b p-2.5">
+                      Per 1 m³ (50 kg Bags / Sand / Gravel)
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="text-slate-700">
+                  <tr>
+                    <th scope="row" className="border-b p-2.5 font-mono font-semibold text-red-600">
+                      1 : 2 : 3
+                    </th>
+                    <td className="border-b p-2.5">
+                      7.0 bags (6.93 ft³) · 0.51 yd³ sand · 0.77 yd³ gravel
+                    </td>
+                    <td className="border-b p-2.5">
+                      7.4 bags (370 kg) · 0.51 m³ sand · 0.77 m³ gravel
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="border-b p-2.5 font-mono font-semibold text-red-600">
+                      1 : 2 : 4
+                    </th>
+                    <td className="border-b p-2.5">
+                      6.0 bags (5.94 ft³) · 0.44 yd³ sand · 0.88 yd³ gravel
+                    </td>
+                    <td className="border-b p-2.5">
+                      6.3 bags (317 kg) · 0.44 m³ sand · 0.88 m³ gravel
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="p-2.5 font-mono font-semibold text-red-600">
+                      1 : 1.5 : 3
+                    </th>
+                    <td className="p-2.5">
+                      7.6 bags (7.56 ft³) · 0.42 yd³ sand · 0.84 yd³ gravel
+                    </td>
+                    <td className="p-2.5">
+                      8.1 bags (403 kg) · 0.42 m³ sand · 0.84 m³ gravel
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
           <section id="mixing-tips" className="mb-10 scroll-mt-6">
             <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
-              <Layers className="h-5 w-5 text-red-600" /> Best practices for mixing and batching concrete
+              <Layers className="h-5 w-5 text-red-600" /> Best practices for
+              mixing and batching concrete
             </h2>
             <ul className="list-disc space-y-1.5 pl-5 text-sm text-slate-700">
               <li>
-                <strong>Control water carefully:</strong> add water gradually so the mix stays workable without becoming soupy, which reduces strength and increases cracking.
+                <strong>Control water carefully:</strong> add water gradually so
+                the mix stays workable without becoming soupy, which reduces
+                strength and increases cracking.
               </li>
               <li>
-                <strong>Use clean, well-graded aggregates:</strong> washed sand and clean gravel free of silt, clay, or organic debris bond better with cement paste.
+                <strong>Use clean, well-graded aggregates:</strong> washed sand
+                and clean gravel free of silt, clay, or organic debris bond
+                better with cement paste.
               </li>
               <li>
-                <strong>Include a waste buffer:</strong> 5% to 10% extra helps absorb subgrade irregularities, form movement, and minor spillage.
+                <strong>Include a waste buffer:</strong> 5% to 10% extra helps
+                absorb subgrade irregularities, form movement, and minor
+                spillage.
               </li>
               <li>
-                <strong>Cure consistently:</strong> keep placed concrete moist or sealed during early curing so hydration continues properly.
+                <strong>Cure consistently:</strong> keep placed concrete moist or
+                sealed during early curing so hydration continues properly.
               </li>
             </ul>
           </section>
 
           <section id="worked-example" className="mb-10 scroll-mt-6">
             <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
-              <Calculator className="h-5 w-5 text-red-600" /> Worked Example:
-              20 ft × 10 ft Slab (4 in Thick) with a 1:2:4 Mix &amp; 10% Waste
+              <Calculator className="h-5 w-5 text-red-600" /> Worked Example: 20
+              ft × 10 ft Slab (4 in Thick) with a 1:2:4 Mix &amp; 10% Waste
             </h2>
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
               <p className="mb-3 text-sm text-slate-700">
-                For a <strong>20 ft × 10 ft slab at 4 inches thick</strong> using a{" "}
-                <strong>1:2:4 mix</strong> and <strong>10% waste</strong>:
+                For a <strong>20 ft × 10 ft slab at 4 inches thick</strong>{" "}
+                using a <strong>1:2:4 mix</strong> and{" "}
+                <strong>10% waste</strong>:
               </p>
               <ul className="space-y-1.5 font-mono text-xs text-slate-800 sm:text-sm">
-                <li>• Base volume = (20.0 × 10.0 × 4 ÷ 12) ÷ 27 = <strong>2.469 yd³</strong></li>
-                <li>• Wet volume (with 10% waste) = 2.469 × 1.10 = <strong>2.716 yd³</strong></li>
-                <li>• Dry volume (× 1.54) = 2.716 × 1.54 = <strong>4.183 yd³</strong> (1 + 2 + 4 = 7 parts)</li>
-                <li>• Cement (1 ÷ 7) = 4.183 × (1 ÷ 7) = <strong>0.598 yd³</strong></li>
-                <li>• Sand (2 ÷ 7) = 4.183 × (2 ÷ 7) = <strong>1.195 yd³</strong></li>
-                <li>• Gravel (4 ÷ 7) = 4.183 × (4 ÷ 7) = <strong>2.390 yd³</strong></li>
+                <li>
+                  • Base volume = (20.0 × 10.0 × 4 ÷ 12) ÷ 27 ={" "}
+                  <strong>2.469 yd³</strong>
+                </li>
+                <li>
+                  • Wet volume (with 10% waste) = 2.469 × 1.10 ={" "}
+                  <strong>2.716 yd³</strong>
+                </li>
+                <li>
+                  • Dry volume (× 1.54) = 2.716 × 1.54 ={" "}
+                  <strong>4.183 yd³</strong> (1 + 2 + 4 = 7 parts)
+                </li>
+                <li>
+                  • Cement (1 ÷ 7) = 4.183 × (1 ÷ 7) ={" "}
+                  <strong>0.598 yd³</strong>
+                </li>
+                <li>
+                  • Sand (2 ÷ 7) = 4.183 × (2 ÷ 7) = <strong>1.195 yd³</strong>
+                </li>
+                <li>
+                  • Gravel (4 ÷ 7) = 4.183 × (4 ÷ 7) ={" "}
+                  <strong>2.390 yd³</strong>
+                </li>
               </ul>
             </div>
           </section>
