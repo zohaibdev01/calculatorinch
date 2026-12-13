@@ -120,6 +120,8 @@ const relatedCalculators = [
   ["Gravel Calculator", "/concrete/gravel-calculator"],
   ["Rebar Calculator", "/concrete/rebar-calculator"],
   ["Concrete Weight Calculator", "/concrete/concrete-weight-calculator"],
+  ["Concrete Reinforcement Calculator", "/concrete/concrete-reinforcement-calculator"],
+  ["Flow Fill Calculator", "/concrete/flow-fill-calculator"], 
 ];
 
 function jsonLd() {

@@ -82,6 +82,9 @@ const RELATED_CALCULATORS = [
   { name: "Concrete Block Fill Calculator", href: "/concrete/concrete-block-fill-calculator" },
   { name: "Gravel Calculator", href: "/concrete/gravel-calculator" },
   { name: "Concrete Cost Calculator", href: "/concrete/concrete-cost-calculator" },
+  { name: "Concrete Mix Calculator", href: "/concrete/concrete-mix-calculator" },
+  { name: "Flow Fill Calculator", href: "/concrete/flow-fill-calculator" },
+  { name: "Concrete Weight Calculator", href: "/concrete/concrete-weight-calculator" }
 ];
 
 const FAQS = [

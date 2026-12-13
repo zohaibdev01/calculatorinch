@@ -63,6 +63,10 @@ const RELATED_CALCULATORS = [
   { name: "Concrete Cost Calculator", href: "/concrete/concrete-cost-calculator" },
   { name: "Sand Calculator", href: "/concrete/sand-calculator" },
   { name: "Gravel Calculator", href: "/concrete/gravel-calculator" },
+  { name: "Concrete Wall Calculator", href: "/concrete/concrete-wall-calculator" },
+  { name: "Concrete Column Calculator", href: "/concrete/concrete-column-calculator" },
+  { name: "Concrete Stairs Calculator", href: "/concrete/concrete-stairs-calculator" },
+  { name: "Flow Fill Calculator", href: "/concrete/flow-fill-calculator" },
 ];
 
 const FAQS = [

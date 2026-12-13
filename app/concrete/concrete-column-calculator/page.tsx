@@ -110,6 +110,8 @@ const relatedCalculators = [
   ["Concrete Footing Calculator", "/concrete/concrete-footing-calculator"],
   ["Concrete Wall Calculator", "/concrete/concrete-wall-calculator"],
   ["Concrete Stairs Calculator", "/concrete/concrete-stairs-calculator"],
+  ["Concrete Curb Calculator", "/concrete/concrete-curb-calculator"],
+  ["Flow Fill Calculator", "/concrete/flow-fill-calculator"],
   ["Concrete Volume Calculator", "/concrete/concrete-volume-calculator"],
   ["Concrete Mix Calculator", "/concrete/concrete-mix-calculator"],
   ["Concrete Cost Calculator", "/concrete/concrete-cost-calculator"],

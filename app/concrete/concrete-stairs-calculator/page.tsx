@@ -84,6 +84,8 @@ const ALL_CONCRETE_CALCULATORS = [
   { name: "Gravel Calculator", href: "/concrete/gravel-calculator" },
   { name: "Sand Calculator", href: "/concrete/sand-calculator" },
   { name: "Concrete Cost Calculator", href: "/concrete/concrete-cost-calculator" },
+  { name: "Flow Fill Calculator", href: "/concrete/flow-fill-calculator" },
+  { name: "Concrete Mix Calculator", href: "/concrete/concrete-mix-calculator" },
 ];
 
 const RELATED_CALCULATORS = ALL_CONCRETE_CALCULATORS.filter(
