@@ -83,6 +83,7 @@ const organizationSchema = {
     },
   ],
   sameAs: [
+    "https://www.crunchbase.com/organization/calculator-inch",
     "https://www.pinterest.com/calculatorinch/",
     "https://medium.com/@calculatorinch",
     "https://dev.to/calculatorinch",
