@@ -9,6 +9,7 @@ import {
   Calculator,
   CheckCircle2,
   ChevronRight,
+  DollarSign,
   HelpCircle,
   Home,
   Ruler,
@@ -24,9 +25,9 @@ const SITE_URL = (
 const PAGE_PATH = "/brick-block/brick-cost-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Brick Cost Calculator: Estimate Brick Wall Cost";
+const TITLE = "Brick Cost Calculator: 2026 Cost of Brick, Mortar & Labor";
 const DESCRIPTION =
-  "Estimate brick wall or veneer costs including bricks, mortar bags, and labor from wall dimensions, brick size, and price per brick or per 1,000.";
+  "Free brick cost calculator for 2026. Estimate the cost of brick per brick, per 1,000, and per sq ft plus mortar bags and masonry labor for any wall or veneer.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -49,6 +50,11 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
+    question: "How much is the cost of brick in 2026 (per brick, per 1,000, or per sq ft)?",
+    answer:
+      "In 2026, standard US retail clay bricks cost $0.35–$0.90 per brick, or roughly $350–$900 per 1,000 bricks (reclaimed or specialty glazed bricks can reach $1.25–$2.50+ each). For modular brick with 3/8-inch joints (6.86 bricks/sq ft), brick material alone runs about $2.40–$6.17 per sq ft before mortar, waste, and labor.",
+  },
+  {
     question: "How do I calculate the cost of a brick wall or bricking a house?",
     answer:
       "Measure the wall length and height, subtract door and window opening areas to get net wall area, and multiply by the bricks-per-square-foot rate for your brick size. Add waste, multiply by your price per brick (or price per 1,000 ÷ 1,000), and add mortar and labor. For a full house veneer, sum each exterior wall section and deduct all windows, doors, and garage openings.",
@@ -57,11 +63,6 @@ const faqs = [
     question: "How many bricks are in a square foot?",
     answer:
       "Coverage depends on brick size and joint thickness. With standard 3/8-inch joints, modular brick (7⅝ × 2¼ in) needs about 6.86 bricks per sq ft, queen about 5.76, king about 4.61, roman about 6.0, norman about 4.57, and utility about 3.0. Always confirm the coverage rate from the brick manufacturer.",
-  },
-  {
-    question: "How much does a brick cost (per brick, per 1,000, or per sq ft)?",
-    answer:
-      "US retail brick prices are commonly $0.35–$0.90 per brick, or roughly $350–$900 per 1,000 bricks, depending on style, region, and quantity. For modular brick with 3/8-inch joints, brick material alone is often around $2.40–$6.17 per sq ft before mortar, waste, and labor. You can enter either a per-brick price or a per-1,000 price in the calculator.",
   },
   {
     question: "How much does brick wall labor cost?",
@@ -123,12 +124,12 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-13",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
           "@type": "Thing",
-          name: "Brick wall cost estimation (bricks, mortar, labor)",
+          name: "Cost of brick and brick wall estimation (bricks, mortar, labor)",
         },
         breadcrumb: { "@id": breadcrumbId },
         inLanguage: "en",
@@ -266,10 +267,10 @@ export default function BrickCostCalculatorPage({
               Brick Cost Calculator
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              Estimate the total cost of a brick wall or exterior brick
-              veneer — bricks, mortar, and labor. Enter your wall dimensions,
-              choose a brick size, set your price per brick or per 1,000, and
-              get an itemized cost breakdown and cost per square foot.
+              Estimate the cost of brick, mortar, and labor for a brick wall or
+              exterior brick veneer. Enter your wall dimensions, choose a brick
+              size, set your price per brick or per 1,000, and get an itemized
+              cost breakdown and cost per square foot.
             </p>
           </header>
 
@@ -307,15 +308,16 @@ export default function BrickCostCalculatorPage({
                 aria-hidden="true"
                 className="h-5 w-5 text-red-700"
               />
-              How much does a brick wall cost?
+              What is the cost of brick &amp; brick wall installation?
             </h2>
             <p className="leading-7 text-slate-800">
-              Budget roughly $8–$20 per square foot of wall face for materials
-              plus labor, depending on brick type, region, and detail. Bricks
-              alone are commonly $350–$900 per 1,000 ($0.35–$0.90 each); mortar
-              is ≈$30 per 100 sq ft; and labor is typically $5–$15 per sq ft
-              installed. Use the calculator above for your exact dimensions,
-              brick size, and local prices.
+              Budget roughly <strong>$8–$20 per square foot</strong> of wall
+              face for materials plus labor, depending on brick type, region,
+              and detail. The cost of brick alone is commonly{" "}
+              <strong>$350–$900 per 1,000 ($0.35–$0.90 each)</strong>; mortar
+              is ≈$30 per 100 sq ft; and masonry labor is typically $5–$15 per
+              sq ft installed. Use the calculator above for your exact
+              dimensions, brick size, and local prices.
             </p>
           </section>
 
@@ -360,6 +362,83 @@ export default function BrickCostCalculatorPage({
                 entered as a per-square-foot rate — the calculator does not
                 infer labor from brick count.
               </p>
+            </section>
+
+            {/* 2026 Cost of Brick Reference Table */}
+            <section id="brick-cost-guide" className="mb-10 scroll-mt-6">
+              <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
+                <DollarSign
+                  aria-hidden="true"
+                  className="h-5 w-5 text-red-700"
+                />
+                2026 Cost of brick &amp; installation reference
+              </h2>
+              <p className="mb-4 text-sm leading-6 text-slate-600">
+                Average US material and installed pricing ranges for common
+                residential brick projects (single-wythe running bond, +10%
+                waste).
+              </p>
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Brick / Project Type
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Price per Brick
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Price per 1,000
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Bricks Only / sq ft
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Total Installed / sq ft
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-slate-700">
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        Standard Modular Clay
+                      </th>
+                      <td className="p-3 font-mono">$0.35–$0.75</td>
+                      <td className="p-3 font-mono">$350–$750</td>
+                      <td className="p-3 font-mono">$2.65–$5.65</td>
+                      <td className="p-3 font-mono">$8.00–$16.00</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        Queen / King Size
+                      </th>
+                      <td className="p-3 font-mono">$0.45–$0.90</td>
+                      <td className="p-3 font-mono">$450–$900</td>
+                      <td className="p-3 font-mono">$2.30–$5.70</td>
+                      <td className="p-3 font-mono">$8.50–$17.50</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        Architectural / Glazed
+                      </th>
+                      <td className="p-3 font-mono">$0.85–$1.80</td>
+                      <td className="p-3 font-mono">$850–$1,800</td>
+                      <td className="p-3 font-mono">$6.40–$13.50</td>
+                      <td className="p-3 font-mono">$13.00–$26.00+</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        Reclaimed / Antique
+                      </th>
+                      <td className="p-3 font-mono">$1.00–$2.50+</td>
+                      <td className="p-3 font-mono">$1,000–$2,500+</td>
+                      <td className="p-3 font-mono">$7.50–$18.80+</td>
+                      <td className="p-3 font-mono">$15.00–$32.00+</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </section>
 
             {/* Brick sizes and coverage */}
