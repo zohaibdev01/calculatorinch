@@ -9,7 +9,7 @@ import {
   Calculator,
   CheckCircle2,
   ChevronRight,
-  Grid3X3,
+  DollarSign,
   HelpCircle,
   Home,
   Ruler,
@@ -25,9 +25,9 @@ const SITE_URL = (
 const PAGE_PATH = "/tile/backsplash-tile-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Backsplash Tile Calculator: Tiles & Boxes Needed";
+const TITLE = "Kitchen Backsplash Tile Calculator & Cost Estimator (2026)";
 const DESCRIPTION =
-  "Estimate how many tiles and boxes you need for your kitchen backsplash from length, height, deducted hood or window areas, and waste.";
+  "Free kitchen backsplash tile calculator and estimator. Calculate subway or mosaic tiles, boxes needed, 10–15% waste, and 2026 DIY vs. pro installation costs.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -53,6 +53,16 @@ const faqs = [
     question: "How do I calculate how many tiles I need for a backsplash?",
     answer:
       "Measure backsplash length and height (commonly 18 to 24 inches between countertop and upper cabinets), deduct large openings such as range hoods or windows, divide net area by single tile area for base tiles, multiply by (1 + waste % ÷ 100), and round up.",
+  },
+  {
+    question: "How many 3x6 subway tiles do I need for a 30 sq ft backsplash?",
+    answer:
+      "A 30 sq ft kitchen backsplash requires 240 base 3\" × 6\" subway tiles (8 tiles per sq ft). Adding a standard 10% straight-lay waste allowance brings the total to 264 tiles, or 7 boxes if each box covers 5 sq ft.",
+  },
+  {
+    question: "How much does a kitchen backsplash cost in 2026?",
+    answer:
+      "DIY kitchen backsplash projects typically cost $150 to $600 for materials—around $10 to $20 per sq ft including ceramic subway tile, thinset, grout, and trim. Professional installation generally runs $25 to $60+ per sq ft ($750 to $1,800+ for a standard 30 sq ft kitchen), depending on tile material (ceramic vs. glass or natural stone) and pattern complexity.",
   },
   {
     question: "What is the standard height for a kitchen backsplash?",
@@ -125,11 +135,11 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-13",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
-          name: "Backsplash tile quantity and box estimation",
+          name: "Kitchen backsplash tile quantity, box, and cost estimation",
         },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": appId },
@@ -138,7 +148,7 @@ function jsonLd() {
       {
         "@type": "SoftwareApplication",
         "@id": appId,
-        name: "Backsplash Tile Calculator",
+        name: "Kitchen Backsplash Tile Calculator",
         applicationCategory: "UtilityApplication",
         applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
@@ -264,10 +274,10 @@ export default function BacksplashTileCalculatorPage({
           {/* Header */}
           <header className="mb-4 max-w-3xl">
             <p className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-red-700">
-              Free construction calculator
+              Free backsplash tile estimator
             </p>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
-              Backsplash Tile Calculator
+              Kitchen Backsplash Tile Calculator
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
               Estimate how many tiles and boxes you need for your kitchen
@@ -300,7 +310,7 @@ export default function BacksplashTileCalculatorPage({
           {/* 2. QUICK ANSWER */}
           <section
             aria-labelledby="quick-answer-heading"
-            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 sm:p-5 shadow-sm"
+            className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 shadow-sm sm:p-5"
           >
             <h2
               id="quick-answer-heading"
@@ -426,6 +436,99 @@ export default function BacksplashTileCalculatorPage({
               </div>
             </section>
 
+            {/* 2026 Quantity & Cost Reference */}
+            <section id="backsplash-cost-guide" className="mb-10 scroll-mt-6">
+              <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
+                <DollarSign
+                  aria-hidden="true"
+                  className="h-5 w-5 text-red-700"
+                />
+                2026 Kitchen backsplash quantity &amp; cost reference
+              </h2>
+              <p className="mb-4 text-sm leading-6 text-slate-600">
+                Quick estimates for standard 18-inch tall backsplashes using
+                3&quot; × 6&quot; ceramic subway tile (10% waste, 5 sq ft/box).
+              </p>
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Counter Length (18&quot; High)
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Net Area
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        3&quot;×6&quot; Tiles (+10%)
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Boxes (5 sq ft)
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Est. Cost (DIY / Pro)
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-slate-700">
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        10 linear ft (Small)
+                      </th>
+                      <td className="p-3 font-mono">15 sq ft</td>
+                      <td className="p-3 font-mono">132 tiles</td>
+                      <td className="p-3 font-mono">4 boxes</td>
+                      <td className="p-3 font-mono">$150–$350 / $450–$900</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        15 linear ft (Standard)
+                      </th>
+                      <td className="p-3 font-mono">22.5 sq ft</td>
+                      <td className="p-3 font-mono">198 tiles</td>
+                      <td className="p-3 font-mono">5 boxes</td>
+                      <td className="p-3 font-mono">$225–$500 / $675–$1,350</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        20 linear ft (Medium)
+                      </th>
+                      <td className="p-3 font-mono">30 sq ft</td>
+                      <td className="p-3 font-mono">264 tiles</td>
+                      <td className="p-3 font-mono">7 boxes</td>
+                      <td className="p-3 font-mono">$300–$650 / $900–$1,800</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        25 linear ft (Large)
+                      </th>
+                      <td className="p-3 font-mono">37.5 sq ft</td>
+                      <td className="p-3 font-mono">330 tiles</td>
+                      <td className="p-3 font-mono">9 boxes</td>
+                      <td className="p-3 font-mono">$375–$800 / $1,125–$2,250</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 text-sm leading-6 text-slate-600">
+                For custom tile pricing and labor quotes, use our{" "}
+                <Link
+                  href="/tile/tile-cost-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  Tile Cost Calculator
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href="/tile/tile-grout-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  Tile Grout Calculator
+                </Link>
+                .
+              </p>
+            </section>
+
             {/* Worked example */}
             <section id="worked-example" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
@@ -437,7 +540,7 @@ export default function BacksplashTileCalculatorPage({
                 ft), using 3&quot; × 6&quot; subway tiles with a 10% waste
                 allowance and 5 sq ft coverage per box:
               </p>
-              <ul className="list-disc pl-5 mt-3 space-y-2 leading-7 text-slate-700">
+              <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-slate-700">
                 <li>
                   <strong>Total Area:</strong> 12 ft × 1.5 ft = 18 sq ft.
                 </li>

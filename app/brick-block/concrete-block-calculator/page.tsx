@@ -26,9 +26,10 @@ const SITE_URL = (
 const PAGE_PATH = "/brick-block/concrete-block-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Concrete Block Calculator: How Many CMU Blocks Do I Need?";
+const TITLE =
+  "Concrete Block & CMU Grout Calculator: How Many Blocks Do I Need?";
 const DESCRIPTION =
-  "Free concrete block calculator to estimate CMU blocks, mortar bags, grout volume, and rebar. Choose block depth (4–12 in), grouting level, and reinforcement.";
+  "Free concrete block and CMU grout calculator. Estimate how many cinder or concrete blocks, mortar bags, core-fill grout volume, and rebar you need by block depth (4–12 in).";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -53,7 +54,17 @@ const faqs = [
   {
     question: "How many concrete blocks do I need per square foot?",
     answer:
-      "For a standard 8 × 8 × 16 inch CMU (nominal with 3/8 inch mortar joints), you need 1.125 blocks per square foot of wall face. Each nominal block face is 8 × 16 inches (128 sq in), so 144 ÷ 128 = 1.125 blocks per sq ft before waste.",
+      "For a standard 8 × 8 × 16 inch CMU or cinder block (nominal with 3/8 inch mortar joints), you need 1.125 blocks per square foot of wall face. Each nominal block face is 8 × 16 inches (128 sq in), so 144 ÷ 128 = 1.125 blocks per sq ft before waste.",
+  },
+  {
+    question: "How many cinder blocks do I need for a 10×10 or 20×8 wall?",
+    answer:
+      "A 10 × 10 ft wall (100 sq ft) needs 113 base blocks, or 119 blocks with 5% waste. A 20 × 8 ft wall (160 sq ft) with no openings needs 180 base blocks, or 189 blocks with 5% waste. Subtract door or window openings before multiplying by 1.125 blocks per sq ft.",
+  },
+  {
+    question: "How much grout do I need to fill CMU concrete blocks?",
+    answer:
+      "A fully grouted 8-inch CMU wall takes roughly 0.30 cubic feet of grout per square foot of wall face (about 1.11 cubic yards per 100 sq ft, or ~101 blocks per cubic yard). One 80-lb bag of core-fill grout yields ~0.60–0.65 cu ft (~45–46 bags per cubic yard). Partially grouted walls with rebar at 32\"–48\" on center use roughly 35%–40% of the full grout volume.",
   },
   {
     question: "How many concrete blocks are in a square metre?",
@@ -74,11 +85,6 @@ const faqs = [
     question: "How much mortar do I need for a concrete block wall?",
     answer:
       "One 80 lb bag of masonry mortar typically lays about 25 to 30 eight-inch CMU, or roughly 22.2 square feet of 8-inch block wall. Thicker blocks (10 or 12 inch) use more mortar per square foot, while thinner 4 or 6 inch blocks use less. This calculator estimates bags by wall depth and waste allowance.",
-  },
-  {
-    question: "How much grout do I need for a block wall?",
-    answer:
-      "A fully grouted 8-inch CMU wall takes roughly 0.30 cubic feet of grout per square foot of wall face (about 1.11 cubic yards per 100 sq ft), scaling proportionally with block depth. Partially grouted walls (vertical rebar cells plus bond beams) typically use around 40% of the full grout volume.",
   },
   {
     question: "How much does a concrete block weigh?",
@@ -103,13 +109,14 @@ const faqs = [
 ];
 
 const relatedCalculators: [string, string][] = [
-  ["Brick Calculator", "/brick-block/brick-calculator"],
-  ["Brick Wall Calculator", "/brick-block/brick-wall-calculator"],
-  ["Brick Paver Calculator", "/brick-block/brick-paver-calculator"],
+  ["Block Fill Calculator", "/brick-block/block-fill-calculator"],
+  ["Concrete Block Fill Calculator", "/concrete/concrete-block-fill-calculator"],
   ["Cinder Block Calculator", "/brick-block/cinder-block-calculator"],
   ["Block Wall Calculator", "/brick-block/block-wall-calculator"],
   ["Mortar Calculator", "/brick-block/mortar-calculator"],
   ["Mortar Mix Calculator", "/brick-block/mortar-mix-calculator"],
+  ["Brick Calculator", "/brick-block/brick-calculator"],
+  ["Brick Wall Calculator", "/brick-block/brick-wall-calculator"],
   ["Brick Cost Calculator", "/brick-block/brick-cost-calculator"],
 ];
 
@@ -135,12 +142,12 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-13",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
           "@type": "Thing",
-          name: "Concrete masonry unit (CMU) quantity estimation",
+          name: "Concrete masonry unit (CMU) block and grout quantity estimation",
         },
         breadcrumb: { "@id": breadcrumbId },
         inLanguage: "en",
@@ -148,7 +155,7 @@ function jsonLd() {
       {
         "@type": "SoftwareApplication",
         "@id": calculatorId,
-        name: "Concrete Block Calculator",
+        name: "Concrete Block & CMU Grout Calculator",
         url: PAGE_URL,
         description: DESCRIPTION,
         applicationCategory: "UtilityApplication",
@@ -270,16 +277,16 @@ export default function ConcreteBlockCalculatorPage({
 
           <header className="mb-4 max-w-3xl">
             <p className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-red-700">
-              Free construction calculator
+              Free CMU &amp; cinder block estimator
             </p>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
-              Concrete Block Calculator
+              Concrete Block &amp; CMU Grout Calculator
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              Estimate how many concrete blocks (CMU) you need for a wall, plus
-              mortar bags, grout volume, and rebar. Choose your block depth,
-              grouting level, and reinforcement to get a full masonry material
-              takeoff.
+              Estimate how many concrete blocks (CMU) or cinder blocks you need
+              for a wall, plus mortar bags, core-fill grout volume, and rebar.
+              Choose your block depth (4–12 in), grouting level, and
+              reinforcement for a complete masonry takeoff.
             </p>
           </header>
 
@@ -317,15 +324,16 @@ export default function ConcreteBlockCalculatorPage({
                 aria-hidden="true"
                 className="h-5 w-5 text-red-700"
               />
-              How many concrete blocks do I need?
+              How many concrete or cinder blocks do I need?
             </h2>
             <p className="leading-7 text-slate-800">
               Multiply wall length by wall height, subtract door or window
               openings to get net wall area, and multiply by 1.125 blocks per
               square foot for standard 8 × 8 × 16 inch CMU (with 3/8 inch
               mortar joints). Add a 3%–5% waste allowance for cuts and
-              breakage. This calculator also estimates mortar bags, grout volume,
-              and rebar based on block depth, grouting, and reinforcement.
+              breakage. This calculator also estimates mortar bags, CMU core-fill
+              grout volume (cu ft and yd³), and rebar based on block depth and
+              reinforcement.
             </p>
           </section>
 
@@ -362,7 +370,8 @@ export default function ConcreteBlockCalculatorPage({
                   <br />
                   Mortar bags ≈ Net wall area ÷ coverage per 80-lb bag
                   <br />
-                  Grout ≈ Net wall area × 0.30 cu ft/sq ft × grouting factor
+                  Grout ≈ Net wall area × 0.30 cu ft/sq ft (8&quot; CMU) ×
+                  grouting factor
                   <br />
                   Vertical rebar bars = ceil(Length ÷ 4 ft) + 1
                 </p>
@@ -397,35 +406,45 @@ export default function ConcreteBlockCalculatorPage({
                   </thead>
                   <tbody className="divide-y divide-slate-100 text-slate-700">
                     <tr>
-                      <th scope="row" className="p-3 text-left font-semibold">4 in (100 mm)</th>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        4 in (100 mm)
+                      </th>
                       <td className="p-3">8 × 16 in</td>
                       <td className="p-3">
                         Interior partitions, non-bearing walls
                       </td>
                     </tr>
                     <tr>
-                      <th scope="row" className="p-3 text-left font-semibold">6 in (150 mm)</th>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        6 in (150 mm)
+                      </th>
                       <td className="p-3">8 × 16 in</td>
                       <td className="p-3">
                         Interior walls, some exterior veneer
                       </td>
                     </tr>
                     <tr>
-                      <th scope="row" className="p-3 text-left font-semibold">8 in (200 mm)</th>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        8 in (200 mm)
+                      </th>
                       <td className="p-3">8 × 16 in</td>
                       <td className="p-3">
                         Most common — exterior and structural walls
                       </td>
                     </tr>
                     <tr>
-                      <th scope="row" className="p-3 text-left font-semibold">10 in (250 mm)</th>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        10 in (250 mm)
+                      </th>
                       <td className="p-3">8 × 16 in</td>
                       <td className="p-3">
                         Load-bearing, some retaining walls
                       </td>
                     </tr>
                     <tr>
-                      <th scope="row" className="p-3 text-left font-semibold">12 in (300 mm)</th>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        12 in (300 mm)
+                      </th>
                       <td className="p-3">8 × 16 in</td>
                       <td className="p-3">
                         Reinforced structural and retaining walls
@@ -442,9 +461,9 @@ export default function ConcreteBlockCalculatorPage({
                   aria-hidden="true"
                   className="h-5 w-5 text-red-700"
                 />
-                Grout and reinforcement
+                CMU block grout volume &amp; reinforcement guide
               </h2>
-              <div className="grid gap-3 sm:grid-cols-3">
+              <div className="mb-6 grid gap-3 sm:grid-cols-3">
                 <div className="rounded-xl border border-slate-200 bg-white p-4">
                   <p className="text-sm font-bold text-slate-900">No grout</p>
                   <p className="mt-1 text-xs font-semibold text-slate-500">
@@ -480,6 +499,92 @@ export default function ConcreteBlockCalculatorPage({
                   </p>
                 </div>
               </div>
+
+              <h3 className="mb-2 text-base font-bold text-slate-900">
+                CMU block grout volume &amp; coverage by block depth
+              </h3>
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        CMU Block Depth
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Full Grout (cu ft / sq ft)
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Full Grout (yd³ / 100 sq ft)
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Blocks Filled / yd³
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Partial Grout (32&quot;–48&quot; OC)
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-slate-700">
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        4 in (100 mm)
+                      </th>
+                      <td className="p-3 font-mono">~0.14 cu ft</td>
+                      <td className="p-3 font-mono">~0.52 yd³</td>
+                      <td className="p-3 font-mono">~215 blocks</td>
+                      <td className="p-3 font-mono">~0.05–0.06 cu ft/sq ft</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        6 in (150 mm)
+                      </th>
+                      <td className="p-3 font-mono">~0.22 cu ft</td>
+                      <td className="p-3 font-mono">~0.81 yd³</td>
+                      <td className="p-3 font-mono">~138 blocks</td>
+                      <td className="p-3 font-mono">~0.08–0.09 cu ft/sq ft</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        8 in (200 mm)
+                      </th>
+                      <td className="p-3 font-mono">~0.30 cu ft</td>
+                      <td className="p-3 font-mono">~1.11 yd³</td>
+                      <td className="p-3 font-mono">~101 blocks</td>
+                      <td className="p-3 font-mono">~0.11–0.12 cu ft/sq ft</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        10 in (250 mm)
+                      </th>
+                      <td className="p-3 font-mono">~0.38 cu ft</td>
+                      <td className="p-3 font-mono">~1.41 yd³</td>
+                      <td className="p-3 font-mono">~80 blocks</td>
+                      <td className="p-3 font-mono">~0.14–0.15 cu ft/sq ft</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">
+                        12 in (300 mm)
+                      </th>
+                      <td className="p-3 font-mono">~0.46 cu ft</td>
+                      <td className="p-3 font-mono">~1.70 yd³</td>
+                      <td className="p-3 font-mono">~66 blocks</td>
+                      <td className="p-3 font-mono">~0.17–0.18 cu ft/sq ft</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 text-sm leading-6 text-slate-600">
+                One 80-lb bag of masonry core-fill grout yields roughly
+                0.60–0.65 cu ft (about 45–46 bags per cubic yard). For exact
+                cell-by-cell fill volumes, try our{" "}
+                <Link
+                  href="/concrete/concrete-block-fill-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  Concrete Block Fill Calculator
+                </Link>
+                .
+              </p>
             </section>
 
             <section id="worked-example" className="mb-10 scroll-mt-6">

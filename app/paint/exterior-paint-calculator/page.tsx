@@ -24,9 +24,9 @@ const SITE_URL = (
 const PAGE_PATH = "/paint/exterior-paint-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Exterior Paint Calculator: Siding, Walls & Gable Estimator";
+const TITLE = "Exterior Paint Calculator: Gallons, Coverage & Cost Estimator";
 const DESCRIPTION =
-  "Estimate exterior house paint in gallons or liters for siding, walls, and gables with door, window, and garage openings, coats, and waste %.";
+  "Free exterior paint estimator for siding, walls, and gables. Calculate gallons or liters for 1-story and 2-story houses with openings, coverage rates, and 2026 exterior painting cost.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -48,6 +48,21 @@ const faqs = [
     question: "How much paint do I need to paint the exterior of my house?",
     answer:
       "Add up the total length of all exterior walls, multiply by the average wall height, then add the area of any gables. Deduct doors, windows, garage doors, and other openings. Multiply the net area by the number of coats and divide by the exterior paint coverage rate — typically 300–350 sq ft per gallon for smooth siding, 200–250 sq ft per gallon for stucco or brick.",
+  },
+  {
+    question: "How many gallons of paint for a 2,000 sq. ft. house exterior?",
+    answer:
+      "A 2,000 sq ft home typically has about 1,800 to 2,000 sq ft of paintable exterior wall area after subtracting doors and windows. For two coats at 325 sq ft per gallon plus 10% waste, you will need roughly 12 to 14 gallons of exterior paint (or two 5-gallon buckets plus 3–4 single gallons), not counting trim or primer.",
+  },
+  {
+    question: "How many gallons of exterior paint does a two-story house take?",
+    answer:
+      "A typical 2,500 to 3,000 sq ft two-story house has roughly 3,100 to 3,400 sq ft of net exterior wall area (about 200 linear ft perimeter at 18–20 ft height minus openings). Two coats at 325 sq ft/gallon plus 10% waste require approximately 21 to 24 gallons of siding paint, plus 2 to 4 gallons for trim, fascia, and doors.",
+  },
+  {
+    question: "How much does exterior house painting cost?",
+    answer:
+      "DIY exterior painting typically costs $450 to $1,800 for paint, primer, and supplies depending on house size. Hiring professional painters averages $2.00 to $5.50 per sq ft of paintable wall area — roughly $3,000 to $7,000 for a single-story home and $6,500 to $12,000+ for a two-story house including prep and labor.",
   },
   {
     question: "How much exterior paint for a 1,500 sq ft single-story house?",
@@ -98,13 +113,14 @@ const faqs = [
 
 // Internal linking — paint calculators only (excluding Exterior Paint Calculator itself)
 const relatedCalculators = [
+  ["House Painting Cost Calculator", "/paint/house-painting-cost-calculator"],
+  ["Paint Cost Calculator", "/paint/paint-cost-calculator"],
+  ["Paint Coverage Calculator", "/paint/paint-coverage-calculator"],
   ["Paint Calculator", "/paint/paint-calculator"],
   ["Wall Paint Calculator", "/paint/wall-paint-calculator"],
   ["Room Paint Calculator", "/paint/room-paint-calculator"],
   ["Ceiling Paint Calculator", "/paint/ceiling-paint-calculator"],
   ["Primer Calculator", "/paint/primer-calculator"],
-  ["Paint Coverage Calculator", "/paint/paint-coverage-calculator"],
-  ["Paint Cost Calculator", "/paint/paint-cost-calculator"],
 ];
 
 function jsonLd() {
@@ -128,11 +144,11 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-05",
+        dateModified: "2026-12-13",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
-          name: "Exterior house paint quantity estimation for siding, walls, and gables",
+          name: "Exterior house paint quantity and cost estimation for 1-story and 2-story homes",
         },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": appId },
@@ -266,15 +282,15 @@ export default function ExteriorPaintCalculatorPage({
 
           <header className="mb-4 max-w-3xl">
             <p className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-red-700">
-              Free exterior house painting calculator
+              Free exterior house paint estimator
             </p>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
               Exterior Paint Calculator
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              Estimate exterior house paint for siding, walls, and gables.
-              Enter wall length, height, and openings to get gallons or liters
-              instantly.
+              Estimate exterior house paint for siding, walls, and gables on
+              1-story and 2-story homes. Enter wall length, height, and openings
+              to get gallons, liters, and coverage estimates instantly.
             </p>
           </header>
 
@@ -348,7 +364,8 @@ export default function ExteriorPaintCalculatorPage({
 
             <section id="house-size-estimates" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
-                Rough exterior paint estimates by house size (2 coats, +10% waste)
+                Exterior paint &amp; cost estimates by house size (2 coats, +10%
+                waste)
               </h2>
               <div className="overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full text-sm">
@@ -365,6 +382,9 @@ export default function ExteriorPaintCalculatorPage({
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
                         Est. Paint (325 sq ft/gal)
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Est. Cost (DIY / Pro)
                       </th>
                     </tr>
                   </thead>
@@ -383,6 +403,9 @@ export default function ExteriorPaintCalculatorPage({
                       <td className="p-3 font-mono text-slate-700">
                         ~7.1 gal (8 cans)
                       </td>
+                      <td className="p-3 font-mono text-slate-700">
+                        $350–$650 / $2,200–$4,000
+                      </td>
                     </tr>
                     <tr>
                       <th
@@ -397,6 +420,9 @@ export default function ExteriorPaintCalculatorPage({
                       </td>
                       <td className="p-3 font-mono text-slate-700">
                         ~9.8 gal (10 cans)
+                      </td>
+                      <td className="p-3 font-mono text-slate-700">
+                        $450–$850 / $3,000–$5,500
                       </td>
                     </tr>
                     <tr>
@@ -413,13 +439,43 @@ export default function ExteriorPaintCalculatorPage({
                       <td className="p-3 font-mono text-slate-700">
                         ~12.5 gal (13 cans)
                       </td>
+                      <td className="p-3 font-mono text-slate-700">
+                        $600–$1,100 / $3,800–$7,000
+                      </td>
+                    </tr>
+                    <tr>
+                      <th
+                        scope="row"
+                        className="p-3 text-left font-medium text-slate-700"
+                      >
+                        Two-story home (~2,500–3,000 sq ft)
+                      </th>
+                      <td className="p-3 font-mono text-slate-700">
+                        ~200 ft (18–20 ft tall)
+                      </td>
+                      <td className="p-3 font-mono text-slate-700">
+                        ~3,100–3,400 sq ft
+                      </td>
+                      <td className="p-3 font-mono text-slate-700">
+                        ~21–24 gal (22–24 cans)
+                      </td>
+                      <td className="p-3 font-mono text-slate-700">
+                        $1,100–$2,000 / $6,500–$12,000+
+                      </td>
                     </tr>
                   </tbody>
                 </table>
               </div>
               <p className="mt-3 text-sm leading-6 text-slate-600">
                 Actual exterior area varies by story height, roof pitch, gables,
-                and openings. To estimate paint budget, see the{" "}
+                and openings. For full project labor and material quotes, see our{" "}
+                <Link
+                  href="/paint/house-painting-cost-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  House Painting Cost Calculator
+                </Link>{" "}
+                or{" "}
                 <Link
                   href="/paint/paint-cost-calculator"
                   className="font-semibold text-red-700 underline hover:text-red-800"
