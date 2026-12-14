@@ -22,6 +22,7 @@ export const categories: CalculatorCategory[] = [
     calculators: [
       { name: "Concrete Calculator", href: "/concrete/concrete-calculator" },
       { name: "Cement Calculator", href: "/concrete/cement-calculator" },
+      { name: "Fence Post Concrete Calculator", href: "/concrete/fence-post-concrete-calculator" },
       { name: "Concrete Bag Calculator", href: "/concrete/concrete-bag-calculator" },
       { name: "Concrete Yard Calculator", href: "/concrete/concrete-yard-calculator" },
       { name: "Concrete Slab Calculator", href: "/concrete/concrete-slab-calculator" },

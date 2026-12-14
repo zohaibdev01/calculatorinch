@@ -10,7 +10,7 @@ const SITE_URL = (
 
 const TITLE = "Concrete Calculators";
 const DESCRIPTION =
-  "Explore concrete calculators for slabs, volume, footings, driveways, patios, walls, columns, stairs, and concrete costs.";
+  "Explore concrete calculators for slabs, fence posts, volume, footings, driveways, patios, walls, columns, stairs, and concrete costs.";
 const PAGE_URL = `${SITE_URL}/concrete`;
 
 export const metadata: Metadata = {
@@ -40,7 +40,7 @@ export default function ConcretePage() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-05",
+        dateModified: "2026-12-14",
         inLanguage: "en",
       },
       {

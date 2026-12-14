@@ -105,6 +105,7 @@ const faqs = [
 const relatedCalculators = [
   ["Concrete Calculator", "/concrete/concrete-calculator"],
   ["Concrete Bag Calculator", "/concrete/concrete-bag-calculator"],
+  ["Fence Post Concrete Calculator", "/concrete/fence-post-concrete-calculator"],
   ["Concrete Yard Calculator", "/concrete/concrete-yard-calculator"],
   ["Concrete Slab Calculator", "/concrete/concrete-slab-calculator"],
   ["Concrete Footing Calculator", "/concrete/concrete-footing-calculator"],
@@ -375,7 +376,16 @@ export default function ConcreteColumnCalculatorPage({
                 <strong>Important:</strong> cross-section dimensions are entered
                 in <em>inches</em> (imperial) or <em>centimetres</em> (metric) —
                 matching how column sizes are normally written (12 in × 12 in,
-                30 cm × 30 cm). Height is entered in feet or metres.
+                30 cm × 30 cm). Height is entered in feet or metres. For setting
+                wood or metal fence posts in augered holes with a gravel
+                drainage base, use our{" "}
+                <Link
+                  href="/concrete/fence-post-concrete-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  Fence Post Concrete Calculator
+                </Link>{" "}
+                to subtract buried post displacement automatically.
               </p>
             </section>
 
@@ -594,32 +604,33 @@ export default function ConcreteColumnCalculatorPage({
             </section>
 
             {/* FAQ */}
-                        <section id="faq" className="mb-10 scroll-mt-6">
-                          <div className="mb-4 flex items-center gap-2">
-                            <HelpCircle
-                              aria-hidden="true"
-                              className="h-5 w-5 text-red-700"
-                            />
-                            <h2 className="text-xl font-bold text-slate-950">
-                              Concrete Column Calculator FAQs
-                            </h2>
-                          </div>
-                          <div className="space-y-4">
-                            {faqs.map((faq) => (
-                              <div
-                                key={faq.question}
-                                className="rounded-xl border border-slate-200 bg-slate-50/40 p-4 sm:p-5"
-                              >
-                                <h3 className="text-base font-bold text-slate-900">
-                                  {faq.question}
-                                </h3>
-                                <p className="mt-2 text-sm leading-7 text-slate-700">
-                                  {faq.answer}
-                                </p>
-                              </div>
-                            ))}
-                          </div>
-                        </section>
+            <section id="faq" className="mb-10 scroll-mt-6">
+              <div className="mb-4 flex items-center gap-2">
+                <HelpCircle
+                  aria-hidden="true"
+                  className="h-5 w-5 text-red-700"
+                />
+                <h2 className="text-xl font-bold text-slate-950">
+                  Concrete Column Calculator FAQs
+                </h2>
+              </div>
+              <div className="space-y-4">
+                {faqs.map((faq) => (
+                  <div
+                    key={faq.question}
+                    className="rounded-xl border border-slate-200 bg-slate-50/40 p-4 sm:p-5"
+                  >
+                    <h3 className="text-base font-bold text-slate-900">
+                      {faq.question}
+                    </h3>
+                    <p className="mt-2 text-sm leading-7 text-slate-700">
+                      {faq.answer}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
             {/* Related calculators */}
             <section id="related-calculators" className="scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">

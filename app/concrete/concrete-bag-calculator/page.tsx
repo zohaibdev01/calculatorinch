@@ -11,7 +11,6 @@ import {
   ChevronRight,
   HelpCircle,
   Home,
-  Package,
   Ruler,
 } from "lucide-react";
 
@@ -104,6 +103,7 @@ const faqs = [
 // IMPORTANT: This list intentionally EXCLUDES Concrete Bag Calculator itself.
 const relatedCalculators = [
   ["Concrete Calculator", "/concrete/concrete-calculator"],
+  ["Fence Post Concrete Calculator", "/concrete/fence-post-concrete-calculator"],
   ["Concrete Slab Calculator", "/concrete/concrete-slab-calculator"],
   ["Concrete Footing Calculator", "/concrete/concrete-footing-calculator"],
   ["Concrete Column Calculator", "/concrete/concrete-column-calculator"],
@@ -602,6 +602,17 @@ export default function ConcreteBagCalculatorPage({
                 Tips to get the bag count right
               </h2>
               <ul className="list-disc space-y-2 pl-5 leading-7 text-slate-700">
+                <li>
+                  <strong>Setting fence posts?</strong> Use our{" "}
+                  <Link
+                    href="/concrete/fence-post-concrete-calculator"
+                    className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                  >
+                    Fence Post Concrete Calculator
+                  </Link>{" "}
+                  — it automatically subtracts post displacement and gravel base
+                  depth, then rounds up per hole.
+                </li>
                 <li>
                   <strong>Measure carefully</strong> — length × width × thickness
                   drives the whole estimate.

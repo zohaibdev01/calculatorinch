@@ -52,10 +52,10 @@ export default function FencePostConcreteGuidePage() {
       description={DESCRIPTION}
       category="Concrete"
       categoryHref="/concrete"
-      relatedCalculatorName="Concrete Bag Calculator"
-      relatedCalculatorHref="/concrete/concrete-bag-calculator"
+      relatedCalculatorName="Fence Post Concrete Calculator"
+      relatedCalculatorHref="/concrete/fence-post-concrete-calculator"
       datePublished="2026-12-10"
-      dateModified="2026-12-12"
+      dateModified="2026-12-14"
       readTime="9 min read"
       quickAnswer={
         <p>
@@ -98,14 +98,32 @@ export default function FencePostConcreteGuidePage() {
         The answer is not a single fixed number—it depends on hole diameter,
         concrete depth, actual post dimensions, and local frost-line rules. You
         can calculate your exact project total in seconds using our{" "}
-        <Link className="font-semibold text-red-600 underline decoration-red-300 underline-offset-2 hover:text-red-800" style={{ color: "#dc2626", textDecoration: "underline", textDecorationColor: "#fca5a5", textUnderlineOffset: "3px" }} href="/concrete/concrete-bag-calculator">
-          Concrete Bag Calculator
+        <Link
+          className="font-semibold text-red-600 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+          style={{
+            color: "#dc2626",
+            textDecoration: "underline",
+            textDecorationColor: "#fca5a5",
+            textUnderlineOffset: "3px",
+          }}
+          href="/concrete/fence-post-concrete-calculator"
+        >
+          fence post concrete calculator
         </Link>{" "}
-        or{" "}
-        <Link className="font-semibold text-red-600 underline decoration-red-300 underline-offset-2 hover:text-red-800" style={{ color: "#dc2626", textDecoration: "underline", textDecorationColor: "#fca5a5", textUnderlineOffset: "3px" }} href="/concrete/concrete-column-calculator">
-          Concrete Column Calculator
+        (or compare general bag yields in our{" "}
+        <Link
+          className="font-semibold text-red-600 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+          style={{
+            color: "#dc2626",
+            textDecoration: "underline",
+            textDecorationColor: "#fca5a5",
+            textUnderlineOffset: "3px",
+          }}
+          href="/concrete/concrete-bag-calculator"
+        >
+          Concrete Bag Calculator
         </Link>
-        , or use the engineering charts and step-by-step formulas below.
+        ), or use the engineering charts and step-by-step formulas below.
       </p>
 
       <h2>Quick Reference Chart: 80lb, 60lb &amp; 50lb Bags Per Fence Post</h2>
@@ -371,10 +389,25 @@ export default function FencePostConcreteGuidePage() {
       </ul>
       <p>
         At 2026 retail pricing of $6–$8 per 80 lb bag, 53 bags cost roughly{" "}
-        <strong>$320 to $425</strong> before gravel and delivery. Because 53
-        bags weigh over two tons (exceeding standard pickup truck payloads),
-        schedule pallet delivery or rent a utility trailer. To compare bagged
-        pricing against ready-mix delivery for larger projects, check our{" "}
+        <strong>$320 to $425</strong> before gravel and delivery. To price your
+        exact post count, hole diameter, and 50 lb, 60 lb, or 80 lb bag totals,
+        plug your layout into our{" "}
+        <Link
+          className="font-semibold text-red-600 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+          style={{
+            color: "#dc2626",
+            textDecoration: "underline",
+            textDecorationColor: "#fca5a5",
+            textUnderlineOffset: "3px",
+          }}
+          href="/concrete/fence-post-concrete-calculator"
+        >
+          Fence Post Concrete Calculator
+        </Link>
+        . Because 53 bags weigh over two tons (exceeding standard pickup truck
+        payloads), schedule pallet delivery or rent a utility trailer. To
+        compare bagged pricing against ready-mix delivery for larger projects,
+        check our{" "}
         <Link className="font-semibold text-red-600 underline decoration-red-300 underline-offset-2 hover:text-red-800" style={{ color: "#dc2626", textDecoration: "underline", textDecorationColor: "#fca5a5", textUnderlineOffset: "3px" }} href="/concrete/concrete-cost-calculator">
           Concrete Cost Calculator
         </Link>{" "}
@@ -387,6 +420,21 @@ export default function FencePostConcreteGuidePage() {
 
       <h2>Related Concrete Calculators</h2>
       <ul>
+        <li>
+          <Link
+            className="font-semibold text-red-600 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+            style={{
+              color: "#dc2626",
+              textDecoration: "underline",
+              textDecorationColor: "#fca5a5",
+              textUnderlineOffset: "3px",
+            }}
+            href="/concrete/fence-post-concrete-calculator"
+          >
+            Fence Post Concrete Calculator
+          </Link>{" "}
+          — Calculate 50 lb, 60 lb, and 80 lb bags per post and total project bags with gravel and post displacement.
+        </li>
         <li>
           <Link className="font-semibold text-red-600 underline decoration-red-300 underline-offset-2 hover:text-red-800" style={{ color: "#dc2626", textDecoration: "underline", textDecorationColor: "#fca5a5", textUnderlineOffset: "3px" }} href="/concrete/concrete-bag-calculator">
             Concrete Bag Calculator
@@ -461,4 +509,3 @@ export default function FencePostConcreteGuidePage() {
     </GuideArticleLayout>
   );
 }
-
