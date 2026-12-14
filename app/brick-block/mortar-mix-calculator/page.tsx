@@ -123,7 +123,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -354,7 +354,29 @@ export default function MortarMixCalculatorPage({
                 batching volume. It accounts for sand bulking and slight
                 shrinkage of the cured mortar. Cement is typically bought in 94
                 lb bags (1 cu ft) in the US or 50 kg bags in metric, and
-                hydrated lime in 50 lb or 25 kg bags.
+                hydrated lime in 50 lb or 25 kg bags. If you prefer pre-blended
+                60-lb or 80-lb bags instead of batching on site, use our{" "}
+                <Link
+                  href="/brick-block/mortar-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  mortar calculator
+                </Link>
+                . Need unit counts first? Estimate bricks or blocks with our{" "}
+                <Link
+                  href="/brick-block/brick-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  brick calculator
+                </Link>{" "}
+                or{" "}
+                <Link
+                  href="/brick-block/concrete-block-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  concrete block calculator
+                </Link>
+                .
               </p>
             </section>
 
@@ -538,8 +560,14 @@ export default function MortarMixCalculatorPage({
                 Related Brick &amp; Block Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other masonry and construction
-                estimates.
+                Explore these related tools or browse{" "}
+                <Link
+                  href="/brick-block"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  all brick and block calculators
+                </Link>{" "}
+                for other masonry and construction estimates.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (

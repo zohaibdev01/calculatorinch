@@ -143,7 +143,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-13",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -381,7 +381,22 @@ export default function CinderBlockCalculatorPage({
                 If you specify the wall by courses instead of height, wall
                 height equals courses × 8 inches. This is handy for garden walls,
                 where &quot;4 courses&quot; or &quot;6 courses&quot; is more
-                natural than &quot;32 inches&quot; or &quot;48 inches.&quot;
+                natural than &quot;32 inches&quot; or &quot;48 inches.&quot; For
+                multi-wall layouts or structural CMU takeoffs, see our{" "}
+                <Link
+                  href="/brick-block/block-wall-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  block wall calculator
+                </Link>
+                , and estimate 80-lb mortar bag counts in detail with the{" "}
+                <Link
+                  href="/brick-block/mortar-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  mortar calculator
+                </Link>
+                .
               </p>
             </section>
 
@@ -679,8 +694,14 @@ export default function CinderBlockCalculatorPage({
                 Related Brick &amp; Block Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other masonry and construction
-                estimates.
+                Explore these related tools or view the{" "}
+                <Link
+                  href="/brick-block"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  full brick and block calculator directory
+                </Link>{" "}
+                for other masonry and construction estimates.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (

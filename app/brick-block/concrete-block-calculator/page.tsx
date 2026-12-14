@@ -142,7 +142,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-13",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -380,7 +380,23 @@ export default function ConcreteBlockCalculatorPage({
                 For blocks of different lengths or heights, or with unusual joint
                 widths, replace the 1.125 blocks-per-square-foot factor with 144
                 ÷ ((block length + joint) × (block height + joint)) — the same
-                logic used in brick calculation.
+                logic used in brick calculation. For multi-section layouts or
+                course-by-course wall takeoffs, try our{" "}
+                <Link
+                  href="/brick-block/block-wall-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  block wall calculator
+                </Link>
+                . If you are working with lighter fly-ash units or garden walls,
+                see the{" "}
+                <Link
+                  href="/brick-block/cinder-block-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  cinder block calculator
+                </Link>
+                .
               </p>
             </section>
 
@@ -583,7 +599,22 @@ export default function ConcreteBlockCalculatorPage({
                   how much concrete to fill a concrete block
                 </Link>{" "}
                 cell-by-cell (in cu yd or 60-lb / 80-lb bags), use our Concrete
-                Block Fill Calculator.
+                Block Fill Calculator. For ASTM C476 core-fill grout volume in 80-lb
+                grout bags, use our{" "}
+                <Link
+                  href="/brick-block/block-fill-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  block fill calculator
+                </Link>
+                , and estimate bed/head joint bags separately with the{" "}
+                <Link
+                  href="/brick-block/mortar-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  mortar calculator
+                </Link>
+                .
               </p>
             </section>
 
@@ -679,8 +710,14 @@ export default function ConcreteBlockCalculatorPage({
                 Related Brick &amp; Block Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other masonry and construction
-                estimates.
+                Explore these related tools or view the{" "}
+                <Link
+                  href="/brick-block"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  brick &amp; block calculator hub
+                </Link>{" "}
+                for other masonry and construction estimates.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (

@@ -421,7 +421,14 @@ export default function FloorTileCalculatorPage({
                 A floor tile takeoff starts with measuring your room&apos;s
                 net floor area (subtracting built-in tubs or kitchen islands if
                 you are tiling around them). Divide by single tile area, add
-                waste, and round up.
+                waste, and round up—or use our general{" "}
+                <Link
+                  href="/tile/tile-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  tile calculator
+                </Link>{" "}
+                if you also need quick wall or backsplash counts.
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">

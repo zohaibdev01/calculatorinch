@@ -121,7 +121,6 @@ const relatedCalculators = [
   ["Concrete Driveway Calculator", "/concrete/concrete-driveway-calculator"],
   ["Concrete Patio Calculator", "/concrete/concrete-patio-calculator"],
   ["Flow Fill Calculator", "/concrete/flow-fill-calculator"],
-  ["Concrete Mix Calculator", "/concrete/concrete-mix-calculator"],
 ];
 
 function jsonLd() {
@@ -146,6 +145,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -359,7 +359,15 @@ export default function ConcreteVolumeCalculatorPage({
               <p className="mb-4 leading-7 text-slate-700">
                 Every concrete volume estimate starts with the geometry of the
                 formwork or excavation, followed by unit conversion and waste
-                allowance.
+                allowance. If you also need bag counts and mix proportions for a
+                standard pour, start with our flagship{" "}
+                <Link
+                  href="/concrete/concrete-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  concrete calculator
+                </Link>
+                .
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">
@@ -437,7 +445,15 @@ export default function ConcreteVolumeCalculatorPage({
               </div>
               <p className="mt-3 text-sm leading-6 text-slate-600">
                 For L-shaped or irregular slabs, divide the layout into two or
-                more rectangles, compute each volume, and sum the results.
+                more rectangles, compute each volume, and sum the results — or
+                switch to our dedicated{" "}
+                <Link
+                  href="/concrete/concrete-slab-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  concrete slab calculator
+                </Link>{" "}
+                for flatwork with bag and mix estimates.
               </p>
             </section>
 
@@ -496,7 +512,22 @@ export default function ConcreteVolumeCalculatorPage({
               </div>
               <p className="mt-3 text-sm leading-6 text-slate-600">
                 Gallons shown are US liquid gallons (1 ft³ = 7.48052 gal). For
-                UK imperial gallons, divide liters by 4.546.
+                UK imperial gallons, divide liters by 4.546. When ordering
+                ready-mix trucks in cubic yards, our{" "}
+                <Link
+                  href="/concrete/concrete-yard-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  concrete yard calculator
+                </Link>{" "}
+                rounds your volume to quarter-yard increments, and our{" "}
+                <Link
+                  href="/concrete/concrete-cost-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  concrete cost calculator
+                </Link>{" "}
+                turns total volume into a ready-mix vs. bagged budget.
               </p>
             </section>
 
@@ -596,7 +627,14 @@ export default function ConcreteVolumeCalculatorPage({
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
                 Explore these related tools for materials, bags, ordering,
-                reinforcement, and project costs.
+                reinforcement, and project costs, or browse{" "}
+                <Link
+                  href="/concrete"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  more concrete calculators
+                </Link>{" "}
+                in our concrete hub.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (

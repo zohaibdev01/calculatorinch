@@ -122,7 +122,6 @@ const relatedCalculators = [
   ["Concrete Patio Calculator", "/concrete/concrete-patio-calculator"],
   ["Concrete Volume Calculator", "/concrete/concrete-volume-calculator"],
   ["Flow Fill Calculator", "/concrete/flow-fill-calculator"],
-  ["Concrete Mix Calculator", "/concrete/concrete-mix-calculator"],
 ];
 
 function jsonLd() {
@@ -147,7 +146,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -300,7 +299,14 @@ export default function ConcreteYardCalculatorPage({
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
               Calculate cubic yards and cubic meters of concrete for slabs,
               footings, walls, and round columns. See estimated ready‑mix
-              truckloads, bag equivalents, and total weight.
+              truckloads, bag equivalents, and total weight, or browse{" "}
+              <Link
+                href="/concrete"
+                className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+              >
+                concrete calculators
+              </Link>{" "}
+              by pour type.
             </p>
           </header>
 
@@ -362,7 +368,15 @@ export default function ConcreteYardCalculatorPage({
               <p className="mb-4 leading-7 text-slate-700">
                 Ready‑mix concrete is ordered by volume in cubic yards (yd³) in
                 the US and cubic meters (m³) in metric regions. Convert all
-                dimensions to feet first before dividing by 27.
+                dimensions to feet first before dividing by 27, or verify
+                raw cubic feet in our{" "}
+                <Link
+                  href="/concrete/concrete-volume-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  concrete volume calculator
+                </Link>
+                .
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">
@@ -385,8 +399,15 @@ export default function ConcreteYardCalculatorPage({
               </div>
               <p className="mt-4 leading-7 text-slate-700">
                 <strong>Unit tips:</strong> Divide thickness in inches by 12 to
-                get feet (e.g., 4 in ÷ 12 = 0.333 ft). If you already know area
-                in square feet, multiply area (sq ft) × thickness (ft) ÷ 27.
+                get feet (e.g., 4 in ÷ 12 = 0.333 ft). If you want to start
+                from dimensions and also see mix ratios, use our general{" "}
+                <Link
+                  href="/concrete/concrete-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  concrete calculator
+                </Link>
+                .
               </p>
             </section>
 
@@ -600,8 +621,15 @@ export default function ConcreteYardCalculatorPage({
               </div>
               <p className="mt-3 text-sm leading-6 text-slate-600">
                 Bag counts use 0.60 ft³ yield per 80 lb bag (45 bags per cubic
-                yard). Confirm local short‑load thresholds and truck weight
-                limits with your supplier.
+                yard). Once you know your yardage, price per-yard delivery and
+                short-load fees in our{" "}
+                <Link
+                  href="/concrete/concrete-cost-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  concrete cost calculator
+                </Link>
+                .
               </p>
             </section>
 

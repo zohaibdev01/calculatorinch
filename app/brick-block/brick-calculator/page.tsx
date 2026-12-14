@@ -145,7 +145,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-13",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -351,7 +351,22 @@ export default function BrickCalculatorPage({
                 A brick estimate starts with the net wall area and the coverage
                 rate for your brick size and joint thickness. The coverage rate
                 is the number of bricks that fit in one square foot of wall,
-                including the mortar joint.
+                including the mortar joint. If you are building a structural
+                veneer with wall ties or double wythes, see our{" "}
+                <Link
+                  href="/brick-block/brick-wall-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  brick wall calculator
+                </Link>
+                ; for patios and walkways, use our{" "}
+                <Link
+                  href="/brick-block/brick-paver-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  brick paver calculator
+                </Link>
+                .
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">Basic formula</p>
@@ -571,7 +586,22 @@ export default function BrickCalculatorPage({
                 If the design calls for English bond (full headers every second
                 course), apply a 50% correction before waste: 1,097.6 × 1.5 =
                 1,646.4, then × 1.1 = 1,811 bricks. Mortar is approximately
-                1,208 ÷ 163 ≈ 8 bags of 80-lb mix.
+                1,208 ÷ 163 ≈ 8 bags of 80-lb mix — verify exact pre-blended
+                bags with our{" "}
+                <Link
+                  href="/brick-block/mortar-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  mortar calculator
+                </Link>{" "}
+                or batch cement, lime, and sand with the{" "}
+                <Link
+                  href="/brick-block/mortar-mix-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  mortar mix calculator
+                </Link>
+                .
               </p>
               <p className="mt-3 text-sm leading-6 text-slate-600">
                 Illustrative only. Replace the brick type, joint, bond, and
@@ -630,7 +660,14 @@ export default function BrickCalculatorPage({
                 Related Brick &amp; Block Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other masonry and construction
+                Browse{" "}
+                <Link
+                  href="/brick-block"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  all brick and block calculators
+                </Link>{" "}
+                or explore these related tools for other masonry and construction
                 estimates.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">

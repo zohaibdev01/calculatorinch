@@ -137,7 +137,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-13",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -346,6 +346,21 @@ export default function TileAdhesiveCalculatorPage({
                 Tile adhesive consumption depends primarily on total area, trowel
                 notch geometry, substrate flatness, and waste allowance. Larger
                 notches deposit deeper mortar ridges, reducing coverage per bag.
+                If you still need to count tiles first, start with our{" "}
+                <Link
+                  href="/tile/tile-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  tile calculator
+                </Link>{" "}
+                or{" "}
+                <Link
+                  href="/tile/floor-tile-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  floor tile calculator
+                </Link>
+                .
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">Basic formulas</p>
@@ -525,8 +540,21 @@ export default function TileAdhesiveCalculatorPage({
                   improve mortar contact.
                 </li>
                 <li>
-                  Verify that the substrate is clean, flat, and structurally
-                  sound before spreading adhesive.
+                  Pair your thinset estimate with our{" "}
+                  <Link
+                    href="/tile/tile-grout-calculator"
+                    className="font-semibold text-red-700 underline hover:text-red-800"
+                  >
+                    tile grout calculator
+                  </Link>{" "}
+                  and{" "}
+                  <Link
+                    href="/tile/tile-cost-calculator"
+                    className="font-semibold text-red-700 underline hover:text-red-800"
+                  >
+                    tile cost calculator
+                  </Link>{" "}
+                  to order all setting materials and budget labor in one pass.
                 </li>
               </ul>
             </section>
@@ -570,8 +598,15 @@ export default function TileAdhesiveCalculatorPage({
                 Related Tile Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other tiling and construction
-                estimates.
+                Explore{" "}
+                <Link
+                  href="/tile"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  all tile calculators
+                </Link>{" "}
+                or jump straight to these related tools for other tiling and
+                construction estimates.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map((calc) => (

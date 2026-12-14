@@ -9,7 +9,6 @@ import {
   Calculator,
   CheckCircle2,
   ChevronRight,
-  Grid3X3,
   HelpCircle,
   Home,
   Ruler,
@@ -134,7 +133,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-11",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -342,9 +341,23 @@ export default function TileCalculatorPage({
               <p className="mb-4 leading-7 text-slate-700">
                 A tile takeoff starts with the area of the surface you plan to
                 cover — whether a room floor, bathroom wall, shower enclosure,
-                or kitchen backsplash. Divide total area by individual tile area,
-                then apply a waste factor for edge cuts, pattern trimming, and
-                breakage.
+                or kitchen backsplash. For room-specific cutouts and L-shaped
+                layouts, try our{" "}
+                <Link
+                  href="/tile/floor-tile-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  floor tile calculator
+                </Link>{" "}
+                or{" "}
+                <Link
+                  href="/tile/wall-tile-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  wall tile calculator
+                </Link>
+                . Divide total area by individual tile area, then apply a waste
+                factor for edge cuts, pattern trimming, and breakage.
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">Basic formulas</p>
@@ -450,7 +463,8 @@ export default function TileCalculatorPage({
                       <td className="p-3 text-slate-600">
                         Kitchen backsplashes, shower walls
                       </td>
-                      <tr>
+                    </tr>
+                    <tr>
                       <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         3&quot; × 3&quot;
                       </th>
@@ -460,14 +474,28 @@ export default function TileCalculatorPage({
                         Shower floors, mosaic accents
                       </td>
                     </tr>
-                    </tr>
                   </tbody>
                 </table>
               </div>
               <p className="mt-3 text-sm leading-6 text-slate-600">
                 Check the box specification for exact piece dimensions and
                 coverage, as nominal sizes can differ slightly from actual tile
-                dimensions.
+                dimensions. Once you know your tile count, estimate setting
+                materials with our{" "}
+                <Link
+                  href="/tile/tile-grout-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  tile grout calculator
+                </Link>{" "}
+                and budget material plus labor in our{" "}
+                <Link
+                  href="/tile/tile-cost-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  tile cost calculator
+                </Link>
+                .
               </p>
             </section>
 
@@ -571,7 +599,14 @@ export default function TileCalculatorPage({
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
                 Explore these related tools for specific rooms, layouts, and
-                tiling materials.
+                tiling materials, or browse{" "}
+                <Link
+                  href="/tile"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  all tile calculators
+                </Link>{" "}
+                in our tile hub.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map((calc) => (

@@ -23,7 +23,7 @@ const SITE_URL = (
 
 const PAGE_PATH = "/concrete/concrete-slab-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
-const MODIFIED_DATE = "2026-12-13";
+const MODIFIED_DATE = "2026-12-14";
 
 const TITLE =
   "Concrete Slab Calculator: Cubic Yards, Cement Bags & 2026 Cost";
@@ -299,7 +299,15 @@ export default function ConcreteSlabCalculatorPage({
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
               Calculate concrete volume, cubic yards, slab weight, ready‑mix
               truckloads, and cement, sand, aggregate, and water quantities for
-              patios, walkways, driveways, shed floors, and garage slabs.
+              patios, walkways, driveways, shed floors, and garage slabs — or
+              explore{" "}
+              <Link
+                href="/concrete"
+                className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+              >
+                more concrete calculators
+              </Link>{" "}
+              for footings and posts.
             </p>
           </header>
 
@@ -358,7 +366,14 @@ export default function ConcreteSlabCalculatorPage({
               <p className="mb-4 leading-7 text-slate-700">
                 To estimate both ready‑mix yardage and raw batch materials
                 (cement, sand, and coarse aggregate), calculate wet volume first
-                and apply the dry‑volume bulking factor (1.54).
+                using the slab thickness and area (or verify custom shapes in our{" "}
+                <Link
+                  href="/concrete/concrete-volume-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  concrete volume calculator
+                </Link>
+                ) and apply the dry‑volume bulking factor (1.54).
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">
@@ -484,21 +499,21 @@ export default function ConcreteSlabCalculatorPage({
                 </table>
               </div>
               <p className="mt-3 text-sm leading-6 text-slate-600">
-                For detailed pricing by cubic yard or bag count, use our{" "}
+                To break down the{" "}
                 <Link
                   href="/concrete/concrete-cost-calculator"
                   className="font-semibold text-red-700 underline hover:text-red-800"
                 >
-                  Concrete Cost Calculator
+                  cost of a concrete slab
                 </Link>{" "}
-                and{" "}
+                by PSI, short-load fees, and labor (or compare against{" "}
                 <Link
                   href="/concrete/concrete-bag-calculator"
                   className="font-semibold text-red-700 underline hover:text-red-800"
                 >
                   Concrete Bag Calculator
-                </Link>
-                .
+                </Link>{" "}
+                totals), use our dedicated pricing tool.
               </p>
             </section>
 
@@ -605,9 +620,23 @@ export default function ConcreteSlabCalculatorPage({
                 </table>
               </div>
               <p className="mt-3 text-sm leading-6 text-slate-600">
-                Values above are general residential guidelines. Structural
-                slabs, thickened-edge monolithic slabs, and local frost codes
-                must follow engineered drawings.
+                Values above are general residential guidelines. For vehicle
+                aprons and thickened edges, try our{" "}
+                <Link
+                  href="/concrete/concrete-driveway-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  concrete driveway calculator
+                </Link>
+                , and for backyard outdoor living pads use our{" "}
+                <Link
+                  href="/concrete/concrete-patio-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  concrete patio calculator
+                </Link>
+                . Structural slabs and local frost codes must follow engineered
+                drawings.
               </p>
             </section>
 

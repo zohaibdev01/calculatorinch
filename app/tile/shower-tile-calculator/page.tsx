@@ -135,7 +135,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-12",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -353,7 +353,29 @@ export default function ShowerTileCalculatorPage({
                 A shower tile estimate adds the shower floor area and the net
                 area of each tiled wall, then divides by single tile coverage and
                 adds waste for inside corners, niches, curbs, and door
-                openings.
+                openings. If you are also tiling the rest of the room, combine
+                this with our{" "}
+                <Link
+                  href="/tile/bathroom-tile-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  bathroom tile calculator
+                </Link>{" "}
+                or run a quick wall-only takeoff with the{" "}
+                <Link
+                  href="/tile/wall-tile-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  wall tile calculator
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href="/tile/tile-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  tile calculator
+                </Link>
+                .
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">Basic formulas</p>
@@ -582,7 +604,14 @@ export default function ShowerTileCalculatorPage({
                 Related Tile Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other rooms, layouts, and
+                Check the{" "}
+                <Link
+                  href="/tile"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  full tile calculator directory
+                </Link>{" "}
+                or explore these related tools for other rooms, layouts, and
                 tiling materials.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">

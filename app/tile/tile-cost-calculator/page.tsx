@@ -131,7 +131,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-13",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -340,7 +340,22 @@ export default function TileCostCalculatorPage({
               <p className="mb-4 leading-7 text-slate-700">
                 A complete tile project budget combines tile boxes (calculated
                 from gross area including waste), installation labor, and
-                setting materials such as thinset mortar and grout.
+                setting materials such as thinset mortar and grout. If you want
+                exact piece counts first, run our{" "}
+                <Link
+                  href="/tile/tile-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  tile calculator
+                </Link>{" "}
+                or{" "}
+                <Link
+                  href="/tile/floor-tile-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  floor tile calculator
+                </Link>{" "}
+                before pricing boxes.
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">Basic formulas</p>
@@ -569,8 +584,21 @@ export default function TileCostCalculatorPage({
                   demolition separately if not included in base rates.
                 </li>
                 <li>
-                  Get itemized quotes from installers so material and labor
-                  assumptions are clear.
+                  Dial in exact setting-material quantities with our{" "}
+                  <Link
+                    href="/tile/tile-adhesive-calculator"
+                    className="font-semibold text-red-700 underline hover:text-red-800"
+                  >
+                    tile adhesive calculator
+                  </Link>{" "}
+                  and{" "}
+                  <Link
+                    href="/tile/tile-grout-calculator"
+                    className="font-semibold text-red-700 underline hover:text-red-800"
+                  >
+                    tile grout calculator
+                  </Link>{" "}
+                  before comparing installer quotes.
                 </li>
               </ul>
             </section>
@@ -614,7 +642,14 @@ export default function TileCostCalculatorPage({
                 Related Tile Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other tiling and construction
+                Visit the{" "}
+                <Link
+                  href="/tile"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  tile calculator hub
+                </Link>{" "}
+                or explore these related tools for other tiling and construction
                 estimates.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
@@ -639,4 +674,4 @@ export default function TileCostCalculatorPage({
       </div>
     </>
   );
-}
+} 

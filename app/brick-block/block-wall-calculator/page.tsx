@@ -125,7 +125,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -329,7 +329,22 @@ export default function BlockWallCalculatorPage({
                 standard 8 × 16 inch nominal module (including a 3/8-inch
                 mortar joint), which yields 1.125 blocks per square foot. Block
                 thickness (4 to 12 inches) governs mortar coverage per bag,
-                core grout volume, and structural reinforcement.
+                core grout volume, and structural reinforcement. For block-only
+                takeoffs or lightweight garden walls, see our{" "}
+                <Link
+                  href="/brick-block/concrete-block-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  concrete block calculator
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href="/brick-block/cinder-block-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  cinder block calculator
+                </Link>
+                .
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">Basic formulas</p>
@@ -513,12 +528,33 @@ export default function BlockWallCalculatorPage({
                 courses. Base blocks: 172 × 1.125 = 193.5 blocks. With 5% waste,
                 order 204 full blocks plus ~21 half blocks. Mortar at 8-inch
                 depth (22.2 sq ft/bag + 5% waste): ceil((172 ÷ 22.2) × 1.05) = 9
-                bags of 80-lb mortar.
+                bags of 80-lb mortar. Refine joint mortar with our{" "}
+                <Link
+                  href="/brick-block/mortar-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  mortar calculator
+                </Link>
+                , or size core-fill grout separately in the{" "}
+                <Link
+                  href="/brick-block/block-fill-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  block fill calculator
+                </Link>
+                .
               </p>
               <p className="mt-3 text-sm leading-6 text-slate-600">
                 Illustrative only. Verify block dimensions, joint thickness,
                 grouting, and reinforcement schedules with your supplier and
-                engineer.
+                engineer. For clay-brick veneer walls instead of CMU, try the{" "}
+                <Link
+                  href="/brick-block/brick-wall-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  brick wall calculator
+                </Link>
+                .
               </p>
             </section>
 
@@ -582,7 +618,14 @@ export default function BlockWallCalculatorPage({
                 Related Brick &amp; Block Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other masonry and construction
+                Explore all{" "}
+                <Link
+                  href="/brick-block"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  brick and block calculators
+                </Link>{" "}
+                or use these related tools for other masonry and construction
                 estimates.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">

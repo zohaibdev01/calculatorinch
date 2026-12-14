@@ -11,7 +11,6 @@ import {
   ChevronRight,
   HelpCircle,
   Home,
-  Package,
   Ruler,
 } from "lucide-react";
 
@@ -25,10 +24,11 @@ const SITE_URL = (
 const PAGE_PATH = "/concrete/cement-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-  const TITLE = "Cement Calculator: Free Cement Bag, Sand & Aggregate Estimator";
+const TITLE = "Cement Calculator: Free Cement Bag, Sand & Aggregate Estimator";
 const DESCRIPTION =
   "Free cement bag calculator for concrete, plaster, and mortar. Calculate 94-lb or 50-kg Portland cement bags, cubic yards, sand, and aggregate instantly.";
-  export const metadata: Metadata = {
+
+export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: PAGE_URL },
@@ -157,6 +157,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -370,7 +371,23 @@ export default function CementCalculatorPage({
               <p className="mb-4 leading-7 text-slate-700">
                 Cement is a fraction of the dry mix, so the calculation follows
                 a clear sequence: wet volume → dry volume → cement volume →
-                cement bags and weight.
+                cement bags and weight. If you want pre-blended bag counts or
+                ready-mix yardage instead of loose Portland cement, start with
+                our{" "}
+                <Link
+                  href="/concrete/concrete-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  concrete calculator
+                </Link>
+                , or compute irregular pour shapes first in our{" "}
+                <Link
+                  href="/concrete/concrete-volume-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  concrete volume calculator
+                </Link>
+                .
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">Basic formula</p>
@@ -499,7 +516,15 @@ export default function CementCalculatorPage({
               <p className="mt-3 text-sm leading-6 text-slate-600">
                 Dry volume factors may vary slightly by region — always check
                 local guidance. Some suppliers quote 1.57 for concrete and
-                1.30–1.35 for mortar.
+                1.30–1.35 for mortar. For brick and block masonry joints, you
+                can also compare sand and mortar bag quantities in our{" "}
+                <Link
+                  href="/brick-block/mortar-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  mortar calculator
+                </Link>
+                .
               </p>
             </section>
 
@@ -625,7 +650,15 @@ export default function CementCalculatorPage({
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
                 Explore these related tools for volume, bags, ready-mix
-                ordering, sand, aggregate, reinforcement, and project costs.
+                ordering, sand, aggregate, reinforcement, and project costs, or
+                browse{" "}
+                <Link
+                  href="/concrete"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  all concrete calculators
+                </Link>{" "}
+                across the hub.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (

@@ -135,7 +135,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-13",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -348,7 +348,21 @@ export default function BathroomTileCalculatorPage({
                 A bathroom tile estimate combines your floor area and any tiled
                 wall surfaces, deducts non-tiled openings such as doors or
                 windows, and adds a waste allowance for cuts around fixtures and
-                corners.
+                corners. If you only need to measure the floor, our dedicated{" "}
+                <Link
+                  href="/tile/floor-tile-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  floor tile calculator
+                </Link>{" "}
+                handles L-shaped rooms and tub cutouts, while our general{" "}
+                <Link
+                  href="/tile/tile-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  tile calculator
+                </Link>{" "}
+                covers single-surface takeoffs.
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">Basic formulas</p>
@@ -663,7 +677,14 @@ export default function BathroomTileCalculatorPage({
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
                 Explore these related tools for other tiling and construction
-                estimates.
+                estimates, or view{" "}
+                <Link
+                  href="/tile"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  more tile calculators
+                </Link>{" "}
+                across the hub.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map((calc) => (

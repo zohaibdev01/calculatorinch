@@ -143,7 +143,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-13",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -368,7 +368,30 @@ export default function WallPaintCalculatorPage({
                 Use the wall count field to enter multiple identical walls —
                 four interior walls of a room, a row of identical exterior
                 walls, or several matching accent walls. Enter doors and
-                windows as totals across all painted walls.
+                windows as totals across all painted walls. For whole-room
+                estimates by direct square footage, use our{" "}
+                <Link
+                  href="/paint/paint-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  paint calculator
+                </Link>
+                . If you are painting over bare drywall or a dark color,
+                estimate base coat gallons with the{" "}
+                <Link
+                  href="/paint/primer-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  primer calculator
+                </Link>
+                , or check per-gallon material pricing with the{" "}
+                <Link
+                  href="/paint/paint-cost-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  paint cost calculator
+                </Link>
+                .
               </p>
             </section>
 
@@ -617,8 +640,14 @@ export default function WallPaintCalculatorPage({
                 Related Paint Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other painting and coating
-                estimates.
+                Explore these related tools or view the{" "}
+                <Link
+                  href="/paint"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  paint calculator hub
+                </Link>{" "}
+                for other painting and coating estimates.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (

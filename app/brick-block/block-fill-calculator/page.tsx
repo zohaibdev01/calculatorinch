@@ -124,7 +124,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-13",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -368,7 +368,37 @@ export default function BlockFillCalculatorPage({
                 about 1.125 blocks per square foot regardless of block width.
                 Block width changes the core volume — a 12-inch block holds
                 substantially more grout than a 6-inch block, even though the
-                wall face area is the same.
+                wall face area is the same. If you still need total CMU counts
+                and rebar estimates, start with our{" "}
+                <Link
+                  href="/brick-block/concrete-block-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  concrete block calculator
+                </Link>{" "}
+                or{" "}
+                <Link
+                  href="/brick-block/block-wall-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  block wall calculator
+                </Link>
+                . Because core-fill grout does not cover bed and head joints,
+                estimate laying mortar separately with our{" "}
+                <Link
+                  href="/brick-block/mortar-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  mortar calculator
+                </Link>{" "}
+                or{" "}
+                <Link
+                  href="/brick-block/mortar-mix-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  mortar mix calculator
+                </Link>
+                .
               </p>
             </section>
 
@@ -562,8 +592,14 @@ export default function BlockFillCalculatorPage({
                 Related Brick &amp; Block Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other masonry and construction
-                estimates.
+                Explore these related tools or browse{" "}
+                <Link
+                  href="/brick-block"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  more brick and block calculators
+                </Link>{" "}
+                for other masonry and construction estimates.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (

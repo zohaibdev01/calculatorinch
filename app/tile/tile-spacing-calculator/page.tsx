@@ -125,7 +125,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -333,7 +333,21 @@ export default function TileSpacingCalculatorPage({
                 Planning tile spacing before laying mortar helps prevent narrow
                 edge slivers and uneven border tiles. Each full tile plus its
                 grout joint occupies a repeating module equal to the tile size
-                plus the grout gap.
+                plus the grout gap. Once your layout is set, use our{" "}
+                <Link
+                  href="/tile/tile-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  tile calculator
+                </Link>{" "}
+                or{" "}
+                <Link
+                  href="/tile/floor-tile-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  floor tile calculator
+                </Link>{" "}
+                to convert your area into exact tile and box counts.
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">Basic formulas</p>
@@ -436,8 +450,15 @@ export default function TileSpacingCalculatorPage({
                   areas whenever practical.
                 </li>
                 <li>
-                  Use tile spacers to maintain uniform joint widths during
-                  installation.
+                  Use tile spacers to maintain uniform joint widths, and check
+                  how your chosen joint width impacts bag count with our{" "}
+                  <Link
+                    href="/tile/tile-grout-calculator"
+                    className="font-semibold text-red-700 underline hover:text-red-800"
+                  >
+                    tile grout calculator
+                  </Link>
+                  .
                 </li>
                 <li>
                   Add extra waste allowance for diagonal, offset, or herringbone
@@ -485,8 +506,15 @@ export default function TileSpacingCalculatorPage({
                 Related Tile Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other tiling and construction
-                estimates.
+                Browse our{" "}
+                <Link
+                  href="/tile"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  tile calculators
+                </Link>{" "}
+                or select a specialized tool below for other tiling and
+                construction estimates.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map((calc) => (

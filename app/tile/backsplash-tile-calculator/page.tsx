@@ -135,7 +135,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-13",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -347,7 +347,22 @@ export default function BacksplashTileCalculatorPage({
                 A backsplash tile estimate measures the wall area along your
                 countertop, deducts large unobstructed openings like range hoods
                 or windows, divides by single tile coverage, and adds a waste
-                margin for cuts.
+                margin for cuts. For full-height accent walls or general rooms,
+                see our{" "}
+                <Link
+                  href="/tile/wall-tile-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  wall tile calculator
+                </Link>{" "}
+                or{" "}
+                <Link
+                  href="/tile/tile-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  tile calculator
+                </Link>
+                .
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">Basic formulas</p>
@@ -517,13 +532,20 @@ export default function BacksplashTileCalculatorPage({
                   className="font-semibold text-red-700 underline hover:text-red-800"
                 >
                   Tile Cost Calculator
-                </Link>{" "}
-                and{" "}
+                </Link>
+                ,{" "}
                 <Link
                   href="/tile/tile-grout-calculator"
                   className="font-semibold text-red-700 underline hover:text-red-800"
                 >
                   Tile Grout Calculator
+                </Link>
+                , and{" "}
+                <Link
+                  href="/tile/tile-adhesive-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  Tile Adhesive Calculator
                 </Link>
                 .
               </p>
@@ -630,8 +652,15 @@ export default function BacksplashTileCalculatorPage({
                 Related Tile Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other tiling and construction
-                estimates.
+                See{" "}
+                <Link
+                  href="/tile"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  our tile calculators
+                </Link>{" "}
+                or pick one of these related tools for other tiling and
+                construction estimates.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map((calc) => (

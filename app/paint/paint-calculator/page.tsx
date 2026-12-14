@@ -108,6 +108,7 @@ const relatedCalculators = [
   ["Primer Calculator", "/paint/primer-calculator"],
   ["Paint Coverage Calculator", "/paint/paint-coverage-calculator"],
   ["Paint Cost Calculator", "/paint/paint-cost-calculator"],
+  ["House Painting Cost Calculator", "/paint/house-painting-cost-calculator"],
 ];
 
 function jsonLd() {
@@ -131,7 +132,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -356,7 +357,37 @@ export default function PaintCalculatorPage({
                 Deduct doors and windows when you know their dimensions. The
                 standard deductions this calculator uses are 21 sq ft per
                 interior door and 15 sq ft per window — enter any non-standard
-                openings in the additional opening area field.
+                openings in the additional opening area field. If you are
+                painting a single accent wall, use our{" "}
+                <Link
+                  href="/paint/wall-paint-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  wall paint calculator
+                </Link>
+                ; for multiple rooms plus ceilings, switch to the{" "}
+                <Link
+                  href="/paint/room-paint-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  room paint calculator
+                </Link>
+                . Bare drywall or dramatic color changes also need a base coat
+                from the{" "}
+                <Link
+                  href="/paint/primer-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  primer calculator
+                </Link>
+                , and you can price a full interior or exterior project with our{" "}
+                <Link
+                  href="/paint/house-painting-cost-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  house painting cost calculator
+                </Link>
+                .
               </p>
             </section>
 
@@ -578,8 +609,14 @@ export default function PaintCalculatorPage({
                 Related Paint Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other painting and coating
-                estimates.
+                Explore these related tools or browse{" "}
+                <Link
+                  href="/paint"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  all paint calculators
+                </Link>{" "}
+                for other painting and coating estimates.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (

@@ -9,7 +9,6 @@ import {
   Calculator,
   CheckCircle2,
   ChevronRight,
-  Grid3X3,
   HelpCircle,
   Home,
   Ruler,
@@ -125,7 +124,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -336,7 +335,29 @@ export default function WallTileCalculatorPage({
                 A wall tile takeoff starts with the gross wall area you plan to
                 tile, subtracts non-tiled openings such as windows or doors,
                 divides the remaining net area by single tile coverage, and adds
-                waste for cuts and corners.
+                waste for cuts and corners. For multi-surface or specialized
+                projects, you can also use our general{" "}
+                <Link
+                  href="/tile/tile-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  tile calculator
+                </Link>
+                ,{" "}
+                <Link
+                  href="/tile/shower-tile-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  shower tile calculator
+                </Link>
+                , or{" "}
+                <Link
+                  href="/tile/backsplash-tile-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  backsplash tile calculator
+                </Link>
+                .
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">Basic formulas</p>
@@ -498,7 +519,14 @@ export default function WallTileCalculatorPage({
                 </li>
                 <li>
                   Ensure proper waterproofing is in place before tiling shower
-                  or wet-area walls.
+                  or wet-area walls, and estimate thinset bags with our{" "}
+                  <Link
+                    href="/tile/tile-adhesive-calculator"
+                    className="font-semibold text-red-700 underline hover:text-red-800"
+                  >
+                    tile adhesive calculator
+                  </Link>
+                  .
                 </li>
                 <li>
                   Deduct large window, door, or cabinet footprints, but keep
@@ -546,7 +574,14 @@ export default function WallTileCalculatorPage({
                 Related Tile Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other rooms, layouts, and
+                Explore{" "}
+                <Link
+                  href="/tile"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  more tile calculators
+                </Link>{" "}
+                or choose one of these tools for other rooms, layouts, and
                 tiling materials.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">

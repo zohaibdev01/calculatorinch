@@ -121,7 +121,7 @@ const relatedCalculators = [
   ["Rebar Calculator", "/concrete/rebar-calculator"],
   ["Concrete Weight Calculator", "/concrete/concrete-weight-calculator"],
   ["Concrete Reinforcement Calculator", "/concrete/concrete-reinforcement-calculator"],
-  ["Flow Fill Calculator", "/concrete/flow-fill-calculator"], 
+  ["Flow Fill Calculator", "/concrete/flow-fill-calculator"],
 ];
 
 function jsonLd() {
@@ -146,7 +146,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-01",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -362,9 +362,24 @@ export default function ConcretePatioCalculatorPage({
               <p className="mb-4 leading-7 text-slate-700">
                 Patio volume is simple geometry — length × width × thickness —
                 multiplied by the number of identical sections and adjusted for
-                waste. From there, you can find ready-mix yards or cubic
-                metres, bagged concrete counts, site-mix materials, and
-                estimated material cost.
+                waste. For irregular or multi-shape layouts, our{" "}
+                <Link
+                  href="/concrete/concrete-volume-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  concrete volume calculator
+                </Link>{" "}
+                handles cylinders, wedges, and stairs alongside rectangles,
+                while our{" "}
+                <Link
+                  href="/concrete/concrete-slab-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  concrete slab calculator
+                </Link>{" "}
+                covers general flatwork basics. From there, you can find
+                ready-mix yards or cubic metres, bagged concrete counts,
+                site-mix materials, and estimated material cost.
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">
@@ -571,7 +586,14 @@ export default function ConcretePatioCalculatorPage({
                 (4–6 in), control joints every 8–10 ft, expansion joints at
                 the house, and usually wire mesh — none of which are in the
                 material estimate above. Use 5–6 in thickness for hot tubs,
-                fire pits, or heavy furniture.
+                fire pits, or heavy furniture, and check our{" "}
+                <Link
+                  href="/concrete/concrete-cost-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  patio concrete cost calculator
+                </Link>{" "}
+                to factor in delivery, pump, and finishing rates.
               </p>
             </section>
 
@@ -660,7 +682,15 @@ export default function ConcretePatioCalculatorPage({
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
                 Explore these related tools for volume, bags, ready‑mix
-                ordering, sand, aggregate, reinforcement, and project costs.
+                ordering, sand, aggregate, reinforcement, and project costs, or
+                browse{" "}
+                <Link
+                  href="/concrete"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  the concrete calculator hub
+                </Link>{" "}
+                for every pour type.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (

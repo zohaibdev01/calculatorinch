@@ -141,7 +141,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-13",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -360,7 +360,35 @@ export default function MortarCalculatorPage({
                 Mortar rate depends on the masonry type (brick vs. block), the
                 wall thickness (single-wythe vs. double-wythe brick, or 4&quot; to 12&quot; block),
                 and joint thickness. The 3/8-inch joint is standard; thicker 1/2-inch joints
-                increase consumption proportionally.
+                increase consumption proportionally. If you still need unit counts or pricing first, start with our{" "}
+                <Link
+                  href="/brick-block/brick-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  brick calculator
+                </Link>
+                ,{" "}
+                <Link
+                  href="/brick-block/concrete-block-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  concrete block calculator
+                </Link>
+                , or{" "}
+                <Link
+                  href="/brick-block/brick-cost-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  brick cost calculator
+                </Link>
+                . For batching cement, lime, and sand on site instead of buying pre-blended bags, use our{" "}
+                <Link
+                  href="/brick-block/mortar-mix-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  mortar mix calculator
+                </Link>
+                .
               </p>
             </section>
 
@@ -536,7 +564,14 @@ export default function MortarCalculatorPage({
                 Related Brick &amp; Block Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for brick counts, mortar mix ratios, and masonry cost estimates.
+                Explore these related tools or browse our{" "}
+                <Link
+                  href="/brick-block"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  brick and block calculators
+                </Link>{" "}
+                for brick counts, mortar mix ratios, and masonry cost estimates.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (

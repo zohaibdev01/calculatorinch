@@ -144,7 +144,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-13",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -360,6 +360,24 @@ export default function ExteriorPaintCalculatorPage({
                   Paint needed = Net area × Coats ÷ Coverage × (1 + Waste %)
                 </p>
               </div>
+              <p className="mt-4 leading-7 text-slate-700">
+                Bare siding, weathered wood, or masonry also needs a base coat —
+                estimate primer gallons separately with our{" "}
+                <Link
+                  href="/paint/primer-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  primer calculator
+                </Link>
+                , or compare spread rates by surface texture in the{" "}
+                <Link
+                  href="/paint/paint-coverage-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  paint coverage calculator
+                </Link>
+                .
+              </p>
             </section>
 
             <section id="house-size-estimates" className="mb-10 scroll-mt-6">
@@ -608,7 +626,14 @@ export default function ExteriorPaintCalculatorPage({
                 Related Paint Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other painting estimates.
+                Explore these related tools or browse{" "}
+                <Link
+                  href="/paint"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  more paint calculators
+                </Link>{" "}
+                for other painting estimates.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (

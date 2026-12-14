@@ -141,7 +141,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -285,8 +285,15 @@ export default function ConcreteCalculatorPage({
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
               Calculate how much concrete you need in cubic yards, cubic feet,
               cubic meters, and pre-mixed bags (80-lb, 60-lb, 40-lb, or 25-kg)
-              for slabs, footings, walls, and Sonotube columns — plus exact
-              cement, sand, aggregate, and water ratios.
+              for slabs, footings, walls, and Sonotube columns — or compare pour
+              types across{" "}
+              <Link
+                href="/concrete"
+                className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+              >
+                all concrete calculators
+              </Link>
+              .
             </p>
           </header>
 
@@ -332,9 +339,15 @@ export default function ConcreteCalculatorPage({
               <strong>cubic yards</strong>, and add <strong>10% waste</strong>.
               For bagged concrete, multiply cubic feet by{" "}
               <strong>1.67</strong> for 80-lb bags (45 bags per yd³) or by{" "}
-              <strong>2.22</strong> for 60-lb bags (60 bags per yd³). For site
-              batching, multiply wet volume by <strong>1.54</strong> and split
-              by your mix ratio (e.g., 1:2:3).
+              <strong>2.22</strong> for 60-lb bags (60 bags per yd³). Once you
+              have your yardage or bag count, estimate delivery and labor in our{" "}
+              <Link
+                href="/concrete/concrete-cost-calculator"
+                className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+              >
+                concrete cost calculator
+              </Link>
+              .
             </p>
           </section>
 
@@ -352,7 +365,14 @@ export default function ConcreteCalculatorPage({
                 Whether you are ordering ready-mix concrete by the cubic yard,
                 buying pre-mixed bags at a hardware store, or batching raw
                 cement, sand, and gravel on site, every estimate starts with
-                wet concrete volume.
+                wet volume — which you can also check step by step in our{" "}
+                <Link
+                  href="/concrete/concrete-volume-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  concrete volume calculator
+                </Link>
+                .
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">
@@ -377,8 +397,15 @@ export default function ConcreteCalculatorPage({
               <p className="mt-4 leading-7 text-slate-700">
                 Use the <strong>Number of identical pours</strong> input when
                 estimating multiple fence post holes, deck piers, or pad
-                footings of the same size. Always include 5%–10% extra for
-                spillage, form deflection, and uneven subgrades.
+                footings of the same size — or see our guide on{" "}
+                <Link
+                  href="/guides/how-many-80lb-bags-of-concrete-for-a-fence-post"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  how many 80lb bags of concrete for a fence post
+                </Link>{" "}
+                for hole-depth and gravel charts. Always include 5%–10% extra
+                for spillage, form deflection, and uneven subgrades.
               </p>
             </section>
 
@@ -449,7 +476,14 @@ export default function ConcreteCalculatorPage({
                 For pours larger than 1.5 to 2 cubic yards (more than 70–90
                 eighty-pound bags), ordering a ready-mix concrete truck is
                 usually faster, more consistent, and more economical than mixing
-                bags by hand.
+                bags by hand — check truckloads in our{" "}
+                <Link
+                  href="/concrete/concrete-yard-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  concrete yard calculator
+                </Link>
+                .
               </p>
             </section>
 
@@ -544,8 +578,15 @@ export default function ConcreteCalculatorPage({
                 Worked example: 10 ft × 10 ft patio slab
               </h2>
               <p className="leading-7 text-slate-700">
-                A 10 ft × 10 ft slab, 4 in thick, with 10% waste and a 1:2:3
-                mix:
+                For a 10 ft × 10 ft slab, 4 in thick, with 10% waste and a 1:2:3
+                mix (you can also run flatwork presets in our{" "}
+                <Link
+                  href="/concrete/concrete-slab-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  calculator for a concrete slab
+                </Link>
+                ):
               </p>
               <ul className="mt-2 list-disc space-y-1 pl-5 leading-7 text-slate-700">
                 <li>

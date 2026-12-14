@@ -124,7 +124,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-13",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -337,6 +337,21 @@ export default function BrickCostCalculatorPage({
                 labor rate. The brick quantity is what makes brick cost
                 calculators different from generic area-based estimates,
                 because brick coverage per square foot changes with brick size.
+                For bond-pattern adjustments or structural veneer ties, see our{" "}
+                <Link
+                  href="/brick-block/brick-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  brick calculator
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href="/brick-block/brick-wall-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  brick wall calculator
+                </Link>
+                .
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">Basic formula</p>
@@ -595,7 +610,14 @@ export default function BrickCostCalculatorPage({
                 </li>
                 <li>
                   Mortar type and joint thickness — thicker joints use more
-                  mortar; see the Mortar Calculator.
+                  mortar; see our{" "}
+                  <Link
+                    href="/brick-block/mortar-calculator"
+                    className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                  >
+                    mortar calculator
+                  </Link>
+                  .
                 </li>
                 <li>
                   Labor rate and access — second-story, curved, or highly
@@ -643,8 +665,15 @@ export default function BrickCostCalculatorPage({
                 Related Brick &amp; Block Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other masonry and construction
-                estimates.
+                Explore{" "}
+                <Link
+                  href="/brick-block"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  more brick and block calculators
+                </Link>{" "}
+                or pick one of these related tools for other masonry and
+                construction estimates.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (

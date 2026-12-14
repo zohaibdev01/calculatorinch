@@ -114,6 +114,7 @@ const relatedCalculators = [
   ["Primer Calculator", "/paint/primer-calculator"],
   ["Paint Coverage Calculator", "/paint/paint-coverage-calculator"],
   ["Paint Cost Calculator", "/paint/paint-cost-calculator"],
+  ["House Painting Cost Calculator", "/paint/house-painting-cost-calculator"],
 ];
 
 function jsonLd() {
@@ -137,7 +138,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-05",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -365,7 +366,36 @@ export default function RoomPaintCalculatorPage({
               <p className="mt-4 leading-7 text-slate-700">
                 For multiple identical rooms, everything scales linearly with
                 the room count. For rooms of differing dimensions, run the
-                calculation once per room group and add the results.
+                calculation once per room group and add the results. If you only
+                need one accent wall or exterior side, use our{" "}
+                <Link
+                  href="/paint/wall-paint-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  wall paint calculator
+                </Link>
+                , or estimate a single room by direct square footage with the{" "}
+                <Link
+                  href="/paint/paint-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  paint calculator
+                </Link>
+                . For ceiling-only repaints, see the{" "}
+                <Link
+                  href="/paint/ceiling-paint-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  ceiling paint calculator
+                </Link>
+                , and to budget labor plus materials for the whole home, use our{" "}
+                <Link
+                  href="/paint/house-painting-cost-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  house painting cost calculator
+                </Link>
+                .
               </p>
             </section>
 
@@ -588,8 +618,14 @@ export default function RoomPaintCalculatorPage({
                 Related Paint Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other painting and coating
-                estimates.
+                Explore these related tools or browse our{" "}
+                <Link
+                  href="/paint"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  paint calculators
+                </Link>{" "}
+                for other painting and coating estimates.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (

@@ -131,7 +131,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -342,7 +342,22 @@ export default function BrickPaverCalculatorPage({
                 underneath. Measure the finished area, choose a paver size and
                 pattern, then add waste for cuts and breakage. Calculate base
                 gravel with a compaction factor, bedding sand loose, and joint
-                sand from coverage assumptions.
+                sand from coverage assumptions. For vertical walls or garden
+                borders instead of flat paving, use our{" "}
+                <Link
+                  href="/brick-block/brick-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  brick calculator
+                </Link>{" "}
+                or{" "}
+                <Link
+                  href="/brick-block/brick-wall-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  brick wall calculator
+                </Link>
+                .
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">Basic formulas</p>
@@ -510,7 +525,15 @@ export default function BrickPaverCalculatorPage({
                 inches compacted: 192 × 4 ÷ 324 × 1.15 ≈ 2.7 cu yd (about 3.8
                 tons). Bedding sand at 1 inch: 192 ÷ 12 ≈ 0.6 cu yd (about 0.8
                 tons). Polymeric sand: 192 ÷ 50 ≈ 4 bags. Edge restraint:
-                perimeter 56 ft × 1.05 ≈ 59 linear ft.
+                perimeter 56 ft × 1.05 ≈ 59 linear ft. You can also price out
+                brick quantities and project labor with our{" "}
+                <Link
+                  href="/brick-block/brick-cost-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  brick cost calculator
+                </Link>
+                .
               </p>
               <p className="mt-3 text-sm leading-6 text-slate-600">
                 This is an illustrative example. Confirm paver coverage, base
@@ -578,8 +601,15 @@ export default function BrickPaverCalculatorPage({
                 Related Brick &amp; Block Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other masonry and construction
-                estimates.
+                Visit the{" "}
+                <Link
+                  href="/brick-block"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  brick &amp; block calculator hub
+                </Link>{" "}
+                or explore these related tools for other masonry and
+                construction estimates.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (

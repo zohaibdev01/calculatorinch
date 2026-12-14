@@ -151,7 +151,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-13",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -361,7 +361,22 @@ export default function TileGroutCalculatorPage({
                 Grout usage depends on both surface area and joint geometry.
                 Smaller tiles pack more grout joints into every square foot or
                 square metre, and wider or deeper joints hold more grout per
-                linear foot.
+                linear foot. Before estimating grout, calculate your tile count
+                with our{" "}
+                <Link
+                  href="/tile/tile-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  tile calculator
+                </Link>{" "}
+                or{" "}
+                <Link
+                  href="/tile/floor-tile-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  floor tile calculator
+                </Link>
+                .
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">Basic formulas</p>
@@ -478,7 +493,21 @@ export default function TileGroutCalculatorPage({
                 1 kg of grout covers roughly 1.4 sq m for 300×300 mm (12×12)
                 tiles with 3 mm joints (so a 5 kg bag covers ~7 sq m). Always
                 verify the manufacturer&apos;s chart printed on your grout
-                package.
+                package, and check joint spacing with our{" "}
+                <Link
+                  href="/tile/tile-spacing-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  tile spacing calculator
+                </Link>{" "}
+                or mortar needs with our{" "}
+                <Link
+                  href="/tile/tile-adhesive-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  tile adhesive calculator
+                </Link>
+                .
               </p>
             </section>
 
@@ -590,7 +619,14 @@ export default function TileGroutCalculatorPage({
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
                 Explore these related tools for other tiling and construction
-                estimates.
+                estimates, or browse{" "}
+                <Link
+                  href="/tile"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  the tile calculator hub
+                </Link>{" "}
+                for all surface and setting tools.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map((calc) => (

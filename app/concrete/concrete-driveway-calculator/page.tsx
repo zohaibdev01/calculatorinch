@@ -123,8 +123,7 @@ const relatedCalculators = [
   ["Concrete Wall Calculator", "/concrete/concrete-wall-calculator"],
   ["Concrete Curb Calculator", "/concrete/concrete-curb-calculator"],
   ["Concrete Block Fill Calculator", "/concrete/concrete-block-fill-calculator"],
-  ["Flow Fill Calculator", "/concrete/flow-fill-calculator"]
-  
+  ["Flow Fill Calculator", "/concrete/flow-fill-calculator"],
 ];
 
 function jsonLd() {
@@ -149,7 +148,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-01",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -364,9 +363,16 @@ export default function ConcreteDrivewayCalculatorPage({
               <p className="mb-4 leading-7 text-slate-700">
                 Driveway volume starts with length × width × thickness,
                 multiplied by the number of identical sections and adjusted for
-                waste. From there, you can find ready-mix yards or cubic
-                metres, bagged concrete counts, site-mix constituents, and
-                estimated material cost.
+                waste. From there, you can convert to ready-mix cubic yards with
+                our{" "}
+                <Link
+                  href="/concrete/concrete-yard-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  concrete yard calculator
+                </Link>
+                , calculate bagged concrete counts and site-mix constituents,
+                and estimate material cost.
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">
@@ -501,7 +507,15 @@ export default function ConcreteDrivewayCalculatorPage({
                 Concrete per 100 ft² is calculated from the recommended
                 thickness (ft³ = 100 ft² × thickness in ft). Add 5–10% waste
                 when ordering. Local code may require larger minimum sizes and
-                depths below the frost line.
+                depths below the frost line; for general flatwork and
+                slab-thickness comparisons, see our{" "}
+                <Link
+                  href="/concrete/concrete-slab-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  concrete slab calculator
+                </Link>
+                .
               </p>
             </section>
 
@@ -558,7 +572,15 @@ export default function ConcreteDrivewayCalculatorPage({
                 Illustrative only. Real driveways need a compacted gravel
                 sub-base (4–6 in), expansion joints, and usually welded wire
                 mesh or rebar — none of which are in the material estimate
-                above. Use 5 in thickness for standard residential use.
+                above. Use 5 in thickness for standard residential use, and run
+                full labor, sub-base, and delivery numbers in our{" "}
+                <Link
+                  href="/concrete/concrete-cost-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  driveway concrete cost calculator
+                </Link>
+                .
               </p>
             </section>
 
@@ -646,7 +668,15 @@ export default function ConcreteDrivewayCalculatorPage({
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
                 Explore these related tools for volume, bags, ready‑mix
-                ordering, sand, aggregate, reinforcement, and project costs.
+                ordering, sand, aggregate, reinforcement, and project costs, or
+                view{" "}
+                <Link
+                  href="/concrete"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  all concrete calculators
+                </Link>{" "}
+                across the trade.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (

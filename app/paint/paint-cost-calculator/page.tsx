@@ -366,7 +366,22 @@ export default function PaintCostCalculatorPage({
               </div>
               <p className="mt-4 leading-7 text-slate-700">
                 Containers are rounded up to whole cans because paint is sold in
-                fixed 1-gallon cans or 4-liter buckets.
+                fixed 1-gallon cans or 4-liter buckets. If you only need gallon
+                or liter quantities without pricing, use our{" "}
+                <Link
+                  href="/paint/paint-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  paint calculator
+                </Link>{" "}
+                or{" "}
+                <Link
+                  href="/paint/room-paint-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  room paint calculator
+                </Link>
+                .
               </p>
             </section>
 
