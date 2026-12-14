@@ -26,9 +26,9 @@ const PAGE_PATH = "/tile/floor-tile-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE =
-  "Floor Tile Calculator: Tiles, Boxes & Installation Cost Estimate";
+  "Floor Tile Calculator: Tiles, Boxes & Cost per Sq Ft (2026)";
 const DESCRIPTION =
-  "Calculate how many floor tiles and boxes you need, use the floor tiles calculation formula, and estimate porcelain or ceramic tile installation cost.";
+  "Calculate floor tiles and boxes for any room. Coverage table, waste rules, L-shaped rooms, and 2026 ceramic and porcelain costs.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -51,73 +51,67 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
-    question: "How do I calculate floor area for tiles?",
+    question: "How many 12x12 tiles do I need for a 10x10 room?",
     answer:
-      "Measure the room's longest length and widest width in feet and multiply them together (Floor Area = Length × Width). For L-shaped rooms, break the floor into separate rectangles, calculate each area, add them together, and subtract fixed islands or tubs you are tiling around.",
+      "A 10×10 ft room equals 100 sq ft. With 12\" × 12\" tiles (1.00 sq ft each), you need 100 tiles without waste, 110 tiles with 10% waste.",
   },
   {
-    question: "How do I calculate how many floor tiles I need?",
+    question: "How do I calculate floor area and tile count for any room?",
     answer:
-      "Multiply room length by width to get total floor area, find the area of one floor tile (in sq ft or sq m), divide total floor area by single tile area for the base tile count, multiply by (1 + waste % ÷ 100), and round up to the next whole tile.",
+      "Multiply room length by width to get total floor area, subtract any fixed built-in tubs or islands you are tiling around, divide by single tile area for base tiles, multiply by (1 + waste % ÷ 100), and round up to the next whole tile.",
   },
   {
-    question: "How many 3x3 tiles are in a square foot?",
+    question: "How much do floor tile materials and installation labor cost in 2026?",
     answer:
-      "There are 16 tiles of 3\" × 3\" in 1 square foot before waste. Each 3\" × 3\" tile covers 9 square inches (9 ÷ 144 = 0.0625 sq ft), and 144 ÷ 9 = 16 tiles per sq ft. With 10% waste, plan for about 18 tiles per sq ft.",
+      "In 2026, tile material alone averages $0.50–$7/sq ft for ceramic, $3–$10/sq ft for porcelain, and $5–$35/sq ft for natural stone (Angi, Oct 2026). Professional installation labor runs $3–$15/sq ft separately (or $60–$120/hr; Angi, Sep 2026), before thinset, grout, and backer board.",
   },
   {
-    question:
-      "How much does floor tile installation cost per square foot (and for 500 sq ft)?",
+    question: "How do I measure an L-shaped room or subtract a bathtub?",
     answer:
-      "Floor tile installation labor typically costs $5 to $12 per sq ft for standard ceramic or porcelain and $8 to $18 per sq ft for large-format, natural stone, or herringbone layouts. Including tile, thinset, and grout, total installed costs run $7 to $22+ per sq ft — roughly $3,500 to $11,000 for 500 sq ft.",
+      "Break L-shaped rooms into two rectangles, add their areas together (or switch the calculator to Direct Total Area mode), and enter the footprint of any built-in bathtub, vanity, or kitchen island in the Subtract Fixtures field.",
   },
   {
     question: "What is the standard waste allowance for floor tiles?",
     answer:
-      "For a standard straight lay, 10% waste is common to cover perimeter cuts and breakage. For diagonal, staggered, or herringbone layouts, or rooms with many corners and obstacles, 15% or more is often safer.",
+      "Use 10% waste for standard straight-grid layouts to cover perimeter cuts and breakage. Use 15% or more for diagonal, staggered, or herringbone layouts, or rooms with many doorways and corners.",
   },
   {
-    question: "How much extra tile should I buy for a herringbone pattern?",
+    question: "How many 3x3 tiles are in a square foot?",
     answer:
-      "Herringbone and diagonal floor layouts generate more angled cuts and off-cuts than straight grid layouts, so budgeting around 15% waste (or more on tight, irregular rooms) helps avoid running short.",
-  },
-  {
-    question: "Should I subtract cabinets or a bathtub from the floor area?",
-    answer:
-      "If you are tiling under a vanity or cabinet, do not subtract it. If a bathtub, kitchen island, or cabinet sits directly on the subfloor and you are tiling around it, subtract that footprint from the floor area.",
-  },
-  {
-    question: "How do I measure a room for floor tile if it is not a rectangle?",
-    answer:
-      "Divide L-shaped or irregular rooms into smaller rectangles or squares, calculate each section's area (Length × Width), and add them together. Slightly overestimating is safer than underestimating.",
+      "There are 16 tiles of 3\" × 3\" in 1 square foot before waste (144 sq in ÷ 9 sq in = 16). With 10% waste, plan for about 18 tiles per sq ft.",
   },
   {
     question: "Do I need to account for grout lines in floor tile calculations?",
     answer:
-      "For most standard floor tiles with narrow grout joints, grout spacing has a small effect and is typically covered by the waste allowance. Very wide joints or small mosaic sheets may require slightly more margin.",
+      "For standard floor tiles with narrow grout joints (1/8\" or less), grout spacing is already absorbed by your 10% waste allowance. For wide joints (3/16\"–1/4\"+) or small mosaic sheets, select a grout gap in the calculator and check your box label.",
+  },
+  {
+    question: "Should I calculate boxes by square feet per box or tiles per box?",
+    answer:
+      "Both work—check your tile box label to see whether the manufacturer lists coverage in sq ft (e.g., 10 or 15 sq ft/box) or exact piece count per box, then toggle the Box Coverage mode in the calculator.",
   },
   {
     question: "Why is it important to buy extra floor tiles from the same batch?",
     answer:
-      "Tiles from different production runs or dye lots can show slight color or size variations. Keeping a few spare floor tiles from the same batch makes future spot repairs easier.",
+      "Tiles from different production runs or dye lots can show slight shade or caliber differences. Keeping a few spare floor tiles from the same batch makes future spot repairs seamless.",
   },
   {
     question: "Can I use this floor tile calculator in metric units?",
     answer:
-      "Yes. Switch to Metric (m) to enter room length and width in metres, custom tile dimensions in centimetres, and box coverage in square metres.",
+      "Yes. Switch to Metric (m) to enter room dimensions in metres, custom tile sizes in centimetres, grout gap in millimetres, and box coverage in square metres.",
   },
 ];
 
 const relatedCalculators = [
   { name: "Tile Calculator", href: "/tile/tile-calculator" },
-  { name: "Wall Tile Calculator", href: "/tile/wall-tile-calculator" },
-  { name: "Bathroom Tile Calculator", href: "/tile/bathroom-tile-calculator" },
-  { name: "Shower Tile Calculator", href: "/tile/shower-tile-calculator" },
-  { name: "Backsplash Tile Calculator", href: "/tile/backsplash-tile-calculator" },
+  { name: "Tile Cost Calculator", href: "/tile/tile-cost-calculator" },
   { name: "Tile Grout Calculator", href: "/tile/tile-grout-calculator" },
   { name: "Tile Adhesive Calculator", href: "/tile/tile-adhesive-calculator" },
   { name: "Tile Spacing Calculator", href: "/tile/tile-spacing-calculator" },
-  { name: "Tile Cost Calculator", href: "/tile/tile-cost-calculator" },
+  { name: "Bathroom Tile Calculator", href: "/tile/bathroom-tile-calculator" },
+  { name: "Wall Tile Calculator", href: "/tile/wall-tile-calculator" },
+  { name: "Shower Tile Calculator", href: "/tile/shower-tile-calculator" },
+  { name: "Backsplash Tile Calculator", href: "/tile/backsplash-tile-calculator" },
 ];
 
 function jsonLd() {
@@ -142,11 +136,11 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-13",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
-          name: "Floor tile quantity, square footage, box, and installation cost estimation",
+          name: "Floor tile quantity, box count, L-shaped room area, and 2026 ceramic/porcelain cost estimation",
         },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": appId },
@@ -280,16 +274,15 @@ export default function FloorTileCalculatorPage({
           {/* Header */}
           <header className="mb-4 max-w-3xl">
             <p className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-red-700">
-              Free construction calculator
+              Free construction calculator (2026)
             </p>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
               Floor Tile Calculator
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              Calculate how many floor tiles and boxes you need for any room.
-              Enter room length and width, choose standard or custom tile sizes,
-              apply waste allowance, and benchmark 2026 floor tile installation
-              costs.
+              Calculate how many floor tiles and boxes you need for any room—including
+              L-shaped layouts and fixture cutouts—and benchmark 2026 ceramic,
+              porcelain, and stone costs per square foot.
             </p>
           </header>
 
@@ -314,7 +307,7 @@ export default function FloorTileCalculatorPage({
             </Suspense>
           </section>
 
-          {/* 2. QUICK ANSWER (Below Calculator, Above Article) */}
+          {/* 2. QUICK ANSWER */}
           <section
             aria-labelledby="quick-answer-heading"
             className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 shadow-sm sm:p-5"
@@ -330,17 +323,91 @@ export default function FloorTileCalculatorPage({
               How many floor tiles do I need?
             </h2>
             <p className="leading-7 text-slate-800">
-              Multiply room length by width to get total floor area, divide by
-              single tile area to get base tiles, multiply by 1 plus your waste
-              percentage (typically <strong>10%</strong> for straight lays or{" "}
-              <strong>15%</strong> for diagonal or herringbone patterns), round
-              up to a whole tile, and divide area with waste by box coverage to
-              find how many boxes to buy.
+              Divide net floor area (room area minus built-in tubs or islands) by the
+              area of one tile, add <strong>10% waste</strong> for straight lays (or{" "}
+              <strong>15%</strong> for diagonal or herringbone), and round up to a whole
+              tile. For a 10×10 ft room with 12×12 tiles, that equals{" "}
+              <strong>100 tiles without waste, 110 tiles with 10% waste</strong>.
             </p>
           </section>
 
           {/* 3. ARTICLE START */}
           <article className="mb-12 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+            {/* Room x Tile Size Matrix */}
+            <section id="room-tile-matrix" className="mb-10 scroll-mt-6">
+              <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
+                <Ruler aria-hidden="true" className="h-5 w-5 text-red-700" />
+                Room Size × Tile Size Quick Lookup (with 10% Waste)
+              </h2>
+              <p className="mb-4 text-sm leading-6 text-slate-700">
+                Use this quick reference to see how many tiles to buy (rounded up with{" "}
+                <strong>10% waste</strong>) for common rectangular rooms. For a 10×10 ft
+                room using 12&quot; × 12&quot; tiles, you need{" "}
+                <strong>100 tiles without waste, 110 tiles with 10% waste</strong>.
+              </p>
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Room Size (Area)
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        12&quot; × 12&quot; (1.00 ft²)
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        12&quot; × 24&quot; (2.00 ft²)
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        18&quot; × 18&quot; (2.25 ft²)
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        24&quot; × 24&quot; (4.00 ft²)
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        10×10 ft (100 sq ft)
+                      </th>
+                      <td className="p-3 font-mono text-slate-800">110 tiles</td>
+                      <td className="p-3 font-mono text-slate-800">55 tiles</td>
+                      <td className="p-3 font-mono text-slate-800">49 tiles</td>
+                      <td className="p-3 font-mono text-slate-800">28 tiles</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        10×12 ft (120 sq ft)
+                      </th>
+                      <td className="p-3 font-mono text-slate-800">132 tiles</td>
+                      <td className="p-3 font-mono text-slate-800">66 tiles</td>
+                      <td className="p-3 font-mono text-slate-800">59 tiles</td>
+                      <td className="p-3 font-mono text-slate-800">33 tiles</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        10×20 ft (200 sq ft)
+                      </th>
+                      <td className="p-3 font-mono text-slate-800">220 tiles</td>
+                      <td className="p-3 font-mono text-slate-800">110 tiles</td>
+                      <td className="p-3 font-mono text-slate-800">98 tiles</td>
+                      <td className="p-3 font-mono text-slate-800">55 tiles</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        20×20 ft (400 sq ft)
+                      </th>
+                      <td className="p-3 font-mono text-slate-800">440 tiles</td>
+                      <td className="p-3 font-mono text-slate-800">220 tiles</td>
+                      <td className="p-3 font-mono text-slate-800">196 tiles</td>
+                      <td className="p-3 font-mono text-slate-800">110 tiles</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
             <section id="how-to-calculate" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <Calculator
@@ -352,36 +419,29 @@ export default function FloorTileCalculatorPage({
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
                 A floor tile takeoff starts with measuring your room&apos;s
-                total floor area. Divide that area by the coverage of one tile,
-                then add a waste percentage for perimeter cuts, doorway trim,
-                and breakage.
+                net floor area (subtracting built-in tubs or kitchen islands if
+                you are tiling around them). Divide by single tile area, add
+                waste, and round up.
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">
                   Floor tiles calculation formula
                 </p>
                 <p className="mt-2 font-mono text-sm leading-7 text-slate-800">
-                  Room Area = Length × Width
+                  Net Floor Area = (Length × Width) − Non-Tiled Fixtures
                   <br />
-                  Tile Area (sq ft) = (Tile Width in inches × Tile Length in
-                  inches) ÷ 144
+                  Tile Area (sq ft) = (Tile Width in × Tile Length in) ÷ 144
                   <br />
-                  Base Tiles = Room Area ÷ Tile Area
+                  Base Tiles = Net Floor Area ÷ Tile Area
                   <br />
                   Tiles to Buy = ceil(Base Tiles × (1 + Waste % ÷ 100))
                   <br />
-                  Boxes to Buy = ceil((Room Area × (1 + Waste % ÷ 100)) ÷ Box
-                  Coverage)
+                  Boxes to Buy = ceil((Net Floor Area × (1 + Waste % ÷ 100)) ÷ Box Coverage)
                 </p>
               </div>
-              <p className="mt-4 leading-7 text-slate-700">
-                For example, a 10 ft × 12 ft room equals 120 sq ft. With
-                12&quot; × 12&quot; floor tiles (1.00 sq ft each), you need 120
-                base tiles — or 132 tiles with a 10% waste allowance.
-              </p>
             </section>
 
-            {/* Tile sizes table */}
+            {/* Common Tile sizes table */}
             <section id="tile-sizes" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
                 Common floor tile sizes and coverage
@@ -397,7 +457,7 @@ export default function FloorTileCalculatorPage({
                         Area per Tile (sq ft)
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        Tiles per 100 sq ft
+                        Tiles per 100 sq ft (no waste)
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
                         Typical Use
@@ -430,7 +490,7 @@ export default function FloorTileCalculatorPage({
                       <td className="p-3 text-slate-600">2.00</td>
                       <td className="p-3 text-slate-600">50</td>
                       <td className="p-3 text-slate-600">
-                        Modern floors, wide planks
+                        Modern floors, kitchens, bathrooms
                       </td>
                     </tr>
                     <tr>
@@ -439,7 +499,7 @@ export default function FloorTileCalculatorPage({
                       </th>
                       <td className="p-3 text-slate-600">2.25</td>
                       <td className="p-3 text-slate-600">44.4</td>
-                      <td className="p-3 text-slate-600">Kitchens, patios</td>
+                      <td className="p-3 text-slate-600">Living areas, patios</td>
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-semibold text-slate-700">
@@ -466,23 +526,23 @@ export default function FloorTileCalculatorPage({
               </div>
               <p className="mt-3 text-sm leading-6 text-slate-600">
                 Always check the box label for exact coverage and piece size, as
-                nominal dimensions can differ slightly from actual tile size.
+                nominal dimensions can differ slightly from actual rectified tile size.
               </p>
             </section>
 
-            {/* 2026 Floor Tile Installation Cost Table */}
+            {/* 2026 Floor Tile Material & Labor Separate */}
             <section id="floor-tile-cost" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <DollarSign
                   aria-hidden="true"
                   className="h-5 w-5 text-red-700"
                 />
-                Floor tile installation cost &amp; labor benchmarks (2026)
+                2026 Floor Tile Material &amp; Installation Labor Costs
               </h2>
               <p className="mb-4 text-sm leading-6 text-slate-700">
-                Once you know your square footage and box count, use these 2026
-                material and tile labor cost per square foot ranges (or run a
-                detailed itemized estimate in our{" "}
+                Material and labor are listed separately below so you can budget both
+                DIY and pro-installed projects cleanly (or build an itemized estimate
+                in our{" "}
                 <Link
                   href="/tile/tile-cost-calculator"
                   className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
@@ -491,95 +551,217 @@ export default function FloorTileCalculatorPage({
                 </Link>
                 ).
               </p>
+              <div className="grid gap-4 md:grid-cols-2">
+                <div className="overflow-x-auto rounded-xl border border-slate-200">
+                  <table className="w-full text-sm">
+                    <thead className="bg-slate-50 text-left">
+                      <tr>
+                        <th scope="col" className="p-3 font-bold text-slate-800">
+                          Tile Material (2026)
+                        </th>
+                        <th scope="col" className="p-3 font-bold text-slate-800">
+                          Material Cost / sq ft
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      <tr>
+                        <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                          Ceramic Floor Tile
+                        </th>
+                        <td className="p-3 font-mono text-red-700">$0.50 – $7.00</td>
+                      </tr>
+                      <tr>
+                        <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                          Porcelain Floor Tile
+                        </th>
+                        <td className="p-3 font-mono text-red-700">$3.00 – $10.00</td>
+                      </tr>
+                      <tr>
+                        <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                          Natural Stone Tile
+                        </th>
+                        <td className="p-3 font-mono text-red-700">$5.00 – $35.00</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div className="overflow-x-auto rounded-xl border border-slate-200">
+                  <table className="w-full text-sm">
+                    <thead className="bg-slate-50 text-left">
+                      <tr>
+                        <th scope="col" className="p-3 font-bold text-slate-800">
+                          Installation Labor (2026)
+                        </th>
+                        <th scope="col" className="p-3 font-bold text-slate-800">
+                          Labor Rate
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      <tr>
+                        <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                          Per Square Foot
+                        </th>
+                        <td className="p-3 font-mono text-red-700">$3.00 – $15.00 / sq ft</td>
+                      </tr>
+                      <tr>
+                        <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                          Hourly Installer Rate
+                        </th>
+                        <td className="p-3 font-mono text-red-700">$60 – $120 / hr</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <p className="mt-2.5 text-xs leading-5 text-slate-600">
+                Sources: Tile material ranges from Angi&apos;s floor-tile guide (via
+                Tap &amp; Trowel, updated Oct 25, 2026); installation labor ranges from
+                Angi&apos;s general tile guide (Sep 10, 2026, via HomeFixPrices).
+              </p>
+            </section>
+
+            {/* Setting Materials 2026 */}
+            <section id="setting-materials" className="mb-10 scroll-mt-6">
+              <h2 className="mb-3 text-xl font-bold text-slate-950">
+                Thinset Mortar, Grout &amp; Backer Board Costs (2026 Shelf Prices)
+              </h2>
+              <p className="mb-4 text-sm leading-6 text-slate-700">
+                Factor in setting materials alongside your tile order. Always{" "}
+                <strong>check the bag label</strong> for exact square-foot coverage
+                based on your trowel notch size, or estimate bags with our{" "}
+                <Link
+                  href="/tile/tile-grout-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  Tile Grout Calculator
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href="/tile/tile-adhesive-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  Tile Adhesive Calculator
+                </Link>
+                .
+              </p>
               <div className="overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        Tile Material
+                        Setting Material
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        Tile / sq ft
+                        2026 Retail Price
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        Labor / sq ft
-                      </th>
-                      <th scope="col" className="p-3 font-bold text-slate-800">
-                        500 sq ft Installed Est.
+                        Coverage &amp; Source
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
                       <th scope="row" className="p-3 text-left font-semibold text-slate-700">
-                        Ceramic Floor Tile
+                        VersaBond 50-lb Thinset (Gray / White)
                       </th>
-                      <td className="p-3 text-slate-600">$2.00 – $6.00</td>
-                      <td className="p-3 text-slate-600">$5.00 – $10.00</td>
-                      <td className="p-3 font-semibold text-slate-900">
-                        $3,500 – $8,000
+                      <td className="p-3 font-mono text-slate-900">$14.97 / $17.97</td>
+                      <td className="p-3 text-slate-600">
+                        Check the bag label (Home Depot ad, valid through Aug 10, 2026)
                       </td>
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-semibold text-slate-700">
-                        Porcelain Floor Tile
+                        Large-Format Tile Mortar (50-lb)
                       </th>
-                      <td className="p-3 text-slate-600">$3.00 – $10.00</td>
-                      <td className="p-3 text-slate-600">$6.00 – $12.00</td>
-                      <td className="p-3 font-semibold text-slate-900">
-                        $4,500 – $11,000
+                      <td className="p-3 font-mono text-slate-900">$27.97 (HD) | $25–$50</td>
+                      <td className="p-3 text-slate-600">
+                        Check the bag label (Home Depot Aug 2026 / Menards Jul 2026; standard thinset $12–$20)
                       </td>
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-semibold text-slate-700">
-                        Natural Stone (Marble / Slate)
+                        Sanded Tile Grout (25-lb bag)
                       </th>
-                      <td className="p-3 text-slate-600">$6.00 – $18.00+</td>
-                      <td className="p-3 text-slate-600">$8.00 – $18.00</td>
-                      <td className="p-3 font-semibold text-slate-900">
-                        $7,000 – $18,000+
+                      <td className="p-3 font-mono text-slate-900">$14.98 / bag</td>
+                      <td className="p-3 text-slate-600">
+                        Check the bag label (Home Depot Atlanta, Nov 30, 2026)
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        HardieBacker Cement Board (3×5 ft)
+                      </th>
+                      <td className="p-3 font-mono text-slate-900">
+                        1/4&quot; $13.40 | 1/2&quot; $17.50
+                      </td>
+                      <td className="p-3 text-slate-600">
+                        15 sq ft per sheet (Home Depot Atlanta, Nov 30, 2026)
                       </td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <p className="mt-3 text-xs leading-5 text-slate-600">
-                Installed totals include standard thinset and grout. Subfloor
-                leveling, crack isolation membrane, or old tile demo typically
-                adds $2 to $5 per sq ft.
-              </p>
             </section>
 
-            {/* Worked example */}
-            <section id="worked-example" className="mb-10 scroll-mt-6">
+            {/* Worked examples */}
+            <section id="worked-examples" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <Ruler aria-hidden="true" className="h-5 w-5 text-red-700" />
-                Worked example: 10 ft × 12 ft bathroom floor
+                Worked Examples: Kitchen &amp; L-Shaped Bathroom
               </h2>
-              <p className="leading-7 text-slate-700">
-                Suppose you are tiling a 10 ft × 12 ft floor with
-                12&quot; × 24&quot; tiles and a 10% waste allowance:
-              </p>
-              <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-slate-700">
-                <li>
-                  <strong>Total Floor Area:</strong> 10 ft × 12 ft = 120 sq ft.
-                </li>
-                <li>
-                  <strong>Tile Area:</strong> (12&quot; × 24&quot;) ÷ 144 = 2.00
-                  sq ft per tile.
-                </li>
-                <li>
-                  <strong>Base Tiles:</strong> 120 sq ft ÷ 2.00 sq ft = 60
-                  tiles.
-                </li>
-                <li>
-                  <strong>Add Waste (10%):</strong> 60 × 1.10 = 66 tiles.
-                </li>
-                <li>
-                  <strong>Boxes Needed:</strong> 132 sq ft (with waste) ÷ 15 sq
-                  ft/box = 8.8 → round up to <strong>9 boxes</strong>.
-                </li>
-              </ul>
+              <div className="space-y-4">
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+                  <h3 className="mb-2 text-base font-bold text-slate-900">
+                    Example A: 12 ft × 16 ft Kitchen (12&quot; × 24&quot; Porcelain, 10% Waste)
+                  </h3>
+                  <ul className="list-disc space-y-1.5 pl-5 text-sm leading-6 text-slate-700">
+                    <li>
+                      <strong>Floor Area:</strong> 12 ft × 16 ft = <strong>192 sq ft</strong>.
+                    </li>
+                    <li>
+                      <strong>Tile Count:</strong> 192 sq ft ÷ 2.00 sq ft/tile = 96 base
+                      tiles → with 10% waste = ceil(105.6) = <strong>106 tiles</strong>.
+                    </li>
+                    <li>
+                      <strong>Boxes Needed:</strong> 192 × 1.10 = 211.2 sq ft ÷ 15 sq
+                      ft/box (<em>from your box label</em>; note our calculator default
+                      is 10 sq ft/box) = 14.08 → <strong>15 boxes</strong>.
+                    </li>
+                    <li>
+                      <strong>2026 Cost Subtotal:</strong>{" "}
+                      <strong>$636 – $2,120</strong> porcelain material ($3–$10/sq ft) +{" "}
+                      <strong>$576 – $2,880</strong> labor ($3–$15/sq ft) ={" "}
+                      <strong>$1,212 – $5,000</strong> (excluding thinset, grout, and
+                      backer board).
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+                  <h3 className="mb-2 text-base font-bold text-slate-900">
+                    Example B: L-Shaped 10 ft × 12 ft Bathroom Minus 5 ft × 2.5 ft Tub
+                  </h3>
+                  <ul className="list-disc space-y-1.5 pl-5 text-sm leading-6 text-slate-700">
+                    <li>
+                      <strong>Gross Area:</strong> 10 ft × 12 ft = 120 sq ft.
+                    </li>
+                    <li>
+                      <strong>Subtract Built-In Tub:</strong> 5 ft × 2.5 ft = 12.5 sq ft.
+                    </li>
+                    <li>
+                      <strong>Net Tiled Area:</strong> 120 − 12.5 = <strong>107.5 sq ft</strong>.
+                    </li>
+                    <li>
+                      <strong>12&quot; × 12&quot; Tiles (+10% Waste):</strong> ceil(107.5 ×
+                      1.10) = <strong>119 tiles</strong> → <strong>8 boxes</strong> (at
+                      15 sq ft/box from box label).
+                    </li>
+                  </ul>
+                </div>
+              </div>
             </section>
 
             {/* Planning tips */}
@@ -589,28 +771,43 @@ export default function FloorTileCalculatorPage({
               </h2>
               <ul className="list-disc space-y-2 pl-5 leading-7 text-slate-700">
                 <li>
-                  Include around 10% waste for straight lays and 15% or more
-                  for diagonal, staggered, or herringbone layouts.
+                  Include 10% waste for straight lays and 15% or more for
+                  diagonal, staggered, or herringbone layouts.
                 </li>
                 <li>
-                  Order all floor tiles from the same production lot to keep
-                  color and shade consistent.
+                  Order all floor tiles from the same production lot (dye lot) to
+                  keep color and shade consistent.
                 </li>
                 <li>
                   Keep a few spare tiles from the same batch for future repairs.
                 </li>
                 <li>
                   Check subfloor flatness before installing large-format floor
-                  tiles.
+                  tiles (like 12&quot;×24&quot; or 24&quot;×24&quot;), and check
+                  spacing with our{" "}
+                  <Link
+                    href="/tile/tile-spacing-calculator"
+                    className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                  >
+                    Tile Spacing Calculator
+                  </Link>
+                  .
                 </li>
                 <li>
-                  Subtract non-tiled floor footprints (such as built-in tubs or
-                  islands) when tiling around them.
+                  Planning a full bathroom remodel? Compare wall and wet-area
+                  needs in our{" "}
+                  <Link
+                    href="/tile/bathroom-tile-calculator"
+                    className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                  >
+                    Bathroom Tile Calculator
+                  </Link>
+                  .
                 </li>
               </ul>
             </section>
 
-            {/* FAQ — ALL OPEN FOR AEO / GEO */}
+            {/* FAQ */}
             <section id="faq" className="mb-10 scroll-mt-6">
               <div className="mb-4 flex items-center gap-2">
                 <HelpCircle
@@ -649,8 +846,14 @@ export default function FloorTileCalculatorPage({
                 Related Tile Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other rooms, layouts, and
-                tiling materials.
+                Explore these related tools across our{" "}
+                <Link
+                  href="/tile"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                >
+                  Tile Calculators Hub
+                </Link>
+                .
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map((calc) => (

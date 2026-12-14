@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 
 type UnitSystem = "imperial" | "metric";
+type AreaMode = "dimensions" | "direct";
+type BoxMode = "area" | "tiles";
 
 type TileSizeKey =
   | "12x12"
@@ -40,11 +42,16 @@ type Props = {
 };
 
 type Result = {
+  grossArea: number;
+  subtractedArea: number;
   totalArea: number;
   tileArea: number;
+  effectiveTileArea: number;
   baseTiles: number;
   tilesWithWaste: number;
   boxesNeeded: number;
+  materialsCost: number | null;
+  materialCostPerSqUnit: number | null;
   areaUnit: string;
   tileAreaUnit: string;
   steps: string[];
@@ -103,33 +110,98 @@ function formatNumber(value: number, decimals = 2) {
   }).format(value);
 }
 
+function formatCurrency(value: number) {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(value);
+}
+
 function calculate(
+  areaMode: AreaMode,
   lengthRaw: string,
   widthRaw: string,
+  directAreaRaw: string,
+  subtractAreaRaw: string,
   tileSizeKey: TileSizeKey,
   customWidthRaw: string,
   customLengthRaw: string,
+  groutGapRaw: string,
   wasteRaw: string,
+  boxMode: BoxMode,
   boxCoverageRaw: string,
+  tilesPerBoxRaw: string,
+  pricePerBoxRaw: string,
   unit: UnitSystem,
 ): { result: Result } | { error: string } {
-  const length = parsePositive(lengthRaw);
-  const width = parsePositive(widthRaw);
-  const waste = parseWaste(wasteRaw);
-  const boxCoverage = parseNonNegative(boxCoverageRaw);
+  const isMetric = unit === "metric";
+  const areaUnit = isMetric ? "sq m" : "sq ft";
+  const tileAreaUnit = isMetric ? "sq m" : "sq ft";
+  const lengthUnit = isMetric ? "m" : "ft";
+  const tileDimUnit = isMetric ? "cm" : "in";
+  const gapUnit = isMetric ? "mm" : "in";
 
-  if (length === null || width === null) {
-    return { error: "Enter a length and width greater than zero." };
+  let grossArea = 0;
+  const steps: string[] = [];
+
+  if (areaMode === "dimensions") {
+    const length = parsePositive(lengthRaw);
+    const width = parsePositive(widthRaw);
+    if (length === null || width === null) {
+      return { error: "Enter a length and width greater than zero." };
+    }
+    grossArea = length * width;
+    steps.push(
+      `Gross floor area: ${formatNumber(length)} ${lengthUnit} × ${formatNumber(width)} ${lengthUnit} = ${formatNumber(grossArea)} ${areaUnit}.`,
+    );
+  } else {
+    const directArea = parsePositive(directAreaRaw);
+    if (directArea === null) {
+      return { error: `Enter a total floor area greater than zero (${areaUnit}).` };
+    }
+    grossArea = directArea;
+    steps.push(`Gross floor area entered: ${formatNumber(grossArea)} ${areaUnit}.`);
   }
+
+  const subtractedArea = parseNonNegative(subtractAreaRaw);
+  if (subtractedArea === null) {
+    return { error: "Subtract fixtures area cannot be negative." };
+  }
+  if (subtractedArea >= grossArea) {
+    return {
+      error: "Subtracted fixture area must be smaller than the gross floor area.",
+    };
+  }
+
+  const totalArea = grossArea - subtractedArea;
+  if (subtractedArea > 0) {
+    steps.push(
+      `Net floor area (after subtracting ${formatNumber(subtractedArea)} ${areaUnit} fixtures): ${formatNumber(totalArea)} ${areaUnit}.`,
+    );
+  }
+
+  const waste = parseWaste(wasteRaw);
   if (waste === null) {
     return { error: "Enter a waste allowance from 0% to 100%." };
   }
-  if (boxCoverage === null) {
-    return { error: "Box coverage cannot be negative." };
+
+  const groutGap = parseNonNegative(groutGapRaw);
+  if (groutGap === null || groutGap > 50) {
+    return { error: "Enter a valid grout gap (0 or positive)." };
   }
 
-  const totalArea = length * width;
-  const isMetric = unit === "metric";
+  const boxCoverage = parseNonNegative(boxCoverageRaw);
+  const tilesPerBox = parseNonNegative(tilesPerBoxRaw);
+  if (boxCoverage === null || tilesPerBox === null) {
+    return { error: "Box coverage or tiles per box cannot be negative." };
+  }
+
+  const pricePerBox = parseNonNegative(pricePerBoxRaw);
+  if (pricePerBox === null) {
+    return { error: "Price per box cannot be negative." };
+  }
 
   let tileWidth = 0;
   let tileLength = 0;
@@ -144,52 +216,80 @@ function calculate(
     tileLength = cl;
   } else {
     const preset = TILE_SIZES[tileSizeKey];
-    tileWidth = preset.width;
-    tileLength = preset.length;
+    if (preset.unit === "metric" && !isMetric) {
+      tileWidth = preset.width / 2.54;
+      tileLength = preset.length / 2.54;
+    } else if (preset.unit === "imperial" && isMetric) {
+      tileWidth = preset.width * 2.54;
+      tileLength = preset.length * 2.54;
+    } else {
+      tileWidth = preset.width;
+      tileLength = preset.length;
+    }
   }
 
   const tileArea = isMetric
     ? (tileWidth * tileLength) / 10000
     : (tileWidth * tileLength) / SQ_IN_PER_SQ_FT;
 
-  if (tileArea <= 0) {
+  const gapInTileUnit = isMetric ? groutGap / 10 : groutGap; // mm -> cm, in -> in
+  const effectiveTileArea = isMetric
+    ? ((tileWidth + gapInTileUnit) * (tileLength + gapInTileUnit)) / 10000
+    : ((tileWidth + gapInTileUnit) * (tileLength + gapInTileUnit)) / SQ_IN_PER_SQ_FT;
+
+  if (tileArea <= 0 || effectiveTileArea <= 0) {
     return { error: "Tile area must be greater than zero." };
   }
 
-  const baseTiles = totalArea / tileArea;
+  const baseTiles = totalArea / effectiveTileArea;
   const tilesWithWaste = Math.ceil(baseTiles * (1 + waste / 100));
 
   let boxesNeeded = 0;
-  if (boxCoverage > 0) {
+  if (boxMode === "area" && boxCoverage > 0) {
     boxesNeeded = Math.ceil((totalArea * (1 + waste / 100)) / boxCoverage);
+  } else if (boxMode === "tiles" && tilesPerBox > 0) {
+    boxesNeeded = Math.ceil(tilesWithWaste / tilesPerBox);
   }
 
-  const areaUnit = isMetric ? "sq m" : "sq ft";
-  const tileAreaUnit = isMetric ? "sq m" : "sq ft";
-  const lengthUnit = isMetric ? "m" : "ft";
-  const tileDimUnit = isMetric ? "cm" : "in";
+  const materialsCost =
+    pricePerBox > 0 && boxesNeeded > 0 ? boxesNeeded * pricePerBox : null;
+  const materialCostPerSqUnit =
+    materialsCost !== null && totalArea > 0 ? materialsCost / totalArea : null;
 
-  const steps: string[] = [
-    `Total floor area: ${formatNumber(length)} ${lengthUnit} × ${formatNumber(width)} ${lengthUnit} = ${formatNumber(totalArea)} ${areaUnit}.`,
-    `Tile size: ${formatNumber(tileWidth)} ${tileDimUnit} × ${formatNumber(tileLength)} ${tileDimUnit}.`,
-    `Tile area: ${formatNumber(tileArea, 3)} ${tileAreaUnit}.`,
-    `Base tiles: ${formatNumber(totalArea)} ${areaUnit} ÷ ${formatNumber(tileArea, 3)} ${tileAreaUnit} = ${formatNumber(baseTiles, 1)} tiles.`,
+  steps.push(
+    `Tile size: ${formatNumber(tileWidth)} ${tileDimUnit} × ${formatNumber(tileLength)} ${tileDimUnit} (${formatNumber(tileArea, 3)} ${tileAreaUnit}/tile)${groutGap > 0 ? ` + ${formatNumber(groutGap, 3)} ${gapUnit} grout gap` : ""}.`,
+    `Base tiles: ${formatNumber(totalArea)} ${areaUnit} ÷ ${formatNumber(effectiveTileArea, 3)} ${tileAreaUnit} = ${formatNumber(baseTiles, 1)} tiles.`,
     `Waste allowance ${waste}% → ${formatNumber(tilesWithWaste, 0)} tiles (rounded up).`,
-  ];
+  );
 
-  if (boxCoverage > 0) {
+  if (boxMode === "area" && boxCoverage > 0) {
     steps.push(
       `Boxes needed: ceil(${formatNumber(totalArea)} ${areaUnit} × ${formatNumber(1 + waste / 100, 3)} ÷ ${formatNumber(boxCoverage)} ${areaUnit}/box) = ${boxesNeeded} boxes.`,
+    );
+  } else if (boxMode === "tiles" && tilesPerBox > 0) {
+    steps.push(
+      `Boxes needed: ceil(${tilesWithWaste} tiles ÷ ${formatNumber(tilesPerBox, 0)} tiles/box) = ${boxesNeeded} boxes.`,
+    );
+  }
+
+  if (materialsCost !== null) {
+    steps.push(
+      `Tile material cost only: ${boxesNeeded} boxes × ${formatCurrency(pricePerBox)} = ${formatCurrency(materialsCost)} (${formatCurrency(materialCostPerSqUnit ?? 0)}/${areaUnit}, excl. labor, thinset & grout).`,
     );
   }
 
   return {
     result: {
+      grossArea,
+      subtractedArea,
       totalArea,
       tileArea,
+      effectiveTileArea,
       baseTiles,
       tilesWithWaste,
       boxesNeeded,
+      materialsCost,
+      materialCostPerSqUnit,
       areaUnit,
       tileAreaUnit,
       steps,
@@ -219,15 +319,22 @@ export default function FloorTileCalculatorClient({
   const pathname = usePathname();
   const router = useRouter();
 
+  const [areaMode, setAreaMode] = useState<AreaMode>("dimensions");
   const [length, setLength] = useState(initialLength);
   const [width, setWidth] = useState(initialWidth);
+  const [directArea, setDirectArea] = useState("");
+  const [subtractArea, setSubtractArea] = useState("");
   const [tileSize, setTileSize] = useState<TileSizeKey>(
     isTileSize(initialTileSize) ? initialTileSize : "12x12",
   );
   const [customWidth, setCustomWidth] = useState(initialCustomWidth || "12");
   const [customLength, setCustomLength] = useState(initialCustomLength || "12");
+  const [groutGap, setGroutGap] = useState("0");
   const [waste, setWaste] = useState(initialWaste || "10");
+  const [boxMode, setBoxMode] = useState<BoxMode>("area");
   const [boxCoverage, setBoxCoverage] = useState(initialBoxCoverage || "10");
+  const [tilesPerBox, setTilesPerBox] = useState("10");
+  const [pricePerBox, setPricePerBox] = useState("");
   const [unit, setUnit] = useState<UnitSystem>(
     initialUnit === "metric" ? "metric" : "imperial",
   );
@@ -238,19 +345,33 @@ export default function FloorTileCalculatorClient({
   const inputClass =
     "w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-red-600 focus:ring-2 focus:ring-red-100";
 
+  const presetBtnClass = (active: boolean) =>
+    `rounded-md border px-2 py-0.5 text-[11px] font-medium transition ${
+      active
+        ? "border-red-400 bg-red-50 text-red-700"
+        : "border-slate-200 bg-white text-slate-600 hover:border-red-300 hover:text-red-700"
+    }`;
+
   const areaUnit = unit === "imperial" ? "sq ft" : "sq m";
   const dimensionUnit = unit === "imperial" ? "feet" : "metres";
 
   const initialCalculation = useMemo(() => {
     if (!initialLength || !initialWidth) return null;
     const attempt = calculate(
+      "dimensions",
       initialLength,
       initialWidth,
+      "",
+      "",
       isTileSize(initialTileSize) ? initialTileSize : "12x12",
       initialCustomWidth || "12",
       initialCustomLength || "12",
+      "0",
       initialWaste || "10",
+      "area",
       initialBoxCoverage || "10",
+      "10",
+      "",
       initialUnit === "metric" ? "metric" : "imperial",
     );
     return "result" in attempt ? attempt.result : null;
@@ -301,13 +422,20 @@ export default function FloorTileCalculatorClient({
   function handleCalculate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const attempt = calculate(
+      areaMode,
       length,
       width,
+      directArea,
+      subtractArea,
       tileSize,
       customWidth,
       customLength,
+      groutGap,
       waste,
+      boxMode,
       boxCoverage,
+      tilesPerBox,
+      pricePerBox,
       unit,
     );
     if ("error" in attempt) {
@@ -323,13 +451,20 @@ export default function FloorTileCalculatorClient({
   }
 
   function handleReset() {
+    setAreaMode("dimensions");
     setLength("");
     setWidth("");
+    setDirectArea("");
+    setSubtractArea("");
     setTileSize("12x12");
-    setCustomWidth("12");
-    setCustomLength("12");
+    setCustomWidth(unit === "imperial" ? "12" : "30");
+    setCustomLength(unit === "imperial" ? "12" : "30");
+    setGroutGap("0");
     setWaste("10");
-    setBoxCoverage("10");
+    setBoxMode("area");
+    setBoxCoverage(unit === "imperial" ? "10" : "1");
+    setTilesPerBox("10");
+    setPricePerBox("");
     clearComputedState();
     router.replace(pathname, { scroll: false });
   }
@@ -355,10 +490,18 @@ export default function FloorTileCalculatorClient({
     const areaFactor =
       unit === "imperial" ? 1 / SQ_FT_PER_SQ_M : SQ_FT_PER_SQ_M;
     const tileDimFactor = unit === "imperial" ? 2.54 : 1 / 2.54;
+    const gapFactor = unit === "imperial" ? 25.4 : 1 / 25.4;
 
     setLength((current) => convertValue(current, lengthFactor));
     setWidth((current) => convertValue(current, lengthFactor));
+    setDirectArea((current) => convertValue(current, areaFactor));
+    setSubtractArea((current) => convertValue(current, areaFactor));
     setBoxCoverage((current) => convertValue(current, areaFactor));
+    setGroutGap((current) =>
+      current.trim() === "" || Number(current) === 0
+        ? "0"
+        : convertValue(current, gapFactor),
+    );
     if (tileSize === "custom") {
       setCustomWidth((current) => convertValue(current, tileDimFactor));
       setCustomLength((current) => convertValue(current, tileDimFactor));
@@ -366,6 +509,21 @@ export default function FloorTileCalculatorClient({
     setUnit(nextUnit);
     clearComputedState();
   }
+
+  const gapPresets =
+    unit === "imperial"
+      ? [
+          { label: "Narrow (0\")", value: "0" },
+          { label: '1/8"', value: "0.125" },
+          { label: '3/16"', value: "0.1875" },
+          { label: '1/4"', value: "0.25" },
+        ]
+      : [
+          { label: "Narrow (0 mm)", value: "0" },
+          { label: "3 mm", value: "3" },
+          { label: "5 mm", value: "5" },
+          { label: "6 mm", value: "6" },
+        ];
 
   return (
     <div className="grid gap-5 lg:grid-cols-12">
@@ -428,54 +586,148 @@ export default function FloorTileCalculatorClient({
             </div>
           </fieldset>
 
-          <div>
-            <label
-              htmlFor={`${id}-length`}
-              className="mb-1.5 block text-sm font-semibold text-slate-800"
-            >
-              Room Length ({dimensionUnit})
-            </label>
-            <input
-              id={`${id}-length`}
-              name="length"
-              type="number"
-              min="0"
-              max={MAX_DIMENSION}
-              step="any"
-              inputMode="decimal"
-              required
-              value={length}
-              onChange={(event) => {
-                setLength(event.target.value);
-                clearComputedState();
-              }}
-              placeholder={unit === "imperial" ? "e.g. 12" : "e.g. 4"}
-              className={inputClass}
-            />
-          </div>
+          <fieldset>
+            <legend className="mb-2 text-sm font-semibold text-slate-800">
+              Room entry mode
+            </legend>
+            <div className="flex rounded-lg border border-slate-200 bg-slate-50 p-1">
+              <button
+                type="button"
+                aria-pressed={areaMode === "dimensions"}
+                onClick={() => {
+                  setAreaMode("dimensions");
+                  clearComputedState();
+                }}
+                className={`flex-1 rounded-md py-1.5 text-xs font-semibold ${
+                  areaMode === "dimensions"
+                    ? "bg-white text-red-700 shadow-sm"
+                    : "text-slate-600"
+                }`}
+              >
+                Length × Width
+              </button>
+              <button
+                type="button"
+                aria-pressed={areaMode === "direct"}
+                onClick={() => {
+                  setAreaMode("direct");
+                  clearComputedState();
+                }}
+                className={`flex-1 rounded-md py-1.5 text-xs font-semibold ${
+                  areaMode === "direct"
+                    ? "bg-white text-red-700 shadow-sm"
+                    : "text-slate-600"
+                }`}
+              >
+                Direct Total Area
+              </button>
+            </div>
+          </fieldset>
+
+          {areaMode === "dimensions" ? (
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label
+                  htmlFor={`${id}-length`}
+                  className="mb-1.5 block text-sm font-semibold text-slate-800"
+                >
+                  Length ({dimensionUnit})
+                </label>
+                <input
+                  id={`${id}-length`}
+                  name="length"
+                  type="number"
+                  min="0"
+                  max={MAX_DIMENSION}
+                  step="any"
+                  inputMode="decimal"
+                  required
+                  value={length}
+                  onChange={(event) => {
+                    setLength(event.target.value);
+                    clearComputedState();
+                  }}
+                  placeholder={unit === "imperial" ? "e.g. 12" : "e.g. 4"}
+                  className={inputClass}
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor={`${id}-width`}
+                  className="mb-1.5 block text-sm font-semibold text-slate-800"
+                >
+                  Width ({dimensionUnit})
+                </label>
+                <input
+                  id={`${id}-width`}
+                  name="width"
+                  type="number"
+                  min="0"
+                  max={MAX_DIMENSION}
+                  step="any"
+                  inputMode="decimal"
+                  required
+                  value={width}
+                  onChange={(event) => {
+                    setWidth(event.target.value);
+                    clearComputedState();
+                  }}
+                  placeholder={unit === "imperial" ? "e.g. 10" : "e.g. 3"}
+                  className={inputClass}
+                />
+              </div>
+            </div>
+          ) : (
+            <div>
+              <label
+                htmlFor={`${id}-direct-area`}
+                className="mb-1.5 block text-sm font-semibold text-slate-800"
+              >
+                Total Floor Area ({areaUnit})
+              </label>
+              <input
+                id={`${id}-direct-area`}
+                type="number"
+                min="0"
+                max={MAX_DIMENSION}
+                step="any"
+                inputMode="decimal"
+                required
+                value={directArea}
+                onChange={(event) => {
+                  setDirectArea(event.target.value);
+                  clearComputedState();
+                }}
+                placeholder={unit === "imperial" ? "e.g. 120 (great for L-shapes)" : "e.g. 12"}
+                className={inputClass}
+              />
+            </div>
+          )}
 
           <div>
             <label
-              htmlFor={`${id}-width`}
-              className="mb-1.5 block text-sm font-semibold text-slate-800"
+              htmlFor={`${id}-subtract`}
+              className="mb-1.5 flex justify-between gap-2 text-sm font-semibold text-slate-800"
             >
-              Room Width ({dimensionUnit})
+              Subtract Fixtures ({areaUnit})
+              <span className="text-[11px] font-normal text-slate-500">
+                Optional (tub, island)
+              </span>
             </label>
             <input
-              id={`${id}-width`}
-              name="width"
+              id={`${id}-subtract`}
               type="number"
               min="0"
               max={MAX_DIMENSION}
               step="any"
               inputMode="decimal"
-              required
-              value={width}
+              value={subtractArea}
               onChange={(event) => {
-                setWidth(event.target.value);
+                setSubtractArea(event.target.value);
                 clearComputedState();
               }}
-              placeholder={unit === "imperial" ? "e.g. 10" : "e.g. 3"}
+              placeholder={unit === "imperial" ? "e.g. 12.5 for 5×2.5 tub" : "e.g. 1.2"}
               className={inputClass}
             />
           </div>
@@ -553,6 +805,47 @@ export default function FloorTileCalculatorClient({
 
           <div>
             <label
+              htmlFor={`${id}-grout`}
+              className="mb-1.5 flex justify-between gap-2 text-sm font-semibold text-slate-800"
+            >
+              Grout Gap ({unit === "imperial" ? "in" : "mm"})
+              <span className="text-[11px] font-normal text-slate-500">
+                Check bag/box label
+              </span>
+            </label>
+            <input
+              id={`${id}-grout`}
+              type="number"
+              min="0"
+              step="any"
+              inputMode="decimal"
+              value={groutGap}
+              onChange={(event) => {
+                setGroutGap(event.target.value);
+                clearComputedState();
+              }}
+              placeholder="0"
+              className={inputClass}
+            />
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              {gapPresets.map((p) => (
+                <button
+                  key={p.value}
+                  type="button"
+                  onClick={() => {
+                    setGroutGap(p.value);
+                    clearComputedState();
+                  }}
+                  className={presetBtnClass(groutGap === p.value)}
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <label
               htmlFor={`${id}-waste`}
               className="mb-1.5 block text-sm font-semibold text-slate-800"
             >
@@ -574,18 +867,45 @@ export default function FloorTileCalculatorClient({
               className={inputClass}
             />
             <p className="mt-1 text-xs text-slate-500">
-              10% is standard. Use 15% for diagonal or herringbone layouts or
-              rooms with many corners.
+              10% is standard. Use 15% for diagonal or herringbone layouts.
             </p>
           </div>
 
           <div>
-            <label
-              htmlFor={`${id}-box`}
-              className="mb-1.5 block text-sm font-semibold text-slate-800"
-            >
-              Box Coverage ({areaUnit})
-            </label>
+            <div className="mb-1.5 flex items-center justify-between gap-2">
+              <label
+                htmlFor={`${id}-box`}
+                className="text-sm font-semibold text-slate-800"
+              >
+                {boxMode === "area" ? `Box Coverage (${areaUnit})` : "Tiles per Box"}
+              </label>
+              <div className="flex rounded-md border border-slate-200 bg-slate-50 p-0.5 text-[11px]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setBoxMode("area");
+                    clearComputedState();
+                  }}
+                  className={`rounded px-2 py-0.5 font-semibold ${
+                    boxMode === "area" ? "bg-white text-red-700 shadow-xs" : "text-slate-500"
+                  }`}
+                >
+                  {areaUnit}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setBoxMode("tiles");
+                    clearComputedState();
+                  }}
+                  className={`rounded px-2 py-0.5 font-semibold ${
+                    boxMode === "tiles" ? "bg-white text-red-700 shadow-xs" : "text-slate-500"
+                  }`}
+                >
+                  Tiles/box
+                </button>
+              </div>
+            </div>
             <input
               id={`${id}-box`}
               name="box"
@@ -593,17 +913,47 @@ export default function FloorTileCalculatorClient({
               min="0"
               step="any"
               inputMode="decimal"
-              value={boxCoverage}
+              value={boxMode === "area" ? boxCoverage : tilesPerBox}
               onChange={(event) => {
-                setBoxCoverage(event.target.value);
+                if (boxMode === "area") {
+                  setBoxCoverage(event.target.value);
+                } else {
+                  setTilesPerBox(event.target.value);
+                }
                 clearComputedState();
               }}
               placeholder="e.g. 10"
               className={inputClass}
             />
             <p className="mt-1 text-xs text-slate-500">
-              Optional. Check the box label. Leave as 0 if unknown.
+              Check your box label (default 10 {areaUnit}). Leave as 0 if unknown.
             </p>
+          </div>
+
+          <div>
+            <label
+              htmlFor={`${id}-box-price`}
+              className="mb-1.5 flex justify-between gap-2 text-sm font-semibold text-slate-800"
+            >
+              Price per Box ($ USD)
+              <span className="text-[11px] font-normal text-slate-500">
+                Optional (tile material only)
+              </span>
+            </label>
+            <input
+              id={`${id}-box-price`}
+              type="number"
+              min="0"
+              step="any"
+              inputMode="decimal"
+              value={pricePerBox}
+              onChange={(event) => {
+                setPricePerBox(event.target.value);
+                clearComputedState();
+              }}
+              placeholder="e.g. 45.00"
+              className={inputClass}
+            />
           </div>
 
           <button
@@ -657,28 +1007,54 @@ export default function FloorTileCalculatorClient({
                 </div>
                 <div className="rounded-xl border border-slate-200 bg-white p-4 text-center">
                   <p className="text-xs font-bold uppercase text-slate-600">
-                    Total Floor Area
+                    Net Floor Area
                   </p>
                   <p className="mt-1 text-3xl font-extrabold text-slate-950">
                     {formatNumber(displayedResult.totalArea, 2)}
                   </p>
                   <p className="mt-1 text-xs text-slate-600">
                     {displayedResult.areaUnit}
+                    {displayedResult.subtractedArea > 0
+                      ? ` (minus ${formatNumber(displayedResult.subtractedArea)} ${displayedResult.areaUnit})`
+                      : ""}
                   </p>
                 </div>
               </div>
 
               {displayedResult.boxesNeeded > 0 && (
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-center">
-                  <p className="text-xs font-bold uppercase text-emerald-800">
-                    Boxes to Order
-                  </p>
-                  <p className="mt-1 text-3xl font-extrabold text-emerald-950">
-                    {displayedResult.boxesNeeded}
-                  </p>
-                  <p className="mt-1 text-xs text-emerald-700">
-                    Based on {boxCoverage} {areaUnit} per box
-                  </p>
+                <div
+                  className={`grid gap-3 ${
+                    displayedResult.materialsCost !== null ? "sm:grid-cols-2" : ""
+                  }`}
+                >
+                  <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-center">
+                    <p className="text-xs font-bold uppercase text-emerald-800">
+                      Boxes to Order
+                    </p>
+                    <p className="mt-1 text-3xl font-extrabold text-emerald-950">
+                      {displayedResult.boxesNeeded}
+                    </p>
+                    <p className="mt-1 text-xs text-emerald-700">
+                      {boxMode === "area"
+                        ? `Based on ${boxCoverage} ${areaUnit} per box`
+                        : `Based on ${tilesPerBox} tiles per box`}
+                    </p>
+                  </div>
+
+                  {displayedResult.materialsCost !== null && (
+                    <div className="rounded-xl border border-slate-200 bg-white p-4 text-center">
+                      <p className="text-xs font-bold uppercase text-slate-600">
+                        Tile Material Cost Only
+                      </p>
+                      <p className="mt-1 text-3xl font-extrabold text-slate-950">
+                        {formatCurrency(displayedResult.materialsCost)}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-600">
+                        {formatCurrency(displayedResult.materialCostPerSqUnit ?? 0)} /{" "}
+                        {displayedResult.areaUnit} (excl. labor &amp; mortar)
+                      </p>
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -688,7 +1064,7 @@ export default function FloorTileCalculatorClient({
                 </h3>
                 <dl className="space-y-2 text-sm">
                   <div className="flex justify-between gap-3 border-b border-slate-100 pb-2">
-                    <dt className="text-slate-600">Room Area</dt>
+                    <dt className="text-slate-600">Net Room Area</dt>
                     <dd className="font-semibold text-slate-900">
                       {formatNumber(displayedResult.totalArea)}{" "}
                       {displayedResult.areaUnit}
@@ -746,9 +1122,8 @@ export default function FloorTileCalculatorClient({
 
               <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-900">
                 Estimate only. Floor tile quantities are rounded up. Box coverage
-                varies by manufacturer; always check the actual square footage on
-                the box label. Account for cuts, corners, and future repairs by
-                keeping a few spare tiles.
+                varies by manufacturer; always check the actual square footage or
+                piece count on the box label and keep extra tiles from the same dye lot.
               </p>
             </div>
           ) : (
@@ -761,8 +1136,8 @@ export default function FloorTileCalculatorClient({
                 Your floor tile estimate will appear here
               </h3>
               <p className="mt-1 text-xs leading-5 text-slate-500">
-                Enter your room dimensions, select a floor tile size, and
-                calculate how many tiles or boxes you need.
+                Enter room dimensions or direct total area, subtract built-in fixtures,
+                and calculate tiles, boxes, and material cost.
               </p>
             </div>
           )}
