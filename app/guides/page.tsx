@@ -62,7 +62,7 @@ function buildJsonLd() {
         description:
           "Step-by-step material calculation guides, bag charts, and 2026 cost formulas for concrete, paint, brick, tile, and flooring projects.",
         inLanguage: "en",
-        dateModified: "2026-12-12",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": `${SITE_URL}/#website` },
         breadcrumb: { "@id": `${PAGE_URL}#breadcrumb` },
         mainEntity: {
@@ -160,6 +160,57 @@ export default function GuidesIndexPage() {
               </Link>
             ))}
           </div>
+
+          {/* Trade Hub Links (G9–G13) */}
+          <section
+            aria-labelledby="browse-trade-hubs"
+            className="mt-10 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+          >
+            <h2
+              id="browse-trade-hubs"
+              className="text-lg font-bold text-slate-950"
+            >
+              Browse Calculators by Trade
+            </h2>
+            <p className="mt-2 text-sm leading-7 text-slate-700">
+              Jump directly to our trade hubs to run project estimates: explore{" "}
+              <Link
+                href="/concrete"
+                className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+              >
+                concrete calculators
+              </Link>{" "}
+              for slabs, footings, and fence posts,{" "}
+              <Link
+                href="/brick-block"
+                className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+              >
+                brick and block calculators
+              </Link>{" "}
+              for masonry walls and mortar,{" "}
+              <Link
+                href="/tile"
+                className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+              >
+                tile calculators
+              </Link>{" "}
+              for floors, walls, and grout,{" "}
+              <Link
+                href="/paint"
+                className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+              >
+                paint calculators
+              </Link>{" "}
+              for interior and exterior coverage, and{" "}
+              <Link
+                href="/flooring"
+                className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+              >
+                flooring calculators
+              </Link>{" "}
+              for laminate, vinyl, hardwood, and carpet.
+            </p>
+          </section>
         </div>
       </div>
     </>

@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -17,8 +17,241 @@ type Props = {
   category: CalculatorCategory;
 };
 
+type IntentSegment = string | { label: string; href: string };
+
+type IntentGroup = {
+  heading: string;
+  segments: IntentSegment[];
+};
+
+const HUB_INTENT_GROUPS: Record<string, IntentGroup[]> = {
+  "/concrete": [
+    {
+      heading: "Work out how much you need before you order",
+      segments: [
+        "Start with our general-purpose ",
+        { label: "concrete calculator", href: "/concrete/concrete-calculator" },
+        " for any standard pour, or use the ",
+        { label: "concrete volume calculator", href: "/concrete/concrete-volume-calculator" },
+        " to measure length × width × depth before ordering. Convert totals for ready-mix truck deliveries with the ",
+        { label: "concrete yard calculator", href: "/concrete/concrete-yard-calculator" },
+        ", size cement bags for site-mixed concrete in the ",
+        { label: "cement calculator", href: "/concrete/cement-calculator" },
+        ", dial in batch proportions with the ",
+        { label: "concrete mix calculator", href: "/concrete/concrete-mix-calculator" },
+        ", and check transport or load limits with the ",
+        { label: "concrete weight calculator", href: "/concrete/concrete-weight-calculator" },
+        ".",
+      ],
+    },
+    {
+      heading: "Calculators by pour type",
+      segments: [
+        "Pick the shape that matches your job: estimate flatwork using the ",
+        { label: "concrete slab calculator", href: "/concrete/concrete-slab-calculator" },
+        ", structural walls and piers in the ",
+        { label: "concrete footing calculator", href: "/concrete/concrete-footing-calculator" },
+        ", residential and commercial drives with the ",
+        { label: "concrete driveway calculator", href: "/concrete/concrete-driveway-calculator" },
+        ", and backyard pads with the ",
+        { label: "concrete patio calculator", href: "/concrete/concrete-patio-calculator" },
+        ". For vertical and specialty pours, open the ",
+        { label: "concrete wall calculator", href: "/concrete/concrete-wall-calculator" },
+        ", ",
+        { label: "concrete column calculator", href: "/concrete/concrete-column-calculator" },
+        ", ",
+        { label: "fence post concrete calculator", href: "/concrete/fence-post-concrete-calculator" },
+        ", ",
+        { label: "concrete stairs calculator", href: "/concrete/concrete-stairs-calculator" },
+        ", and ",
+        { label: "concrete curb calculator", href: "/concrete/concrete-curb-calculator" },
+        ", or estimate core-fill and backfill jobs with the ",
+        { label: "concrete block fill calculator", href: "/concrete/concrete-block-fill-calculator" },
+        " and ",
+        { label: "flow fill calculator", href: "/concrete/flow-fill-calculator" },
+        ".",
+      ],
+    },
+    {
+      heading: "Bags and aggregates",
+      segments: [
+        "For small pours and post holes, calculate 40, 50, 60, or 80 lb premixed bags with the ",
+        { label: "concrete bag calculator", href: "/concrete/concrete-bag-calculator" },
+        ", size crushed stone base layers with the ",
+        { label: "gravel calculator", href: "/concrete/gravel-calculator" },
+        ", and estimate bedding or mix sand using the ",
+        { label: "sand calculator", href: "/concrete/sand-calculator" },
+        ".",
+      ],
+    },
+    {
+      heading: "What it will cost",
+      segments: [
+        "Once you have your volume or bag count, price ready-mix delivery, short-load fees, and labor with the ",
+        { label: "concrete cost calculator", href: "/concrete/concrete-cost-calculator" },
+        ".",
+      ],
+    },
+  ],
+  "/brick-block": [
+    {
+      heading: "Bricks",
+      segments: [
+        "Begin any masonry estimate with our ",
+        { label: "brick calculator", href: "/brick-block/brick-calculator" },
+        " for standard brick counts, subtract doors and windows in the ",
+        { label: "brick wall calculator", href: "/brick-block/brick-wall-calculator" },
+        ", measure patio and walkway pavers using the ",
+        { label: "brick paver calculator", href: "/brick-block/brick-paver-calculator" },
+        ", and price materials and labor with the ",
+        { label: "brick cost calculator", href: "/brick-block/brick-cost-calculator" },
+        ".",
+      ],
+    },
+    {
+      heading: "Blocks and block walls",
+      segments: [
+        "Estimate standard CMU quantities with the ",
+        { label: "concrete block calculator", href: "/brick-block/concrete-block-calculator" },
+        ", check lightweight sizes and counts in the ",
+        { label: "cinder block calculator", href: "/brick-block/cinder-block-calculator" },
+        ", plan full walls including openings and mortar with the ",
+        { label: "block wall calculator", href: "/brick-block/block-wall-calculator" },
+        ", and calculate grout for filling block-wall cores with the ",
+        { label: "block fill calculator", href: "/brick-block/block-fill-calculator" },
+        ".",
+      ],
+    },
+    {
+      heading: "Mortar",
+      segments: [
+        "Determine premixed mortar bags for bricks or blocks using the ",
+        { label: "mortar calculator", href: "/brick-block/mortar-calculator" },
+        ", or work out site-mixed sand and cement proportions in the ",
+        { label: "mortar mix calculator", href: "/brick-block/mortar-mix-calculator" },
+        ".",
+      ],
+    },
+  ],
+  "/tile": [
+    {
+      heading: "Tile quantity by surface",
+      segments: [
+        "Start with our ",
+        { label: "tile calculator", href: "/tile/tile-calculator" },
+        " for general tile counts, or pick your room surface: estimate floor area, tile size, and waste with the ",
+        { label: "floor tile calculator", href: "/tile/floor-tile-calculator" },
+        ", measure walls and openings in the ",
+        { label: "wall tile calculator", href: "/tile/wall-tile-calculator" },
+        ", combine floor and wall runs in the ",
+        { label: "bathroom tile calculator", href: "/tile/bathroom-tile-calculator" },
+        ", lay out shower walls, pans, and niches with the ",
+        { label: "shower tile calculator", href: "/tile/shower-tile-calculator" },
+        ", and size kitchen runs with the ",
+        { label: "backsplash tile calculator", href: "/tile/backsplash-tile-calculator" },
+        ".",
+      ],
+    },
+    {
+      heading: "Grout, adhesive and spacing",
+      segments: [
+        "After calculating tile counts, figure grout bags by joint width and tile size in the ",
+        { label: "tile grout calculator", href: "/tile/tile-grout-calculator" },
+        ", estimate thinset or mastic coverage with the ",
+        { label: "tile adhesive calculator", href: "/tile/tile-adhesive-calculator" },
+        ", and plan spacers and layout joints using the ",
+        { label: "tile spacing calculator", href: "/tile/tile-spacing-calculator" },
+        ".",
+      ],
+    },
+    {
+      heading: "Tile cost",
+      segments: [
+        "Price your tiles, setting materials, and installation labor together in the ",
+        { label: "tile cost calculator", href: "/tile/tile-cost-calculator" },
+        ".",
+      ],
+    },
+  ],
+  "/paint": [
+    {
+      heading: "Paint quantity",
+      segments: [
+        "Use our general ",
+        { label: "paint calculator", href: "/paint/paint-calculator" },
+        " to get started, or select the exact surface: estimate walls with openings in the ",
+        { label: "wall paint calculator", href: "/paint/wall-paint-calculator" },
+        ", combine walls, ceilings, and trim with the ",
+        { label: "room paint calculator", href: "/paint/room-paint-calculator" },
+        ", calculate ceilings by area and coats in the ",
+        { label: "ceiling paint calculator", href: "/paint/ceiling-paint-calculator" },
+        ", size exterior siding and weather coats with the ",
+        { label: "exterior paint calculator", href: "/paint/exterior-paint-calculator" },
+        ", and check coverage per gallon or litre for any surface with the ",
+        { label: "paint coverage calculator", href: "/paint/paint-coverage-calculator" },
+        ".",
+      ],
+    },
+    {
+      heading: "Prep before paint",
+      segments: [
+        "Calculate your base-coat primer quantity before ordering topcoat gallons using the ",
+        { label: "primer calculator", href: "/paint/primer-calculator" },
+        ".",
+      ],
+    },
+    {
+      heading: "Painting cost",
+      segments: [
+        "Compare DIY paint-and-supplies budgets in the ",
+        { label: "paint cost calculator", href: "/paint/paint-cost-calculator" },
+        ", or estimate hired interior and exterior house-painting costs with the ",
+        { label: "house painting cost calculator", href: "/paint/house-painting-cost-calculator" },
+        ".",
+      ],
+    },
+  ],
+  "/flooring": [
+    {
+      heading: "Flooring quantity by material",
+      segments: [
+        "Start with our ",
+        { label: "flooring calculator", href: "/flooring/flooring-calculator" },
+        " for general material counts, or choose your product: estimate planks and waste with the ",
+        { label: "laminate flooring calculator", href: "/flooring/laminate-flooring-calculator" },
+        ", calculate LVP/LVT plank or tile boxes in the ",
+        { label: "vinyl flooring calculator", href: "/flooring/vinyl-flooring-calculator" },
+        ", size hardwood boards and waste using the ",
+        { label: "hardwood flooring calculator", href: "/flooring/hardwood-flooring-calculator" },
+        ", and figure carpet area and roll widths with the ",
+        { label: "carpet calculator", href: "/flooring/carpet-calculator" },
+        ".",
+      ],
+    },
+    {
+      heading: "Area and prep",
+      segments: [
+        "Measure your room or subfloor square footage first with the ",
+        { label: "floor area calculator", href: "/flooring/floor-area-calculator" },
+        ", then calculate roll coverage before ordering flooring in the ",
+        { label: "floor underlayment calculator", href: "/flooring/floor-underlayment-calculator" },
+        ".",
+      ],
+    },
+    {
+      heading: "Flooring cost",
+      segments: [
+        "Once your box and roll quantities are ready, estimate total material and installation pricing with the ",
+        { label: "flooring cost calculator", href: "/flooring/flooring-cost-calculator" },
+        ".",
+      ],
+    },
+  ],
+};
+
 export default function CategoryDirectory({ category }: Props) {
   const [query, setQuery] = useState("");
+  const intentGroups = HUB_INTENT_GROUPS[category.href];
 
   const filteredCalculators = useMemo(() => {
     const trimmed = query.trim().toLowerCase();
@@ -114,13 +347,13 @@ export default function CategoryDirectory({ category }: Props) {
           </div>
         </section>
 
-        {/* Calculators List */}
+        {/* Calculators List: Intent-grouped prose by default, filtered cards when searching */}
         <section className="pt-7 pb-4 sm:pt-8">
           <div className="mb-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
             <h2 className="m-0 text-[19px] font-bold tracking-tight text-[#222] sm:text-[22px]">
               {query.trim()
                 ? `Matching ${category.name}`
-                : `All ${category.name}`}
+                : `${category.name} by Task`}
             </h2>
             <span className="self-start rounded-full border border-[#eaeaea] bg-[#fafafa] px-3 py-1 text-xs font-semibold text-[#666] sm:self-auto">
               {filteredCalculators.length}{" "}
@@ -128,7 +361,35 @@ export default function CategoryDirectory({ category }: Props) {
             </span>
           </div>
 
-          {filteredCalculators.length > 0 ? (
+          {!query.trim() && intentGroups ? (
+            <div className="space-y-4">
+              {intentGroups.map((group) => (
+                <div
+                  key={group.heading}
+                  className="rounded-xl border border-[#e7e7e7] bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.03)]"
+                >
+                  <h3 className="m-0 text-base font-bold text-[#222] sm:text-lg">
+                    {group.heading}
+                  </h3>
+                  <p className="mt-2 mb-0 text-sm leading-7 text-[#444] sm:text-[15px]">
+                    {group.segments.map((segment, index) =>
+                      typeof segment === "string" ? (
+                        <Fragment key={index}>{segment}</Fragment>
+                      ) : (
+                        <Link
+                          key={segment.href}
+                          href={segment.href}
+                          className="font-semibold text-[#d65f4d] underline decoration-[#f0b9af] underline-offset-3 transition-colors hover:text-[#b44534]"
+                        >
+                          {segment.label}
+                        </Link>
+                      ),
+                    )}
+                  </p>
+                </div>
+              ))}
+            </div>
+          ) : filteredCalculators.length > 0 ? (
             <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
               {filteredCalculators.map((calculator) => (
                 <Link

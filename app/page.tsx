@@ -42,12 +42,15 @@ export const metadata: Metadata = {
   },
 };
 
-const popularLinks = [
-  { name: "Concrete Slab", href: "/concrete/concrete-slab-calculator" },
-  { name: "Concrete Bags", href: "/concrete/concrete-bag-calculator" },
-  { name: "Brick Wall", href: "/brick-block/brick-wall-calculator" },
-  { name: "Floor Tile", href: "/tile/floor-tile-calculator" },
-  { name: "Wall Paint", href: "/paint/wall-paint-calculator" },
+const flagshipLinks = [
+  { name: "Concrete Calculator", href: "/concrete/concrete-calculator" },
+  { name: "Brick Calculator", href: "/brick-block/brick-calculator" },
+  { name: "Tile Calculator", href: "/tile/tile-calculator" },
+  {
+    name: "House Painting Cost Calculator",
+    href: "/paint/house-painting-cost-calculator",
+  },
+  { name: "Flooring Calculator", href: "/flooring/flooring-calculator" },
 ];
 
 const testimonials = [
@@ -104,7 +107,7 @@ function jsonLd() {
         name: "Calculator Inch | Free Construction & Material Calculators",
         description:
           "Free online construction calculators for concrete, brick and block masonry, tiles, flooring, and paint.",
-        dateModified: "2026-12-05",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": `${SITE_URL}/#website` },
         inLanguage: "en",
       },
@@ -179,10 +182,10 @@ export default function HomePage() {
 
               <HomeSearch />
 
-              {/* Popular Quick-Jump Pills */}
+              {/* Flagship Quick-Jump Pills (1 per trade, max 5) */}
               <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs">
-                <span className="font-semibold text-[#777]">Popular:</span>
-                {popularLinks.map((item) => (
+                <span className="font-semibold text-[#777]">Start with a flagship:</span>
+                {flagshipLinks.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
