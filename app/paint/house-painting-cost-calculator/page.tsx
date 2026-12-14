@@ -14,7 +14,7 @@ import {
   Ruler,
 } from "lucide-react";
 
-import PaintCostCalculatorClient from "../paint-cost-calculator/paint-cost-calculator-client";
+import HousePaintingCostCalculatorClient from "./house-painting-cost-calculator-client";
 import { PaintCostCalculatorVisual } from "../paint-cost-calculator/paint-cost-calculator-visuals";
 
 const SITE_URL = (
@@ -25,9 +25,9 @@ const PAGE_PATH = "/paint/house-painting-cost-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE =
-  "House Painting Cost Calculator | Interior & Exterior Cost Estimator";
+  "House Painting Cost Calculator: Interior & Exterior (2026)";
 const DESCRIPTION =
-  "Free house painting cost calculator for interior and exterior homes (700 to 2,700+ sq ft). Estimate paint gallons, primer, supplies, and painter labor cost per sq ft.";
+  "Estimate 2026 interior and exterior house painting costs for 700 to 2,700+ sq ft homes. Price paint gallons, primer, supplies, and pro labor.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -46,9 +46,9 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
-    question: "How much does it cost to paint the interior of a house?",
+    question: "How much does it cost to paint the interior of a house in 2026?",
     answer:
-      "In 2026, professional interior house painting averages $2.00 to $6.00 per square foot of wall area (or roughly $1.50 to $3.50 per sq ft of floor space). A 1,500–2,000 sq ft home typically costs $3,500–$8,500 with a pro crew, or $900–$2,200 in DIY paint and supplies.",
+      "In 2026, professional interior house painting averages $2.00 to $6.00 per square foot of wall area (roughly $1.50 to $3.50 per sq ft of floor space). A 1,500–2,000 sq ft home typically costs $3,500–$8,500 with a pro crew, or $900–$2,200 in DIY paint and supplies.",
   },
   {
     question: "How much does it cost to paint a 700, 1,700, 2,000, or 2,700 sq ft house?",
@@ -76,14 +76,14 @@ const faqs = [
       "Painter labor alone generally runs $1.50 to $4.50 per square foot of wall area (often 70%–80% of a professional quote), while paint, primer, and supplies make up the remaining 20%–30%.",
   },
   {
-    question: "How much does it cost to paint a bathroom or single bedroom?",
+    question: "What adds the most to a whole-house painting quote?",
     answer:
-      "A small 5×8 ft bathroom costs $100–$250 DIY or $300–$850 with a pro (using moisture-resistant satin or semi-gloss paint). A standard 12×10 ft bedroom runs $150–$400 DIY or $400–$1,200 professionally painted.",
+      "High or vaulted ceilings (10+ ft), painting baseboards, crown molding, interior doors, heavy drywall/stucco repairs, and dark-to-light color changes requiring tinted primer typically add 20%–40% to a base wall-only quote.",
   },
   {
     question: "How do I estimate interior house painting costs accurately?",
     answer:
-      "Multiply room perimeter by wall height for each room, subtract 21 sq ft per door and 15 sq ft per window, multiply by the number of coats (usually 2), divide by 350 sq ft/gallon, add 10% waste, and add primer, supplies, and labor per sq ft.",
+      "Multiply average room perimeter by wall height and number of rooms, subtract 21 sq ft per door and 15 sq ft per window, multiply by coats (usually 2), divide by 350 sq ft/gallon, add 10% waste, and add primer, supplies, and labor per sq ft.",
   },
 ];
 
@@ -119,11 +119,11 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-13",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
-          name: "Interior and exterior house painting cost estimation including paint gallons, primer, supplies, and labor",
+          name: "Whole-house interior and exterior painting cost estimation including paint gallons, primer, supplies, and labor",
         },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": appId },
@@ -195,7 +195,7 @@ async function CalculatorSection({
   const params = await searchParams;
 
   return (
-    <PaintCostCalculatorClient
+    <HousePaintingCostCalculatorClient
       initialLength={readParam(params.l)}
       initialWidth={readParam(params.w)}
       initialHeight={readParam(params.h)}
@@ -263,15 +263,22 @@ export default function HousePaintingCostCalculatorPage({
 
           <header className="mb-4 max-w-3xl">
             <p className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-red-700">
-              Free interior &amp; exterior house paint estimator
+              Free interior &amp; exterior house paint estimator (2026)
             </p>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
               House Painting Cost Calculator
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              Estimate interior and exterior house painting costs in seconds.
-              Calculate paint gallons, primer, supplies, and professional labor
-              cost per square foot for single rooms or whole homes.
+              Estimate whole-house interior and exterior painting costs for
+              700 to 2,700+ sq ft homes—including paint gallons, primer,
+              supplies, and pro labor. Only pricing a single room? Use our{" "}
+              <Link
+                href="/paint/paint-cost-calculator"
+                className="font-semibold text-red-700 underline hover:text-red-800"
+              >
+                Paint Cost Calculator
+              </Link>
+              .
             </p>
           </header>
 
@@ -508,8 +515,14 @@ export default function HousePaintingCostCalculatorPage({
                 Related Paint Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these dedicated painting estimators for rooms, ceilings,
-                primer, and exterior siding.
+                Explore these dedicated painting estimators across our{" "}
+                <Link
+                  href="/paint"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  Paint Calculators Hub
+                </Link>
+                .
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (

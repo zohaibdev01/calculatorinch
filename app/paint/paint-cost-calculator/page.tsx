@@ -24,9 +24,10 @@ const SITE_URL = (
 const PAGE_PATH = "/paint/paint-cost-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Paint Cost Calculator | House & Interior Painting Cost";
+const TITLE = "Paint Cost Calculator: Price per Sq Ft, Gallon & Labor (2026)";
 const DESCRIPTION =
-  "Free interior house painting cost calculator. Estimate room and whole-house paint gallons, primer, supplies, and contractor labor cost per square foot.";
+  "Calculate room paint cost, gallons, primer, supplies, and painter labor per sq ft. Compare 2026 budget, mid-grade, and premium paint prices.";
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -51,15 +52,15 @@ const faqs = [
   {
     question: "How to calculate paint cost per square foot?",
     answer:
-      "Divide your total project cost by the net paintable wall area. For DIY materials only, interior painting averages $0.50–$1.20 per sq ft of wall area (or $0.11–$0.25 per sq ft per gallon of paint). With professional labor included, interior painting typically costs $2.00–$6.00 per sq ft.",
+      "Divide your total project cost by the net paintable wall area. For DIY materials only, interior wall painting averages $0.50–$1.20 per sq ft of wall area. With professional labor included, interior painting typically costs $2.00–$6.00 per sq ft.",
   },
   {
     question: "How to calculate labor cost for painting?",
     answer:
-      "Professional painters typically charge $2–$6 per square foot of wall area, or $40–$85 per hour per painter. For a standard 12 × 10 ft bedroom (around 315 sq ft of net wall area), expect $400–$900 in labor depending on prep work, ceiling height, and trim complexity.",
+      "Professional painters typically charge $2–$6 per square foot of wall area, or $40–$85 per hour per painter. For a standard 12 × 10 ft bedroom (around 316 sq ft of net wall area), expect $400–$900 in labor depending on prep work, ceiling height, and trim complexity.",
   },
   {
-    question: "What is the average cost of paint per gallon?",
+    question: "What is the average cost of paint per gallon in 2026?",
     answer:
       "In the US, interior wall paint averages $20–$90 per gallon depending on quality tier: budget $20–$30, mid-range $35–$55, and premium $60–$90. Exterior paint runs 20–30% higher. Buying 5-gallon buckets usually saves 15–25% per gallon on multi-room projects.",
   },
@@ -79,9 +80,9 @@ const faqs = [
       "Typical supplies include rollers and covers ($15–$30), an angled sash brush for trim ($10–$20), painter's tape ($5–$15), drop cloths ($10–$30), sanding blocks ($5–$10), and caulk ($5–$10). Total supplies for a single room repaint usually run $50–$120.",
   },
   {
-    question: "How much does it cost to paint the interior of a whole house?",
+    question: "How do I estimate the cost to paint an entire house?",
     answer:
-      "A typical 1,500–2,000 sq ft home costs $1,000–$3,500 for DIY materials only, or $4,000–$10,000 for a full professional interior repaint. Exterior house painting runs $2,500–$12,000 depending on square footage, stories, and siding condition.",
+      "For whole-home interior or exterior estimates by square footage (700 to 2,700+ sq ft) and story count, use our dedicated House Painting Cost Calculator.",
   },
   {
     question: "How do I reduce paint costs without sacrificing quality?",
@@ -93,19 +94,10 @@ const faqs = [
     answer:
       "Yes. Select Metric to enter room dimensions in metres, coverage in sq m/L, and prices per 4-liter bucket. The calculator reports paint volume in liters and total cost in your input currency.",
   },
-  {
-    question: "How much should I charge to paint a house?",
-    answer:
-      "Painters typically charge $2.00–$6.00 per square foot of wall area for interior jobs ($40–$85 per hour per painter), or $1.50–$5.50 per square foot for exterior siding. For a 1,500–2,000 sq ft home interior, full quotes generally range from $4,000 to $10,000 depending on prep work, ceiling height, and trim.",
-  },
-  {
-    question: "How much does it cost to paint a 700 sq ft or 2,700 sq ft house?",
-    answer:
-      "For a 700 sq ft small home or apartment interior, expect $500–$1,100 in DIY materials or $1,500–$3,200 professionally painted. For a 2,700 sq ft two-story house interior, professional painting typically totals $5,500–$13,500+ ($2,000–$4,500 DIY) depending on ceiling height, trim, and prep work.",
-  },
 ];
 
 const relatedCalculators = [
+  ["House Painting Cost Calculator", "/paint/house-painting-cost-calculator"],
   ["Paint Calculator", "/paint/paint-calculator"],
   ["Wall Paint Calculator", "/paint/wall-paint-calculator"],
   ["Room Paint Calculator", "/paint/room-paint-calculator"],
@@ -113,7 +105,6 @@ const relatedCalculators = [
   ["Exterior Paint Calculator", "/paint/exterior-paint-calculator"],
   ["Primer Calculator", "/paint/primer-calculator"],
   ["Paint Coverage Calculator", "/paint/paint-coverage-calculator"],
-  ["House Painting Cost Calculator", "/paint/house-painting-cost-calculator"],
 ];
 
 function jsonLd() {
@@ -137,11 +128,11 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-13",
+        dateModified: "2026-12-14",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
-          name: "Interior and exterior paint project cost estimation including materials and labor",
+          name: "Room paint cost estimation per square foot, gallon pricing, primer, supplies, and labor",
         },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": appId },
@@ -281,15 +272,21 @@ export default function PaintCostCalculatorPage({
 
           <header className="mb-4 max-w-3xl">
             <p className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-red-700">
-              Free painting estimate calculator
+              Free painting estimate calculator (2026)
             </p>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
               Paint Cost Calculator
             </h1>
-<p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              Use this free interior house painting cost calculator to estimate
-              room or whole-house paint gallons, primer, supplies, labor rates,
-              and cost per square foot.
+            <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
+              Calculate room paint cost, gallons, primer, supplies, and painter
+              labor cost per square foot. Budgeting a full-home repaint? Use our{" "}
+              <Link
+                href="/paint/house-painting-cost-calculator"
+                className="font-semibold text-red-700 underline hover:text-red-800"
+              >
+                House Painting Cost Calculator
+              </Link>
+              .
             </p>
           </header>
 
@@ -375,8 +372,7 @@ export default function PaintCostCalculatorPage({
 
             <section id="typical-costs" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
-                Typical interior, exterior &amp; commercial painting costs (US,
-                2026)
+                Typical room &amp; commercial painting costs (US, 2026)
               </h2>
               <div className="overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full text-sm">
@@ -445,50 +441,12 @@ export default function PaintCostCalculatorPage({
                         scope="row"
                         className="p-3 text-left font-medium text-slate-700"
                       >
-                        Whole-house interior (1,500–2,000 sq ft)
+                        Accent wall / hallway
                       </th>
+                      <td className="p-3 font-mono text-slate-700">$60–$180</td>
+                      <td className="p-3 font-mono text-slate-700">$200–$600</td>
                       <td className="p-3 font-mono text-slate-700">
-                        $1,000–$3,500
-                      </td>
-                      <td className="p-3 font-mono text-slate-700">
-                        $4,000–$10,000
-                      </td>
-                      <td className="p-3 font-mono text-slate-700">
-                        $2.00–$6.00
-                      </td>
-                    </tr>
-                    <tr>
-                      <th
-                        scope="row"
-                        className="p-3 text-left font-medium text-slate-700"
-                      >
-                        Exterior house (single story)
-                      </th>
-                      <td className="p-3 font-mono text-slate-700">
-                        $600–$1,800
-                      </td>
-                      <td className="p-3 font-mono text-slate-700">
-                        $2,500–$6,000
-                      </td>
-                      <td className="p-3 font-mono text-slate-700">
-                        $1.50–$4.00
-                      </td>
-                    </tr>
-                    <tr>
-                      <th
-                        scope="row"
-                        className="p-3 text-left font-medium text-slate-700"
-                      >
-                        Exterior house (two story)
-                      </th>
-                      <td className="p-3 font-mono text-slate-700">
-                        $1,000–$3,000
-                      </td>
-                      <td className="p-3 font-mono text-slate-700">
-                        $5,000–$12,000
-                      </td>
-                      <td className="p-3 font-mono text-slate-700">
-                        $2.50–$5.50
+                        $2.00–$4.50
                       </td>
                     </tr>
                     <tr>
@@ -512,16 +470,22 @@ export default function PaintCostCalculatorPage({
                 </table>
               </div>
               <p className="mt-3 text-sm leading-6 text-slate-600">
-                Ranges reflect mid-grade paint ($35–$55/gal). High ceilings,
-                cabinetry, trim work, and heavy drywall repairs increase labor
-                rates. Check{" "}
+                Ranges reflect mid-grade paint ($35–$55/gal). Need whole-home
+                pricing by square footage or exterior stories? Compare in our{" "}
+                <Link
+                  href="/paint/house-painting-cost-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  House Painting Cost Calculator
+                </Link>{" "}
+                or{" "}
                 <Link
                   href="/paint/exterior-paint-calculator"
                   className="font-semibold text-red-700 underline hover:text-red-800"
                 >
                   Exterior Paint Calculator
-                </Link>{" "}
-                for siding-specific coverage.
+                </Link>
+                .
               </p>
             </section>
 
@@ -636,7 +600,7 @@ export default function PaintCostCalculatorPage({
                   ultra-premium rarely pays back on standard walls.
                 </li>
                 <li>
-                  Use 5-gallon buckets for whole-house projects — typically
+                  Use 5-gallon buckets for multi-room projects — typically
                   15–25% cheaper per gallon than individual cans.
                 </li>
                 <li>
@@ -689,7 +653,14 @@ export default function PaintCostCalculatorPage({
                 Related Paint Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other painting estimates.
+                Explore these related tools across our{" "}
+                <Link
+                  href="/paint"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  Paint Calculators Hub
+                </Link>
+                .
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (
