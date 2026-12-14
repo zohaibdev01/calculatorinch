@@ -22,6 +22,17 @@ import {
 
 type UnitSystem = "imperial" | "metric";
 type InputMode = "dimensions" | "volume";
+type FinishPresetId = "custom" | "diy" | "broom" | "stamped";
+
+type AddOnKey =
+  | "grading"
+  | "gravel"
+  | "wireMesh"
+  | "rebar"
+  | "sealing"
+  | "removal";
+
+type AddOnState = Record<AddOnKey, boolean>;
 
 type Result = {
   area: number | null;
@@ -29,9 +40,12 @@ type Result = {
   volumeTotal: number;
   cuFt: number;
   cuYd: number;
+  quarterYdOrder: number;
   cuM: number;
   materialCost: number;
+  fiberCost: number;
   laborAndExtrasCost: number;
+  addOnsCost: number;
   deliveryFee: number;
   totalCost: number;
   costPerSqUnit: number | null;
@@ -39,6 +53,11 @@ type Result = {
   bags60lb: number;
   bags80lb: number;
   bags25kg: number;
+  bagUnitPrice: number;
+  diyBagsTotal: number;
+  truckCompareTotal: number;
+  cheaperRoute: "bags" | "truck" | "tie";
+  routeSavings: number;
   steps: string[];
 };
 
@@ -60,9 +79,43 @@ type Calculation = { ok: true; result: Result } | { ok: false; error: string };
 
 const DEFAULT_PRICE_IMPERIAL = 155; // USD per cu yd
 const DEFAULT_PRICE_METRIC = 200; // USD per cu m
+const DEFAULT_BAG_PRICE = 7.5; // USD per 80-lb bag ($5–$10 range midpoint)
+const FIBER_PREMIUM_YD3 = 11.5; // USD per cu yd ($8–$15 range midpoint)
+const FIBER_PREMIUM_M3 = 15; // USD per cu m
 const BAG_60LB_CU_FT = 0.45;
-const BAG_80LB_CU_FT = 0.6;
+const BAG_80LB_CU_FT = 0.6; // 45 bags per cubic yard
 const BAG_25KG_CU_M = 0.0125;
+
+const PSI_OPTIONS = [
+  { label: "2,500 PSI", sub: "$125–$145/yd³", imperialPrice: "135", metricPrice: "177" },
+  { label: "3,000 PSI", sub: "$135–$155/yd³", imperialPrice: "145", metricPrice: "190" },
+  { label: "3,500–4,000 PSI", sub: "$145–$175/yd³", imperialPrice: "160", metricPrice: "209" },
+  { label: "4,500+ PSI", sub: "$165–$195/yd³", imperialPrice: "180", metricPrice: "235" },
+];
+
+const ADD_ON_CONFIG: {
+  key: AddOnKey;
+  label: string;
+  rateSqFt: number;
+  flatFee?: number;
+  note: string;
+}[] = [
+  { key: "grading", label: "Leveling / grading", rateSqFt: 1.2, note: "$0.40–$2.00/sq ft" },
+  { key: "gravel", label: "Compacted gravel base", rateSqFt: 2.0, note: "$1–$3/sq ft" },
+  { key: "wireMesh", label: "Wire mesh (installed)", rateSqFt: 0.25, note: "$0.15–$0.35/sq ft" },
+  { key: "rebar", label: "Rebar grid (installed)", rateSqFt: 1.5, note: "$0.50–$3.00/sq ft" },
+  { key: "sealing", label: "Concrete sealing", rateSqFt: 2.0, note: "$1–$3/sq ft" },
+  { key: "removal", label: "Old slab removal", rateSqFt: 0, flatFee: 800, note: "$600–$1,000 flat" },
+];
+
+const DEFAULT_ADDONS: AddOnState = {
+  grading: false,
+  gravel: false,
+  wireMesh: false,
+  rebar: false,
+  sealing: false,
+  removal: false,
+};
 
 function formatNumber(value: number, decimals = 2): string {
   if (!Number.isFinite(value)) return "—";
@@ -110,6 +163,9 @@ function calculateConcreteCost(
   laborRaw: string,
   deliveryRaw: string,
   wasteRaw: string,
+  bagPriceRaw: string,
+  includeFiber: boolean,
+  addOns: AddOnState,
   unit: UnitSystem,
 ): Calculation {
   const fallbackPrice =
@@ -146,15 +202,26 @@ function calculateConcreteCost(
     };
   }
 
+  const bagUnitPrice = parseFiniteNonNegative(bagPriceRaw, DEFAULT_BAG_PRICE);
+  if (bagUnitPrice === null) {
+    return {
+      ok: false,
+      error: "80-lb bag price must be zero or a positive number.",
+    };
+  }
+
   const steps: string[] = [];
   let area: number | null = null;
+  let areaSqFt: number | null = null;
   let volumeBase: number;
   let volumeTotal: number;
   let cuFt: number;
   let cuYd: number;
   let cuM: number;
   let materialCost: number;
+  let fiberCost = 0;
   let laborAndExtrasCost: number;
+  let addOnsCost = 0;
 
   if (mode === "dimensions") {
     const length = parseFinitePositive(dim1Raw);
@@ -171,12 +238,14 @@ function calculateConcreteCost(
     if (unit === "imperial") {
       const depthFt = depth / 12;
       area = length * width;
+      areaSqFt = area;
       volumeBase = area * depthFt;
       volumeTotal = volumeBase * (1 + wastePct / 100);
       cuFt = volumeTotal;
       cuYd = volumeTotal / 27;
       cuM = volumeTotal * 0.028316846592;
       materialCost = cuYd * unitPrice;
+      fiberCost = includeFiber ? cuYd * FIBER_PREMIUM_YD3 : 0;
       laborAndExtrasCost = area * laborRate;
 
       steps.push(
@@ -185,26 +254,30 @@ function calculateConcreteCost(
         `Thickness = ${formatNumber(depth, 2)} in ÷ 12 = ${formatNumber(depthFt, 4)} ft`,
         `Base volume = ${formatNumber(area, 2)} ft² × ${formatNumber(depthFt, 4)} ft = ${formatNumber(volumeBase, 3)} ft³ (${formatNumber(volumeBase / 27, 3)} yd³)`,
         `Waste allowance (${formatNumber(wastePct, 1)}%) = ${formatNumber((volumeBase / 27) * (wastePct / 100), 3)} yd³`,
-        `Order volume = ${formatNumber(cuYd, 3)} yd³ (${formatNumber(cuFt, 2)} ft³ / ${formatNumber(cuM, 3)} m³)`,
+        `Order volume = ${formatNumber(cuYd, 3)} yd³ (Quarter-yard rounded: ${formatNumber(Math.ceil(cuYd * 4) / 4, 2)} yd³)`,
         `Concrete material cost = ${formatNumber(cuYd, 3)} yd³ × ${formatCurrency(unitPrice)}/yd³ = ${formatCurrency(materialCost)}`,
       );
+      if (fiberCost > 0) {
+        steps.push(
+          `Fiber reinforcement premium = ${formatNumber(cuYd, 3)} yd³ × ${formatCurrency(FIBER_PREMIUM_YD3)}/yd³ = ${formatCurrency(fiberCost)}`,
+        );
+      }
       if (laborRate > 0) {
         steps.push(
           `Labor & finishing = ${formatNumber(area, 2)} ft² × ${formatCurrency(laborRate)}/ft² = ${formatCurrency(laborAndExtrasCost)}`,
         );
       }
-      if (deliveryFee > 0) {
-        steps.push(`Delivery / pump / short-load fee = ${formatCurrency(deliveryFee)}`);
-      }
     } else {
       const depthM = depth / 100;
       area = length * width;
+      areaSqFt = area * 10.7639104167;
       volumeBase = area * depthM;
       volumeTotal = volumeBase * (1 + wastePct / 100);
       cuM = volumeTotal;
       cuFt = volumeTotal * 35.3146667215;
       cuYd = volumeTotal * 1.3079506193;
       materialCost = cuM * unitPrice;
+      fiberCost = includeFiber ? cuM * FIBER_PREMIUM_M3 : 0;
       laborAndExtrasCost = area * laborRate;
 
       steps.push(
@@ -216,13 +289,15 @@ function calculateConcreteCost(
         `Order volume = ${formatNumber(cuM, 4)} m³ (${formatNumber(cuFt, 2)} ft³ / ${formatNumber(cuYd, 3)} yd³)`,
         `Concrete material cost = ${formatNumber(cuM, 4)} m³ × ${formatCurrency(unitPrice)}/m³ = ${formatCurrency(materialCost)}`,
       );
+      if (fiberCost > 0) {
+        steps.push(
+          `Fiber reinforcement premium = ${formatNumber(cuM, 4)} m³ × ${formatCurrency(FIBER_PREMIUM_M3)}/m³ = ${formatCurrency(fiberCost)}`,
+        );
+      }
       if (laborRate > 0) {
         steps.push(
           `Labor & finishing = ${formatNumber(area, 2)} m² × ${formatCurrency(laborRate)}/m² = ${formatCurrency(laborAndExtrasCost)}`,
         );
-      }
-      if (deliveryFee > 0) {
-        steps.push(`Delivery / pump / short-load fee = ${formatCurrency(deliveryFee)}`);
       }
     }
   } else {
@@ -241,21 +316,24 @@ function calculateConcreteCost(
       cuYd = volumeTotal / 27;
       cuM = volumeTotal * 0.028316846592;
       materialCost = cuYd * unitPrice;
+      fiberCost = includeFiber ? cuYd * FIBER_PREMIUM_YD3 : 0;
       laborAndExtrasCost = cuYd * laborRate;
 
       steps.push(
         `Entered base volume = ${formatNumber(directVol, 3)} yd³ (${formatNumber(volumeBase, 2)} ft³)`,
         `Waste allowance (${formatNumber(wastePct, 1)}%) = ${formatNumber(directVol * (wastePct / 100), 3)} yd³`,
-        `Order volume = ${formatNumber(cuYd, 3)} yd³ (${formatNumber(cuFt, 2)} ft³ / ${formatNumber(cuM, 3)} m³)`,
+        `Order volume = ${formatNumber(cuYd, 3)} yd³ (Quarter-yard rounded: ${formatNumber(Math.ceil(cuYd * 4) / 4, 2)} yd³)`,
         `Concrete material cost = ${formatNumber(cuYd, 3)} yd³ × ${formatCurrency(unitPrice)}/yd³ = ${formatCurrency(materialCost)}`,
       );
+      if (fiberCost > 0) {
+        steps.push(
+          `Fiber reinforcement premium = ${formatNumber(cuYd, 3)} yd³ × ${formatCurrency(FIBER_PREMIUM_YD3)}/yd³ = ${formatCurrency(fiberCost)}`,
+        );
+      }
       if (laborRate > 0) {
         steps.push(
           `Labor & placement = ${formatNumber(cuYd, 3)} yd³ × ${formatCurrency(laborRate)}/yd³ = ${formatCurrency(laborAndExtrasCost)}`,
         );
-      }
-      if (deliveryFee > 0) {
-        steps.push(`Delivery / pump / short-load fee = ${formatCurrency(deliveryFee)}`);
       }
     } else {
       volumeBase = directVol;
@@ -264,6 +342,7 @@ function calculateConcreteCost(
       cuFt = volumeTotal * 35.3146667215;
       cuYd = volumeTotal * 1.3079506193;
       materialCost = cuM * unitPrice;
+      fiberCost = includeFiber ? cuM * FIBER_PREMIUM_M3 : 0;
       laborAndExtrasCost = cuM * laborRate;
 
       steps.push(
@@ -272,24 +351,60 @@ function calculateConcreteCost(
         `Order volume = ${formatNumber(cuM, 4)} m³ (${formatNumber(cuFt, 2)} ft³ / ${formatNumber(cuYd, 3)} yd³)`,
         `Concrete material cost = ${formatNumber(cuM, 4)} m³ × ${formatCurrency(unitPrice)}/m³ = ${formatCurrency(materialCost)}`,
       );
+      if (fiberCost > 0) {
+        steps.push(
+          `Fiber reinforcement premium = ${formatNumber(cuM, 4)} m³ × ${formatCurrency(FIBER_PREMIUM_M3)}/m³ = ${formatCurrency(fiberCost)}`,
+        );
+      }
       if (laborRate > 0) {
         steps.push(
           `Labor & placement = ${formatNumber(cuM, 4)} m³ × ${formatCurrency(laborRate)}/m³ = ${formatCurrency(laborAndExtrasCost)}`,
         );
       }
-      if (deliveryFee > 0) {
-        steps.push(`Delivery / pump / short-load fee = ${formatCurrency(deliveryFee)}`);
-      }
     }
   }
 
-  const totalCost = materialCost + laborAndExtrasCost + deliveryFee;
+  for (const cfg of ADD_ON_CONFIG) {
+    if (!addOns[cfg.key]) continue;
+    if (cfg.flatFee !== undefined) {
+      addOnsCost += cfg.flatFee;
+      steps.push(`${cfg.label} = ${formatCurrency(cfg.flatFee)} (flat)`);
+    } else if (areaSqFt !== null) {
+      const itemCost = areaSqFt * cfg.rateSqFt;
+      addOnsCost += itemCost;
+      steps.push(
+        `${cfg.label} = ${formatNumber(areaSqFt, 1)} sq ft × ${formatCurrency(cfg.rateSqFt)}/sq ft = ${formatCurrency(itemCost)}`,
+      );
+    }
+  }
+
+  if (deliveryFee > 0) {
+    steps.push(`Delivery / pump / short-load fee = ${formatCurrency(deliveryFee)}`);
+  }
+
+  const totalCost =
+    materialCost + fiberCost + laborAndExtrasCost + addOnsCost + deliveryFee;
   const orderPrimaryVol = unit === "imperial" ? cuYd : cuM;
   const costPerVolumeUnit = orderPrimaryVol > 0 ? totalCost / orderPrimaryVol : 0;
   const costPerSqUnit = area !== null && area > 0 ? totalCost / area : null;
+  const quarterYdOrder = Math.ceil(cuYd * 4) / 4;
+
+  const bags60lb = Math.ceil(cuFt / BAG_60LB_CU_FT);
+  const bags80lb = Math.ceil(cuFt / BAG_80LB_CU_FT);
+  const bags25kg = Math.ceil(cuM / BAG_25KG_CU_M);
+
+  const diyBagsTotal = bags80lb * bagUnitPrice;
+  const truckCompareTotal = materialCost + deliveryFee;
+  let cheaperRoute: "bags" | "truck" | "tie" = "tie";
+  const routeSavings = Math.abs(diyBagsTotal - truckCompareTotal);
+  if (diyBagsTotal + 0.01 < truckCompareTotal) {
+    cheaperRoute = "bags";
+  } else if (truckCompareTotal + 0.01 < diyBagsTotal) {
+    cheaperRoute = "truck";
+  }
 
   steps.push(
-    `Total estimated cost = ${formatCurrency(materialCost)} + ${formatCurrency(laborAndExtrasCost)} + ${formatCurrency(deliveryFee)} = ${formatCurrency(totalCost)}`,
+    `Total estimated cost = ${formatCurrency(materialCost + fiberCost)} (material) + ${formatCurrency(laborAndExtrasCost)} (labor) + ${formatCurrency(addOnsCost)} (add-ons) + ${formatCurrency(deliveryFee)} (delivery) = ${formatCurrency(totalCost)}`,
   );
 
   const allValues = [
@@ -299,7 +414,9 @@ function calculateConcreteCost(
     cuYd,
     cuM,
     materialCost,
+    fiberCost,
     laborAndExtrasCost,
+    addOnsCost,
     deliveryFee,
     totalCost,
   ];
@@ -316,16 +433,24 @@ function calculateConcreteCost(
     volumeTotal,
     cuFt,
     cuYd,
+    quarterYdOrder,
     cuM,
     materialCost,
+    fiberCost,
     laborAndExtrasCost,
+    addOnsCost,
     deliveryFee,
     totalCost,
     costPerSqUnit,
     costPerVolumeUnit,
-    bags60lb: Math.ceil(cuFt / BAG_60LB_CU_FT),
-    bags80lb: Math.ceil(cuFt / BAG_80LB_CU_FT),
-    bags25kg: Math.ceil(cuM / BAG_25KG_CU_M),
+    bags60lb,
+    bags80lb,
+    bags25kg,
+    bagUnitPrice,
+    diyBagsTotal,
+    truckCompareTotal,
+    cheaperRoute,
+    routeSavings,
     steps,
   };
 
@@ -376,9 +501,14 @@ export default function ConcreteCostCalculatorClient({
   const [dim3, setDim3] = useState(initialDim3 ?? "");
   const [vol, setVol] = useState(initialVol ?? "");
   const [price, setPrice] = useState(initialPrice || defaultPriceStr);
+  const [selectedPsi, setSelectedPsi] = useState<string>("default");
+  const [includeFiber, setIncludeFiber] = useState(false);
   const [labor, setLabor] = useState(initialLabor ?? "");
+  const [finishPreset, setFinishPreset] = useState<FinishPresetId>("custom");
   const [delivery, setDelivery] = useState(initialDelivery ?? "");
   const [waste, setWaste] = useState(initialWaste || "10");
+  const [bagPrice, setBagPrice] = useState(String(DEFAULT_BAG_PRICE));
+  const [addOns, setAddOns] = useState<AddOnState>(DEFAULT_ADDONS);
   const [unit, setUnit] = useState<UnitSystem>(initialNormalizedUnit);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
@@ -400,6 +530,9 @@ export default function ConcreteCostCalculatorClient({
       initialLabor ?? "",
       initialDelivery ?? "",
       initialWaste || "10",
+      String(DEFAULT_BAG_PRICE),
+      false,
+      DEFAULT_ADDONS,
       initialNormalizedUnit,
     );
     return attempt.ok ? attempt.result : null;
@@ -456,6 +589,9 @@ export default function ConcreteCostCalculatorClient({
       labor,
       delivery,
       waste,
+      bagPrice,
+      includeFiber,
+      addOns,
       unit,
     );
     if (!attempt.ok) {
@@ -478,9 +614,14 @@ export default function ConcreteCostCalculatorClient({
         ? String(DEFAULT_PRICE_IMPERIAL)
         : String(DEFAULT_PRICE_METRIC),
     );
+    setSelectedPsi("default");
+    setIncludeFiber(false);
     setLabor("");
+    setFinishPreset("custom");
     setDelivery("");
     setWaste("10");
+    setBagPrice(String(DEFAULT_BAG_PRICE));
+    setAddOns(DEFAULT_ADDONS);
     setError("");
     setResult(null);
     setCopied(false);
@@ -528,7 +669,9 @@ export default function ConcreteCostCalculatorClient({
       );
     }
 
+    setSelectedPsi("default");
     setLabor("");
+    setFinishPreset("custom");
     setUnit(nextUnit);
     setResult(null);
     setError("");
@@ -538,8 +681,28 @@ export default function ConcreteCostCalculatorClient({
   function handleModeChange(nextMode: InputMode) {
     if (nextMode === mode) return;
     setMode(nextMode);
+    setFinishPreset("custom");
     setResult(null);
     setError("");
+    setCopied(false);
+  }
+
+  function handleSelectFinish(preset: FinishPresetId) {
+    setFinishPreset(preset);
+    if (preset === "diy") {
+      setLabor("0");
+    } else if (preset === "broom") {
+      setLabor(unit === "imperial" ? "4" : "43");
+    } else if (preset === "stamped") {
+      setLabor(unit === "imperial" ? "13.5" : "145");
+    }
+    setResult(null);
+    setCopied(false);
+  }
+
+  function toggleAddOn(key: AddOnKey) {
+    setAddOns((prev) => ({ ...prev, [key]: !prev[key] }));
+    setResult(null);
     setCopied(false);
   }
 
@@ -699,7 +862,7 @@ export default function ConcreteCostCalculatorClient({
                     setResult(null);
                     setCopied(false);
                   }}
-                  placeholder={unit === "imperial" ? "e.g. 10" : "e.g. 3"}
+                  placeholder={unit === "imperial" ? "e.g. 20" : "e.g. 6"}
                   className={inputClass}
                 />
               </div>
@@ -765,7 +928,7 @@ export default function ConcreteCostCalculatorClient({
                   setResult(null);
                   setCopied(false);
                 }}
-                placeholder={unit === "imperial" ? "e.g. 2.5" : "e.g. 2.0"}
+                placeholder={unit === "imperial" ? "e.g. 5.5" : "e.g. 4.2"}
                 className={inputClass}
               />
             </div>
@@ -778,7 +941,7 @@ export default function ConcreteCostCalculatorClient({
             >
               Concrete price ($/{unit === "imperial" ? "yd³" : "m³"})
               <span className="text-[11px] font-normal text-slate-500">
-                Typical: {unit === "imperial" ? "$155/yd³" : "$200/m³"}
+                Default: {unit === "imperial" ? "$155/yd³" : "$200/m³"}
               </span>
             </label>
             <input
@@ -791,12 +954,49 @@ export default function ConcreteCostCalculatorClient({
               value={price}
               onChange={(e) => {
                 setPrice(e.target.value);
+                setSelectedPsi("custom");
                 setResult(null);
                 setCopied(false);
               }}
               placeholder={unit === "imperial" ? "155" : "200"}
               className={inputClass}
             />
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              {PSI_OPTIONS.map((opt) => (
+                <button
+                  key={opt.label}
+                  type="button"
+                  onClick={() => {
+                    setSelectedPsi(opt.label);
+                    setPrice(
+                      unit === "imperial" ? opt.imperialPrice : opt.metricPrice,
+                    );
+                    setResult(null);
+                    setCopied(false);
+                  }}
+                  className={presetBtnClass(selectedPsi === opt.label)}
+                  title={opt.sub}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+            <label className="mt-2 flex cursor-pointer items-center gap-2 text-xs text-slate-700">
+              <input
+                type="checkbox"
+                checked={includeFiber}
+                onChange={(e) => {
+                  setIncludeFiber(e.target.checked);
+                  setResult(null);
+                  setCopied(false);
+                }}
+                className="h-3.5 w-3.5 rounded border-slate-300 text-red-600 focus:ring-red-500"
+              />
+              <span>
+                Add fiber reinforcement (+
+                {unit === "imperial" ? "$11.50/yd³" : "$15/m³"} typical; $8–$15/yd³)
+              </span>
+            </label>
           </div>
 
           <div>
@@ -814,7 +1014,7 @@ export default function ConcreteCostCalculatorClient({
                   : "m³"}
               )
               <span className="text-[11px] font-normal text-slate-500">
-                Optional (e.g. 0 for DIY)
+                Optional (0 for DIY)
               </span>
             </label>
             <input
@@ -826,39 +1026,95 @@ export default function ConcreteCostCalculatorClient({
               value={labor}
               onChange={(e) => {
                 setLabor(e.target.value);
+                setFinishPreset("custom");
                 setResult(null);
                 setCopied(false);
               }}
-              placeholder="e.g. 4.50"
+              placeholder="e.g. 4.00"
               className={inputClass}
             />
+            {mode === "dimensions" && (
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => handleSelectFinish("diy")}
+                  className={presetBtnClass(finishPreset === "diy")}
+                >
+                  DIY ($0)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectFinish("broom")}
+                  className={presetBtnClass(finishPreset === "broom")}
+                >
+                  Broom Finish ($3–$5)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectFinish("stamped")}
+                  className={presetBtnClass(finishPreset === "stamped")}
+                >
+                  Stamped ($8–$19 incl. pour)
+                </button>
+              </div>
+            )}
+            {finishPreset === "stamped" && mode === "dimensions" && (
+              <p className="mt-1.5 rounded-md border border-amber-200 bg-amber-50 p-2 text-[11px] leading-snug text-amber-900">
+                HomeGuide&apos;s $8–$19/sq ft stamped benchmark already includes the
+                concrete pour. Set concrete price to $0 or switch to an add-on rate if
+                you do not want to double-count ready-mix material.
+              </p>
+            )}
           </div>
 
-          <div>
-            <label
-              htmlFor={`${id}-delivery`}
-              className="mb-1.5 flex justify-between gap-2 text-sm font-semibold text-slate-800"
-            >
-              Delivery / short-load fee ($)
-              <span className="text-[11px] font-normal text-slate-500">
-                Optional flat fee
-              </span>
-            </label>
-            <input
-              id={`${id}-delivery`}
-              type="number"
-              min="0"
-              step="any"
-              inputMode="decimal"
-              value={delivery}
-              onChange={(e) => {
-                setDelivery(e.target.value);
-                setResult(null);
-                setCopied(false);
-              }}
-              placeholder="e.g. 125"
-              className={inputClass}
-            />
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor={`${id}-delivery`}
+                className="mb-1.5 block text-sm font-semibold text-slate-800"
+              >
+                Delivery / short-load ($)
+              </label>
+              <input
+                id={`${id}-delivery`}
+                type="number"
+                min="0"
+                step="any"
+                inputMode="decimal"
+                value={delivery}
+                onChange={(e) => {
+                  setDelivery(e.target.value);
+                  setResult(null);
+                  setCopied(false);
+                }}
+                placeholder="e.g. 125"
+                className={inputClass}
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor={`${id}-bag-price`}
+                className="mb-1.5 block text-sm font-semibold text-slate-800"
+              >
+                80-lb bag price ($)
+              </label>
+              <input
+                id={`${id}-bag-price`}
+                type="number"
+                min="0"
+                step="any"
+                inputMode="decimal"
+                value={bagPrice}
+                onChange={(e) => {
+                  setBagPrice(e.target.value);
+                  setResult(null);
+                  setCopied(false);
+                }}
+                placeholder="7.50"
+                className={inputClass}
+              />
+            </div>
           </div>
 
           <div>
@@ -894,6 +1150,44 @@ export default function ConcreteCostCalculatorClient({
               Covers uneven subgrade depth, formwork deflection, and chute washout.
             </p>
           </div>
+
+          <fieldset className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+            <legend className="px-1 text-xs font-semibold uppercase tracking-wide text-slate-600">
+              Optional 2026 Site &amp; Reinforcement Add-Ons
+            </legend>
+            <div className="mt-1.5 space-y-1.5">
+              {ADD_ON_CONFIG.map((cfg) => {
+                const disabled = mode === "volume" && cfg.flatFee === undefined;
+                return (
+                  <label
+                    key={cfg.key}
+                    className={`flex items-center justify-between gap-2 text-xs ${
+                      disabled ? "cursor-not-allowed text-slate-400" : "cursor-pointer text-slate-700"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        checked={addOns[cfg.key]}
+                        disabled={disabled}
+                        onChange={() => toggleAddOn(cfg.key)}
+                        className="h-3.5 w-3.5 rounded border-slate-300 text-red-600 focus:ring-red-500"
+                      />
+                      <span>{cfg.label}</span>
+                    </span>
+                    <span className="font-mono text-[11px] text-slate-500">
+                      {cfg.note}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+            {mode === "volume" && (
+              <p className="mt-2 text-[11px] text-slate-500">
+                Switch to By Dimensions to enable per-sq-ft add-ons.
+              </p>
+            )}
+          </fieldset>
 
           <button
             type="submit"
@@ -957,7 +1251,9 @@ export default function ConcreteCostCalculatorClient({
                       : formatNumber(result.cuM)}
                   </p>
                   <p className="mt-1 text-xs text-slate-600">
-                    {formatNumber(result.cuFt)} cu ft
+                    {unit === "imperial"
+                      ? `Order ${formatNumber(result.quarterYdOrder, 2)} yd³ (0.25 yd³ increment) · ${formatNumber(result.cuFt)} cu ft`
+                      : `${formatNumber(result.cuFt)} cu ft (${formatNumber(result.cuYd)} yd³)`}
                   </p>
                 </div>
               </div>
@@ -972,10 +1268,22 @@ export default function ConcreteCostCalculatorClient({
                       <span>Concrete material:</span>
                       <strong>{formatCurrency(result.materialCost)}</strong>
                     </li>
+                    {result.fiberCost > 0 && (
+                      <li className="flex justify-between">
+                        <span>Fiber premium:</span>
+                        <strong>{formatCurrency(result.fiberCost)}</strong>
+                      </li>
+                    )}
                     <li className="flex justify-between">
                       <span>Labor &amp; finishing:</span>
                       <strong>{formatCurrency(result.laborAndExtrasCost)}</strong>
                     </li>
+                    {result.addOnsCost > 0 && (
+                      <li className="flex justify-between">
+                        <span>Site &amp; rebar add-ons:</span>
+                        <strong>{formatCurrency(result.addOnsCost)}</strong>
+                      </li>
+                    )}
                     <li className="flex justify-between">
                       <span>Delivery / flat fees:</span>
                       <strong>{formatCurrency(result.deliveryFee)}</strong>
@@ -984,27 +1292,73 @@ export default function ConcreteCostCalculatorClient({
                 </div>
                 <div className="rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
                   <p className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                    Bagged Alternative Quantities
+                    Bagged Alternative (45 × 80-lb / yd³)
                   </p>
                   <ul className="space-y-1 font-mono text-xs text-slate-800 sm:text-sm">
                     <li className="flex justify-between">
-                      <span>60 lb bags (0.45 ft³):</span>
-                      <strong>{result.bags60lb}</strong>
+                      <span>80 lb bags (0.60 ft³):</span>
+                      <strong>{result.bags80lb} bags</strong>
                     </li>
                     <li className="flex justify-between">
-                      <span>80 lb bags (0.60 ft³):</span>
-                      <strong>{result.bags80lb}</strong>
+                      <span>60 lb bags (0.45 ft³):</span>
+                      <strong>{result.bags60lb} bags</strong>
                     </li>
                     <li className="flex justify-between">
                       <span>25 kg bags (0.0125 m³):</span>
-                      <strong>{result.bags25kg}</strong>
+                      <strong>{result.bags25kg} bags</strong>
                     </li>
                   </ul>
                 </div>
               </div>
 
+              <div className="rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                    DIY 80-lb Bags vs. Ready-Mix Truck (Material + Delivery)
+                  </p>
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                      result.cheaperRoute === "bags"
+                        ? "bg-emerald-100 text-emerald-800"
+                        : "bg-red-100 text-red-800"
+                    }`}
+                  >
+                    {result.cheaperRoute === "bags"
+                      ? `DIY Bags save ${formatCurrency(result.routeSavings)}`
+                      : result.cheaperRoute === "truck"
+                        ? `Ready-Mix Truck saves ${formatCurrency(result.routeSavings)}`
+                        : "Same material cost"}
+                  </span>
+                </div>
+                <div className="mt-2 grid gap-2 font-mono text-xs text-slate-800 sm:grid-cols-2">
+                  <div className="rounded-lg bg-slate-50 p-2.5">
+                    <span className="text-slate-500">
+                      {result.bags80lb} × 80-lb bags @ {formatCurrency(result.bagUnitPrice)}:
+                    </span>{" "}
+                    <strong className="text-slate-900">
+                      {formatCurrency(result.diyBagsTotal)}
+                    </strong>
+                  </div>
+                  <div className="rounded-lg bg-slate-50 p-2.5">
+                    <span className="text-slate-500">Ready-mix truck + delivery:</span>{" "}
+                    <strong className="text-slate-900">
+                      {formatCurrency(result.truckCompareTotal)}
+                    </strong>
+                  </div>
+                </div>
+                <p className="mt-2 text-[11px] text-slate-600">
+                  {result.cuYd < 1
+                    ? "Under ~1 yd³, bagged concrete is usually easier than scheduling a minimum-load truck."
+                    : result.cuYd >= 2
+                      ? "Past 2 yd³, ordering a ready-mix truck wins clearly on both cost and mixing labor."
+                      : "Around 1–2 yd³ is the break-even zone—compare your local delivery fee against mixing 45+ bags."}
+                </p>
+              </div>
+
               <p className="rounded-lg border border-amber-200 bg-amber-50 p-2.5 text-[11px] leading-relaxed text-amber-900">
-                Ready-mix suppliers often charge short-load fees for orders under 3 to 5 cubic yards (or 2 to 4 m³) plus extra fees for high-PSI mixes, fiber reinforcement, or pump trucks. Confirm delivered quotes locally.
+                Ready-mix plants typically bill in 0.25 yd³ increments and may charge
+                short-load fees under 3–5 yd³. National planning range: $120–$200/yd³
+                (CyanBuild, 2026); confirm your local plant&apos;s delivered quote.
               </p>
 
               {visual}
@@ -1036,7 +1390,8 @@ export default function ConcreteCostCalculatorClient({
                 Your concrete cost estimate will appear here
               </h3>
               <p className="mt-1 text-xs text-slate-500">
-                Enter your slab dimensions or concrete volume along with unit pricing to calculate total project cost.
+                Enter your slab dimensions or concrete volume along with PSI pricing,
+                bag price, and finish options to calculate total project cost.
               </p>
             </div>
           )}
