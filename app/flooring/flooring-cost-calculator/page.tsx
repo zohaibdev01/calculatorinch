@@ -25,9 +25,9 @@ const SITE_URL = (
 const PAGE_PATH = "/flooring/flooring-cost-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Flooring Cost Calculator: Material, Labor & Total Cost";
+const TITLE = "Flooring Cost Calculator: Hardwood, Laminate & Vinyl (2026)";
 const DESCRIPTION =
-  "Estimate total flooring cost including material with waste, labor, underlayment, supplies, removal, sales tax, and contingency per sq ft.";
+  "Estimate hardwood, laminate and vinyl cost per sq ft installed or DIY. Material, labor, removal and waste for any room size.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -52,7 +52,7 @@ const faqs = [
   {
     question: "How much does flooring installation cost?",
     answer:
-      "Typical installed flooring costs generally range from roughly $2 to $25 per sq ft depending on material and labor — with carpet and laminate often around $2–$8/sq ft, vinyl plank (LVP/LVT) around $3–$10/sq ft, engineered hardwood around $5–$12/sq ft, ceramic or porcelain tile around $5–$15/sq ft, solid hardwood around $8–$15/sq ft, and natural stone tile around $10–$25/sq ft. Subfloor prep, stairs, furniture moving, and old floor removal may add extra.",
+      "Per HomeGuide's February 5, 2026 flooring guide, installed flooring averages $4–$15 per sq ft overall ($2–$7/sq ft materials and $2–$8/sq ft labor). By material, installed totals run $4–$14/sq ft for laminate, $4–$16/sq ft for vinyl LVP/LVT, $7–$20/sq ft for engineered hardwood, and $11–$25/sq ft for solid hardwood (Feb 2026 guide), while tile runs $10–$50/sq ft.",
   },
   {
     question: "How do I calculate the total cost of flooring?",
@@ -62,22 +62,32 @@ const faqs = [
   {
     question: "How do you calculate price per square foot for flooring?",
     answer:
-      "Divide the total cost (either material alone, labor alone, or the all-in project total) by the floor area in square feet. For example, a $975 total project for a 120 sq ft room equals $8.13 per sq ft all-in.",
+      "Divide the total cost (either material alone, labor alone, or the all-in project total) by the floor area in square feet. For example, a $975.62 total project for a 120 sq ft room equals $8.13 per sq ft all-in.",
   },
   {
     question: "How much does flooring cost for 1,000 square feet?",
     answer:
-      "For 1,000 sq ft (plus typical waste), total installed costs commonly range from roughly $2,500–$8,000+ for budget or mid-range laminate, vinyl plank, or carpet, and higher for engineered wood, tile, or solid hardwood depending on material grade, subfloor condition, and local labor rates.",
+      "Per HomeGuide's February 5, 2026 flooring guide, 1,000 sq ft of installed flooring runs $4,000–$15,000 overall (and 500 sq ft runs $2,000–$7,500). Derived per-material 1,000 sq ft totals run $4,000–$14,000 installed ($1,100–$6,600 DIY material w/ 10% waste) for laminate, $4,000–$16,000 ($2,200–$11,000 DIY) for vinyl LVP/LVT, and $11,000–$25,000 ($4,400–$16,500 DIY) for solid hardwood.",
+  },
+  {
+    question: "How much laminate do I need?",
+    answer:
+      "Multiply net room area (Length × Width) by (1 + Waste % ÷ 100), then divide by the square-foot coverage per carton and round up to whole boxes. For exact plank and box counts, use our Laminate Flooring Calculator.",
+  },
+  {
+    question: "How to calculate carpet costs?",
+    answer:
+      "Multiply room length by width (in feet) to find square feet, divide by 9 to convert to square yards, add 10% waste for seams and pattern matching, and multiply by carpet + pad + installation rates. You can size rolls and seams with our Carpet Calculator.",
+  },
+  {
+    question: "How much does it cost to have 1000 sq ft of hardwood refinished?",
+    answer:
+      "No verified 2026 hardwood refinishing dollar figure is included in our sourced 2026 data, so we do not publish an unverified refinishing rate. If you are comparing new hardwood material or replacement quantities instead, use our Hardwood Flooring Calculator.",
   },
   {
     question: "Is it cheaper to install flooring yourself?",
     answer:
-      "Yes — DIY installation eliminates the labor line, which often represents 30–50% of an installed flooring project. Floating laminate and luxury vinyl plank (LVP) are generally more DIY-friendly than tile, solid hardwood, stairs, or complex herringbone layouts.",
-  },
-  {
-    question: "What affects flooring installation and replacement cost?",
-    answer:
-      "Key cost drivers include flooring material and grade, room size and shape (more corners and cuts increase labor), subfloor leveling or repairs, old flooring removal, stair treads and risers, transition strips, and local labor rates.",
+      "Yes — HomeGuide (Feb 5, 2026) notes that DIY installation saves on labor ($2–$8/sq ft typical overall), leaving you with material-only costs ($1–$6/sq ft for laminate, $2–$10/sq ft for vinyl LVP/LVT, or $4–$15/sq ft for hardwood). Secondary Angi data notes around 30% typical DIY savings.",
   },
   {
     question: "Do I pay sales tax on flooring labor?",
@@ -87,17 +97,12 @@ const faqs = [
   {
     question: "How much does it cost to remove old flooring?",
     answer:
-      "Old flooring removal often runs around $1 to $4 per sq ft depending on flooring type and debris disposal — carpet is typically on the lower end, hardwood in the middle, and glued tile or stone higher due to removal effort and dust.",
+      "Per HomeGuide's February 5, 2026 flooring guide, old carpet removal typically runs $0.70–$1.60 per sq ft, while old tile removal runs $2–$7 per sq ft depending on adhesive and disposal.",
   },
   {
-    question: "Should I add a contingency to my flooring budget?",
+    question: "Should I add a contingency and extra waste to my flooring budget?",
     answer:
-      "Yes. A 5–10% contingency buffer helps cover unexpected subfloor repairs, extra transitions, stair trim, or minor scope changes, especially in older homes.",
-  },
-  {
-    question: "Should I buy extra flooring to account for waste?",
-    answer:
-      "Yes. Adding about 10% waste for straight lays and 15–20% for diagonal, herringbone, or patterned layouts accounts for cut-offs, mistakes, and future spot repairs from the same batch.",
+      "Yes. Adding about 10% waste for straight lays (15–20% for diagonal or herringbone) covers cut-offs and whole boxes, while a 5–10% contingency buffer covers unexpected subfloor repairs or transitions.",
   },
 ];
 
@@ -232,6 +237,7 @@ async function CalculatorSection({
       initialDeductArea={readParam(params.da)}
       initialWaste={readParam(params.waste)}
       initialMaterialCost={readParam(params.mc)}
+      initialBoxCoverage={readParam(params.bc)}
       initialUnderlaymentCost={readParam(params.uc)}
       initialSuppliesCost={readParam(params.sc)}
       initialLaborMode={readParam(params.lm)}
@@ -304,10 +310,9 @@ export default function FlooringCostCalculatorPage({
               Flooring Cost Calculator
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              Estimate the total cost of a flooring installation or replacement
-              project — material with waste, labor, underlayment, supplies, old
-              flooring removal, tax, and contingency. See your all-in total and
-              cost per sq ft or sq m right away.
+              Estimate hardwood, laminate, vinyl, carpet, and tile flooring
+              costs installed or DIY — including boxes needed, labor,
+              underlayment, supplies, removal, tax, and contingency.
             </p>
           </header>
 
@@ -348,13 +353,14 @@ export default function FlooringCostCalculatorPage({
               How much does flooring cost?
             </h2>
             <p className="leading-7 text-slate-800">
-              Installed flooring commonly runs about $2–$25 per sq ft depending
-              on material and labor — with carpet and laminate often around
-              $2–$8/sq ft, vinyl plank around $3–$10/sq ft, engineered hardwood
-              around $5–$12/sq ft, tile around $5–$15/sq ft, and solid hardwood
-              or stone higher. Multiply net area with waste by material price,
-              add labor on net area, apply tax to goods, and add a 5–10%
-              contingency buffer.
+              All flooring installed runs <strong>$4–$15 per sq ft</strong> on
+              average ($2–$7/sq ft materials and $2–$8/sq ft labor; HomeGuide,
+              Feb 5, 2026). Installed totals run <strong>$4–$14/sq ft</strong>{" "}
+              for laminate, <strong>$4–$16/sq ft</strong> for vinyl LVP/LVT,{" "}
+              <strong>$7–$20/sq ft</strong> for engineered hardwood, and{" "}
+              <strong>$11–$25/sq ft</strong> for solid hardwood. Multiply net
+              area with waste by material price, add labor on net area, apply
+              tax to goods, and add a 5–10% contingency buffer.
             </p>
           </section>
 
@@ -382,39 +388,42 @@ export default function FlooringCostCalculatorPage({
                 <p className="mt-2 font-mono text-sm leading-7 text-slate-800">
                   Net Area = (Room Length × Width) − Deductions
                   <br />
-                  Material Cost = Net Area × (1 + Waste %) × Price/sq ft
+                  Material Area = Net Area × (1 + Waste %)
+                  <br />
+                  Boxes Needed = ceil(Material Area ÷ Coverage per Box)
+                  <br />
+                  Material Cost = Material Area × Price/sq ft
                   <br />
                   Labor Cost = Net Area × Rate/sq ft &nbsp;OR&nbsp; Hours ×
                   Hourly Rate
                   <br />
                   Goods Subtotal = Material + Underlayment + Supplies
                   <br />
-                  Tax = Goods Subtotal × Tax %
+                  DIY Total = Goods Subtotal + (Goods Subtotal × Tax %)
                   <br />
-                  Subtotal = Goods + Labor + Removal + Tax
+                  Pro Subtotal = DIY Total + Labor + Removal
                   <br />
-                  Contingency = Subtotal × Contingency %
-                  <br />
-                  <strong>Total = Subtotal + Contingency</strong>
+                  <strong>Pro Total = Pro Subtotal × (1 + Contingency %)</strong>
                 </p>
               </div>
               <p className="mt-4 leading-7 text-slate-700">
                 For example, a 12 ft × 10 ft room (120 sq ft net) with $4/sq ft
-                flooring, 10% waste (132 sq ft material), $2.50/sq ft labor
+                laminate, 10% waste (132 sq ft material), $2.50/sq ft labor
                 ($300), $0.50/sq ft underlayment ($60), 7% tax on goods ($41.16),
                 and 5% contingency ($46.46) comes to <strong>$975.62</strong>{" "}
-                ($8.13 per sq ft).
+                installed ($8.13/sq ft), or <strong>$629.16</strong> DIY
+                materials + tax.
               </p>
             </section>
 
-            {/* Cost per sq ft table */}
+            {/* Dated 2026 Cost per sq ft table */}
             <section id="cost-table" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <DollarSign
                   aria-hidden="true"
                   className="h-5 w-5 text-red-700"
                 />
-                Typical material &amp; installed cost per sq ft
+                2026 Flooring Cost Benchmarks (Material, Labor &amp; Installed)
               </h2>
               <div className="overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full text-sm">
@@ -424,13 +433,16 @@ export default function FlooringCostCalculatorPage({
                         Material
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        Material $
+                        Material only $/sq ft (DIY basis)
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        Installed $
+                        Labor $/sq ft
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        Typical Use
+                        Installed total $/sq ft
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Source / date
                       </th>
                     </tr>
                   </thead>
@@ -440,12 +452,19 @@ export default function FlooringCostCalculatorPage({
                         scope="row"
                         className="p-3 text-left font-semibold text-slate-700"
                       >
-                        Carpet
+                        Hardwood (all types)
                       </th>
-                      <td className="p-3 text-slate-600">$1–4</td>
-                      <td className="p-3 text-slate-600">$2–8</td>
                       <td className="p-3 text-slate-600">
-                        Bedrooms, basements, stairs
+                        $4–$15 (flooring guide); $6–$15 (hardwood page)
+                      </td>
+                      <td className="p-3 text-slate-600">$3–$10</td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $11–$25 solid (Feb 2026); $9–$20 engineered (Aug 2025) /
+                        $7–$20 engineered (Feb 2026)
+                      </td>
+                      <td className="p-3 text-xs text-slate-500">
+                        HomeGuide flooring guide (Feb 5, 2026); HomeGuide
+                        hardwood page (byline Aug 4, 2025)
                       </td>
                     </tr>
                     <tr>
@@ -455,10 +474,15 @@ export default function FlooringCostCalculatorPage({
                       >
                         Laminate
                       </th>
-                      <td className="p-3 text-slate-600">$1–4</td>
-                      <td className="p-3 text-slate-600">$2–8</td>
-                      <td className="p-3 text-slate-600">
-                        Budget-friendly floating floor
+                      <td className="p-3 text-slate-600">$1–$6</td>
+                      <td className="p-3 text-slate-600">$3–$8</td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $4–$14
+                      </td>
+                      <td className="p-3 text-xs text-slate-500">
+                        HomeGuide flooring guide (Feb 5, 2026) for
+                        material/installed; laminate page (byline Sep 27, 2024)
+                        for labor
                       </td>
                     </tr>
                     <tr>
@@ -466,120 +490,219 @@ export default function FlooringCostCalculatorPage({
                         scope="row"
                         className="p-3 text-left font-semibold text-slate-700"
                       >
-                        Vinyl (LVP / LVT)
+                        Vinyl LVP / LVT
                       </th>
-                      <td className="p-3 text-slate-600">$1–6</td>
-                      <td className="p-3 text-slate-600">$3–10</td>
-                      <td className="p-3 text-slate-600">
-                        Waterproof, high-traffic living areas
+                      <td className="p-3 text-slate-600">$2–$10</td>
+                      <td className="p-3 text-slate-600">$2–$6</td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $4–$16
                       </td>
-                    </tr>
-                    <tr>
-                      <th
-                        scope="row"
-                        className="p-3 text-left font-semibold text-slate-700"
-                      >
-                        Engineered Hardwood
-                      </th>
-                      <td className="p-3 text-slate-600">$3–10</td>
-                      <td className="p-3 text-slate-600">$5–12</td>
-                      <td className="p-3 text-slate-600">
-                        Real wood veneer, versatile subfloors
-                      </td>
-                    </tr>
-                    <tr>
-                      <th
-                        scope="row"
-                        className="p-3 text-left font-semibold text-slate-700"
-                      >
-                        Ceramic / Porcelain Tile
-                      </th>
-                      <td className="p-3 text-slate-600">$2–8</td>
-                      <td className="p-3 text-slate-600">$5–15</td>
-                      <td className="p-3 text-slate-600">
-                        Kitchens, bathrooms, entryways
-                      </td>
-                    </tr>
-                    <tr>
-                      <th
-                        scope="row"
-                        className="p-3 text-left font-semibold text-slate-700"
-                      >
-                        Solid Hardwood
-                      </th>
-                      <td className="p-3 text-slate-600">$4–12</td>
-                      <td className="p-3 text-slate-600">$8–15</td>
-                      <td className="p-3 text-slate-600">
-                        Long-term living spaces, refinishable
-                      </td>
-                    </tr>
-                    <tr>
-                      <th
-                        scope="row"
-                        className="p-3 text-left font-semibold text-slate-700"
-                      >
-                        Natural Stone Tile
-                      </th>
-                      <td className="p-3 text-slate-600">$5–20</td>
-                      <td className="p-3 text-slate-600">$10–25</td>
-                      <td className="p-3 text-slate-600">
-                        Baths, foyers, accent floors
+                      <td className="p-3 text-xs text-slate-500">
+                        HomeGuide flooring guide (Feb 5, 2026) for
+                        material/installed; luxury vinyl page (byline Jun 3,
+                        2025) for labor
                       </td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <p className="mt-3 text-xs text-slate-500">
-                Broad benchmark ranges. Actual pricing varies by brand, plank or
-                tile size, subfloor condition, stairs, and local installer rates.
+              <p className="mt-3 text-xs leading-5 text-slate-600">
+                <strong>DIY figure = material range only.</strong> No sourced
+                DIY $/sq ft total exists — HomeGuide (Feb 5, 2026) states DIY
+                labor savings qualitatively only. Secondary Angi installed
+                extracts differ (hardwood $6–$12, laminate $3–$13, vinyl $2–$14
+                flooring guide / $2–$22 vinyl page) and are not merged above.
               </p>
             </section>
 
-            {/* Worked example */}
+            {/* Add-ons table */}
+            <section id="addons-table" className="mb-10 scroll-mt-6">
+              <h2 className="mb-3 text-xl font-bold text-slate-950">
+                Additional Flooring Costs: Removal, Underlayment &amp; Subfloor
+                Prep
+              </h2>
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Add-on
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Range
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Source / date
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        Underlayment, installed
+                      </th>
+                      <td className="p-3 text-slate-600">$0.50–$3.50/sq ft</td>
+                      <td className="p-3 text-xs text-slate-500">HomeGuide flooring guide, Feb 5, 2026</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        Carpet padding, installed
+                      </th>
+                      <td className="p-3 text-slate-600">$0.75–$1.75/sq ft</td>
+                      <td className="p-3 text-xs text-slate-500">HomeGuide flooring guide, Feb 5, 2026</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        Subfloor replacement (materials + labor)
+                      </th>
+                      <td className="p-3 text-slate-600">$2.20–$4.75/sq ft</td>
+                      <td className="p-3 text-xs text-slate-500">HomeGuide flooring guide, Feb 5, 2026</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        Remove old carpet
+                      </th>
+                      <td className="p-3 text-slate-600">$0.70–$1.60/sq ft</td>
+                      <td className="p-3 text-xs text-slate-500">HomeGuide flooring guide, Feb 5, 2026</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        Remove old tile
+                      </th>
+                      <td className="p-3 text-slate-600">$2–$7/sq ft</td>
+                      <td className="p-3 text-xs text-slate-500">HomeGuide flooring guide, Feb 5, 2026</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        Furniture moving
+                      </th>
+                      <td className="p-3 text-slate-600">$25–$75/room</td>
+                      <td className="p-3 text-xs text-slate-500">HomeGuide flooring guide, Feb 5, 2026</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        Carpet stairs
+                      </th>
+                      <td className="p-3 text-slate-600">$10–$45/step ($150–$600 avg)</td>
+                      <td className="p-3 text-xs text-slate-500">HomeGuide flooring guide, Feb 5, 2026</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 text-xs leading-5 text-slate-600">
+                Rates vary by region. FlooringCalcs (updated April 12, 2026)
+                notes adjusting ±10–30% yourself for local markets; request 2–3
+                local quotes for your ZIP code.
+              </p>
+            </section>
+
+            {/* 500 / 1,000 sq ft totals */}
+            <section id="project-size-totals" className="mb-10 scroll-mt-6">
+              <h2 className="mb-3 text-xl font-bold text-slate-950">
+                500 &amp; 1,000 Sq Ft Flooring Cost Totals
+              </h2>
+              <p className="mb-4 leading-7 text-slate-700">
+                Per HomeGuide (Feb 5, 2026), stated all-flooring installed
+                totals run <strong>$2,000–$7,500</strong> for{" "}
+                <strong>500 sq ft</strong> and <strong>$4,000–$15,000</strong>{" "}
+                for <strong>1,000 sq ft</strong>. The per-material 1,000 sq ft
+                table below is <strong>derived</strong> by multiplying the Feb
+                2026 per-sq-ft ranges by 1,000 sq ft (with 10% waste applied to
+                DIY material only):
+              </p>
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Material (1,000 sq ft)
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        DIY Material w/ 10% Waste (Derived)
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Pro Installed Total (Derived)
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        Laminate
+                      </th>
+                      <td className="p-3 text-slate-600">
+                        $1,100–$6,600 derived ($1–$6 × 1.10 × 1,000)
+                      </td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $4,000–$14,000 derived ($4–$14 × 1,000)
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        Vinyl (LVP / LVT)
+                      </th>
+                      <td className="p-3 text-slate-600">
+                        $2,200–$11,000 derived ($2–$10 × 1.10 × 1,000)
+                      </td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $4,000–$16,000 derived ($4–$16 × 1,000)
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        Solid Hardwood
+                      </th>
+                      <td className="p-3 text-slate-600">
+                        $4,400–$16,500 derived ($4–$15 × 1.10 × 1,000)
+                      </td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $11,000–$25,000 derived ($11–$25 × 1,000)
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            {/* Worked examples */}
             <section id="worked-example" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <Ruler aria-hidden="true" className="h-5 w-5 text-red-700" />
-                Worked example: 120 sq ft laminate install
+                Worked examples: 120 sq ft room &amp; 1,000 sq ft comparison
               </h2>
               <p className="leading-7 text-slate-700">
-                Suppose you are pricing a 12 ft × 10 ft room with $4/sq ft
-                laminate, 10% waste, $2.50/sq ft labor, $0.50/sq ft underlayment,
-                7% tax on goods, and 5% contingency:
+                <strong>Example 1 (120 sq ft laminate install):</strong> A 12 ft
+                × 10 ft room with $4/sq ft laminate, 10% waste, $2.50/sq ft
+                labor, $0.50/sq ft underlayment, 7% tax on goods, and 5%
+                contingency:
               </p>
               <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-slate-700">
                 <li>
-                  <strong>Net Area:</strong> 12 × 10 = 120 sq ft.
+                  <strong>Net Area:</strong> 12 × 10 = 120 sq ft (Material area
+                  with 10% waste = 132 sq ft).
                 </li>
                 <li>
-                  <strong>Material Area (with waste):</strong> 120 × 1.10 = 132
-                  sq ft.
+                  <strong>Goods &amp; Tax:</strong> Material ($528) +
+                  Underlayment ($60) = $588; Tax (7%) = $41.16 →{" "}
+                  <strong>DIY Total = $629.16</strong>.
                 </li>
                 <li>
-                  <strong>Material Cost:</strong> 132 × $4 = $528.
-                </li>
-                <li>
-                  <strong>Underlayment:</strong> 120 × $0.50 = $60.
-                </li>
-                <li>
-                  <strong>Labor:</strong> 120 × $2.50 = $300.
-                </li>
-                <li>
-                  <strong>Goods Subtotal:</strong> $528 + $60 = $588.
-                </li>
-                <li>
-                  <strong>Sales Tax (7%):</strong> $588 × 0.07 = $41.16.
-                </li>
-                <li>
-                  <strong>Subtotal:</strong> $588 + $300 + $41.16 = $929.16.
-                </li>
-                <li>
-                  <strong>Contingency (5%):</strong> $929.16 × 0.05 = $46.46.
-                </li>
-                <li>
-                  <strong>Total:</strong> $929.16 + $46.46 ={" "}
-                  <strong>$975.62</strong> — about $8.13 per sq ft.
+                  <strong>Labor &amp; Contingency:</strong> Labor ($300) brings
+                  subtotal to $929.16; 5% contingency ($46.46) →{" "}
+                  <strong>Pro Total = $975.62</strong> ($8.13/sq ft).
                 </li>
               </ul>
+              <p className="mt-4 leading-7 text-slate-700">
+                <strong>Example 2 (1,000 sq ft derived comparison):</strong> At
+                1,000 sq ft net (1,100 sq ft material with 10% waste), derived
+                DIY material vs pro installed ranges run{" "}
+                <strong>$1,100–$6,600 DIY / $4,000–$14,000 installed</strong>{" "}
+                for laminate,{" "}
+                <strong>$2,200–$11,000 DIY / $4,000–$16,000 installed</strong>{" "}
+                for vinyl LVP/LVT, and{" "}
+                <strong>$4,400–$16,500 DIY / $11,000–$25,000 installed</strong>{" "}
+                for solid hardwood (all derived from HomeGuide Feb 5, 2026).
+              </p>
             </section>
 
             {/* Planning tips */}
@@ -654,16 +777,48 @@ export default function FlooringCostCalculatorPage({
                 Related Flooring Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Calculate exact box and square-footage needs first with our 
-                <Link href="/flooring/flooring-calculator" className="font-semibold text-red-700 underline hover:text-red-800">Flooring Calculator</Link>
-                , 
-                <Link href="/flooring/floor-area-calculator" className="font-semibold text-red-700 underline hover:text-red-800">Floor Area Calculator</Link>
-                , 
-                <Link href="/flooring/hardwood-flooring-calculator" className="font-semibold text-red-700 underline hover:text-red-800">Hardwood Flooring Calculator</Link>
-                , and 
-                <Link href="/flooring/laminate-flooring-calculator" className="font-semibold text-red-700 underline hover:text-red-800">Laminate Flooring Calculator</Link>
-                , or browse our 
-                <Link href="/flooring" className="font-semibold text-red-700 underline hover:text-red-800">full flooring calculator directory</Link>
+                Calculate exact box and square-footage needs first with our{" "}
+                <Link
+                  href="/flooring/flooring-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  Flooring Calculator
+                </Link>
+                ,{" "}
+                <Link
+                  href="/flooring/floor-area-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  Floor Area Calculator
+                </Link>
+                ,{" "}
+                <Link
+                  href="/flooring/hardwood-flooring-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  Hardwood Flooring Calculator
+                </Link>
+                ,{" "}
+                <Link
+                  href="/flooring/laminate-flooring-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  Laminate Flooring Calculator
+                </Link>
+                , and{" "}
+                <Link
+                  href="/flooring/carpet-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  Carpet Calculator
+                </Link>
+                , or browse our{" "}
+                <Link
+                  href="/flooring"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  full flooring calculator directory
+                </Link>
                 .
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">

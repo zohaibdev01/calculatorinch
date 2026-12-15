@@ -268,7 +268,7 @@ export function FlooringCostCalculatorVisual() {
               letterSpacing="0.6"
               fill="#334155"
             >
-              TYPICAL INSTALLED COST PER SQ FT (USD, 2024)
+              TYPICAL INSTALLED COST PER SQ FT (USD, 2026)
             </text>
 
             {/* Axis scale at bottom — 0 to 30 */}
@@ -302,16 +302,14 @@ export function FlooringCostCalculatorVisual() {
             {/* Rows: [label, low, high, mid, color] */}
             {(
               [
-                ["Carpet", 2, 8, 5, "#0d9488"],
-                ["Laminate", 2, 8, 5, "#0891b2"],
-                ["Vinyl (LVP/LVT)", 3, 10, 6.5, "#2563eb"],
-                ["Engineered Hardwood", 5, 12, 8.5, "#7c3aed"],
-                ["Ceramic / Porcelain", 5, 15, 10, "#c026d3"],
-                ["Solid Hardwood", 8, 15, 11.5, "#dc2626"],
-                ["Natural Stone Tile", 10, 25, 17.5, "#92400e"],
+                ["Carpet", 2, 10, 6, "#0d9488"],
+                ["Laminate", 4, 14, 9, "#0891b2"],
+                ["Vinyl (LVP/LVT)", 4, 16, 10, "#2563eb"],
+                ["Engineered Hardwood", 7, 20, 13.5, "#7c3aed"],
+                ["Solid Hardwood", 11, 25, 18, "#dc2626"],
               ] as const
             ).map(([label, low, high, mid, color], i) => {
-              const yTop = 50 + i * 38;
+              const yTop = 58 + i * 50;
               const rowMid = yTop + 11;
               const xLow = 170 + (low / 30) * 400;
               const xHigh = 170 + (high / 30) * 400;

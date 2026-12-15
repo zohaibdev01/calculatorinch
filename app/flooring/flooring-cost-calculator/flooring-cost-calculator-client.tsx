@@ -16,6 +16,86 @@ import {
 
 type UnitSystem = "imperial" | "metric";
 type LaborMode = "per-sqft" | "hourly";
+type MaterialPresetKey =
+  | "custom"
+  | "laminate"
+  | "hardwood"
+  | "vinyl"
+  | "carpet"
+  | "tile";
+
+type PresetConfig = {
+  label: string;
+  materialPerSqFt: string;
+  laborPerSqFt: string;
+  underlaymentPerSqFt: string;
+  boxCoverageSqFt: string;
+};
+
+const MATERIAL_PRESETS: Record<Exclude<MaterialPresetKey, "custom">, PresetConfig> = {
+  laminate: {
+    label: "Laminate",
+    materialPerSqFt: "4.00",
+    laborPerSqFt: "4.50",
+    underlaymentPerSqFt: "0.50",
+    boxCoverageSqFt: "20",
+  },
+  hardwood: {
+    label: "Hardwood",
+    materialPerSqFt: "9.50",
+    laborPerSqFt: "6.50",
+    underlaymentPerSqFt: "0.50",
+    boxCoverageSqFt: "20",
+  },
+  vinyl: {
+    label: "Vinyl (LVP/LVT)",
+    materialPerSqFt: "6.00",
+    laborPerSqFt: "4.00",
+    underlaymentPerSqFt: "0",
+    boxCoverageSqFt: "20",
+  },
+  carpet: {
+    label: "Carpet",
+    materialPerSqFt: "3.00",
+    laborPerSqFt: "2.00",
+    underlaymentPerSqFt: "1.00",
+    boxCoverageSqFt: "",
+  },
+  tile: {
+    label: "Tile",
+    materialPerSqFt: "5.00",
+    laborPerSqFt: "9.00",
+    underlaymentPerSqFt: "0",
+    boxCoverageSqFt: "15",
+  },
+};
+
+const COMPARISON_BENCHMARKS = [
+  {
+    name: "Laminate",
+    diyLow: 1,
+    diyHigh: 6,
+    installedLow: 4,
+    installedHigh: 14,
+    sourceLabel: "HomeGuide Feb 5, 2026",
+  },
+  {
+    name: "Vinyl (LVP / LVT)",
+    diyLow: 2,
+    diyHigh: 10,
+    installedLow: 4,
+    installedHigh: 16,
+    sourceLabel: "HomeGuide Feb 5, 2026",
+  },
+  {
+    name: "Hardwood (Solid)",
+    diyLow: 4,
+    diyHigh: 15,
+    installedLow: 11,
+    installedHigh: 25,
+    sourceLabel: "HomeGuide Feb 5, 2026",
+  },
+] as const;
 
 type Props = {
   initialLength: string;
@@ -23,6 +103,7 @@ type Props = {
   initialDeductArea: string;
   initialWaste: string;
   initialMaterialCost: string;
+  initialBoxCoverage?: string;
   initialUnderlaymentCost: string;
   initialSuppliesCost: string;
   initialLaborMode: string;
@@ -39,7 +120,10 @@ type Props = {
 type Result = {
   grossArea: number;
   netArea: number;
+  netAreaSqFt: number;
   materialArea: number;
+  materialAreaSqFt: number;
+  boxesNeeded: number | null;
   materialTotal: number;
   underlaymentTotal: number;
   suppliesTotal: number;
@@ -48,9 +132,12 @@ type Result = {
   goodsSubtotal: number;
   laborSubtotal: number;
   taxAmount: number;
+  diyTotal: number;
+  diyCostPerArea: number;
   beforeContingency: number;
   contingencyAmount: number;
   grandTotal: number;
+  laborSavings: number;
   costPerArea: number;
   areaUnit: string;
   perAreaUnit: string;
@@ -115,7 +202,7 @@ function formatCurrency(value: number, decimals = 2) {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-    minimumFractionDigits: 2,
+    minimumFractionDigits: decimals === 0 ? 0 : 2,
     maximumFractionDigits: decimals,
   }).format(value);
 }
@@ -126,6 +213,7 @@ function calculate(
   deductAreaRaw: string,
   wasteRaw: string,
   materialCostRaw: string,
+  boxCoverageRaw: string,
   underlaymentCostRaw: string,
   suppliesCostRaw: string,
   laborMode: LaborMode,
@@ -142,6 +230,9 @@ function calculate(
   const deductArea = parseNonNegative(deductAreaRaw);
   const waste = parsePercent(wasteRaw);
   const materialCost = parsePositiveRate(materialCostRaw);
+  const boxCoverage = boxCoverageRaw.trim()
+    ? parsePositive(boxCoverageRaw)
+    : null;
   const underlaymentCost = parseNonNegative(underlaymentCostRaw);
   const suppliesCost = parseNonNegative(suppliesCostRaw);
   const laborRate = parseNonNegative(laborRateRaw);
@@ -165,6 +256,9 @@ function calculate(
       error:
         "Enter the flooring material cost per unit area (greater than zero).",
     };
+  }
+  if (boxCoverageRaw.trim() && boxCoverage === null) {
+    return { error: "Box coverage must be greater than zero if entered." };
   }
   if (
     underlaymentCost === null ||
@@ -190,6 +284,14 @@ function calculate(
 
   const netArea = grossArea - deductArea;
   const materialArea = netArea * (1 + waste / 100);
+  const boxesNeeded =
+    boxCoverage && boxCoverage > 0 ? Math.ceil(materialArea / boxCoverage) : null;
+
+  const isMetric = unit === "metric";
+  const netAreaSqFt = isMetric ? netArea * SQ_FT_PER_SQ_M : netArea;
+  const materialAreaSqFt = isMetric
+    ? materialArea * SQ_FT_PER_SQ_M
+    : materialArea;
 
   const materialTotal = materialArea * materialCost;
   const underlaymentTotal = netArea * underlaymentCost;
@@ -204,20 +306,31 @@ function calculate(
   const goodsSubtotal = materialTotal + underlaymentTotal + suppliesTotal;
   const laborSubtotal = laborTotal + removalTotal;
   const taxAmount = goodsSubtotal * (taxRate / 100);
+  const diyTotal = goodsSubtotal + taxAmount;
+  const diyCostPerArea = diyTotal / netArea;
   const beforeContingency = goodsSubtotal + laborSubtotal + taxAmount;
   const contingencyAmount = beforeContingency * (contingencyPercent / 100);
   const grandTotal = beforeContingency + contingencyAmount;
+  const laborSavings = Math.max(0, grandTotal - diyTotal);
   const costPerArea = grandTotal / netArea;
 
-  const isMetric = unit === "metric";
   const areaUnit = isMetric ? "sq m" : "sq ft";
   const perAreaUnit = isMetric ? "per sq m" : "per sq ft";
 
   const steps: string[] = [
     `Net floor area: ${formatNumber(grossArea)} − ${formatNumber(deductArea)} = ${formatNumber(netArea)} ${areaUnit}.`,
     `Material area with ${waste}% waste: ${formatNumber(netArea)} × ${formatNumber(1 + waste / 100, 3)} = ${formatNumber(materialArea)} ${areaUnit}.`,
-    `Material cost: ${formatNumber(materialArea)} × ${formatCurrency(materialCost)} = ${formatCurrency(materialTotal)}.`,
   ];
+
+  if (boxesNeeded !== null && boxCoverage !== null) {
+    steps.push(
+      `Boxes / cartons needed: ceil(${formatNumber(materialArea)} ÷ ${formatNumber(boxCoverage)}) = ${boxesNeeded} boxes.`,
+    );
+  }
+
+  steps.push(
+    `Material cost: ${formatNumber(materialArea)} × ${formatCurrency(materialCost)} = ${formatCurrency(materialTotal)}.`,
+  );
 
   if (underlaymentTotal > 0) {
     steps.push(
@@ -254,6 +367,9 @@ function calculate(
     );
   }
   steps.push(
+    `DIY total (goods + tax, excluding labor/removal): ${formatCurrency(diyTotal)} (${formatCurrency(diyCostPerArea)} ${perAreaUnit}).`,
+  );
+  steps.push(
     `Services subtotal (labor + removal): ${formatCurrency(laborSubtotal)}.`,
   );
   steps.push(
@@ -265,14 +381,17 @@ function calculate(
     );
   }
   steps.push(
-    `Total project cost: ${formatCurrency(grandTotal)} — ${formatCurrency(costPerArea)} ${perAreaUnit}.`,
+    `Pro installed total: ${formatCurrency(grandTotal)} — ${formatCurrency(costPerArea)} ${perAreaUnit}.`,
   );
 
   return {
     result: {
       grossArea,
       netArea,
+      netAreaSqFt,
       materialArea,
+      materialAreaSqFt,
+      boxesNeeded,
       materialTotal,
       underlaymentTotal,
       suppliesTotal,
@@ -281,9 +400,12 @@ function calculate(
       goodsSubtotal,
       laborSubtotal,
       taxAmount,
+      diyTotal,
+      diyCostPerArea,
       beforeContingency,
       contingencyAmount,
       grandTotal,
+      laborSavings,
       costPerArea,
       areaUnit,
       perAreaUnit,
@@ -305,6 +427,7 @@ export default function FlooringCostCalculatorClient({
   initialDeductArea,
   initialWaste,
   initialMaterialCost,
+  initialBoxCoverage = "",
   initialUnderlaymentCost,
   initialSuppliesCost,
   initialLaborMode,
@@ -321,19 +444,29 @@ export default function FlooringCostCalculatorClient({
   const pathname = usePathname();
   const router = useRouter();
 
+  const [preset, setPreset] = useState<MaterialPresetKey>(
+    initialMaterialCost ? "custom" : "laminate",
+  );
   const [length, setLength] = useState(initialLength);
   const [width, setWidth] = useState(initialWidth);
   const [deductArea, setDeductArea] = useState(initialDeductArea);
   const [waste, setWaste] = useState(initialWaste || "10");
-  const [materialCost, setMaterialCost] = useState(initialMaterialCost);
+  const [materialCost, setMaterialCost] = useState(
+    initialMaterialCost || MATERIAL_PRESETS.laminate.materialPerSqFt,
+  );
+  const [boxCoverage, setBoxCoverage] = useState(
+    initialBoxCoverage || MATERIAL_PRESETS.laminate.boxCoverageSqFt,
+  );
   const [underlaymentCost, setUnderlaymentCost] = useState(
-    initialUnderlaymentCost,
+    initialUnderlaymentCost || MATERIAL_PRESETS.laminate.underlaymentPerSqFt,
   );
   const [suppliesCost, setSuppliesCost] = useState(initialSuppliesCost);
   const [laborMode, setLaborMode] = useState<LaborMode>(
     parseLaborMode(initialLaborMode),
   );
-  const [laborRate, setLaborRate] = useState(initialLaborRate);
+  const [laborRate, setLaborRate] = useState(
+    initialLaborRate || MATERIAL_PRESETS.laminate.laborPerSqFt,
+  );
   const [laborHours, setLaborHours] = useState(initialLaborHours);
   const [laborHourlyRate, setLaborHourlyRate] = useState(
     initialLaborHourlyRate,
@@ -363,6 +496,7 @@ export default function FlooringCostCalculatorClient({
       initialDeductArea || "0",
       initialWaste || "10",
       initialMaterialCost,
+      initialBoxCoverage || "",
       initialUnderlaymentCost || "0",
       initialSuppliesCost || "0",
       parseLaborMode(initialLaborMode),
@@ -381,6 +515,7 @@ export default function FlooringCostCalculatorClient({
     initialDeductArea,
     initialWaste,
     initialMaterialCost,
+    initialBoxCoverage,
     initialUnderlaymentCost,
     initialSuppliesCost,
     initialLaborMode,
@@ -410,6 +545,22 @@ export default function FlooringCostCalculatorClient({
     setCopied(false);
   }
 
+  function applyPreset(nextPreset: Exclude<MaterialPresetKey, "custom">) {
+    const cfg = MATERIAL_PRESETS[nextPreset];
+    const rateFactor = unit === "metric" ? SQ_FT_PER_SQ_M : 1;
+    const covFactor = unit === "metric" ? 1 / SQ_FT_PER_SQ_M : 1;
+
+    setPreset(nextPreset);
+    setMaterialCost(convertValue(cfg.materialPerSqFt, rateFactor));
+    setLaborMode("per-sqft");
+    setLaborRate(convertValue(cfg.laborPerSqFt, rateFactor));
+    setUnderlaymentCost(convertValue(cfg.underlaymentPerSqFt, rateFactor));
+    setBoxCoverage(
+      cfg.boxCoverageSqFt ? convertValue(cfg.boxCoverageSqFt, covFactor) : "",
+    );
+    clearComputedState();
+  }
+
   function createShareUrl() {
     const url = new URL(window.location.href);
     url.search = "";
@@ -418,6 +569,7 @@ export default function FlooringCostCalculatorClient({
     if (deductArea.trim()) url.searchParams.set("da", deductArea.trim());
     url.searchParams.set("waste", waste.trim() || "10");
     if (materialCost.trim()) url.searchParams.set("mc", materialCost.trim());
+    if (boxCoverage.trim()) url.searchParams.set("bc", boxCoverage.trim());
     if (underlaymentCost.trim())
       url.searchParams.set("uc", underlaymentCost.trim());
     if (suppliesCost.trim()) url.searchParams.set("sc", suppliesCost.trim());
@@ -446,6 +598,7 @@ export default function FlooringCostCalculatorClient({
       deductArea,
       waste,
       materialCost,
+      boxCoverage,
       underlaymentCost,
       suppliesCost,
       laborMode,
@@ -470,15 +623,17 @@ export default function FlooringCostCalculatorClient({
   }
 
   function handleReset() {
+    setPreset("laminate");
     setLength("");
     setWidth("");
     setDeductArea("");
     setWaste("10");
-    setMaterialCost("");
-    setUnderlaymentCost("");
+    setMaterialCost(MATERIAL_PRESETS.laminate.materialPerSqFt);
+    setBoxCoverage(MATERIAL_PRESETS.laminate.boxCoverageSqFt);
+    setUnderlaymentCost(MATERIAL_PRESETS.laminate.underlaymentPerSqFt);
     setSuppliesCost("");
     setLaborMode("per-sqft");
-    setLaborRate("");
+    setLaborRate(MATERIAL_PRESETS.laminate.laborPerSqFt);
     setLaborHours("");
     setLaborHourlyRate("");
     setRemovalCost("");
@@ -513,6 +668,7 @@ export default function FlooringCostCalculatorClient({
     setLength((c) => convertValue(c, lengthFactor));
     setWidth((c) => convertValue(c, lengthFactor));
     setDeductArea((c) => convertValue(c, areaFactor));
+    setBoxCoverage((c) => convertValue(c, areaFactor));
     setMaterialCost((c) => convertValue(c, pricePerAreaFactor));
     setUnderlaymentCost((c) => convertValue(c, pricePerAreaFactor));
     setSuppliesCost((c) => convertValue(c, pricePerAreaFactor));
@@ -579,6 +735,34 @@ export default function FlooringCostCalculatorClient({
                   }`}
                 >
                   {option === "imperial" ? "Imperial (ft)" : "Metric (m)"}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+
+          {/* ——— Material Preset ——— */}
+          <fieldset className="border-t border-slate-100 pt-4">
+            <legend className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              Material Preset (Default: Laminate — all rates editable)
+            </legend>
+            <div className="grid grid-cols-3 gap-1.5">
+              {(
+                Object.keys(MATERIAL_PRESETS) as Array<
+                  Exclude<MaterialPresetKey, "custom">
+                >
+              ).map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={preset === key}
+                  onClick={() => applyPreset(key)}
+                  className={`rounded-lg border px-2 py-2 text-xs font-semibold transition ${
+                    preset === key
+                      ? "border-red-600 bg-red-50 text-red-800"
+                      : "border-slate-200 bg-white text-slate-700 hover:border-red-300"
+                  }`}
+                >
+                  {MATERIAL_PRESETS[key].label}
                 </button>
               ))}
             </div>
@@ -684,36 +868,61 @@ export default function FlooringCostCalculatorClient({
                   value={materialCost}
                   onChange={(e) => {
                     setMaterialCost(e.target.value);
+                    setPreset("custom");
                     clearComputedState();
                   }}
-                  placeholder="e.g. 4.50"
+                  placeholder="e.g. 4.00"
                   className={inputClass}
                 />
               </div>
-              <div>
-                <label
-                  htmlFor={`${id}-waste`}
-                  className="mb-1.5 block text-sm font-semibold text-slate-800"
-                >
-                  Waste Allowance (%)
-                </label>
-                <input
-                  id={`${id}-waste`}
-                  type="number"
-                  min="0"
-                  max="100"
-                  step="any"
-                  value={waste}
-                  onChange={(e) => {
-                    setWaste(e.target.value);
-                    clearComputedState();
-                  }}
-                  className={inputClass}
-                />
-                <p className="mt-1 text-xs text-slate-500">
-                  10% standard. Waste is charged on material but not labor.
-                </p>
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label
+                    htmlFor={`${id}-waste`}
+                    className="mb-1.5 block text-sm font-semibold text-slate-800"
+                  >
+                    Waste (%)
+                  </label>
+                  <input
+                    id={`${id}-waste`}
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="any"
+                    value={waste}
+                    onChange={(e) => {
+                      setWaste(e.target.value);
+                      clearComputedState();
+                    }}
+                    className={inputClass}
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor={`${id}-box-coverage`}
+                    className="mb-1.5 block text-sm font-semibold text-slate-800"
+                  >
+                    Coverage / Box ({areaUnit})
+                  </label>
+                  <input
+                    id={`${id}-box-coverage`}
+                    type="number"
+                    min="0"
+                    step="any"
+                    value={boxCoverage}
+                    onChange={(e) => {
+                      setBoxCoverage(e.target.value);
+                      clearComputedState();
+                    }}
+                    placeholder="e.g. 20"
+                    className={inputClass}
+                  />
+                </div>
               </div>
+              <p className="text-xs text-slate-500">
+                10% standard waste. Enter box coverage to see whole cartons
+                needed.
+              </p>
               <div>
                 <label
                   htmlFor={`${id}-underlayment`}
@@ -729,13 +938,15 @@ export default function FlooringCostCalculatorClient({
                   value={underlaymentCost}
                   onChange={(e) => {
                     setUnderlaymentCost(e.target.value);
+                    setPreset("custom");
                     clearComputedState();
                   }}
                   placeholder="e.g. 0.50"
                   className={inputClass}
                 />
                 <p className="mt-1 text-xs text-slate-500">
-                  Optional. Leave blank for glue-down or attached-pad flooring.
+                  Optional. Leave blank or 0 for glue-down or attached-pad
+                  flooring.
                 </p>
               </div>
               <div>
@@ -818,14 +1029,14 @@ export default function FlooringCostCalculatorClient({
                     value={laborRate}
                     onChange={(e) => {
                       setLaborRate(e.target.value);
+                      setPreset("custom");
                       clearComputedState();
                     }}
-                    placeholder="e.g. 2.50"
+                    placeholder="e.g. 4.50"
                     className={inputClass}
                   />
                   <p className="mt-1 text-xs text-slate-500">
-                    Typical install labor runs $2–$5 {perAreaUnit}. Leave
-                    blank or 0 for DIY.
+                    DIY vs Pro totals both show in results automatically.
                   </p>
                 </div>
               ) : (
@@ -896,8 +1107,8 @@ export default function FlooringCostCalculatorClient({
                   className={inputClass}
                 />
                 <p className="mt-1 text-xs text-slate-500">
-                  Optional. Leave blank if you&apos;re keeping the old floor or
-                  removing it yourself.
+                  Optional. Carpet removal ~$0.70–$1.60/sq ft; tile removal
+                  ~$2–$7/sq ft (HomeGuide Feb 5, 2026).
                 </p>
               </div>
             </div>
@@ -932,7 +1143,6 @@ export default function FlooringCostCalculatorClient({
                 />
                 <p className="mt-1 text-xs text-slate-500">
                   Applied to goods only (material, underlayment, supplies).
-                  Labor is typically not taxed.
                 </p>
               </div>
               <div>
@@ -956,8 +1166,7 @@ export default function FlooringCostCalculatorClient({
                   className={inputClass}
                 />
                 <p className="mt-1 text-xs text-slate-500">
-                  5–10% buffer for subfloor repairs, transitions, and
-                  surprises. Set to 0 to skip.
+                  5–10% buffer for subfloor repairs and transitions.
                 </p>
               </div>
             </div>
@@ -993,35 +1202,53 @@ export default function FlooringCostCalculatorClient({
         <div className="mb-4 flex items-center gap-2 border-b border-slate-200 pb-3">
           <CheckCircle2 aria-hidden="true" className="h-5 w-5 text-red-700" />
           <h2 id={`${id}-results`} className="text-lg font-bold text-slate-900">
-            Flooring Cost Results
+            Flooring Cost Results (DIY vs Pro)
           </h2>
         </div>
 
         <div aria-live="polite" aria-atomic="true">
           {displayedResult ? (
             <div className="space-y-4">
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-3 sm:grid-cols-3">
                 <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-center">
                   <p className="text-xs font-bold uppercase text-slate-600">
-                    Total Project Cost
+                    Pro Installed Total
                   </p>
-                  <p className="mt-1 text-3xl font-extrabold text-red-950">
+                  <p className="mt-1 text-2xl font-extrabold text-red-950 sm:text-3xl">
                     {formatCurrency(displayedResult.grandTotal, 2)}
                   </p>
                   <p className="mt-1 text-xs text-slate-600">
-                    All-in, including {formatNumber(contingency, 0)}%
-                    contingency
+                    {formatCurrency(displayedResult.costPerArea, 2)}{" "}
+                    {displayedResult.perAreaUnit}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 text-center">
+                  <p className="text-xs font-bold uppercase text-slate-600">
+                    DIY (Materials Only)
+                  </p>
+                  <p className="mt-1 text-2xl font-extrabold text-emerald-950 sm:text-3xl">
+                    {formatCurrency(displayedResult.diyTotal, 2)}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-600">
+                    {formatCurrency(displayedResult.diyCostPerArea, 2)}{" "}
+                    {displayedResult.perAreaUnit}
                   </p>
                 </div>
                 <div className="rounded-xl border border-slate-200 bg-white p-4 text-center">
                   <p className="text-xs font-bold uppercase text-slate-600">
-                    Cost per {areaUnit}
+                    {displayedResult.boxesNeeded !== null
+                      ? "Boxes / Cartons"
+                      : "Labor Difference"}
                   </p>
-                  <p className="mt-1 text-3xl font-extrabold text-slate-950">
-                    {formatCurrency(displayedResult.costPerArea, 2)}
+                  <p className="mt-1 text-2xl font-extrabold text-slate-950 sm:text-3xl">
+                    {displayedResult.boxesNeeded !== null
+                      ? `${displayedResult.boxesNeeded}`
+                      : formatCurrency(displayedResult.laborSavings, 0)}
                   </p>
                   <p className="mt-1 text-xs text-slate-600">
-                    {displayedResult.perAreaUnit}
+                    {displayedResult.boxesNeeded !== null
+                      ? `${formatNumber(displayedResult.materialArea)} ${areaUnit} w/ waste`
+                      : "DIY vs Pro spread"}
                   </p>
                 </div>
               </div>
@@ -1035,7 +1262,11 @@ export default function FlooringCostCalculatorClient({
                     <dt className="text-slate-600">
                       Flooring Material (
                       {formatNumber(displayedResult.materialArea)} {areaUnit}{" "}
-                      with waste)
+                      with waste
+                      {displayedResult.boxesNeeded !== null
+                        ? ` · ${displayedResult.boxesNeeded} boxes`
+                        : ""}
+                      )
                     </dt>
                     <dd className="font-semibold text-slate-900">
                       {formatCurrency(displayedResult.materialTotal)}
@@ -1059,6 +1290,32 @@ export default function FlooringCostCalculatorClient({
                       </dd>
                     </div>
                   )}
+                  <div className="flex justify-between gap-3 border-b border-slate-100 pb-2">
+                    <dt className="font-semibold text-slate-800">
+                      Goods Subtotal
+                    </dt>
+                    <dd className="font-semibold text-slate-900">
+                      {formatCurrency(displayedResult.goodsSubtotal)}
+                    </dd>
+                  </div>
+                  {displayedResult.taxAmount > 0 && (
+                    <div className="flex justify-between gap-3 border-b border-slate-100 pb-2">
+                      <dt className="text-slate-600">
+                        Sales Tax ({formatNumber(taxRate, 2)}%)
+                      </dt>
+                      <dd className="font-semibold text-slate-900">
+                        {formatCurrency(displayedResult.taxAmount)}
+                      </dd>
+                    </div>
+                  )}
+                  <div className="flex justify-between gap-3 border-b border-slate-100 bg-emerald-50/50 px-2 py-1.5">
+                    <dt className="font-semibold text-emerald-950">
+                      DIY Total (Materials + Tax)
+                    </dt>
+                    <dd className="font-bold text-emerald-950">
+                      {formatCurrency(displayedResult.diyTotal)}
+                    </dd>
+                  </div>
                   {displayedResult.laborTotal > 0 && (
                     <div className="flex justify-between gap-3 border-b border-slate-100 pb-2">
                       <dt className="text-slate-600">
@@ -1082,32 +1339,6 @@ export default function FlooringCostCalculatorClient({
                       </dd>
                     </div>
                   )}
-                  <div className="flex justify-between gap-3 border-b border-slate-100 pb-2">
-                    <dt className="font-semibold text-slate-800">
-                      Goods Subtotal
-                    </dt>
-                    <dd className="font-semibold text-slate-900">
-                      {formatCurrency(displayedResult.goodsSubtotal)}
-                    </dd>
-                  </div>
-                  {displayedResult.taxAmount > 0 && (
-                    <div className="flex justify-between gap-3 border-b border-slate-100 pb-2">
-                      <dt className="text-slate-600">
-                        Sales Tax ({formatNumber(taxRate, 2)}%)
-                      </dt>
-                      <dd className="font-semibold text-slate-900">
-                        {formatCurrency(displayedResult.taxAmount)}
-                      </dd>
-                    </div>
-                  )}
-                  <div className="flex justify-between gap-3 border-b border-slate-100 pb-2">
-                    <dt className="font-semibold text-slate-800">
-                      Subtotal
-                    </dt>
-                    <dd className="font-semibold text-slate-900">
-                      {formatCurrency(displayedResult.beforeContingency)}
-                    </dd>
-                  </div>
                   {displayedResult.contingencyAmount > 0 && (
                     <div className="flex justify-between gap-3 border-b border-slate-100 pb-2">
                       <dt className="text-slate-600">
@@ -1119,12 +1350,69 @@ export default function FlooringCostCalculatorClient({
                     </div>
                   )}
                   <div className="flex justify-between gap-3 rounded-lg bg-red-50 px-2 py-2">
-                    <dt className="font-bold text-red-950">Total Project Cost</dt>
+                    <dt className="font-bold text-red-950">
+                      Pro Installed Total
+                    </dt>
                     <dd className="font-extrabold text-red-950">
                       {formatCurrency(displayedResult.grandTotal)}
                     </dd>
                   </div>
                 </dl>
+              </div>
+
+              {/* Side-by-side material comparison at entered area */}
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <h3 className="mb-1 text-sm font-bold text-slate-900">
+                  Material Comparison at {formatNumber(displayedResult.netArea)}{" "}
+                  {areaUnit} (Derived from 2026 Ranges)
+                </h3>
+                <p className="mb-3 text-xs text-slate-500">
+                  Derived by multiplying your entered area by sourced 2026
+                  HomeGuide Feb 5, 2026 per-sq-ft ranges (DIY material includes{" "}
+                  {formatNumber(waste, 0)}% waste).
+                </p>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs sm:text-sm">
+                    <thead className="bg-slate-50 text-slate-700">
+                      <tr>
+                        <th className="p-2 font-semibold">Material</th>
+                        <th className="p-2 font-semibold">DIY Material (Derived)</th>
+                        <th className="p-2 font-semibold">Pro Installed (Derived)</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {COMPARISON_BENCHMARKS.map((row) => (
+                        <tr key={row.name}>
+                          <td className="p-2 font-semibold text-slate-800">
+                            {row.name}
+                          </td>
+                          <td className="p-2 text-slate-600">
+                            {formatCurrency(
+                              row.diyLow * displayedResult.materialAreaSqFt,
+                              0,
+                            )}
+                            –
+                            {formatCurrency(
+                              row.diyHigh * displayedResult.materialAreaSqFt,
+                              0,
+                            )}
+                          </td>
+                          <td className="p-2 font-semibold text-slate-900">
+                            {formatCurrency(
+                              row.installedLow * displayedResult.netAreaSqFt,
+                              0,
+                            )}
+                            –
+                            {formatCurrency(
+                              row.installedHigh * displayedResult.netAreaSqFt,
+                              0,
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
 
               {visual}
@@ -1167,8 +1455,8 @@ export default function FlooringCostCalculatorClient({
                 Your flooring cost estimate will appear here
               </h3>
               <p className="mt-1 text-xs leading-5 text-slate-500">
-                Enter room dimensions, material cost, and labor to see the
-                full project breakdown.
+                Choose a material preset or enter room dimensions, material
+                cost, and labor to compare DIY vs Pro totals.
               </p>
             </div>
           )}

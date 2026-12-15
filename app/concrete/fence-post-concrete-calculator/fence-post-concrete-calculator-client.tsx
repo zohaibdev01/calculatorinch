@@ -5,7 +5,6 @@ import { useId, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   AlertCircle,
-  Calculator,
   Check,
   CheckCircle2,
   Copy,
@@ -120,19 +119,30 @@ export default function FencePostConcreteCalculatorClient({
   const router = useRouter();
   const pathname = usePathname();
 
+  const isInitialMetric = initialUnit === "metric";
+
   const [unit, setUnit] = useState<UnitSystem>(
-    initialUnit === "metric" ? "metric" : "imperial",
+    isInitialMetric ? "metric" : "imperial",
   );
   const [preset, setPreset] = useState<PostPreset>(normalizePreset(initialPreset));
-  const [customW, setCustomW] = useState(initialCustomW || "");
-  const [customD, setCustomD] = useState(initialCustomD || "");
-  const [holeDia, setHoleDia] = useState(initialHoleDia || "");
-  const [holeDepth, setHoleDepth] = useState(initialHoleDepth || "");
-  const [gravelDepth, setGravelDepth] = useState(initialGravel || "");
-  const [postCount, setPostCount] = useState(initialPosts || "");
-  const [waste, setWaste] = useState(initialWaste || "");
+  const [customW, setCustomW] = useState(
+    initialCustomW || (isInitialMetric ? "9" : "3.5"),
+  );
+  const [customD, setCustomD] = useState(
+    initialCustomD || (isInitialMetric ? "9" : "3.5"),
+  );
+  const [holeDia, setHoleDia] = useState(
+    initialHoleDia || (isInitialMetric ? "30" : "12"),
+  );
+  const [holeDepth, setHoleDepth] = useState(
+    initialHoleDepth || (isInitialMetric ? "75" : "30"),
+  );
+  const [gravelDepth, setGravelDepth] = useState(
+    initialGravel || (isInitialMetric ? "15" : "6"),
+  );
+  const [postCount, setPostCount] = useState(initialPosts || "10");
+  const [waste, setWaste] = useState(initialWaste || "10");
   const [bagPrice, setBagPrice] = useState(initialBagPrice || "");
-  const [submittedResult, setSubmittedResult] = useState<CalcOutcome | null>(null);
   const [copied, setCopied] = useState(false);
 
   function computeCalculation(): CalcOutcome {
@@ -251,41 +261,41 @@ export default function FencePostConcreteCalculatorClient({
     };
   }
 
-  function handleCalculate(e: React.FormEvent) {
-    e.preventDefault();
-    setSubmittedResult(computeCalculation());
-    setCopied(false);
-  }
-
-  function markDirty() {
-    setSubmittedResult(null);
-    setCopied(false);
-  }
+  const result = computeCalculation();
 
   function handleUnitChange(nextUnit: UnitSystem) {
     if (nextUnit === unit) return;
     const factor = nextUnit === "metric" ? IN_TO_CM : 1 / IN_TO_CM;
     setHoleDia((v) => convertStr(v, factor, 1));
     setHoleDepth((v) => convertStr(v, factor, 1));
-    setGravelDepth((v) => convertStr(v, factor, 1));
+    setGravelDepth((v) => {
+      if (v === "0") return "0";
+      if (nextUnit === "metric") {
+        if (v === "4") return "10";
+        if (v === "6") return "15";
+      } else {
+        if (v === "10") return "4";
+        if (v === "15") return "6";
+      }
+      return convertStr(v, factor, 1);
+    });
     setCustomW((v) => convertStr(v, factor, 2));
     setCustomD((v) => convertStr(v, factor, 2));
     setUnit(nextUnit);
-    markDirty();
+    setCopied(false);
   }
 
   function handleReset() {
     setUnit("imperial");
     setPreset("4x4");
-    setCustomW("");
-    setCustomD("");
-    setHoleDia("");
-    setHoleDepth("");
-    setGravelDepth("");
-    setPostCount("");
-    setWaste("");
+    setCustomW("3.5");
+    setCustomD("3.5");
+    setHoleDia("12");
+    setHoleDepth("30");
+    setGravelDepth("6");
+    setPostCount("10");
+    setWaste("10");
     setBagPrice("");
-    setSubmittedResult(null);
     setCopied(false);
     router.replace(pathname, { scroll: false });
   }
@@ -334,7 +344,7 @@ export default function FencePostConcreteCalculatorClient({
     <div className="grid gap-5 lg:grid-cols-12">
       {/* INPUTS */}
       <form
-        onSubmit={handleCalculate}
+        onSubmit={(e) => e.preventDefault()}
         aria-labelledby={`${id}-inputs`}
         className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 lg:col-span-5"
       >
@@ -392,7 +402,7 @@ export default function FencePostConcreteCalculatorClient({
               value={preset}
               onChange={(e) => {
                 setPreset(e.target.value as PostPreset);
-                markDirty();
+                setCopied(false);
               }}
               className={inputClass}
             >
@@ -421,7 +431,7 @@ export default function FencePostConcreteCalculatorClient({
                   value={customW}
                   onChange={(e) => {
                     setCustomW(e.target.value);
-                    markDirty();
+                    setCopied(false);
                   }}
                   className={inputClass}
                 />
@@ -442,7 +452,7 @@ export default function FencePostConcreteCalculatorClient({
                   value={customD}
                   onChange={(e) => {
                     setCustomD(e.target.value);
-                    markDirty();
+                    setCopied(false);
                   }}
                   className={inputClass}
                 />
@@ -468,7 +478,7 @@ export default function FencePostConcreteCalculatorClient({
                 value={holeDia}
                 onChange={(e) => {
                   setHoleDia(e.target.value);
-                  markDirty();
+                  setCopied(false);
                 }}
                 className={inputClass}
               />
@@ -494,7 +504,7 @@ export default function FencePostConcreteCalculatorClient({
                 value={holeDepth}
                 onChange={(e) => {
                   setHoleDepth(e.target.value);
-                  markDirty();
+                  setCopied(false);
                 }}
                 className={inputClass}
               />
@@ -510,12 +520,12 @@ export default function FencePostConcreteCalculatorClient({
               className="mb-1.5 flex justify-between gap-2 text-sm font-semibold text-slate-800"
             >
               Gravel base
-              {submittedResult?.ok && (
+              {result.ok && (
                 <span className="font-mono text-xs font-semibold text-red-700">
                   Concrete fill:{" "}
                   {unit === "imperial"
-                    ? `${fmt(submittedResult.data.fillDepthIn, 1)} in`
-                    : `${fmt(submittedResult.data.fillDepthCm, 1)} cm`}
+                    ? `${fmt(result.data.fillDepthIn, 1)} in`
+                    : `${fmt(result.data.fillDepthCm, 1)} cm`}
                 </span>
               )}
             </label>
@@ -524,11 +534,10 @@ export default function FencePostConcreteCalculatorClient({
               value={gravelDepth}
               onChange={(e) => {
                 setGravelDepth(e.target.value);
-                markDirty();
+                setCopied(false);
               }}
               className={inputClass}
             >
-              <option value="">Select gravel base (defaults to 0)</option>
               {gravelOptions.map((opt) => (
                 <option key={opt.value} value={opt.value}>
                   {opt.label}
@@ -555,7 +564,7 @@ export default function FencePostConcreteCalculatorClient({
                 value={postCount}
                 onChange={(e) => {
                   setPostCount(e.target.value);
-                  markDirty();
+                  setCopied(false);
                 }}
                 className={inputClass}
               />
@@ -579,7 +588,7 @@ export default function FencePostConcreteCalculatorClient({
                 value={waste}
                 onChange={(e) => {
                   setWaste(e.target.value);
-                  markDirty();
+                  setCopied(false);
                 }}
                 className={inputClass}
               />
@@ -608,20 +617,12 @@ export default function FencePostConcreteCalculatorClient({
               value={bagPrice}
               onChange={(e) => {
                 setBagPrice(e.target.value);
-                markDirty();
+                setCopied(false);
               }}
               placeholder="Optional, e.g. 6.50"
               className={inputClass}
             />
           </div>
-
-          <button
-            type="submit"
-            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-red-700 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-red-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2"
-          >
-            <Calculator aria-hidden="true" className="h-4 w-4" />
-            Calculate
-          </button>
 
           <button
             type="button"
@@ -638,7 +639,7 @@ export default function FencePostConcreteCalculatorClient({
         </div>
       </form>
 
-      {/* RESULTS ON CALCULATE CLICK */}
+      {/* LIVE RESULTS */}
       <section
         aria-labelledby={`${id}-results`}
         aria-live="polite"
@@ -652,43 +653,28 @@ export default function FencePostConcreteCalculatorClient({
             <CheckCircle2 aria-hidden="true" className="h-5 w-5 text-red-700" />
             Bags &amp; Concrete Needed
           </h2>
-          {submittedResult?.ok && (
+          {result.ok && (
             <span className="rounded-full bg-red-100 px-2.5 py-0.5 font-mono text-xs font-bold text-red-800">
               Fill depth:{" "}
               {unit === "imperial"
-                ? `${fmt(submittedResult.data.fillDepthIn, 1)} in`
-                : `${fmt(submittedResult.data.fillDepthCm, 1)} cm`}
+                ? `${fmt(result.data.fillDepthIn, 1)} in`
+                : `${fmt(result.data.fillDepthCm, 1)} cm`}
             </span>
           )}
         </div>
 
-        {submittedResult === null ? (
-          <div className="flex min-h-[260px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center">
-            <Calculator
-              aria-hidden="true"
-              className="mb-2.5 h-8 w-8 text-slate-400"
-            />
-            <p className="text-sm font-bold text-slate-800">
-              Enter your fence post details and click Calculate
-            </p>
-            <p className="mt-1 max-w-md text-xs leading-5 text-slate-500">
-              Add hole diameter, hole depth, and number of posts on the left, then
-              press <strong>Calculate</strong> to see 50 lb, 60 lb, and 80 lb bag
-              counts and total concrete volume.
-            </p>
-          </div>
-        ) : !submittedResult.ok ? (
+        {!result.ok ? (
           <div
             role="alert"
             className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"
           >
             <AlertCircle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>{submittedResult.error}</span>
+            <span>{result.error}</span>
           </div>
         ) : (
           <div className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-3">
-              {submittedResult.data.bags.map((b) => (
+              {result.data.bags.map((b) => (
                 <div
                   key={b.label}
                   className={`rounded-xl border p-4 text-center ${
@@ -705,7 +691,7 @@ export default function FencePostConcreteCalculatorClient({
                     <span className="text-sm font-semibold">/ post</span>
                   </p>
                   <p className="mt-1 font-mono text-sm font-bold text-red-700">
-                    {b.totalBags} total ({submittedResult.data.postCount} posts)
+                    {b.totalBags} total ({result.data.postCount} posts)
                   </p>
                   <p className="mt-1 text-[11px] text-slate-500">
                     Yield:{" "}
@@ -730,32 +716,36 @@ export default function FencePostConcreteCalculatorClient({
                 </p>
                 <p className="mt-1 font-mono text-lg font-extrabold text-slate-900">
                   {unit === "imperial"
-                    ? `${fmt(submittedResult.data.netBeforeWasteCuFt, 2)} ft³ before waste`
-                    : `${fmt(submittedResult.data.netBeforeWasteCuFt * CU_FT_TO_CU_M, 4)} m³ before waste`}
+                    ? `${fmt(result.data.netBeforeWasteCuFt, 2)} ft³ before waste`
+                    : `${fmt(result.data.netBeforeWasteCuFt * CU_FT_TO_CU_M, 4)} m³ before waste`}
                 </p>
                 <p className="mt-0.5 font-mono text-xs text-slate-600">
-                  With {submittedResult.data.wastePct}% waste:{" "}
+                  With {result.data.wastePct}% waste:{" "}
                   <strong>
                     {unit === "imperial"
-                      ? `${fmt(submittedResult.data.netWithWasteCuFt, 2)} ft³`
-                      : `${fmt(submittedResult.data.netWithWasteCuFt * CU_FT_TO_CU_M, 4)} m³`}
+                      ? `${fmt(result.data.netWithWasteCuFt, 2)} ft³`
+                      : `${fmt(result.data.netWithWasteCuFt * CU_FT_TO_CU_M, 4)} m³`}
                   </strong>{" "}
-                  (after subtracting {fmt(submittedResult.data.postVolCuFt, 2)} ft³ post)
+                  (after subtracting{" "}
+                  {unit === "imperial"
+                    ? `${fmt(result.data.postVolCuFt, 2)} ft³`
+                    : `${fmt(result.data.postVolCuFt * CU_FT_TO_CU_M, 4)} m³`}{" "}
+                  post)
                 </p>
               </div>
 
               <div className="rounded-xl border border-slate-200 bg-white p-4">
                 <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500">
-                  Total Job Concrete ({submittedResult.data.postCount} posts)
+                  Total Job Concrete ({result.data.postCount} posts)
                 </p>
                 <p className="mt-1 font-mono text-lg font-extrabold text-slate-900">
                   {unit === "imperial"
-                    ? `${fmt(submittedResult.data.totalConcreteCuFt, 2)} ft³`
-                    : `${fmt(submittedResult.data.totalConcreteCuM, 3)} m³`}
+                    ? `${fmt(result.data.totalConcreteCuFt, 2)} ft³`
+                    : `${fmt(result.data.totalConcreteCuM, 3)} m³`}
                 </p>
                 <p className="mt-0.5 font-mono text-xs text-slate-600">
-                  {fmt(submittedResult.data.totalConcreteCuYd, 2)} cu yd ·{" "}
-                  {fmt(submittedResult.data.totalConcreteCuM, 3)} m³
+                  {fmt(result.data.totalConcreteCuYd, 2)} cu yd ·{" "}
+                  {fmt(result.data.totalConcreteCuM, 3)} m³
                 </p>
               </div>
             </div>

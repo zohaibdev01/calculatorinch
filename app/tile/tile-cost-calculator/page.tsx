@@ -25,10 +25,9 @@ const SITE_URL = (
 const PAGE_PATH = "/tile/tile-cost-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Tile Cost Calculator: Floor & Wall Installation Cost (2026)";
+const TITLE = "Tile Installation Cost Calculator: Per Sq Ft (2026)";
 const DESCRIPTION =
-  "Free tile floor installation cost calculator estimates tile boxes, tile labor cost per square foot, and thinset/grout materials with waste allowance.";
+  "Estimate tile installation cost per sq ft: ceramic, porcelain and stone material, labor, thinset and grout, with DIY vs pro totals.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -53,42 +52,42 @@ const faqs = [
   {
     question: "How do I calculate the cost of tile and tile installation?",
     answer:
-      "Multiply area length by width to get net area, multiply by (1 + waste % ÷ 100), divide by square footage or square metres per box, and round up to whole boxes. Multiply boxes by price per box for tile cost, then add labor and setting material costs based on your area and local rates.",
+      "Multiply floor (and any shower/wall) length by width to get net area, multiply by (1 + waste % ÷ 100), divide by box coverage and round up to whole boxes. Multiply boxes by price per box, then add setting materials, labor (per sq ft or hourly), removal, sales tax, and contingency.",
   },
   {
     question: "How much does it cost to tile 600 square feet?",
     answer:
-      "Tiling 600 square feet (660 sq ft ordered with 10% waste) typically costs $1,800 to $4,800 for DIY materials (ceramic or porcelain tile plus thinset and grout), or $4,200 to $10,800+ professionally installed ($7 to $18 per sq ft total depending on tile grade and subfloor prep).",
+      "Derived from sourced per-sq-ft ranges (not a standalone 600 sq ft quote), 600 sq ft of ceramic or porcelain tile runs roughly $300–$6,000 for tile material alone ($0.50–$10/sq ft, Angi Oct 25, 2026 secondary), or $3,600–$15,000 derived pro-installed ($6–$25/sq ft porcelain material + labor, excluding site prep and waste).",
+  },
+  {
+    question: "How much does it cost to install tile in a 1,000 or 2,000 sq ft house?",
+    answer:
+      "Derived from sourced porcelain ranges ($6–$25/sq ft material + labor, excluding prep), 1,000 sq ft runs $6,000–$25,000 derived and 2,000 sq ft runs $12,000–$50,000 derived. Stated HomeGuide totals (byline Dec 7, 2023) are available for smaller rooms: 100 sq ft runs $1,000–$5,000 and 200 sq ft runs $2,000–$10,000 ($6,000 avg).",
   },
   {
     question: "How much does tile installation labor typically cost?",
     answer:
-      "Labor rates vary widely by region, tile material (ceramic, porcelain, or natural stone), room layout, substrate prep, and whether it is a floor, wall, backsplash, or shower. Typical installation labor often falls in a broad range around $4 to $14 per square foot before specialty waterproofing or complex patterns.",
+      "Per Angi's general tile guide (secondary extract, updated Sep 10, 2026), tile installation labor typically runs $3–$15 per sq ft—or $60–$120/hr as an alternative hourly billing basis (not additive)—with site prep at $1–$5/sq ft. Shower and wall work often carries higher labor than flat floors.",
   },
   {
     question: "How much extra tile should I buy for waste and cuts?",
     answer:
-      "A 10% waste allowance is common for straightforward rectangular layouts, while 15% or more is often recommended for diagonal, offset, or herringbone patterns, rooms with many corners or obstacles, and keeping spare tiles for future repairs.",
+      "A 10% waste allowance is common for straightforward rectangular layouts, while 15% or more is often recommended for diagonal, offset, or herringbone patterns, rooms with many corners or shower niches, and keeping spare tiles for future repairs.",
   },
   {
     question: "Does this tile cost calculator include grout, thinset, and adhesive?",
     answer:
-      "Yes, when you enter a setting materials rate per square foot or square metre in the Materials Rate field. Thinset mortar, grout, backer board, or spacers are often estimated separately from tile box prices.",
+      "Yes, when you enter a Thinset & Grout rate per square foot or square metre. We carry $1–$3/sq ft as a page benchmark (no 2026 dated thinset/grout figure was found in sourced pricing). For exact bag counts, use our Tile Grout Calculator and Tile Adhesive Calculator.",
   },
   {
     question: "How much area does a box of tile usually cover?",
     answer:
-      "Box coverage depends on tile size and thickness rather than a single fixed number—for example, many boxes cover roughly 8 to 15+ square feet depending on format and pack count. Always check the box label or product specification for exact coverage.",
+      "Box coverage depends on tile size and thickness rather than a single fixed number—many boxes cover roughly 8 to 15+ square feet depending on format and pack count. Always check the box label or product specification for exact coverage.",
   },
   {
-    question: "How do I calculate cost per square foot or square metre for a tile project?",
+    question: "Does this estimate include old tile removal, waterproofing, or tax?",
     answer:
-      "Divide your total estimated project cost (tiles + labor + setting materials) by the net room or surface area. If you want material-only cost per unit area, divide the tile box spend by net area.",
-  },
-  {
-    question: "Does this estimate include old flooring removal or demolition?",
-    answer:
-      "No. Removing existing flooring, subfloor repairs, waterproofing membranes, delivery fees, and sales tax are separate project items unless you include them in your rate inputs.",
+      "Yes, when you enter them in the calculator. Old tile removal typically runs $2–$7/sq ft (HomeGuide flooring guide Feb 5, 2026 & HomeGuide tile page byline Dec 7, 2023). Shower/wall waterproofing has no dated 2026 figure in our sources, so enter your local quote or leave blank, plus optional sales tax and contingency.",
   },
   {
     question: "Can I use this tile cost calculator in metric units?",
@@ -131,7 +130,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-14",
+        dateModified: "2026-12-15",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -144,7 +143,7 @@ function jsonLd() {
       {
         "@type": "SoftwareApplication",
         "@id": appId,
-        name: "Tile Cost Calculator",
+        name: "Tile Installation Cost Calculator",
         applicationCategory: "UtilityApplication",
         applicationSubCategory: "Construction Calculator",
         operatingSystem: "Any",
@@ -207,11 +206,20 @@ async function CalculatorSection({
     <TileCostCalculatorClient
       initialRoomLength={readParam(params.rl)}
       initialRoomWidth={readParam(params.rw)}
+      initialWallArea={readParam(params.wa)}
       initialBoxPrice={readParam(params.bp)}
       initialBoxCoverage={readParam(params.bc)}
       initialWaste={readParam(params.w)}
+      initialLaborMode={readParam(params.lm)}
       initialLaborRate={readParam(params.lr)}
+      initialWallLaborRate={readParam(params.wlr)}
+      initialLaborHours={readParam(params.lh)}
+      initialLaborHourlyRate={readParam(params.lhr)}
       initialMaterialRate={readParam(params.mr)}
+      initialWaterproofingRate={readParam(params.wp)}
+      initialRemovalRate={readParam(params.rr)}
+      initialTaxRate={readParam(params.tax)}
+      initialContingency={readParam(params.cont)}
       initialUnit={readParam(params.u)}
       visual={<TileCostCalculatorVisual />}
     />
@@ -272,12 +280,12 @@ export default function TileCostCalculatorPage({
               Free construction calculator
             </p>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
-              Tile Cost Calculator
+              Tile Installation Cost Calculator
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              Estimate tile floor and wall installation cost including tile
-              boxes, tile labor cost per square foot, and thinset/grout
-              materials with waste allowance.
+              Estimate tile floor and shower/wall installation cost per sq ft —
+              including ceramic, porcelain, and stone presets, tile boxes,
+              thinset and grout, removal, and DIY vs pro totals.
             </p>
           </header>
 
@@ -315,15 +323,16 @@ export default function TileCostCalculatorPage({
                 aria-hidden="true"
                 className="h-5 w-5 text-red-700"
               />
-              How do I calculate the cost of tile?
+              How much does tile installation cost per sq ft?
             </h2>
             <p className="leading-7 text-slate-800">
-              Multiply room length by width to find net area, apply your waste
-              allowance (commonly 10% for standard layouts or 15% for angled
-              patterns), divide by box coverage and round up to whole boxes,
-              multiply by price per box, and add labor (typically{" "}
-              <strong>$4–$14/sq ft</strong>) and setting material costs
-              ($1–$3/sq ft).
+              Overall tile installation runs <strong>$10–$50 per sq ft</strong>{" "}
+              (HomeGuide flooring guide, Feb 5, 2026). Material-only ranges run{" "}
+              <strong>$0.50–$7/sq ft</strong> for ceramic,{" "}
+              <strong>$3–$10/sq ft</strong> for porcelain, and{" "}
+              <strong>$5–$35/sq ft</strong> for natural stone (Angi Oct 25, 2026
+              secondary), while labor runs <strong>$3–$15/sq ft</strong> or{" "}
+              <strong>$60–$120/hr</strong> (Angi Sep 10, 2026 secondary).
             </p>
           </section>
 
@@ -339,9 +348,10 @@ export default function TileCostCalculatorPage({
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
                 A complete tile project budget combines tile boxes (calculated
-                from gross area including waste), installation labor, and
-                setting materials such as thinset mortar and grout. If you want
-                exact piece counts first, run our{" "}
+                from floor plus shower/wall area including waste), setting
+                materials, installation labor, optional removal/waterproofing,
+                tax, and contingency. If you want exact piece counts first, run
+                our{" "}
                 <Link
                   href="/tile/tile-calculator"
                   className="font-semibold text-red-700 underline hover:text-red-800"
@@ -360,104 +370,212 @@ export default function TileCostCalculatorPage({
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">Basic formulas</p>
                 <p className="mt-2 font-mono text-sm leading-7 text-slate-800">
-                  Net Area = Room Length × Room Width
+                  Total Tile Area = Floor Area + Shower/Wall Area
                   <br />
-                  Area with Waste = Net Area × (1 + Waste % ÷ 100)
+                  Area with Waste = Total Tile Area × (1 + Waste % ÷ 100)
                   <br />
                   Boxes Needed = ceil(Area with Waste ÷ Box Coverage)
                   <br />
-                  Tile Cost = Boxes Needed × Price per Box
+                  DIY Total = (Boxes × Box Price) + Setting Materials +
+                  Waterproofing + Tax
                   <br />
-                  Labor Cost = Net Area × Labor Rate
-                  <br />
-                  Materials Cost = Net Area × Materials Rate
-                  <br />
-                  Total Cost = Tile Cost + Labor Cost + Materials Cost
+                  Pro Total = DIY Total + Floor/Wall Labor + Removal +
+                  Contingency
                 </p>
               </div>
             </section>
 
-            {/* Cost Breakdown Table */}
+            {/* Dated Pricing Tables */}
             <section id="coverage" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <DollarSign
                   aria-hidden="true"
                   className="h-5 w-5 text-red-700"
                 />
-                Typical Tile Cost Categories &amp; Project Totals (2026)
+                Tile Material, Labor &amp; Installed Cost Benchmarks
               </h2>
+
+              <h3 className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-700">
+                Material-only &amp; Labor (Angi Secondary Extracts)
+              </h3>
               <div className="mb-5 overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
                     <tr>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        Cost Category
+                        Category
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        Typical Range (per sq ft)
+                        Range
                       </th>
-                      <th scope="col" className="p-3 font-bold text-slate-800">Notes</th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Source / Date Label
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     <tr>
                       <th scope="row" className="p-3 text-left font-semibold text-slate-700">
-                        Ceramic / Porcelain Tile
+                        Ceramic Tile (material only)
                       </th>
-                      <td className="p-3 text-slate-600">$1 – $5+</td>
-                      <td className="p-3 text-slate-600">
-                        Tile material cost before waste/tax
+                      <td className="p-3 text-slate-600">$0.50–$7/sq ft</td>
+                      <td className="p-3 text-xs text-slate-500">
+                        Angi tile floor guide (secondary, updated Oct 25, 2026)
                       </td>
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-semibold text-slate-700">
-                        Natural Stone Tile
+                        Porcelain Tile (material only)
                       </th>
-                      <td className="p-3 text-slate-600">$5 – $15+</td>
-                      <td className="p-3 text-slate-600">
-                        Marble, travertine, slate, or specialty stone
+                      <td className="p-3 text-slate-600">$3–$10/sq ft</td>
+                      <td className="p-3 text-xs text-slate-500">
+                        Angi tile floor guide (secondary, updated Oct 25, 2026)
                       </td>
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-semibold text-slate-700">
-                        Labor (Floor)
+                        Natural Stone Tile (material only)
                       </th>
-                      <td className="p-3 text-slate-600">$4 – $10+</td>
-                      <td className="p-3 text-slate-600">
-                        Varies by pattern complexity and subfloor prep
+                      <td className="p-3 text-slate-600">$5–$35/sq ft</td>
+                      <td className="p-3 text-xs text-slate-500">
+                        Angi tile floor guide (secondary, updated Oct 25, 2026)
                       </td>
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-semibold text-slate-700">
-                        Labor (Shower / Wall)
+                        Installation Labor (per sq ft)
                       </th>
-                      <td className="p-3 text-slate-600">$8 – $14+</td>
-                      <td className="p-3 text-slate-600">
-                        Often higher due to vertical work and waterproofing
+                      <td className="p-3 text-slate-600">$3–$15/sq ft</td>
+                      <td className="p-3 text-xs text-slate-500">
+                        Angi general tile guide (secondary, updated Sep 10, 2026)
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        Installation Labor (hourly alternative)
+                      </th>
+                      <td className="p-3 text-slate-600">$60–$120/hr (not additive)</td>
+                      <td className="p-3 text-xs text-slate-500">
+                        Angi general tile guide (secondary, updated Sep 10, 2026)
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        Site Prep
+                      </th>
+                      <td className="p-3 text-slate-600">$1–$5/sq ft</td>
+                      <td className="p-3 text-xs text-slate-500">
+                        Angi general tile guide (secondary, updated Sep 10, 2026)
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        Old Tile Removal
+                      </th>
+                      <td className="p-3 text-slate-600">$2–$7/sq ft</td>
+                      <td className="p-3 text-xs text-slate-500">
+                        HomeGuide flooring guide (Feb 5, 2026) &amp; tile page (byline Dec 7, 2023)
                       </td>
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         Thinset &amp; Grout
                       </th>
-                      <td className="p-3 text-slate-600">$1 – $3+</td>
-                      <td className="p-3 text-slate-600">
-                        Mortar, grout, spacers, and setting supplies
+                      <td className="p-3 text-slate-600">$1–$3/sq ft</td>
+                      <td className="p-3 text-xs text-slate-500">
+                        Page benchmark (no 2026 dated figure found)
                       </td>
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-semibold text-slate-700">
-                        Old Floor Removal
+                        Shower / Wall Labor
                       </th>
-                      <td className="p-3 text-slate-600">$1 – $3+</td>
-                      <td className="p-3 text-slate-600">
-                        Separate demolition and disposal line item
+                      <td className="p-3 text-slate-600">$8–$14+/sq ft</td>
+                      <td className="p-3 text-xs text-slate-500">
+                        Page benchmark (undated; no 2026 waterproofing rate found)
                       </td>
                     </tr>
                   </tbody>
                 </table>
               </div>
 
+              <h3 className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-700">
+                Installed Totals (HomeGuide)
+              </h3>
+              <div className="mb-5 overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Scope
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Range $/sq ft
+                      </th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">
+                        Source / Date Label
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        Tile (flooring guide row)
+                      </th>
+                      <td className="p-3 font-semibold text-slate-900">$10–$50/sq ft</td>
+                      <td className="p-3 text-xs text-slate-500">
+                        HomeGuide flooring guide, &quot;February 5, 2026&quot;
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        Tile overall installed
+                      </th>
+                      <td className="p-3 text-slate-600">$10–$50/sq ft</td>
+                      <td className="p-3 text-xs text-slate-500">
+                        HomeGuide tile page, byline Dec 7, 2023
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        Ceramic installed
+                      </th>
+                      <td className="p-3 text-slate-600">$12–$40/sq ft</td>
+                      <td className="p-3 text-xs text-slate-500">
+                        HomeGuide tile page, byline Dec 7, 2023
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        Porcelain installed
+                      </th>
+                      <td className="p-3 text-slate-600">$15–$50/sq ft</td>
+                      <td className="p-3 text-xs text-slate-500">
+                        HomeGuide tile page, byline Dec 7, 2023
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        Stone installed
+                      </th>
+                      <td className="p-3 text-slate-600">$10–$50/sq ft</td>
+                      <td className="p-3 text-xs text-slate-500">
+                        HomeGuide tile page, byline Dec 7, 2023
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="mb-5 text-xs leading-5 text-slate-600">
+                Angi general-guide material figures differ (glazed ceramic
+                $4–$15, unglazed $4–$35, porcelain $2–$15), and Angi installed
+                extracts ($5–$45 general vs $15–$20 flooring) conflict with
+                each other and with HomeGuide ($10–$50); they are not merged.
+              </p>
+
+              <h3 className="mb-2 text-sm font-bold uppercase tracking-wide text-slate-700">
+                Project Size Totals (Stated &amp; Derived)
+              </h3>
               <div className="overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full text-sm">
                   <thead className="bg-slate-50 text-left">
@@ -466,13 +584,10 @@ export default function TileCostCalculatorPage({
                         Project Size
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        With 10% Waste
+                        DIY Material Only (Derived)
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        DIY Materials Only
-                      </th>
-                      <th scope="col" className="p-3 font-bold text-slate-800">
-                        Pro Installed Total
+                        Installed Total
                       </th>
                     </tr>
                   </thead>
@@ -481,87 +596,92 @@ export default function TileCostCalculatorPage({
                       <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         100 sq ft (Bathroom Floor)
                       </th>
-                      <td className="p-3 text-slate-600">110 sq ft</td>
-                      <td className="p-3 text-slate-600">$300 – $800</td>
+                      <td className="p-3 text-slate-600">$300–$1,000 derived (porcelain $3–$10 × 100)</td>
                       <td className="p-3 font-semibold text-slate-900">
-                        $700 – $1,800
+                        $1,000–$5,000 stated (HomeGuide byline Dec 7, 2023)
                       </td>
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-semibold text-slate-700">
-                        300 sq ft (Kitchen / Living)
+                        200 sq ft (Kitchen / Bath)
                       </th>
-                      <td className="p-3 text-slate-600">330 sq ft</td>
-                      <td className="p-3 text-slate-600">$900 – $2,400</td>
+                      <td className="p-3 text-slate-600">$600–$2,000 derived (porcelain $3–$10 × 200)</td>
                       <td className="p-3 font-semibold text-slate-900">
-                        $2,100 – $5,400
+                        $2,000–$10,000, avg $6,000 stated (HomeGuide byline Dec 7, 2023)
                       </td>
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         600 sq ft (Open Floor Area)
                       </th>
-                      <td className="p-3 text-slate-600">660 sq ft</td>
-                      <td className="p-3 text-slate-600">$1,800 – $4,800</td>
+                      <td className="p-3 text-slate-600">$1,800–$6,000 derived (porcelain $3–$10 × 600)</td>
                       <td className="p-3 font-semibold text-slate-900">
-                        $4,200 – $10,800
+                        $3,600–$15,000 derived excl. prep (porcelain $6–$25 × 600)
                       </td>
                     </tr>
                     <tr>
                       <th scope="row" className="p-3 text-left font-semibold text-slate-700">
                         1,000 sq ft (Main Level)
                       </th>
-                      <td className="p-3 text-slate-600">1,100 sq ft</td>
-                      <td className="p-3 text-slate-600">$3,000 – $8,000</td>
+                      <td className="p-3 text-slate-600">$3,000–$10,000 derived (porcelain $3–$10 × 1,000)</td>
                       <td className="p-3 font-semibold text-slate-900">
-                        $7,000 – $18,000
+                        $6,000–$25,000 derived excl. prep (porcelain $6–$25 × 1,000)
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold text-slate-700">
+                        2,000 sq ft (Whole House)
+                      </th>
+                      <td className="p-3 text-slate-600">$6,000–$20,000 derived (porcelain $3–$10 × 2,000)</td>
+                      <td className="p-3 font-semibold text-slate-900">
+                        $12,000–$50,000 derived excl. prep (porcelain $6–$25 × 2,000)
                       </td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <p className="mt-3 text-sm leading-6 text-slate-600">
-                Reference ranges are illustrative and vary by local market,
-                product grade, and contractor quotes.
+              <p className="mt-3 text-xs leading-5 text-slate-600">
+                Note: No stated 500/1,000/2,000 sq ft tile totals exist in our
+                sources; 600/1,000/2,000 sq ft rows above are derived from
+                sourced porcelain material ($3–$10/sq ft) + labor ($3–$15/sq ft).
               </p>
             </section>
 
-            {/* Worked example */}
+            {/* Worked examples */}
             <section id="worked-example" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <Ruler aria-hidden="true" className="h-5 w-5 text-red-700" />
-                Worked example: 120 sq ft floor
+                Worked examples: 120 sq ft floor &amp; 200 sq ft porcelain
               </h2>
               <p className="leading-7 text-slate-700">
-                Suppose a floor measures 10 ft × 12 ft, each tile box costs $25
-                and covers 10 sq ft, waste is 10%, labor is $6/sq ft, and
-                setting materials are $2/sq ft:
+                <strong>Example 1 (120 sq ft floor):</strong> Suppose a floor
+                measures 10 ft × 12 ft, each tile box costs $25 and covers 10
+                sq ft, waste is 10%, labor is $6/sq ft, and setting materials are
+                $2/sq ft:
               </p>
               <ul className="mt-3 list-disc space-y-2 pl-5 leading-7 text-slate-700">
                 <li>
-                  <strong>Net Area:</strong> 10 ft × 12 ft = 120 sq ft.
+                  <strong>Net Area:</strong> 10 ft × 12 ft = 120 sq ft (132 sq ft
+                  with 10% waste → <strong>14 boxes</strong>).
                 </li>
                 <li>
-                  <strong>Area with 10% Waste:</strong> 120 × 1.10 = 132 sq ft.
+                  <strong>DIY Total:</strong> Tile (14 × $25 = $350) + Setting
+                  Materials (120 × $2 = $240) = <strong>$590</strong>.
                 </li>
                 <li>
-                  <strong>Boxes Needed:</strong> 132 ÷ 10 = 13.2 → round up to{" "}
-                  <strong>14 boxes</strong>.
-                </li>
-                <li>
-                  <strong>Tile Cost:</strong> 14 × $25 = <strong>$350</strong>.
-                </li>
-                <li>
-                  <strong>Labor Cost:</strong> 120 × $6 = <strong>$720</strong>.
-                </li>
-                <li>
-                  <strong>Materials Cost:</strong> 120 × $2 = <strong>$240</strong>.
-                </li>
-                <li>
-                  <strong>Total Cost:</strong> $350 + $720 + $240 ={" "}
-                  <strong>$1,310</strong> ($10.92/sq ft net).
+                  <strong>Pro Installed Total:</strong> $590 + Labor (120 × $6 =
+                  $720) = <strong>$1,310</strong> ($10.92/sq ft net).
                 </li>
               </ul>
+              <p className="mt-4 leading-7 text-slate-700">
+                <strong>Example 2 (Porcelain 200 sq ft, derived):</strong> Using
+                Angi secondary porcelain material ($3–$10/sq ft) and labor
+                ($3–$15/sq ft), 200 sq ft comes to{" "}
+                <strong>$600–$2,000 derived</strong> for DIY tile material,{" "}
+                <strong>$600–$3,000 derived</strong> for labor, and{" "}
+                <strong>$1,200–$5,000 derived</strong> pro subtotal excluding
+                site prep (<strong>$200–$1,000 derived</strong> at $1–$5/sq ft).
+              </p>
             </section>
 
             {/* Planning tips */}
@@ -674,4 +794,4 @@ export default function TileCostCalculatorPage({
       </div>
     </>
   );
-} 
+}

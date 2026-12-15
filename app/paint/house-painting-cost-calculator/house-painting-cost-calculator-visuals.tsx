@@ -19,7 +19,7 @@ function Figure({ caption, children }: FigureProps) {
 
 export function HousePaintingCostCalculatorVisual() {
   return (
-    <Figure caption="Whole-house painting cost = paint + primer + supplies + labor. On professional whole-house repaints, labor typically accounts for 60–75% of the quote, while DIY projects eliminate labor and cut total costs by more than half.">
+    <Figure caption="Whole-house painting cost = paint + primer + supplies + labor. On professional whole-house repaints, labor typically accounts for 70–80% of the quote, while paint, primer, and supplies make up the remaining 20–30%.">
       <div className="mx-auto w-full max-w-3xl">
         <div className="mb-6">
           <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
@@ -47,12 +47,12 @@ export function HousePaintingCostCalculatorVisual() {
                 <span className="font-semibold text-slate-700">
                   Painter labor &amp; surface prep
                 </span>
-                <span className="font-mono text-slate-600">~65%</span>
+                <span className="font-mono text-slate-600">70–80%</span>
               </div>
               <div className="h-3 overflow-hidden rounded-full bg-slate-200">
                 <div
                   className="h-full rounded-full bg-purple-500"
-                  style={{ width: "65%" }}
+                  style={{ width: "75%" }}
                 />
               </div>
             </div>
@@ -60,14 +60,14 @@ export function HousePaintingCostCalculatorVisual() {
             <div>
               <div className="mb-1 flex items-center justify-between text-xs">
                 <span className="font-semibold text-slate-700">
-                  Paint (2 coats, mid-range latex)
+                  Paint (2 coats, mid-grade latex)
                 </span>
-                <span className="font-mono text-slate-600">~20%</span>
+                <span className="font-mono text-slate-600">~15%</span>
               </div>
               <div className="h-3 overflow-hidden rounded-full bg-slate-200">
                 <div
                   className="h-full rounded-full bg-red-700"
-                  style={{ width: "20%" }}
+                  style={{ width: "15%" }}
                 />
               </div>
             </div>
@@ -77,12 +77,12 @@ export function HousePaintingCostCalculatorVisual() {
                 <span className="font-semibold text-slate-700">
                   Primer (stain block / color change)
                 </span>
-                <span className="font-mono text-slate-600">~8%</span>
+                <span className="font-mono text-slate-600">~5%</span>
               </div>
               <div className="h-3 overflow-hidden rounded-full bg-slate-200">
                 <div
                   className="h-full rounded-full bg-amber-500"
-                  style={{ width: "8%" }}
+                  style={{ width: "5%" }}
                 />
               </div>
             </div>
@@ -92,20 +92,20 @@ export function HousePaintingCostCalculatorVisual() {
                 <span className="font-semibold text-slate-700">
                   Supplies (rollers, tape, drop cloths, caulk)
                 </span>
-                <span className="font-mono text-slate-600">~7%</span>
+                <span className="font-mono text-slate-600">~5%</span>
               </div>
               <div className="h-3 overflow-hidden rounded-full bg-slate-200">
                 <div
                   className="h-full rounded-full bg-sky-500"
-                  style={{ width: "7%" }}
+                  style={{ width: "5%" }}
                 />
               </div>
             </div>
           </div>
 
           <p className="mt-4 text-xs leading-5 text-slate-500">
-            DIY whole-house projects remove the ~65% labor share, leaving paint
-            (60%+), primer, and supplies as your only expenses.
+            DIY whole-house projects remove the 70–80% labor share, leaving
+            paint, primer, and supplies as your only expenses.
           </p>
         </div>
 
@@ -144,10 +144,10 @@ export function HousePaintingCostCalculatorVisual() {
                     1,000 sq ft
                   </th>
                   <td className="py-2 pr-2 font-mono text-slate-700">
-                    $2,000–$4,500
+                    $1,700–$3,800
                   </td>
                   <td className="py-2 font-mono text-slate-700">
-                    $1,800–$4,200
+                    $2,000–$4,300
                   </td>
                 </tr>
                 <tr>
@@ -155,13 +155,13 @@ export function HousePaintingCostCalculatorVisual() {
                     scope="row"
                     className="py-2 pr-2 text-left font-semibold text-slate-800"
                   >
-                    1,500 sq ft
+                    1,800 sq ft
                   </th>
                   <td className="py-2 pr-2 font-mono text-slate-700">
-                    $3,000–$6,800
+                    $3,300–$7,300
                   </td>
                   <td className="py-2 font-mono text-slate-700">
-                    $2,500–$6,000
+                    $3,400–$7,300
                   </td>
                 </tr>
                 <tr>
@@ -172,10 +172,10 @@ export function HousePaintingCostCalculatorVisual() {
                     2,000 sq ft
                   </th>
                   <td className="py-2 pr-2 font-mono text-slate-700">
-                    $4,000–$9,500
+                    $3,800–$8,500
                   </td>
                   <td className="py-2 font-mono text-slate-700">
-                    $3,500–$8,500
+                    $4,000–$8,500
                   </td>
                 </tr>
                 <tr>
@@ -186,10 +186,24 @@ export function HousePaintingCostCalculatorVisual() {
                     2,700 sq ft
                   </th>
                   <td className="py-2 pr-2 font-mono text-slate-700">
-                    $5,500–$12,500
+                    $5,000–$11,500
                   </td>
                   <td className="py-2 font-mono text-slate-700">
-                    $4,800–$11,500
+                    $5,500–$12,000
+                  </td>
+                </tr>
+                <tr>
+                  <th
+                    scope="row"
+                    className="py-2 pr-2 text-left font-semibold text-slate-800"
+                  >
+                    3,000 sq ft
+                  </th>
+                  <td className="py-2 pr-2 font-mono text-slate-700">
+                    $5,800–$13,000
+                  </td>
+                  <td className="py-2 font-mono text-slate-700">
+                    $5,500–$12,000
                   </td>
                 </tr>
               </tbody>
