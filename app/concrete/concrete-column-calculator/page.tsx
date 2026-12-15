@@ -146,6 +146,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-15",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -348,9 +349,15 @@ export default function ConcreteColumnCalculatorPage({
                 How to calculate concrete for a column
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Columns are similar to walls — vertical pour, tall geometry —
-                but the cross-section is compact and the formwork wraps all
-                sides.
+                Columns are similar to{" "}
+                <Link
+                  href="/concrete/concrete-wall-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  concrete walls
+                </Link>{" "}
+                — vertical pour, tall geometry — but the cross-section is
+                compact and the formwork wraps all sides.
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">Basic formula</p>
@@ -501,7 +508,14 @@ export default function ConcreteColumnCalculatorPage({
               <p className="mt-3 text-sm leading-6 text-slate-600">
                 Rebar values are typical guidance — actual reinforcement design
                 must follow the structural engineer&apos;s specification. See
-                the Rebar Calculator for bar quantities.
+                the{" "}
+                <Link
+                  href="/concrete/rebar-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  Rebar Calculator
+                </Link>{" "}
+                for bar quantities.
               </p>
             </section>
 
@@ -557,8 +571,22 @@ export default function ConcreteColumnCalculatorPage({
               </ul>
               <p className="mt-3 text-sm leading-6 text-slate-600">
                 Illustrative only. Structural columns must be engineered —
-                rebar, cover, ties, and connections all affect the design. Use
-                the Rebar Calculator for reinforcement quantities.
+                rebar, cover, ties, and connections all affect the design.
+                Compare 40 lb, 60 lb, and 80 lb bag counts in our{" "}
+                <Link
+                  href="/concrete/concrete-bag-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  Concrete Bag Calculator
+                </Link>
+                , or price ready-mix vs. bags using the{" "}
+                <Link
+                  href="/concrete/concrete-cost-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  Concrete Cost Calculator
+                </Link>
+                .
               </p>
             </section>
 
@@ -641,8 +669,15 @@ export default function ConcreteColumnCalculatorPage({
                 Related Concrete Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for slabs, walls, footings,
-                materials, reinforcement, and project costs.
+                Explore these related tools or browse the{" "}
+                <Link
+                  href="/concrete"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  full concrete calculator directory
+                </Link>{" "}
+                for slabs, walls, footings, materials, reinforcement, and
+                project costs.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (

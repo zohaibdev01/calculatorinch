@@ -148,7 +148,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-13",
+        dateModified: "2026-12-15",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -363,7 +363,16 @@ export default function ConcreteFootingCalculatorPage({
                 Footing concrete volume starts with basic prism geometry —
                 length × width × depth — multiplied by the number of identical
                 footings. Applying a mix ratio and dry volume factor breaks that
-                total into cement bags, sand, and aggregate.
+                total into cement bags, sand, and aggregate. If your footing
+                supports a poured foundation or retaining wall, estimate the
+                vertical pour with our{" "}
+                <Link
+                  href="/concrete/concrete-wall-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  concrete wall calculator
+                </Link>
+                .
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">
@@ -395,7 +404,15 @@ export default function ConcreteFootingCalculatorPage({
                 <strong>Imperial reference:</strong> 1 yd³ = 27 ft³.{" "}
                 <strong>Metric reference:</strong> 1 m³ = 35.31 ft³. Standard
                 bagged concrete yields: 80 lb = 0.60 ft³, 60 lb = 0.45 ft³, 40
-                lb = 0.30 ft³, and 25 kg = 0.0125 m³.
+                lb = 0.30 ft³, and 25 kg = 0.0125 m³. Compare bag yields across
+                sizes in our{" "}
+                <Link
+                  href="/concrete/concrete-bag-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  concrete bag calculator
+                </Link>
+                .
               </p>
             </section>
 
@@ -723,8 +740,15 @@ export default function ConcreteFootingCalculatorPage({
                 Related Concrete Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for volume, bags, ready‑mix
-                ordering, sand, aggregate, reinforcement, and project costs.
+                Explore{" "}
+                <Link
+                  href="/concrete"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  all concrete calculators
+                </Link>{" "}
+                for volume, bags, ready‑mix ordering, sand, aggregate,
+                reinforcement, and project costs.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (

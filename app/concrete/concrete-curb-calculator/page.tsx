@@ -76,7 +76,6 @@ const RELATED_CALCULATORS = [
   { name: "Concrete Patio Calculator", href: "/concrete/concrete-patio-calculator" },
   { name: "Concrete Wall Calculator", href: "/concrete/concrete-wall-calculator" },
   { name: "Concrete Column Calculator", href: "/concrete/concrete-column-calculator" },
-  { name: "Concrete Column Calculator", href: "/concrete/concrete-column-calculator" },
   { name: "Concrete Stairs Calculator", href: "/concrete/concrete-stairs-calculator" },
   { name: "Concrete Block Fill Calculator", href: "/concrete/concrete-block-fill-calculator" },
   { name: "Gravel Calculator", href: "/concrete/gravel-calculator" },
@@ -157,6 +156,7 @@ function buildJsonLd() {
         name: PAGE_TITLE,
         description: PAGE_DESCRIPTION,
         inLanguage: "en",
+        dateModified: "2026-12-15",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         breadcrumb: { "@id": breadcrumbId },
@@ -495,8 +495,17 @@ Cement (1:2:3) = Dry volume × (1/6)`}
               </li>
             </ul>
             <p className="text-sm leading-relaxed text-slate-700">
-              Use the total volume and bag estimates from the calculator above to
-              schedule deliveries or batching without running short mid-run.
+              Use the total volume and bag estimates from the calculator above—or
+              check{" "}
+              <Link href="/concrete/concrete-bag-calculator" className={linkClass}>
+                Concrete Bag Calculator
+              </Link>{" "}
+              and{" "}
+              <Link href="/concrete/concrete-mix-calculator" className={linkClass}>
+                Concrete Mix Calculator
+              </Link>{" "}
+              counts—to schedule deliveries or batching without running short
+              mid-run.
             </p>
           </section>
 
@@ -649,6 +658,10 @@ Cement (1:2:3) = Dry volume × (1/6)`}
                 className={linkClass}
               >
                 Concrete Footing Calculator
+              </Link>
+              , or browse{" "}
+              <Link href="/concrete" className={linkClass}>
+                all concrete calculators
               </Link>
               .
             </p>

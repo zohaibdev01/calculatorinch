@@ -21,7 +21,7 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 const SITE_URL = resolveSiteUrl();
 const CURRENT_PATH = "/concrete/concrete-weight-calculator";
 const PAGE_URL = `${SITE_URL}${CURRENT_PATH}`;
-const MODIFIED_DATE = "2026-12-10";
+const MODIFIED_DATE = "2026-12-15";
 
 const PAGE_TITLE =
   "Concrete Weight Calculator – Calculate Concrete Weight (lb, Tons & kg)";
@@ -66,7 +66,6 @@ const RELATED_CALCULATORS = [
   { name: "Concrete Driveway Calculator", href: "/concrete/concrete-driveway-calculator" },
   { name: "Concrete Patio Calculator", href: "/concrete/concrete-patio-calculator" },
   { name: "Concrete Wall Calculator", href: "/concrete/concrete-wall-calculator" },
-  { name: "Concrete Weight Calculator", href: "/concrete/concrete-weight-calculator" },
 ];
 
 const FAQS = [
@@ -554,6 +553,10 @@ Weight (kg) = Weight (lb) ÷ 2.20462262`}
                 className={linkClass}
               >
                 Concrete Yard Calculator
+              </Link>
+              , or browse our{" "}
+              <Link href="/concrete" className={linkClass}>
+                Concrete Calculators Hub
               </Link>
               .
             </p>

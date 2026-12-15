@@ -161,7 +161,7 @@ function buildJsonLd() {
         url: PAGE_URL,
         name: PAGE_TITLE,
         description: PAGE_DESCRIPTION,
-        dateModified: "2026-12-01",
+        dateModified: "2026-12-15",
         inLanguage: "en",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
@@ -383,7 +383,16 @@ export default function Page({
             <p className="text-sm leading-relaxed text-slate-700">
               <strong>Unit note:</strong> Cross-section inputs in Imperial are in{" "}
               <em>inches</em> (divide by 12 for feet) and in Metric are in{" "}
-              <em>centimeters</em> (divide by 100 for meters).
+              <em>centimeters</em> (divide by 100 for meters). For small step
+              pours, compare 40 lb, 60 lb, and 80 lb bag yields in our{" "}
+              <Link href="/concrete/concrete-bag-calculator" className={linkClass}>
+                concrete bag calculator
+              </Link>{" "}
+              or check 1:2:3 dry ratios in the{" "}
+              <Link href="/concrete/concrete-mix-calculator" className={linkClass}>
+                concrete mix calculator
+              </Link>
+              .
             </p>
           </section>
 
@@ -546,7 +555,12 @@ export default function Page({
               </ul>
               <p className="mt-3 text-xs text-slate-600">
                 Illustrative only. Verify reinforcement, footing depth, and local
-                codes for your project.
+                codes for your project, and budget total material and labor
+                with our{" "}
+                <Link href="/concrete/concrete-cost-calculator" className={linkClass}>
+                  Concrete Cost Calculator
+                </Link>
+                .
               </p>
             </div>
           </section>
@@ -619,7 +633,11 @@ export default function Page({
               Calculators
             </h2>
             <p className="mb-4 text-sm leading-relaxed text-slate-700">
-              Need to estimate another concrete element? Try the{" "}
+              Explore{" "}
+              <Link href="/concrete" className={linkClass}>
+                more concrete calculators
+              </Link>
+              , or estimate another element with the{" "}
               <Link
                 href="/concrete/concrete-column-calculator"
                 className={linkClass}

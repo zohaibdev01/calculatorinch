@@ -164,7 +164,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-13",
+        dateModified: "2026-12-15",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -743,8 +743,13 @@ export default function VinylFlooringCalculatorPage({
                 Related Flooring Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other flooring and construction
-                estimates.
+                Estimate subfloor padding or general square footage with our 
+                <Link href="/flooring/floor-underlayment-calculator" className="font-semibold text-red-700 underline hover:text-red-800">Floor Underlayment Calculator</Link>
+                 and 
+                <Link href="/flooring/flooring-calculator" className="font-semibold text-red-700 underline hover:text-red-800">Flooring Calculator</Link>
+                , or explore 
+                <Link href="/flooring" className="font-semibold text-red-700 underline hover:text-red-800">more flooring calculators</Link>
+                .
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map((calc) => (

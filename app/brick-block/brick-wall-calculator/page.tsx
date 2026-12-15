@@ -179,6 +179,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-15",
         isPartOf: { "@id": websiteId },
         about: { "@type": "Thing", name: "Brick wall quantity estimation" },
         breadcrumb: { "@id": breadcrumbId },
@@ -261,8 +262,6 @@ export default function BrickWallCalculatorPage({ searchParams }: { searchParams
             </p>
           </header>
 
-         
-
           <section id="calculator" aria-label="Brick wall quantity calculator" className="mb-12 scroll-mt-6">
             <Suspense
               fallback={
@@ -275,7 +274,8 @@ export default function BrickWallCalculatorPage({ searchParams }: { searchParams
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
- <section
+
+          <section
             aria-labelledby="quick-answer-heading"
             className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 sm:p-5"
           >
@@ -290,6 +290,7 @@ export default function BrickWallCalculatorPage({ searchParams }: { searchParams
               (1 for veneer, 2 for solid or cavity). Add a 5%–10% waste allowance for cuts and breakage.
             </p>
           </section>
+
           <article className="mb-12 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
             <section id="how-to-calculate" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
@@ -318,7 +319,35 @@ export default function BrickWallCalculatorPage({ searchParams }: { searchParams
                 </p>
               </div>
               <p className="mt-4 leading-7 text-slate-700">
-                Courses = wall height ÷ (brick height + joint). Bricks per course = wall length ÷ (brick length + joint) × Wythes. For cavity walls, wall ties are added at approximately one tie per 2.67 sq ft (16 in × 24 in spacing).
+                Courses = wall height ÷ (brick height + joint). Bricks per course = wall length ÷ (brick length + joint) × Wythes. For cavity walls, wall ties are added at approximately one tie per 2.67 sq ft (16 in × 24 in spacing). For quick single-wythe square-foot counts, use our{" "}
+                <Link
+                  href="/brick-block/brick-calculator"
+                  className="font-semibold text-red-700 underline underline-offset-2 hover:text-red-800"
+                >
+                  brick calculator
+                </Link>
+                , refine bag yields with the{" "}
+                <Link
+                  href="/brick-block/mortar-calculator"
+                  className="font-semibold text-red-700 underline underline-offset-2 hover:text-red-800"
+                >
+                  mortar calculator
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href="/brick-block/mortar-mix-calculator"
+                  className="font-semibold text-red-700 underline underline-offset-2 hover:text-red-800"
+                >
+                  mortar mix calculator
+                </Link>
+                , and price materials plus labor using the{" "}
+                <Link
+                  href="/brick-block/brick-cost-calculator"
+                  className="font-semibold text-red-700 underline underline-offset-2 hover:text-red-800"
+                >
+                  brick cost calculator
+                </Link>
+                .
               </p>
             </section>
 
@@ -409,7 +438,14 @@ export default function BrickWallCalculatorPage({ searchParams }: { searchParams
                 Related Brick &amp; Block Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other masonry and construction estimates.
+                Explore these related tools or browse the{" "}
+                <Link
+                  href="/brick-block"
+                  className="font-semibold text-red-700 underline underline-offset-2 hover:text-red-800"
+                >
+                  full brick and block calculator directory
+                </Link>{" "}
+                for other masonry and construction estimates.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (

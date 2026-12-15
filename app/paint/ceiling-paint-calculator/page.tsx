@@ -170,7 +170,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-13",
+        dateModified: "2026-12-15",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -439,6 +439,13 @@ export default function CeilingPaintCalculatorPage({
                   className="font-semibold text-red-700 underline hover:text-red-800"
                 >
                   wall paint
+                </Link>{" "}
+                or combined walls and ceilings in our{" "}
+                <Link
+                  href="/paint/room-paint-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  room paint calculator
                 </Link>
                 .
               </p>
@@ -586,8 +593,14 @@ export default function CeilingPaintCalculatorPage({
                 Related Paint Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for complete room and exterior
-                painting estimates.
+                Explore these related tools or browse{" "}
+                <Link
+                  href="/paint"
+                  className="font-semibold text-red-700 underline underline-offset-2 hover:text-red-800"
+                >
+                  all paint calculators
+                </Link>{" "}
+                for complete room and exterior painting estimates.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (

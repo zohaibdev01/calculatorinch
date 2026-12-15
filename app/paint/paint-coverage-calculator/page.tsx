@@ -141,7 +141,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-13",
+        dateModified: "2026-12-15",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -353,10 +353,39 @@ export default function PaintCoverageCalculatorPage({
                 </p>
               </div>
               <p className="mt-4 leading-7 text-slate-700">
-                Use Area → Paint when you know what you&apos;re painting. Use
-                Paint → Area when you have paint on hand and want to know how
-                far it will go — useful for leftover paint, extra gallons from a
-                previous job, or matching a specific quantity you already own.
+                Use Area → Paint when you know what you&apos;re painting, or
+                measure full room dimensions with our{" "}
+                <Link
+                  href="/paint/paint-calculator"
+                  className="font-semibold text-red-700 underline underline-offset-2 hover:text-red-800"
+                >
+                  paint calculator
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href="/paint/wall-paint-calculator"
+                  className="font-semibold text-red-700 underline underline-offset-2 hover:text-red-800"
+                >
+                  wall paint calculator
+                </Link>
+                . Use Paint → Area when you have paint on hand and want to know
+                how far it will go — useful for leftover paint, extra gallons
+                from a previous job, or matching a specific quantity you already
+                own. If you are painting bare drywall or wood, check our{" "}
+                <Link
+                  href="/paint/primer-calculator"
+                  className="font-semibold text-red-700 underline underline-offset-2 hover:text-red-800"
+                >
+                  primer calculator
+                </Link>{" "}
+                first, then price your gallon totals with the{" "}
+                <Link
+                  href="/paint/paint-cost-calculator"
+                  className="font-semibold text-red-700 underline underline-offset-2 hover:text-red-800"
+                >
+                  paint cost calculator
+                </Link>
+                .
               </p>
             </section>
 
@@ -675,7 +704,14 @@ export default function PaintCoverageCalculatorPage({
                 Related Paint Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other painting estimates.
+                Explore these related tools or browse{" "}
+                <Link
+                  href="/paint"
+                  className="font-semibold text-red-700 underline underline-offset-2 hover:text-red-800"
+                >
+                  our paint calculators
+                </Link>{" "}
+                for other painting estimates.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (

@@ -159,7 +159,7 @@ function buildJsonLd() {
         name: PAGE_TITLE,
         description: PAGE_DESCRIPTION,
         inLanguage: "en",
-        dateModified: "2026-12-13",
+        dateModified: "2026-12-15",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         breadcrumb: { "@id": breadcrumbId },
@@ -351,7 +351,15 @@ export default function Page({
               <Calculator className="h-5 w-5 text-red-600" /> How to calculate concrete for block core fill
             </h2>
             <p className="mb-4 text-sm leading-relaxed text-slate-700">
-              Block core fill calculations depend on CMU block width (6&quot;, 8&quot;, 10&quot;, or 12&quot;), core spacing (100% solid fill vs. grouting only reinforced vertical rebar cells), and total wall face area. High-slump masonry grout is poured into cores after vertical rebar is positioned.
+              Block core fill calculations depend on CMU block width (6&quot;, 8&quot;, 10&quot;, or 12&quot;), core spacing (100% solid fill vs. grouting only reinforced vertical rebar cells), and total wall face area. High-slump masonry grout is poured into cores after vertical rebar is positioned. If you still need to count total CMU units for the wall, start with our{" "}
+              <Link href="/brick-block/concrete-block-calculator" className={linkClass}>
+                concrete block calculator
+              </Link>{" "}
+              or{" "}
+              <Link href="/brick-block/block-fill-calculator" className={linkClass}>
+                block fill calculator
+              </Link>
+              .
             </p>
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
               <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-700">
@@ -484,7 +492,11 @@ Dry volume = Volume with waste × 1.54 (bulking factor)`}
               </table>
             </div>
             <p className="mt-2.5 text-xs text-slate-600">
-              Bag counts assume 0.60 cu ft yield per 80 lb bag before waste. Structural block walls must comply with local building codes and engineered rebar schedules.
+              Bag counts assume 0.60 cu ft yield per 80 lb bag before waste (compare 40 lb, 60 lb, and 80 lb yields in our{" "}
+              <Link href="/concrete/concrete-bag-calculator" className={linkClass}>
+                concrete bag calculator
+              </Link>
+              ). Structural block walls must comply with local building codes and engineered rebar schedules.
             </p>
           </section>
 
@@ -621,14 +633,18 @@ Dry volume = Volume with waste × 1.54 (bulking factor)`}
               Calculators
             </h2>
             <p className="mb-4 text-sm leading-relaxed text-slate-700">
-              If you need to calculate for a different project type, use our dedicated tools like the{" "}
+              Browse{" "}
+              <Link href="/concrete" className={linkClass}>
+                all concrete calculators
+              </Link>
+              , or use our dedicated tools for poured structures like the{" "}
               <Link
                 href="/concrete/concrete-wall-calculator"
                 className={linkClass}
               >
                 Concrete Wall Calculator
               </Link>{" "}
-              or{" "}
+              and{" "}
               <Link
                 href="/concrete/concrete-footing-calculator"
                 className={linkClass}

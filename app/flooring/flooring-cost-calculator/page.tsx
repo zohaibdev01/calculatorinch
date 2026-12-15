@@ -148,7 +148,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-15",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -654,8 +654,17 @@ export default function FlooringCostCalculatorPage({
                 Related Flooring Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools to estimate material quantities and
-                specific flooring types.
+                Calculate exact box and square-footage needs first with our 
+                <Link href="/flooring/flooring-calculator" className="font-semibold text-red-700 underline hover:text-red-800">Flooring Calculator</Link>
+                , 
+                <Link href="/flooring/floor-area-calculator" className="font-semibold text-red-700 underline hover:text-red-800">Floor Area Calculator</Link>
+                , 
+                <Link href="/flooring/hardwood-flooring-calculator" className="font-semibold text-red-700 underline hover:text-red-800">Hardwood Flooring Calculator</Link>
+                , and 
+                <Link href="/flooring/laminate-flooring-calculator" className="font-semibold text-red-700 underline hover:text-red-800">Laminate Flooring Calculator</Link>
+                , or browse our 
+                <Link href="/flooring" className="font-semibold text-red-700 underline hover:text-red-800">full flooring calculator directory</Link>
+                .
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map((calc) => (

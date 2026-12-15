@@ -144,6 +144,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
+        dateModified: "2026-12-15",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -375,9 +376,22 @@ export default function ConcreteBagCalculatorPage({
               </div>
               <p className="mt-4 leading-7 text-slate-700">
                 Use the &ldquo;Number of identical pours&rdquo; field for
-                multiple footings, fence posts, or small pads. Round up
-                aggressively — running short mid‑pour creates cold joints that
-                weaken the slab.
+                multiple{" "}
+                <Link
+                  href="/concrete/concrete-footing-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  footings
+                </Link>
+                , fence posts, or small{" "}
+                <Link
+                  href="/concrete/concrete-slab-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  concrete slabs
+                </Link>
+                . Round up aggressively — running short mid‑pour creates cold
+                joints that weaken the slab.
               </p>
             </section>
 
@@ -531,8 +545,21 @@ export default function ConcreteBagCalculatorPage({
               </ul>
               <p className="mt-3 text-sm leading-6 text-slate-600">
                 Illustrative only. Confirm yield with your bag label before
-                ordering — 62 × 80 lb bags is a lot of lifting, so consider
-                ready‑mix for a slab this size.
+                ordering — 62 × 80 lb bags is a lot of lifting, so check{" "}
+                <Link
+                  href="/concrete/concrete-yard-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  cubic yards
+                </Link>{" "}
+                and compare ready‑mix delivery vs. bag pricing in our{" "}
+                <Link
+                  href="/concrete/concrete-cost-calculator"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  Concrete Cost Calculator
+                </Link>
+                .
               </p>
             </section>
 
@@ -683,8 +710,15 @@ export default function ConcreteBagCalculatorPage({
                 Related Concrete Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for concrete volume, materials,
-                reinforcement, and project costs.
+                Explore{" "}
+                <Link
+                  href="/concrete"
+                  className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-900"
+                >
+                  all concrete calculators
+                </Link>{" "}
+                for concrete volume, materials, reinforcement, and project
+                costs.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (

@@ -123,7 +123,6 @@ const relatedCalculators = [
   ["Concrete Driveway Calculator", "/concrete/concrete-driveway-calculator"],
   ["Concrete Patio Calculator", "/concrete/concrete-patio-calculator"],
   ["Flow Fill Calculator", "/concrete/flow-fill-calculator"],
-  ["Concrete Mix Calculator", "/concrete/concrete-mix-calculator"],
 ];
 
 function jsonLd() {
@@ -148,7 +147,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-01",
+        dateModified: "2026-12-15",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -368,8 +367,23 @@ export default function ConcreteWallCalculatorPage({
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
                 Wall concrete is a vertical pour — thickness becomes the smallest
-                dimension and the wall height dominates the volume. Formwork and
-                lift count matter just as much as the concrete itself.
+                dimension and the wall height dominates the volume. Formwork,{" "}
+                <Link
+                  href="/concrete/concrete-footing-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  strip footings
+                </Link>
+                , and lift count matter just as much as the concrete itself. (If
+                you are grouting hollow CMU cores instead of pouring solid
+                forms, use the{" "}
+                <Link
+                  href="/concrete/concrete-block-fill-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  concrete block fill calculator
+                </Link>
+                .)
               </p>
               <div className="rounded-xl bg-slate-50 p-4">
                 <p className="font-semibold text-slate-900">Basic formula</p>
@@ -603,8 +617,22 @@ export default function ConcreteWallCalculatorPage({
               <p className="mt-3 text-sm leading-6 text-slate-600">
                 Illustrative only. Retaining walls must be engineered — the
                 structural design (rebar, thickness, footing, drainage) is more
-                important than the concrete volume itself. Order from your
-                ready‑mix supplier with the exact yardage.
+                important than the concrete volume itself. Compare site-mixed
+                cement bags in our{" "}
+                <Link
+                  href="/concrete/cement-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  cement calculator
+                </Link>
+                , or price ready-mix delivery and labor with the{" "}
+                <Link
+                  href="/concrete/concrete-cost-calculator"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  concrete cost calculator
+                </Link>
+                .
               </p>
             </section>
 
@@ -689,8 +717,15 @@ export default function ConcreteWallCalculatorPage({
                 Related Concrete Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for slabs, footings, columns,
-                materials, reinforcement, and project costs.
+                Explore these related tools or browse the{" "}
+                <Link
+                  href="/concrete"
+                  className="font-semibold text-red-700 underline hover:text-red-800"
+                >
+                  Concrete Calculators Hub
+                </Link>{" "}
+                for slabs, footings, columns, materials, reinforcement, and
+                project costs.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (

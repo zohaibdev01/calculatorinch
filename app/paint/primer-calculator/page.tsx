@@ -134,7 +134,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-13",
+        dateModified: "2026-12-15",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -351,6 +351,38 @@ export default function PrimerCalculatorPage({
                   Primer volume with waste = Volume × (1 + Waste %)
                 </p>
               </div>
+              <p className="mt-4 leading-7 text-slate-700">
+                Once your surface is primed, estimate finish topcoats with our{" "}
+                <Link
+                  href="/paint/paint-calculator"
+                  className="font-semibold text-red-700 underline underline-offset-2 hover:text-red-800"
+                >
+                  paint calculator
+                </Link>{" "}
+                or{" "}
+                <Link
+                  href="/paint/wall-paint-calculator"
+                  className="font-semibold text-red-700 underline underline-offset-2 hover:text-red-800"
+                >
+                  wall paint calculator
+                </Link>{" "}
+                for interiors, or switch to the{" "}
+                <Link
+                  href="/paint/exterior-paint-calculator"
+                  className="font-semibold text-red-700 underline underline-offset-2 hover:text-red-800"
+                >
+                  exterior paint calculator
+                </Link>{" "}
+                for siding and masonry. You can also budget primer and finish
+                gallons together using the{" "}
+                <Link
+                  href="/paint/paint-cost-calculator"
+                  className="font-semibold text-red-700 underline underline-offset-2 hover:text-red-800"
+                >
+                  paint cost calculator
+                </Link>
+                .
+              </p>
             </section>
 
             <section id="surface-coverage" className="mb-10 scroll-mt-6">
@@ -487,7 +519,14 @@ export default function PrimerCalculatorPage({
                 Related Paint Calculators
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
-                Explore these related tools for other painting estimates.
+                Explore these related tools or browse the{" "}
+                <Link
+                  href="/paint"
+                  className="font-semibold text-red-700 underline underline-offset-2 hover:text-red-800"
+                >
+                  full paint calculator directory
+                </Link>{" "}
+                for other painting estimates.
               </p>
               <ul className="grid gap-2.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 {relatedCalculators.map(([name, href]) => (

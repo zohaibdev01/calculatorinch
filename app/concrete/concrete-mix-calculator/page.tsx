@@ -21,7 +21,7 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 const SITE_URL = resolveSiteUrl();
 const CURRENT_PATH = "/concrete/concrete-mix-calculator";
 const PAGE_URL = `${SITE_URL}${CURRENT_PATH}`;
-const MODIFIED_DATE = new Date().toISOString().slice(0, 10);
+const MODIFIED_DATE = "2026-12-15";
 
 const PAGE_TITLE =
   "Concrete Mix Calculator | Cement, Sand & Gravel Ratio by Volume";
@@ -626,6 +626,10 @@ Gravel Volume = Dry Volume × (Gravel Part ÷ Total Parts)`}
                 className={linkClass}
               >
                 Concrete Volume Calculator
+              </Link>
+              , or explore{" "}
+              <Link href="/concrete" className={linkClass}>
+                more concrete calculators
               </Link>
               .
             </p>

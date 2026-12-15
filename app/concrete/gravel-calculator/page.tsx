@@ -156,7 +156,7 @@ function buildJsonLd() {
         name: PAGE_TITLE,
         description: PAGE_DESCRIPTION,
         inLanguage: "en",
-        dateModified: "2026-12-04",
+        dateModified: "2026-12-15",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         breadcrumb: { "@id": breadcrumbId },
@@ -506,8 +506,12 @@ Estimated weight (tons) = Total cubic yards × Bulk density (tons/yd³)`}
               If your project also involves concrete or sand, explore our{" "}
               <Link href="/concrete/sand-calculator" className={linkClass}>
                 Sand Calculator
-              </Link>{" "}
-              or{" "}
+              </Link>
+              ,{" "}
+              <Link href="/concrete/concrete-mix-calculator" className={linkClass}>
+                Concrete Mix Calculator
+              </Link>
+              , or{" "}
               <Link href="/concrete/concrete-cost-calculator" className={linkClass}>
                 Concrete Cost Calculator
               </Link>{" "}
@@ -560,6 +564,10 @@ Estimated weight (tons) = Total cubic yards × Bulk density (tons/yd³)`}
                 className={linkClass}
               >
                 Sand Calculator
+              </Link>
+              , or browse{" "}
+              <Link href="/concrete" className={linkClass}>
+                all concrete calculators
               </Link>
               .
             </p>
