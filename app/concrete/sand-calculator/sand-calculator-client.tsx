@@ -48,7 +48,7 @@ type Props = {
   initialDensity: string;
   initialWaste: string;
   initialUnit: string;
-  visual: ReactNode;
+  visual?: ReactNode;
 };
 
 type Calculation = { ok: true; result: Result } | { ok: false; error: string };
@@ -290,7 +290,6 @@ export default function SandCalculatorClient({
   initialDensity,
   initialWaste,
   initialUnit,
-  visual,
 }: Props) {
   const router = useRouter();
   const pathname = usePathname();
@@ -463,7 +462,7 @@ export default function SandCalculatorClient({
     }`;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-12">
+    <div className="grid gap-5 lg:grid-cols-12 lg:items-start">
       <section
         aria-labelledby={`${id}-inputs-heading`}
         className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 lg:col-span-5"
@@ -874,9 +873,6 @@ export default function SandCalculatorClient({
               <p className="rounded-lg border border-amber-200 bg-amber-50 p-2.5 text-[11px] leading-relaxed text-amber-900">
                 Weight estimates depend on sand gradation, moisture content, and compaction (defaulting to ~1.275 short tons/yd³ or ~1.52 tonnes/m³ for dry loose sand). Bag counts are approximate; verify exact weight and yield on the bag or with your supplier.
               </p>
-
-              {visual}
-
               <div className="rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
                 <h3 className="mb-2 flex items-center gap-2 text-sm font-bold text-slate-900">
                   <ArrowRight

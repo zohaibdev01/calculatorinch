@@ -1,7 +1,7 @@
 // app/tile/tile-spacing-calculator/tile-spacing-calculator-client.tsx
 "use client";
 
-import { useId, useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useId, useMemo, useState, type FormEvent } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   AlertCircle,
@@ -22,7 +22,6 @@ type Props = {
   initialTileWidth: string;
   initialGap: string;
   initialUnit: string;
-  visual?: ReactNode;
 };
 
 type LayoutResult = {
@@ -175,7 +174,6 @@ export default function TileSpacingCalculatorClient({
   initialTileWidth,
   initialGap,
   initialUnit,
-  visual,
 }: Props) {
   const id = useId();
   const pathname = usePathname();
@@ -317,7 +315,7 @@ export default function TileSpacingCalculatorClient({
   }
 
   return (
-    <div className="grid gap-5 lg:grid-cols-12">
+    <div className="grid gap-5 lg:grid-cols-12 lg:items-start">
       <section
         aria-labelledby={`${id}-inputs`}
         className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 lg:col-span-5"
@@ -704,9 +702,6 @@ export default function TileSpacingCalculatorClient({
                   </p>
                 </div>
               </div>
-
-              {visual}
-
               <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-900">
                 Note: A centered layout places cut tiles on both ends of a row
                 or column instead of one side, which can increase the tile

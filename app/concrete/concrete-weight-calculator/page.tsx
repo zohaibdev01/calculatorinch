@@ -213,7 +213,6 @@ async function CalculatorWithParams({
       initialDensity={getParam(resolvedParams, "rho")}
       initialWaste={getParam(resolvedParams, "waste")}
       initialUnit={getParam(resolvedParams, "u")}
-      visual={<ConcreteWeightVisual />}
     />
   );
 }
@@ -289,6 +288,10 @@ export default function Page({
             <CalculatorWithParams searchParams={searchParams} />
           </Suspense>
         </section>
+
+          <div className="mb-8">
+            <ConcreteWeightVisual />
+          </div>
 
         <section
           aria-labelledby="quick-answer-heading"

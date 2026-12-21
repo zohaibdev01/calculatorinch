@@ -229,7 +229,6 @@ async function CalculatorSection({
       initialBoxCoverage={readParam(params.box)}
       initialPricePerArea={readParam(params.price)}
       initialUnit={readParam(params.u)}
-      visual={<FlooringCalculatorVisual />}
     />
   );
 }
@@ -318,6 +317,10 @@ export default function FlooringCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <FlooringCalculatorVisual />
+          </div>
 
           {/* 2. QUICK ANSWER */}
           <section

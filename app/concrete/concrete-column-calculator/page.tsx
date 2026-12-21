@@ -223,7 +223,6 @@ async function CalculatorSection({
       initialUnit={readParam(params.u)}
       initialReadyMixCost={readParam(params.rmCost)}
       initialBagCost={readParam(params.bagCost)}
-      visual={<ConcreteColumnCalculatorVisual />}
     />
   );
 }
@@ -312,6 +311,10 @@ export default function ConcreteColumnCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <ConcreteColumnCalculatorVisual />
+          </div>
 
           {/* Quick answer */}
           <section

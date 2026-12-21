@@ -217,7 +217,6 @@ async function CalculatorSection({
       initialWaste={readParam(params.waste)}
       initialBagSize={readParam(params.bag)}
       initialUnit={readParam(params.u)}
-      visual={<TileAdhesiveCalculatorVisual />}
     />
   );
 }
@@ -305,6 +304,10 @@ export default function TileAdhesiveCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <TileAdhesiveCalculatorVisual />
+          </div>
 
           {/* 2. QUICK ANSWER */}
           <section

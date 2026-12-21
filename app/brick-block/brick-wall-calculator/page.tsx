@@ -219,7 +219,6 @@ async function CalculatorSection({ searchParams }: { searchParams: SearchParams 
       initialWaste={readParam(params.waste)}
       initialUnit={readParam(params.u)}
       initialOpeningArea={readParam(params.openingArea ?? params.opening ?? params.oa)}
-      visual={<BrickWallCalculatorVisual />}
     />
   );
 }
@@ -274,6 +273,10 @@ export default function BrickWallCalculatorPage({ searchParams }: { searchParams
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <BrickWallCalculatorVisual />
+          </div>
 
           <section
             aria-labelledby="quick-answer-heading"

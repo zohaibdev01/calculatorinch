@@ -207,7 +207,6 @@ async function CalculatorSection({
       initialGrout={readParam(params.grout)}
       initialWaste={readParam(params.waste)}
       initialUnit={readParam(params.u)}
-      visual={<BlockWallCalculatorVisual />}
     />
   );
 }
@@ -290,6 +289,10 @@ export default function BlockWallCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <BlockWallCalculatorVisual />
+          </div>
 
           <section
             aria-labelledby="quick-answer-heading"

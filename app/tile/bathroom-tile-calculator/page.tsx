@@ -220,7 +220,6 @@ async function CalculatorSection({
       initialWaste={readParam(params.waste)}
       initialBoxCoverage={readParam(params.box)}
       initialUnit={readParam(params.u)}
-      visual={<BathroomTileCalculatorVisual />}
     />
   );
 }
@@ -308,6 +307,10 @@ export default function BathroomTileCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <BathroomTileCalculatorVisual />
+          </div>
 
           {/* 2. QUICK ANSWER */}
           <section

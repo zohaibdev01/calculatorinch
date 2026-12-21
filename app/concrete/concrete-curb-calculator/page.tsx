@@ -239,7 +239,6 @@ async function CalculatorWithParams({
       initialDim5={trim(params.gt)}
       initialWaste={trim(params.waste)}
       initialUnit={trim(params.u)}
-      visual={<ConcreteCurbVisual />}
     />
   );
 }
@@ -315,6 +314,10 @@ export default function Page({
             <CalculatorWithParams searchParams={searchParams} />
           </Suspense>
         </section>
+
+          <div className="mb-8">
+            <ConcreteCurbVisual />
+          </div>
 
         <section
           aria-labelledby="quick-answer-heading"

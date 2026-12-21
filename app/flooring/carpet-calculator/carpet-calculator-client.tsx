@@ -1,7 +1,7 @@
 // app/flooring/carpet-calculator/carpet-calculator-client.tsx
 "use client";
 
-import { useId, useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useId, useMemo, useState, type FormEvent } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   AlertCircle,
@@ -33,7 +33,6 @@ type Props = {
   initialInstallCostPerUnit?: string;
   initialCostUnit?: string;
   initialUnit: string;
-  visual?: ReactNode;
 };
 
 type Result = {
@@ -303,7 +302,6 @@ export default function CarpetCalculatorClient({
   initialInstallCostPerUnit,
   initialCostUnit,
   initialUnit,
-  visual,
 }: Props) {
   const id = useId();
   const pathname = usePathname();
@@ -516,7 +514,7 @@ export default function CarpetCalculatorClient({
     : 0;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-12">
+    <div className="grid gap-5 lg:grid-cols-12 lg:items-start">
       <section
         aria-labelledby={`${id}-inputs`}
         className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 lg:col-span-5"
@@ -1004,9 +1002,6 @@ export default function CarpetCalculatorClient({
                   </div>
                 </dl>
               </div>
-
-              {visual}
-
               <div className="rounded-xl border border-slate-200 bg-white p-4">
                 <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-900">
                   <ArrowRight

@@ -1,98 +1,115 @@
 import type { MetadataRoute } from "next";
-import { allCalculators, categories } from "@/lib/calculators";
 
-function resolveSiteUrl(): string {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
-  if (configured) {
-    try {
-      const parsed = new URL(configured);
-      if (parsed.protocol === "https:" || parsed.protocol === "http:") {
-        return parsed.origin;
-      }
-    } catch {}
-  }
-  return "https://calculatorinch.com";
-}
+const SITE_URL = "https://calculatorinch.com";
 
-function toPathname(hrefOrPath: string): string {
-  try {
-    if (/^https?:\/\//i.test(hrefOrPath)) {
-      return new URL(hrefOrPath).pathname;
-    }
-  } catch {}
-  return hrefOrPath;
-}
+type SitemapEntry = {
+  path: string;
+  lastModified: string;
+  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+  priority: number;
+};
 
-const SITE_URL = resolveSiteUrl();
+const CORE_DATE = "2026-12-21";
+const LAUNCH_DATE = "2026-12-06";
+const PAINT_UPDATED = "2026-12-21";
 
-const guidePages = [
-  { path: "/guides", changeFrequency: "weekly" as const, priority: 0.75 },
-  {
-    path: "/guides/how-many-80lb-bags-of-concrete-for-a-fence-post",
-    changeFrequency: "monthly" as const,
-    priority: 0.75,
-  },
-];
+const entries: SitemapEntry[] = [
+  // Home & Category Hubs
+  { path: "/", lastModified: CORE_DATE, changeFrequency: "weekly", priority: 1 },
+  { path: "/concrete", lastModified: LAUNCH_DATE, changeFrequency: "weekly", priority: 0.85 },
+  { path: "/brick-block", lastModified: LAUNCH_DATE, changeFrequency: "weekly", priority: 0.85 },
+  { path: "/tile", lastModified: LAUNCH_DATE, changeFrequency: "weekly", priority: 0.85 },
+  { path: "/flooring", lastModified: LAUNCH_DATE, changeFrequency: "weekly", priority: 0.85 },
+  { path: "/paint", lastModified: PAINT_UPDATED, changeFrequency: "weekly", priority: 0.85 },
 
-const staticInfoPages = [
-  { path: "/about", changeFrequency: "monthly" as const, priority: 0.5 },
-  { path: "/contact", changeFrequency: "monthly" as const, priority: 0.5 },
-  { path: "/disclaimer", changeFrequency: "yearly" as const, priority: 0.3 },
-  { path: "/privacy-policy", changeFrequency: "yearly" as const, priority: 0.3 },
-  {
-    path: "/terms-and-conditions",
-    changeFrequency: "yearly" as const,
-    priority: 0.3,
-  },
+  // Concrete (21)
+  { path: "/concrete/concrete-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/concrete/cement-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/concrete/fence-post-concrete-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/concrete/concrete-bag-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/concrete/concrete-yard-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/concrete/concrete-slab-calculator", lastModified: CORE_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/concrete/concrete-volume-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/concrete/concrete-footing-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/concrete/concrete-driveway-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/concrete/concrete-patio-calculator", lastModified: CORE_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/concrete/concrete-wall-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/concrete/concrete-column-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/concrete/concrete-stairs-calculator", lastModified: CORE_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/concrete/concrete-curb-calculator", lastModified: CORE_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/concrete/concrete-block-fill-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/concrete/gravel-calculator", lastModified: CORE_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/concrete/sand-calculator", lastModified: CORE_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/concrete/concrete-cost-calculator", lastModified: CORE_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/concrete/concrete-mix-calculator", lastModified: CORE_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/concrete/concrete-weight-calculator", lastModified: CORE_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/concrete/flow-fill-calculator", lastModified: CORE_DATE, changeFrequency: "monthly", priority: 0.8 },
+
+  // Brick & Block (10)
+  { path: "/brick-block/brick-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/brick-block/brick-wall-calculator", lastModified: CORE_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/brick-block/brick-paver-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/brick-block/concrete-block-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/brick-block/cinder-block-calculator", lastModified: CORE_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/brick-block/block-wall-calculator", lastModified: CORE_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/brick-block/mortar-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/brick-block/mortar-mix-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/brick-block/brick-cost-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/brick-block/block-fill-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+
+  // Tile (10)
+  { path: "/tile/tile-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/tile/floor-tile-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/tile/wall-tile-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/tile/bathroom-tile-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/tile/shower-tile-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/tile/backsplash-tile-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/tile/tile-grout-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/tile/tile-adhesive-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/tile/tile-spacing-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/tile/tile-cost-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+
+  // Flooring (8)
+  { path: "/flooring/flooring-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/flooring/laminate-flooring-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/flooring/vinyl-flooring-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/flooring/hardwood-flooring-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/flooring/carpet-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/flooring/floor-area-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/flooring/floor-underlayment-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/flooring/flooring-cost-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+
+  // Paint (9)
+  { path: "/paint/paint-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/paint/wall-paint-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/paint/room-paint-calculator", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/paint/ceiling-paint-calculator", lastModified: PAINT_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/paint/exterior-paint-calculator", lastModified: PAINT_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/paint/primer-calculator", lastModified: PAINT_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/paint/paint-coverage-calculator", lastModified: PAINT_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/paint/paint-cost-calculator", lastModified: PAINT_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/paint/house-painting-cost-calculator", lastModified: PAINT_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+
+  // Guides Hub + 4 Guides
+  { path: "/guides", lastModified: CORE_DATE, changeFrequency: "weekly", priority: 0.75 },
+  { path: "/guides/how-many-80lb-bags-of-concrete-for-a-fence-post", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.75 },
+  { path: "/guides/how-much-concrete-to-fill-cmu-block", lastModified: CORE_DATE, changeFrequency: "monthly", priority: 0.75 },
+  { path: "/guides/how-much-tile-adhesive-do-i-need", lastModified: CORE_DATE, changeFrequency: "monthly", priority: 0.75 },
+  { path: "/guides/how-many-gallons-of-paint-for-a-house", lastModified: CORE_DATE, changeFrequency: "monthly", priority: 0.75 },
+
+  // Trust & Legal
+  { path: "/about", lastModified: CORE_DATE, changeFrequency: "monthly", priority: 0.5 },
+  { path: "/contact", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.5 },
+  { path: "/disclaimer", lastModified: LAUNCH_DATE, changeFrequency: "yearly", priority: 0.3 },
+  { path: "/privacy-policy", lastModified: LAUNCH_DATE, changeFrequency: "yearly", priority: 0.3 },
+  { path: "/terms-and-conditions", lastModified: LAUNCH_DATE, changeFrequency: "yearly", priority: 0.3 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const seenUrls = new Set<string>();
-  const entries: MetadataRoute.Sitemap = [];
-  const currentDate = new Date();
-
-  const addEntry = (
-    rawPath: string,
-    changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"],
-    priority: number,
-    lastModified: Date = currentDate,
-  ) => {
-    const cleanInput = toPathname(rawPath).trim();
-    const withLeadingSlash = cleanInput.startsWith("/")
-      ? cleanInput
-      : `/${cleanInput}`;
-    const normalizedPath =
-      withLeadingSlash === "/" ? "/" : withLeadingSlash.replace(/\/+$/, "");
-    const fullUrl = `${SITE_URL}${normalizedPath}`;
-
-    if (seenUrls.has(fullUrl)) return;
-    seenUrls.add(fullUrl);
-
-    entries.push({
-      url: fullUrl,
-      lastModified,
-      changeFrequency,
-      priority,
-    });
-  };
-
-  addEntry("/", "weekly", 1.0);
-
-  for (const category of categories) {
-    addEntry(category.href, "weekly", 0.85);
-  }
-
-  for (const calculator of allCalculators) {
-    addEntry(calculator.href, "monthly", 0.8);
-  }
-
-  for (const guide of guidePages) {
-    addEntry(guide.path, guide.changeFrequency, guide.priority);
-  }
-
-  for (const page of staticInfoPages) {
-    addEntry(page.path, page.changeFrequency, page.priority);
-  }
-
-  return entries;
+  return entries.map((e) => ({
+    url: `${SITE_URL}${e.path}`,
+    lastModified: new Date(`${e.lastModified}T00:00:00.000Z`),
+    changeFrequency: e.changeFrequency,
+    priority: e.priority,
+  }));
 }

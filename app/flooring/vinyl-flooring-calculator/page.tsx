@@ -254,7 +254,6 @@ async function CalculatorSection({
       initialUnderlaymentRoll={readParam(params.ur)}
       initialInstallRate={readParam(params.rate)}
       initialUnit={readParam(params.u)}
-      visual={<VinylFlooringCalculatorVisual />}
     />
   );
 }
@@ -342,6 +341,10 @@ export default function VinylFlooringCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <VinylFlooringCalculatorVisual />
+          </div>
 
           {/* 2. QUICK ANSWER */}
           <section

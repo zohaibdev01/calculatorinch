@@ -1,7 +1,7 @@
 // app/concrete/concrete-volume-calculator/concrete-volume-calculator-client.tsx
 "use client";
 
-import { useId, useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useId, useMemo, useState, type FormEvent } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   AlertCircle,
@@ -46,7 +46,6 @@ type Props = {
   initialCount: string;
   initialWaste: string;
   initialUnit: string;
-  visual?: ReactNode;
 };
 
 type Result = {
@@ -278,7 +277,6 @@ export default function ConcreteVolumeCalculatorClient({
   initialCount,
   initialWaste,
   initialUnit,
-  visual,
 }: Props) {
   const id = useId();
   const pathname = usePathname();
@@ -494,7 +492,7 @@ export default function ConcreteVolumeCalculatorClient({
     "w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-red-600 focus:ring-2 focus:ring-red-100";
 
   return (
-    <div className="grid gap-5 lg:grid-cols-12">
+    <div className="grid gap-5 lg:grid-cols-12 lg:items-start">
       {/* INPUTS */}
       <section
         aria-labelledby={`${id}-inputs`}
@@ -1199,8 +1197,6 @@ export default function ConcreteVolumeCalculatorClient({
               </div>
 
               {/* Visual */}
-              {visual}
-
               {/* Steps */}
               <div className="rounded-xl border border-slate-200 bg-white p-4">
                 <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-900">

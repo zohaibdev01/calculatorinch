@@ -230,7 +230,6 @@ async function CalculatorSection({
       initialCoverage={readParam(params.cov)}
       initialWaste={readParam(params.waste)}
       initialUnit={readParam(params.u)}
-      visual={<WallPaintCalculatorVisual />}
     />
   );
 }
@@ -315,6 +314,10 @@ export default function WallPaintCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <WallPaintCalculatorVisual />
+          </div>
 
           {/* Quick answer */}
           <section

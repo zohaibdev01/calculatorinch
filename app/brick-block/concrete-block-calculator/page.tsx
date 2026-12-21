@@ -226,7 +226,6 @@ async function CalculatorSection({
       initialOpeningArea={readParam(
         params.oa ?? params.openingArea ?? params.opening,
       )}
-      visual={<ConcreteBlockCalculatorVisual />}
     />
   );
 }
@@ -310,6 +309,10 @@ export default function ConcreteBlockCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <ConcreteBlockCalculatorVisual />
+          </div>
 
           {/* 2. QUICK ANSWER */}
           <section

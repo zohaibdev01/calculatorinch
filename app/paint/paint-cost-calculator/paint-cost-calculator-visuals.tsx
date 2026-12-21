@@ -92,9 +92,9 @@ export function PaintCostCalculatorVisual() {
           </div>
 
           <p className="mt-4 text-xs leading-5 text-slate-500">
-            Percentages assume a mid-range professional repaint. DIY projects
-            have near-zero labor; premium paints can push paint&apos;s share
-            above 70%.
+            Percentages assume a homeowner-heavy or light-labor repaint (DIY projects
+            have near-zero labor). On full professional repaints, painter labor
+            and prep typically account for 70–80% of the total quote.
           </p>
         </div>
 

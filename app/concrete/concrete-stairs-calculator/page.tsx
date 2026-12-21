@@ -248,7 +248,6 @@ async function CalculatorWithParams({
       initialUnit={trim(params.u)}
       initialReadyMixCost={trim(params.rmCost)}
       initialBagCost={trim(params.bagCost)}
-      visual={<ConcreteStairsVisual />}
     />
   );
 }
@@ -324,6 +323,10 @@ export default function Page({
             <CalculatorWithParams searchParams={searchParams} />
           </Suspense>
         </section>
+
+          <div className="mb-8">
+            <ConcreteStairsVisual />
+          </div>
 
         <section
           aria-labelledby="quick-answer-heading"

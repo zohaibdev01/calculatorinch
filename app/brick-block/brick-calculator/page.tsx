@@ -227,7 +227,6 @@ async function CalculatorSection({
       initialBond={readParam(params.bond)}
       initialWaste={readParam(params.waste)}
       initialUnit={readParam(params.u)}
-      visual={<BrickCalculatorVisual />}
     />
   );
 }
@@ -312,6 +311,10 @@ export default function BrickCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <BrickCalculatorVisual />
+          </div>
 
           {/* Quick answer */}
           <section

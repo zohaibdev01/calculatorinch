@@ -26,9 +26,9 @@ const PAGE_PATH = "/tile/floor-tile-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE =
-  "Floor Tile Calculator: Tiles, Boxes & Cost per Sq Ft (2026)";
+  "Floor Tile Calculator: Tiles, Boxes & Cost (+10% Waste) [Free]";
 const DESCRIPTION =
-  "Calculate floor tiles and boxes for any room. Coverage table, waste rules, L-shaped rooms, and 2026 ceramic and porcelain costs.";
+  "Estimate exact floor tiles, full boxes, thinset, grout, and 10–15% layout waste in seconds. Free square-foot & metric floor tile cost calculator with instant results.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -218,7 +218,6 @@ async function CalculatorSection({
       initialWaste={readParam(params.waste)}
       initialBoxCoverage={readParam(params.box)}
       initialUnit={readParam(params.u)}
-      visual={<FloorTileCalculatorVisual />}
     />
   );
 }
@@ -306,6 +305,10 @@ export default function FloorTileCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <FloorTileCalculatorVisual />
+          </div>
 
           {/* 2. QUICK ANSWER */}
           <section

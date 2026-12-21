@@ -64,7 +64,6 @@ export default function FlowFillCalculatorClient({
   initialWaste,
   initialPrice,
   initialUnit,
-  visual,
 }: Props) {
   const [unit, setUnit] = useState<UnitSystem>(
     initialUnit === "metric" ? "metric" : "imperial",
@@ -530,8 +529,6 @@ export default function FlowFillCalculatorClient({
             </p>
           )}
         </div>
-
-        {visual}
       </div>
     </div>
   );

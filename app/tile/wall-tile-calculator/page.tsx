@@ -207,7 +207,6 @@ async function CalculatorSection({
       initialWaste={readParam(params.waste)}
       initialBoxCoverage={readParam(params.box)}
       initialUnit={readParam(params.u)}
-      visual={<WallTileCalculatorVisual />}
     />
   );
 }
@@ -295,6 +294,10 @@ export default function WallTileCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <WallTileCalculatorVisual />
+          </div>
 
           {/* 2. QUICK ANSWER (Below Calculator, Above Article) */}
           <section

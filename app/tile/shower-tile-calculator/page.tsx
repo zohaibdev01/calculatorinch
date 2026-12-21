@@ -224,7 +224,6 @@ async function CalculatorSection({
       initialWaste={readParam(params.waste)}
       initialBoxCoverage={readParam(params.box)}
       initialUnit={readParam(params.u)}
-      visual={<ShowerTileCalculatorVisual />}
     />
   );
 }
@@ -313,6 +312,10 @@ export default function ShowerTileCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <ShowerTileCalculatorVisual />
+          </div>
 
           {/* 2. QUICK ANSWER */}
           <section

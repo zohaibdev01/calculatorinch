@@ -52,7 +52,7 @@ type Props = {
   initialDim2: string;
   initialWaste: string;
   initialUnit: string;
-  visual: ReactNode;
+  visual?: ReactNode;
 };
 
 type Calculation = { ok: true; result: Result } | { ok: false; error: string };
@@ -253,7 +253,6 @@ export default function ConcreteBlockFillCalculatorClient({
   initialDim2,
   initialWaste,
   initialUnit,
-  visual,
 }: Props) {
   const router = useRouter();
   const pathname = usePathname();
@@ -391,7 +390,7 @@ export default function ConcreteBlockFillCalculatorClient({
     }`;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-12">
+    <div className="grid gap-5 lg:grid-cols-12 lg:items-start">
       <section
         aria-labelledby={`${id}-inputs-heading`}
         className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 lg:col-span-5"
@@ -735,9 +734,6 @@ export default function ConcreteBlockFillCalculatorClient({
                 and 0.30 cu ft for 80, 60, and 40 lb bags; 0.035 and 0.0175 cu m
                 for 50 and 25 kg bags). Site mix calculations apply a 1.54 bulking factor to determine dry volumes.
               </p>
-
-              {visual}
-
               <div className="rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
                 <h3 className="mb-2 flex items-center gap-2 text-sm font-bold text-slate-900">
                   <ArrowRight

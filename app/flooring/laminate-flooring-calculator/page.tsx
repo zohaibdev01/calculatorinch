@@ -244,7 +244,6 @@ async function CalculatorSection({
       initialUnderlaymentRoll={readParam(params.ur)}
       initialInstallRate={readParam(params.rate)}
       initialUnit={readParam(params.u)}
-      visual={<LaminateFlooringCalculatorVisual />}
     />
   );
 }
@@ -332,6 +331,10 @@ export default function LaminateFlooringCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <LaminateFlooringCalculatorVisual />
+          </div>
 
           {/* 2. QUICK ANSWER */}
           <section

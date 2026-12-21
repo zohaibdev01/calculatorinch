@@ -24,9 +24,9 @@ const SITE_URL = (
 const PAGE_PATH = "/tile/tile-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Tile Calculator | Free Floor, Wall & Shower Tile Estimator";
+const TITLE = "Tile Calculator: Exact Tiles, Boxes, Grout & Cost (2026)";
 const DESCRIPTION =
-  "Free tile calculator for floors, bathroom walls, showers, and backsplashes. Estimate exact tiles, boxes needed, square footage, and 10%–15% cutting waste.";
+  "Free tile calculator for floors, walls, bathrooms, and showers. Calculate exact tile count, boxes to buy, 10–15% waste factor, grout, and total project cost.";
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -215,7 +215,6 @@ async function CalculatorSection({
       initialWaste={readParam(params.waste)}
       initialBoxCoverage={readParam(params.box)}
       initialUnit={readParam(params.u)}
-      visual={<TileCalculatorVisual />}
     />
   );
 }
@@ -303,6 +302,10 @@ export default function TileCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <TileCalculatorVisual />
+          </div>
 
           {/* 2. QUICK ANSWER (Below Calculator) */}
           <section

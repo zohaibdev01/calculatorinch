@@ -239,7 +239,6 @@ async function CalculatorSection({
       initialCount={readParam(params.n)}
       initialWaste={readParam(params.waste)}
       initialUnit={readParam(params.u)}
-      visual={<ConcreteVolumeCalculatorVisual />}
     />
   );
 }
@@ -325,6 +324,10 @@ export default function ConcreteVolumeCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <ConcreteVolumeCalculatorVisual />
+          </div>
 
           {/* Quick answer */}
           <section

@@ -229,7 +229,6 @@ async function CalculatorSection({
       initialOpeningArea={readParam(
         params.oa ?? params.openingArea ?? params.opening,
       )}
-      visual={<CinderBlockCalculatorVisual />}
     />
   );
 }
@@ -312,6 +311,10 @@ export default function CinderBlockCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <CinderBlockCalculatorVisual />
+          </div>
 
           <section
             aria-labelledby="quick-answer-heading"

@@ -251,7 +251,6 @@ async function CalculatorSection({
       initialCount={readParam(params.n)}
       initialDeduct={readParam(params.da)}
       initialUnit={readParam(params.u)}
-      visual={<FloorAreaCalculatorVisual />}
     />
   );
 }
@@ -340,6 +339,10 @@ export default function FloorAreaCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <FloorAreaCalculatorVisual />
+          </div>
 
           {/* 2. QUICK ANSWER */}
           <section

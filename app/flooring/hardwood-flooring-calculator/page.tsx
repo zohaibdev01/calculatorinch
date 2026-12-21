@@ -257,7 +257,6 @@ async function CalculatorSection({
       initialBoxCoverage={readParam(params.box)}
       initialInstallRate={readParam(params.rate)}
       initialUnit={readParam(params.u)}
-      visual={<HardwoodFlooringCalculatorVisual />}
     />
   );
 }
@@ -346,6 +345,10 @@ export default function HardwoodFlooringCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <HardwoodFlooringCalculatorVisual />
+          </div>
 
           {/* 2. QUICK ANSWER */}
           <section

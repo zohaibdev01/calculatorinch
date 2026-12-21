@@ -256,7 +256,6 @@ async function CalculatorSection({
       initialCoverage={readParam(params.cov)}
       initialWaste={readParam(params.waste)}
       initialUnit={readParam(params.u)}
-      visual={<CeilingPaintCalculatorVisual />}
     />
   );
 }
@@ -338,6 +337,10 @@ export default function CeilingPaintCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <CeilingPaintCalculatorVisual />
+          </div>
 
           <section
             aria-labelledby="quick-answer-heading"

@@ -235,7 +235,6 @@ async function CalculatorSection({
       initialUnit={readParam(params.u)}
       initialReadyMixCost={readParam(params.rmCost)}
       initialBagCost={readParam(params.bagCost)}
-      visual={<ConcretePatioVisual />}
     />
   );
 }
@@ -321,6 +320,10 @@ export default function ConcretePatioCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <ConcretePatioVisual />
+          </div>
 
           {/* Quick answer */}
           <section

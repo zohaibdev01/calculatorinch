@@ -25,9 +25,9 @@ const PAGE_PATH = "/brick-block/mortar-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE =
-  "Mortar Calculator for Brick & Block | Bags, Volume & 2026 Cost";
+  "Mortar Calculator: Exact Bags, Sand & Mix Ratio (Bricks/Blocks)";
 const DESCRIPTION =
-  "Calculate how many bags of mortar you need for brick and CMU block walls. Estimate mortar volume, 80 lb pre-blended bags, 2026 material costs, and bags per 1,000 bricks or 100 blocks.";
+  "Calculate how many bags of mortar mix, sand, and cement you need for brick or CMU block walls. Includes joint thickness, 5–10% waste, and imperial/metric units.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -222,7 +222,6 @@ async function CalculatorSection({
       initialJoint={readParam(params.joint)}
       initialWaste={readParam(params.waste)}
       initialUnit={readParam(params.u)}
-      visual={<MortarCalculatorVisual />}
     />
   );
 }
@@ -307,6 +306,10 @@ export default function MortarCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <MortarCalculatorVisual />
+          </div>
 
           {/* Quick answer — moved below the calculator */}
           <section

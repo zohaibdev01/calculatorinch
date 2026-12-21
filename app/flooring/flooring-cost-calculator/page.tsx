@@ -248,7 +248,6 @@ async function CalculatorSection({
       initialTaxRate={readParam(params.tax)}
       initialContingency={readParam(params.cont)}
       initialUnit={readParam(params.u)}
-      visual={<FlooringCostCalculatorVisual />}
     />
   );
 }
@@ -336,6 +335,10 @@ export default function FlooringCostCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <FlooringCostCalculatorVisual />
+          </div>
 
           {/* 2. QUICK ANSWER */}
           <section

@@ -221,7 +221,6 @@ async function CalculatorSection({
       initialTaxRate={readParam(params.tax)}
       initialContingency={readParam(params.cont)}
       initialUnit={readParam(params.u)}
-      visual={<TileCostCalculatorVisual />}
     />
   );
 }
@@ -309,6 +308,10 @@ export default function TileCostCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <TileCostCalculatorVisual />
+          </div>
 
           {/* 2. QUICK ANSWER */}
           <section

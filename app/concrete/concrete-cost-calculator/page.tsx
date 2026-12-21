@@ -233,7 +233,6 @@ async function CalculatorWithParams({
       initialDelivery={getParam(resolvedParams, "del")}
       initialWaste={getParam(resolvedParams, "waste")}
       initialUnit={getParam(resolvedParams, "u")}
-      visual={<ConcreteCostVisual />}
     />
   );
 }
@@ -309,6 +308,10 @@ export default function Page({
             <CalculatorWithParams searchParams={searchParams} />
           </Suspense>
         </section>
+
+          <div className="mb-8">
+            <ConcreteCostVisual />
+          </div>
 
         <section
           aria-labelledby="quick-answer-heading"

@@ -224,7 +224,6 @@ async function CalculatorSection({
       initialMixRatio={readParam(params.m)}
       initialWaste={readParam(params.waste)}
       initialUnit={readParam(params.u)}
-      visual={<ConcreteCalculatorVisual />}
     />
   );
 }
@@ -317,6 +316,10 @@ export default function ConcreteCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <ConcreteCalculatorVisual />
+          </div>
 
           {/* Quick answer */}
           <section

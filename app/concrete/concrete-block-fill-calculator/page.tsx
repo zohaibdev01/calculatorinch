@@ -240,7 +240,6 @@ async function CalculatorWithParams({
       initialDim2={trim(params.h)}
       initialWaste={trim(params.waste)}
       initialUnit={trim(params.u)}
-      visual={<ConcreteBlockFillVisual />}
     />
   );
 }
@@ -319,6 +318,10 @@ export default function Page({
             <CalculatorWithParams searchParams={searchParams} />
           </Suspense>
         </section>
+
+          <div className="mb-8">
+            <ConcreteBlockFillVisual />
+          </div>
 
         {/* Quick Answer */}
         <section

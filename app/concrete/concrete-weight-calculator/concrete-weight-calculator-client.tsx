@@ -41,7 +41,7 @@ type Props = {
   initialDensity: string;
   initialWaste: string;
   initialUnit: string;
-  visual: ReactNode;
+  visual?: ReactNode;
 };
 
 type Calculation = { ok: true; result: Result } | { ok: false; error: string };
@@ -204,7 +204,6 @@ export default function ConcreteWeightCalculatorClient({
   initialDensity,
   initialWaste,
   initialUnit,
-  visual,
 }: Props) {
   const router = useRouter();
   const pathname = usePathname();
@@ -346,7 +345,7 @@ export default function ConcreteWeightCalculatorClient({
       : null;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-12">
+    <div className="grid gap-5 lg:grid-cols-12 lg:items-start">
       <section
         aria-labelledby={`${id}-inputs-heading`}
         className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 lg:col-span-5"
@@ -559,9 +558,6 @@ export default function ConcreteWeightCalculatorClient({
                   </li>
                 </ul>
               </div>
-
-              {visual}
-
               <div className="rounded-xl border border-slate-200 bg-white p-4">
                 <h3 className="mb-2 flex items-center gap-2 text-sm font-bold text-slate-900">
                   <ArrowRight className="h-4 w-4 text-red-600" /> Step-by-step calculation

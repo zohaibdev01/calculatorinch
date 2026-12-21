@@ -234,7 +234,6 @@ async function CalculatorSection({
       initialCustomYield={readParam(params.cy)}
       initialWaste={readParam(params.waste)}
       initialUnit={readParam(params.u)}
-      visual={<ConcreteBagCalculatorVisual />}
     />
   );
 }
@@ -319,6 +318,10 @@ export default function ConcreteBagCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <ConcreteBagCalculatorVisual />
+          </div>
 
           {/* Quick answer */}
           <section

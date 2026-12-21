@@ -222,7 +222,6 @@ async function CalculatorSection({
       initialMortarCost={readParam(params.mc)}
       initialLaborCost={readParam(params.lc)}
       initialUnit={readParam(params.u)}
-      visual={<BrickCostCalculatorVisual />}
     />
   );
 }
@@ -314,6 +313,10 @@ export default function BrickCostCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <BrickCostCalculatorVisual />
+          </div>
 
           {/* Quick answer */}
           <section

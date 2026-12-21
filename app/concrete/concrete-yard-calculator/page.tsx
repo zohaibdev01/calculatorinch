@@ -235,7 +235,6 @@ async function CalculatorSection({
       initialPourCount={readParam(params.n)}
       initialWaste={readParam(params.waste)}
       initialUnit={readParam(params.u)}
-      visual={<ConcreteYardCalculatorVisual />}
     />
   );
 }
@@ -330,6 +329,10 @@ export default function ConcreteYardCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <ConcreteYardCalculatorVisual />
+          </div>
 
           {/* Quick answer */}
           <section

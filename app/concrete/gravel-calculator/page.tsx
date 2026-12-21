@@ -238,7 +238,6 @@ async function CalculatorWithParams({
       initialDensity={trim(params.rho)}
       initialWaste={trim(params.waste)}
       initialUnit={trim(params.u)}
-      visual={<GravelVisual />}
     />
   );
 }
@@ -313,6 +312,10 @@ export default function Page({
             <CalculatorWithParams searchParams={searchParams} />
           </Suspense>
         </section>
+
+          <div className="mb-8">
+            <GravelVisual />
+          </div>
 
         <section
           aria-labelledby="quick-answer-heading"

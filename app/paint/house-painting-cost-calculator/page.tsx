@@ -229,7 +229,6 @@ async function CalculatorSection({
       initialLabor={readParam(params.lab)}
       initialWaste={readParam(params.waste)}
       initialUnit={readParam(params.u)}
-      visual={<HousePaintingCostCalculatorVisual />}
     />
   );
 }
@@ -318,6 +317,10 @@ export default function HousePaintingCostCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <HousePaintingCostCalculatorVisual />
+          </div>
 
           <section
             aria-labelledby="quick-answer-heading"

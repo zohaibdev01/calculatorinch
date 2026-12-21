@@ -246,7 +246,6 @@ async function CalculatorSection({
       initialMix={readParam(params.m)}
       initialWaste={readParam(params.waste)}
       initialUnit={readParam(params.u)}
-      visual={<CementCalculatorVisual />}
     />
   );
 }
@@ -332,6 +331,10 @@ export default function CementCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <CementCalculatorVisual />
+          </div>
 
           {/* Quick answer */}
           <section

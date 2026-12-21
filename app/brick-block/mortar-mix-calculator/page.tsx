@@ -205,7 +205,6 @@ async function CalculatorSection({
       initialMix={readParam(params.mix)}
       initialWaste={readParam(params.waste)}
       initialUnit={readParam(params.u)}
-      visual={<MortarMixCalculatorVisual />}
     />
   );
 }
@@ -290,6 +289,10 @@ export default function MortarMixCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <MortarMixCalculatorVisual />
+          </div>
 
           {/* Quick answer */}
           <section

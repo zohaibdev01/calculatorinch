@@ -205,7 +205,6 @@ async function CalculatorSection({
       initialTileWidth={readParam(params.tw)}
       initialGap={readParam(params.gap)}
       initialUnit={readParam(params.u)}
-      visual={<TileSpacingCalculatorVisual />}
     />
   );
 }
@@ -293,6 +292,10 @@ export default function TileSpacingCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <TileSpacingCalculatorVisual />
+          </div>
 
           {/* 2. QUICK ANSWER */}
           <section

@@ -237,7 +237,6 @@ async function CalculatorSection({
       initialUnit={readParam(params.u)}
       initialReadyMixCost={readParam(params.rmCost)}
       initialBagCost={readParam(params.bagCost)}
-      visual={<ConcreteDrivewayVisual />}
     />
   );
 }
@@ -323,6 +322,10 @@ export default function ConcreteDrivewayCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <ConcreteDrivewayVisual />
+          </div>
 
           {/* Quick answer */}
           <section

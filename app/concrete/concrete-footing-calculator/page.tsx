@@ -235,7 +235,6 @@ async function CalculatorSection({
       initialMix={readParam(params.m)}
       initialWaste={readParam(params.waste)}
       initialUnit={readParam(params.u)}
-      visual={<ConcreteFootingVisual />}
     />
   );
 }
@@ -322,6 +321,10 @@ export default function ConcreteFootingCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <ConcreteFootingVisual />
+          </div>
 
           {/* Quick answer */}
           <section

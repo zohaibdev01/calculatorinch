@@ -251,7 +251,6 @@ async function CalculatorSection({
       initialInstallCostPerUnit={readParam(params.irate)}
       initialCostUnit={readParam(params.cunit)}
       initialUnit={readParam(params.u)}
-      visual={<CarpetCalculatorVisual />}
     />
   );
 }
@@ -340,6 +339,10 @@ export default function CarpetCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <CarpetCalculatorVisual />
+          </div>
 
           {/* 2. QUICK ANSWER */}
           <section

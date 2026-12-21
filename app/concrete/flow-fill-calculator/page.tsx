@@ -203,7 +203,6 @@ async function CalculatorWithParams({
       initialWaste={getParam(resolvedParams, "waste")}
       initialPrice={getParam(resolvedParams, "price")}
       initialUnit={getParam(resolvedParams, "u")}
-      visual={<FlowFillVisual />}
     />
   );
 }
@@ -278,6 +277,10 @@ export default function FlowFillCalculatorPage({
             <CalculatorWithParams searchParams={searchParams} />
           </Suspense>
         </section>
+
+          <div className="mb-8">
+            <FlowFillVisual />
+          </div>
 
         <section
           aria-labelledby="quick-answer-heading"

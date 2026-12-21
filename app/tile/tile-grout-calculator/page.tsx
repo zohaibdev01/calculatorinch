@@ -234,7 +234,6 @@ async function CalculatorSection({
       initialWaste={readParam(params.waste)}
       initialBagSize={readParam(params.bag)}
       initialUnit={readParam(params.u)}
-      visual={<TileGroutCalculatorVisual />}
     />
   );
 }
@@ -322,6 +321,10 @@ export default function TileGroutCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <TileGroutCalculatorVisual />
+          </div>
 
           {/* 2. QUICK ANSWER */}
           <section

@@ -239,7 +239,6 @@ async function CalculatorWithParams({
       initialDensity={trim(params.rho)}
       initialWaste={trim(params.waste)}
       initialUnit={trim(params.u)}
-      visual={<SandVisual />}
     />
   );
 }
@@ -314,6 +313,10 @@ export default function Page({
             <CalculatorWithParams searchParams={searchParams} />
           </Suspense>
         </section>
+
+          <div className="mb-8">
+            <SandVisual />
+          </div>
 
         <section
           aria-labelledby="quick-answer-heading"

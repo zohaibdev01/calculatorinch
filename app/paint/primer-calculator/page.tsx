@@ -224,7 +224,6 @@ async function CalculatorSection({
       initialCoverage={readParam(params.cov)}
       initialWaste={readParam(params.waste)}
       initialUnit={readParam(params.u)}
-      visual={<PrimerCalculatorVisual />}
     />
   );
 }
@@ -306,6 +305,10 @@ export default function PrimerCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <PrimerCalculatorVisual />
+          </div>
 
           <section
             aria-labelledby="quick-answer-heading"

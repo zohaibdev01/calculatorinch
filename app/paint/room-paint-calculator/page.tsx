@@ -227,7 +227,6 @@ async function CalculatorSection({
       initialCoverage={readParam(params.cov)}
       initialWaste={readParam(params.waste)}
       initialUnit={readParam(params.u)}
-      visual={<RoomPaintCalculatorVisual />}
     />
   );
 }
@@ -313,6 +312,10 @@ export default function RoomPaintCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <RoomPaintCalculatorVisual />
+          </div>
 
           {/* Quick answer */}
           <section

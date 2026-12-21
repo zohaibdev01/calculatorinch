@@ -46,7 +46,7 @@ type Props = {
   initialDim5?: string;
   initialWaste: string;
   initialUnit: string;
-  visual: ReactNode;
+  visual?: ReactNode;
 };
 
 type Calculation = { ok: true; result: Result } | { ok: false; error: string };
@@ -282,7 +282,6 @@ export default function ConcreteCurbCalculatorClient({
   initialDim5 = "",
   initialWaste,
   initialUnit,
-  visual,
 }: Props) {
   const router = useRouter();
   const pathname = usePathname();
@@ -470,7 +469,7 @@ export default function ConcreteCurbCalculatorClient({
     }`;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-12">
+    <div className="grid gap-5 lg:grid-cols-12 lg:items-start">
       <section
         aria-labelledby={`${id}-inputs-heading`}
         className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 lg:col-span-5"
@@ -877,9 +876,6 @@ export default function ConcreteCurbCalculatorClient({
                 for 50 and 25 kg bags). Actual yield varies by mix product. Check
                 the manufacturer&apos;s stated coverage before purchasing.
               </p>
-
-              {visual}
-
               <div className="rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
                 <h3 className="mb-2 flex items-center gap-2 text-sm font-bold text-slate-900">
                   <ArrowRight

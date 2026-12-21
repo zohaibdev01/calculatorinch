@@ -218,7 +218,6 @@ async function CalculatorSection({
       initialWaste={readParam(params.waste)}
       initialBoxCoverage={readParam(params.box)}
       initialUnit={readParam(params.u)}
-      visual={<BacksplashTileCalculatorVisual />}
     />
   );
 }
@@ -306,6 +305,10 @@ export default function BacksplashTileCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <BacksplashTileCalculatorVisual />
+          </div>
 
           {/* 2. QUICK ANSWER */}
           <section

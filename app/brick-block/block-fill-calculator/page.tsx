@@ -205,7 +205,6 @@ async function CalculatorSection({
       initialFill={readParam(params.fill)}
       initialWaste={readParam(params.waste)}
       initialUnit={readParam(params.u)}
-      visual={<BlockFillCalculatorVisual />}
     />
   );
 }
@@ -297,6 +296,10 @@ export default function BlockFillCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <BlockFillCalculatorVisual />
+          </div>
 
           {/* Quick answer */}
           <section

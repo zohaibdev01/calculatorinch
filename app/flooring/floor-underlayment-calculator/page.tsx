@@ -223,7 +223,6 @@ async function CalculatorSection({
       initialCustomCoverage={readParam(params.cov)}
       initialWaste={readParam(params.waste)}
       initialUnit={readParam(params.u)}
-      visual={<FloorUnderlaymentCalculatorVisual />}
     />
   );
 }
@@ -312,6 +311,10 @@ export default function FloorUnderlaymentCalculatorPage({
               <CalculatorSection searchParams={searchParams} />
             </Suspense>
           </section>
+
+          <div className="mb-8">
+            <FloorUnderlaymentCalculatorVisual />
+          </div>
 
           {/* 2. QUICK ANSWER */}
           <section
