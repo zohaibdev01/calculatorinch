@@ -3,13 +3,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
+  BookOpen,
   Calculator,
   CheckCircle2,
   Layers,
-  Quote,
+  Ruler,
+  Scale,
   ShieldCheck,
   Sparkles,
-  Star,
 } from "lucide-react";
 import { allCalculators, categories } from "@/lib/calculators";
 import { CategoryIconSvg } from "@/components/CategoryIcons";
@@ -53,33 +54,33 @@ const flagshipLinks = [
   { name: "Flooring Calculator", href: "/flooring/flooring-calculator" },
 ];
 
-const testimonials = [
+const standards = [
   {
-    name: "Marcus Vance",
-    role: "Residential Concrete Contractor",
-    location: "Austin, TX",
-    quote:
-      "I use the Concrete Yard and Footing calculators on-site before calling in ready-mix trucks. It saves me from over-ordering by half a yard almost every week.",
-    toolUsed: "Concrete Yard Calculator",
-    initials: "MV",
+    title: "Published Trade Formulas",
+    badge: "Volume & Coverage Math",
+    description:
+      "Concrete yields (27 cu ft per cubic yard), standard bag coverages (40, 60, and 80 lb), nominal brick/CMU dimensions with 3/8-inch mortar joints, and trowel-notch thinset rates are built transparently into each tool.",
+    linkLabel: "Browse Field Guides",
+    linkHref: "/guides",
+    icon: Ruler,
   },
   {
-    name: "Elena Rostova",
-    role: "Interior Remodeler & Tiler",
-    location: "Denver, CO",
-    quote:
-      "The Shower Tile and Grout calculators factor in wastage cleanly without clunky pop-ups. My material estimates for bathroom renovations are way faster now.",
-    toolUsed: "Bathroom Tile Calculator",
-    initials: "ER",
+    title: "Realistic Waste Allowances",
+    badge: "Adjustable Inputs",
+    description:
+      "Every estimator separates net surface or volume from recommended overage (typically 5–15% depending on layout, cuts, or subfloor variance) so you can adjust waste factors to match your exact job site.",
+    linkLabel: "Try Concrete Calculator",
+    linkHref: "/concrete/concrete-calculator",
+    icon: Scale,
   },
   {
-    name: "David K. Miller",
-    role: "DIY Homeowner",
-    location: "Columbus, OH",
-    quote:
-      "Repainted our entire downstairs and laid LVP flooring last month. Having paint coverage, primer, and flooring box counts in one place kept us right on budget.",
-    toolUsed: "Vinyl Flooring Calculator",
-    initials: "DM",
+    title: "Independent & Transparent",
+    badge: "No Sponsored Rankings",
+    description:
+      "Built and maintained independently with no paywalls, forced sign-ups, or sponsored brand defaults. Read how our formulas and material pricing assumptions are structured and updated.",
+    linkLabel: "About & Methodology",
+    linkHref: "/about",
+    icon: BookOpen,
   },
 ];
 
@@ -107,7 +108,7 @@ function jsonLd() {
         name: "Calculator Inch | Free Construction & Material Calculators",
         description:
           "Free online construction calculators for concrete, brick and block masonry, tiles, flooring, and paint.",
-        dateModified: "2026-12-14",
+        dateModified: "2026-12-21",
         isPartOf: { "@id": `${SITE_URL}/#website` },
         inLanguage: "en",
       },
@@ -323,85 +324,68 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Testimonials Section */}
+        {/* Formula Standards & Methodology Section (E-E-A-T) */}
         <section
           className="border-t border-[#ececec] bg-[#faf8f7] py-16 sm:py-20"
-          aria-labelledby="testimonials-heading"
+          aria-labelledby="standards-heading"
         >
           <div className="mx-auto w-[min(1120px,calc(100%-32px))] sm:w-[min(1120px,calc(100%-48px))]">
             <div className="mx-auto mb-12 max-w-[640px] text-center">
               <span className="mb-2.5 inline-block text-[11px] font-bold tracking-[1.4px] text-[#d65f4d] uppercase">
-                TRUSTED ON THE JOB SITE
+                CALCULATION STANDARDS &amp; SOURCES
               </span>
               <h2
-                id="testimonials-heading"
+                id="standards-heading"
                 className="m-0 text-[clamp(26px,3.2vw,34px)] font-extrabold tracking-[-0.8px] text-[#222]"
               >
-                What Builders &amp; Homeowners Say
+                How Every Estimate Is Calculated
               </h2>
               <p className="mt-2.5 text-[15px] leading-relaxed text-[#666]">
-                From quick weekend renovations to commercial concrete pours, see
-                how people use Calculator Inch to plan materials accurately.
+                Every Calculator Inch tool shows the exact formulas, unit
+                conversions, and waste factors behind your numbers — no black
+                boxes or hidden defaults.
               </p>
             </div>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              {testimonials.map((item) => (
-                <article
-                  key={item.name}
-                  className="relative flex flex-col justify-between rounded-2xl border border-[#e8e3e1] bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.03)]"
-                >
-                  <div>
-                    <div className="mb-4 flex items-center justify-between">
-                      <div
-                        role="img"
-                        className="flex items-center gap-1 text-[#e89b3c]"
-                        aria-label="5 out of 5 stars"
+              {standards.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <article
+                    key={item.title}
+                    className="relative flex flex-col justify-between rounded-2xl border border-[#e8e3e1] bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.03)]"
+                  >
+                    <div>
+                      <div className="mb-4 flex items-center gap-3">
+                        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#f8efed] text-[#d65f4d]">
+                          <Icon aria-hidden="true" size={20} />
+                        </div>
+                        <span className="rounded-md bg-[#fafafa] px-2.5 py-1 text-[11px] font-semibold text-[#666]">
+                          {item.badge}
+                        </span>
+                      </div>
+
+                      <h3 className="m-0 text-base font-bold text-[#222]">
+                        {item.title}
+                      </h3>
+
+                      <p className="mt-2.5 mb-0 text-[14.5px] leading-[1.7] text-[#444]">
+                        {item.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 border-t border-[#f2f0ef] pt-4">
+                      <Link
+                        href={item.linkHref}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#d65f4d] transition hover:text-[#bd4e3e]"
                       >
-                        {[...Array(5)].map((_, idx) => (
-                          <Star
-                            key={idx}
-                            aria-hidden="true"
-                            size={15}
-                            fill="currentColor"
-                            strokeWidth={0}
-                          />
-                        ))}
-                      </div>
-
-                      <Quote
-                        size={22}
-                        className="text-[#f0d8d3]"
-                        aria-hidden="true"
-                      />
+                        <span>{item.linkLabel}</span>
+                        <ArrowRight aria-hidden="true" size={14} />
+                      </Link>
                     </div>
-
-                    <p className="m-0 text-[14.5px] leading-[1.7] text-[#444]">
-                      &ldquo;{item.quote}&rdquo;
-                    </p>
-                  </div>
-
-                  <div className="mt-6 border-t border-[#f2f0ef] pt-4">
-                    <div className="flex items-center gap-3">
-                      <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#f8efed] text-xs font-bold text-[#d65f4d]">
-                        {item.initials}
-                      </div>
-                      <div className="min-w-0">
-                        <h3 className="m-0 truncate text-sm font-bold text-[#222]">
-                          {item.name}
-                        </h3>
-                        <p className="m-0 truncate text-xs text-[#777]">
-                          {item.role} · {item.location}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="mt-3 inline-block rounded-md bg-[#fafafa] px-2.5 py-1 text-[11px] font-medium text-[#666]">
-                      Used: <span className="text-[#d65f4d]">{item.toolUsed}</span>
-                    </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
