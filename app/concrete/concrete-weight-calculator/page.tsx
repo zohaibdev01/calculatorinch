@@ -21,7 +21,7 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 const SITE_URL = resolveSiteUrl();
 const CURRENT_PATH = "/concrete/concrete-weight-calculator";
 const PAGE_URL = `${SITE_URL}${CURRENT_PATH}`;
-const MODIFIED_DATE = "2026-12-15";
+const MODIFIED_DATE = "2026-12-22";
 
 const PAGE_TITLE =
   "Concrete Weight Calculator – Calculate Concrete Weight (lb, Tons & kg)";
@@ -451,7 +451,106 @@ Weight (kg) = Weight (lb) ÷ 2.20462262`}
             </div>
           </section>
 
-          <section id="hauling-tips" className="mb-10 scroll-mt-6">
+                    <section
+            id="unit-weight-reference"
+            data-seo-upgrade-2026-12-22="true"
+            className="mb-10 scroll-mt-6"
+          >
+            <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
+              <Scale className="h-5 w-5 text-red-600" /> Plain vs. Reinforced Slab Weight &amp; Container Weights
+            </h2>
+            <p className="mb-4 text-sm leading-6 text-slate-700">
+              Structural engineers and ready-mix plants separate plain unreinforced concrete (<strong>145 lb/ft³</strong> or <strong>3,915 lb/yd³</strong>) from steel-reinforced concrete with rebar or wire mesh (<strong>150 lb/ft³</strong> or <strong>4,050 lb/yd³</strong>). As a quick rule of thumb grounded in ASCE 7 Table C3.1-2, normal-weight reinforced concrete adds roughly <strong>12.5 psf per inch of thickness</strong> (Eurocode 1 uses <strong>24–25 kN/m³</strong>).
+            </p>
+            <div className="mb-5 overflow-x-auto rounded-xl border border-slate-200">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-slate-50 text-slate-800">
+                  <tr>
+                    <th scope="col" className="border-b p-2.5">Slab Thickness</th>
+                    <th scope="col" className="border-b p-2.5">Plain (145 pcf)</th>
+                    <th scope="col" className="border-b p-2.5">Rebar / Mesh (150 pcf)</th>
+                    <th scope="col" className="border-b p-2.5">Per 100 sq ft (150 pcf)</th>
+                  </tr>
+                </thead>
+                <tbody className="text-slate-700">
+                  <tr>
+                    <th scope="row" className="border-b p-2.5 font-semibold">4 inches</th>
+                    <td className="border-b p-2.5 font-mono">48.3 psf</td>
+                    <td className="border-b p-2.5 font-mono">50.0 psf</td>
+                    <td className="border-b p-2.5 font-mono">5,000 lb (2.50 tons)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="border-b p-2.5 font-semibold">6 inches</th>
+                    <td className="border-b p-2.5 font-mono">72.5 psf</td>
+                    <td className="border-b p-2.5 font-mono">75.0 psf</td>
+                    <td className="border-b p-2.5 font-mono">7,500 lb (3.75 tons)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="p-2.5 font-semibold">8 inches</th>
+                    <td className="p-2.5 font-mono">96.7 psf</td>
+                    <td className="p-2.5 font-mono">100.0 psf</td>
+                    <td className="p-2.5 font-mono">10,000 lb (5.00 tons)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div className="mb-5 overflow-x-auto rounded-xl border border-slate-200">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-slate-50 text-slate-800">
+                  <tr>
+                    <th scope="col" className="border-b p-2.5">Bucket / Pail Size</th>
+                    <th scope="col" className="border-b p-2.5">Approx. Wet Concrete Weight</th>
+                    <th scope="col" className="border-b p-2.5">Quick Hauling Note</th>
+                  </tr>
+                </thead>
+                <tbody className="text-slate-700">
+                  <tr>
+                    <th scope="row" className="border-b p-2.5 font-semibold">1-gallon pail</th>
+                    <td className="border-b p-2.5 font-mono">19.4 lb</td>
+                    <td className="border-b p-2.5">Easy one-hand carry for small patch pours</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="border-b p-2.5 font-semibold">2-gallon pail</th>
+                    <td className="border-b p-2.5 font-mono">38.8 lb</td>
+                    <td className="border-b p-2.5">Similar to carrying a small bag of mortar</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="border-b p-2.5 font-semibold">3.5-gallon bucket</th>
+                    <td className="border-b p-2.5 font-mono">67.8 lb</td>
+                    <td className="border-b p-2.5">Close to lifting a 60–80 lb dry concrete bag</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="p-2.5 font-semibold">5-gallon bucket</th>
+                    <td className="p-2.5 font-mono">96.9 lb</td>
+                    <td className="p-2.5">Roughly 41 buckets equal 1 cubic yard (1.837 metric tonnes)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+              <p className="mb-2 font-semibold text-slate-900">
+                Unit weight benchmarks by mix type (ACI 318 &amp; NRMCA references)
+              </p>
+              <p className="mb-2">
+                <strong>Lightweight concrete:</strong> ~110 pcf &nbsp;|&nbsp; <strong>Typical pre-mixed bag concrete:</strong> ~133 pcf &nbsp;|&nbsp; <strong>Normal-weight reinforced concrete:</strong> ~150 pcf (2.025 US short tons / 1.837 metric tonnes per yd³).
+              </p>
+              <p>
+                Planning a specific slab size? Check our worked guides for{" "}
+                <Link href="/guides/how-much-concrete-for-a-10x10-slab" className={linkClass}>
+                  10×10 concrete slab volume &amp; weight
+                </Link>{" "}
+                and{" "}
+                <Link href="/guides/20x20-concrete-slab-cost" className={linkClass}>
+                  20×20 garage slab cost &amp; load planning
+                </Link>
+                .
+              </p>
+            </div>
+          </section>
+
+<section id="hauling-tips" className="mb-10 scroll-mt-6">
             <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
               <Scale className="h-5 w-5 text-red-600" /> Hauling and load-planning checklist
             </h2>

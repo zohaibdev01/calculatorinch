@@ -23,7 +23,7 @@ const SITE_URL = (
 
 const PAGE_PATH = "/concrete/concrete-slab-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
-const MODIFIED_DATE = "2026-12-14";
+const MODIFIED_DATE = "2026-12-22";
 
 const TITLE =
   "Concrete Slab Calculator: Cubic Yards, Cement Bags & 2026 Cost";
@@ -765,7 +765,56 @@ export default function ConcreteSlabCalculatorPage({
               </ul>
             </section>
 
-            <section id="planning-tips" className="mb-10 scroll-mt-6">
+                        <section
+              id="short-load-and-code-notes"
+              data-seo-upgrade-2026-12-22="true"
+              className="mb-10 scroll-mt-6"
+            >
+              <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
+                <DollarSign aria-hidden="true" className="h-5 w-5 text-red-700" />
+                Ready-Mix Short-Load Fees &amp; Minimum Code Thickness
+              </h2>
+              <p className="mb-4 text-sm leading-7 text-slate-700">
+                Two surprises routinely blow up small slab budgets on pour day: <strong>short-load delivery surcharges</strong> and <strong>minimum structural thickness rules</strong>. Most US ready-mix suppliers charge a short-load fee (commonly <strong>$40–$60 per missing cubic yard</strong>, or a flat minimum-truck fee) on orders under <strong>10 cubic yards</strong>. For residential floors on ground, <strong>IRC Section R506.1</strong> sets a minimum slab thickness of <strong>3.5 inches</strong> (4 inches nominal is standard for patios and garages).
+              </p>
+              <div className="grid gap-3 sm:grid-cols-3">
+                <Link
+                  href="/guides/how-much-concrete-for-a-10x10-slab"
+                  className="group rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm transition hover:border-red-300 hover:bg-white"
+                >
+                  <p className="font-bold text-slate-900 group-hover:text-red-700">
+                    10×10 Concrete Slab Guide
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-slate-600">
+                    Exact yards, 80-lb bag counts, and bag vs. ready-mix break-even math.
+                  </p>
+                </Link>
+                <Link
+                  href="/guides/20x20-concrete-slab-cost"
+                  className="group rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm transition hover:border-red-300 hover:bg-white"
+                >
+                  <p className="font-bold text-slate-900 group-hover:text-red-700">
+                    20×20 Slab Cost Guide
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-slate-600">
+                    2026 garage &amp; driveway slab breakdown with labor, gravel base, and rebar.
+                  </p>
+                </Link>
+                <Link
+                  href="/guides/concrete-slab-cost-guide"
+                  className="group rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm transition hover:border-red-300 hover:bg-white"
+                >
+                  <p className="font-bold text-slate-900 group-hover:text-red-700">
+                    Full Slab Cost Guide
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-slate-600">
+                    Per-sq-ft pricing ranges, finishes, and budgeting checklist for contractors.
+                  </p>
+                </Link>
+              </div>
+            </section>
+
+<section id="planning-tips" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
                 Concrete slab preparation checklist
               </h2>

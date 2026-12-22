@@ -154,7 +154,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-15",
+        dateModified: "2026-12-22",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -642,7 +642,49 @@ export default function LaminateFlooringCalculatorPage({
             </section>
 
             {/* Planning tips */}
-            <section id="planning-tips" className="mb-10 scroll-mt-6">
+                        <section
+              id="laminate-ac-rating-and-thickness"
+              data-seo-upgrade-batch3="laminate"
+              className="mb-10 scroll-mt-6"
+            >
+              <h2 className="mb-3 text-xl font-bold text-slate-950">
+                Laminate AC Ratings, Plank Thickness &amp; Underlayment Guide
+              </h2>
+              <p className="mb-4 text-sm leading-7 text-slate-700">
+                Two boxes with the same square-footage price can perform completely differently. Check both the <strong>AC abrasion rating</strong> and core thickness (7 mm, 8 mm, 10 mm, or 12 mm) before locking in your carton order (+10% waste for straight lays, +15% for diagonal runs).
+              </p>
+
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Rating / Spec</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Typical Thickness</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Best Room Match</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-slate-700">
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">AC3 (Moderate Residential)</th>
+                      <td className="border-b p-3 font-mono">7 â€“ 8 mm</td>
+                      <td className="border-b p-3">Bedrooms, guest rooms &amp; low-traffic offices</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">AC4 (Heavy Residential)</th>
+                      <td className="border-b p-3 font-mono">8 â€“ 12 mm</td>
+                      <td className="border-b p-3">Living rooms, kitchens, hallways &amp; homes with pets</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 font-semibold">AC5 (Commercial Grade)</th>
+                      <td className="p-3 font-mono">10 â€“ 12 mm</td>
+                      <td className="p-3">Rentals, entryways &amp; light commercial retail</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+<section id="planning-tips" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
                 Tips for buying &amp; measuring laminate flooring
               </h2>

@@ -1,4 +1,4 @@
-// app/layout.tsx
+﻿// app/layout.tsx
 import type { Metadata, Viewport } from "next";
 import { Roboto_Slab } from "next/font/google";
 import Script from "next/script";
@@ -72,12 +72,12 @@ const organizationSchema = {
   logo: `${SITE_URL}/logo.png`,
   description:
     "Free online construction and DIY material calculators for concrete, brick and block masonry, tiles, flooring, and paint.",
-  email: "calculatorinch@gmail.com",
+  email: "contact@calculatorinch.com",
   contactPoint: [
     {
       "@type": "ContactPoint",
       contactType: "customer support",
-      email: "calculatorinch@gmail.com",
+      email: "contact@calculatorinch.com",
       url: `${SITE_URL}/contact`,
       availableLanguage: ["English"],
     },

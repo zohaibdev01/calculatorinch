@@ -7,7 +7,7 @@ const PAGE_URL = "https://calculatorinch.com/guides";
 export const metadata: Metadata = {
   title: "Construction & Material Estimating Guides | Calculator Inch",
   description:
-    "Step-by-step guides with charts and worked examples for concrete bag yields, CMU block core fill, tile adhesive coverage, and house paint quantities.",
+    "Step-by-step guides with charts and worked examples for concrete slabs, bag yields, CMU block core fill, tile adhesive coverage, and house paint quantities.",
   alternates: { canonical: PAGE_URL },
   robots: { index: true, follow: true },
 };
@@ -17,19 +17,43 @@ const guides = [
     href: "/guides/how-much-concrete-to-fill-cmu-block",
     category: "Masonry & Concrete",
     title: "How Much Concrete to Fill a CMU Block?",
-    desc: "Exact cubic feet, 80 lb bag counts, and blocks per cubic yard for 6, 8, 10, and 12-inch hollow CMU blocks.",
+    desc: "Exact cubic feet, 80 lb bag counts, and blocks per cubic yard for 6, 8, 10, and 12-inch hollow CMU blocks — with solid vs. partial grouting math.",
   },
   {
     href: "/guides/how-much-tile-adhesive-do-i-need",
     category: "Tile & Grout",
     title: "How Much Tile Adhesive Do I Need?",
-    desc: "Thinset mortar coverage per 50 lb bag by trowel notch size (1/4, 3/8, and 1/2 inch) with a quick bags-needed table.",
+    desc: "Thinset mortar coverage per 50 lb US bag by trowel notch size (1/4, 3/8, and 1/2 inch), 20 kg metric comparison, and wet-area tips.",
   },
   {
     href: "/guides/how-many-gallons-of-paint-for-a-house",
     category: "Paint & Coverage",
     title: "How Many Gallons of Paint for a House?",
-    desc: "Interior and exterior gallons for 1,000–3,000 sq ft homes, plus exact coverage for 1 pint, 1 quart, 1 gallon, and 5-gallon buckets.",
+    desc: "Interior and exterior gallons for 1,000–3,000 sq ft homes, 2026 cost estimates, plus coverage for 1 pint, 1 quart, 1 gallon, and 5-gallon buckets.",
+  },
+  {
+    href: "/guides/cost-to-paint-a-12x12-room",
+    category: "Painting Cost",
+    title: "Cost to Paint a 12×12 Room (DIY vs. Pro)",
+    desc: "Exact gallon counts, DIY supplies, pro painter quotes, and a practical quote review checklist for a standard 12×12 bedroom or office.",
+  },
+  {
+    href: "/guides/20x20-concrete-slab-cost",
+    category: "Concrete Cost",
+    title: "20×20 Concrete Slab Cost (400 sq ft)",
+    desc: "2026 material, labor, and finish pricing for a 20×20 patio, garage, or shop slab at 4, 5, and 6 inches thick — including short-load fees.",
+  },
+  {
+    href: "/guides/how-much-concrete-for-a-10x10-slab",
+    category: "Concrete",
+    title: "How Much Concrete for a 10×10 Slab?",
+    desc: "Exact cubic yards and 40, 60, and 80 lb bag counts for a 100 sq ft slab at 4, 5, and 6 inches thick, with 10% waste and IRC notes.",
+  },
+  {
+    href: "/guides/concrete-slab-cost-guide",
+    category: "Concrete Cost",
+    title: "Concrete Slab Cost Guide",
+    desc: "Breakdowns for concrete material, site prep, gravel base, reinforcement, finishing labor, and how to compare contractor bids fairly.",
   },
   {
     href: "/guides/how-many-80lb-bags-of-concrete-for-a-fence-post",

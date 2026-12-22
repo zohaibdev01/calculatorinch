@@ -136,7 +136,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-14",
+        dateModified: "2026-12-22",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -775,7 +775,77 @@ export default function FloorTileCalculatorPage({
             </section>
 
             {/* Planning tips */}
-            <section id="planning-tips" className="mb-10 scroll-mt-6">
+                        <section
+              id="grout-joint-and-layout-waste"
+              data-seo-upgrade-2026-12-22="true"
+              className="mb-10 scroll-mt-6"
+            >
+              <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
+                <Ruler aria-hidden="true" className="h-5 w-5 text-red-700" />
+                Grout Joint Width Impact, Layout Waste &amp; Quick Room Checks
+              </h2>
+              <p className="mb-4 text-sm leading-7 text-slate-700">
+                A subtle detail most basic calculators skip is that grout joints expand each tile&apos;s real footprint. Using the exact cell formula{" "}
+                <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">(l + g) × (t + g)</code>{" "}
+                matters on large jobs: for example, a <strong>12&quot; × 24&quot;</strong> tile installed with a <strong>1/8&quot; grout joint</strong> actually covers about <strong>2.03–2.04 sq ft</strong> instead of 2.00 sq ft. Always round final box counts up to full cartons so dye lots match.
+              </p>
+              <div className="mb-5 overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Layout Pattern</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Recommended Waste</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Best Use Case</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-slate-700">
+                    <tr>
+                      <th scope="row" className="border-b p-3 text-left font-semibold">Straight / Grid</th>
+                      <td className="border-b p-3 font-mono">10%</td>
+                      <td className="border-b p-3">Rectangular rooms with minimal angled cuts</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 text-left font-semibold">1/2 or 1/3 Running Bond Offset</th>
+                      <td className="border-b p-3 font-mono">10% – 12%</td>
+                      <td className="border-b p-3">12×24 porcelain planks (use 1/3 offset to avoid lippage)</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-semibold">45° Diagonal / Herringbone</th>
+                      <td className="p-3 font-mono">15% – 18%</td>
+                      <td className="p-3">Small rooms or kitchens where every edge requires angle cuts</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+                <p className="mb-2 font-semibold text-slate-900">
+                  Quick room count benchmarks (+10% waste) &amp; grout coverage
+                </p>
+                <ul className="list-disc space-y-1 pl-5">
+                  <li>
+                    <strong>10 ft × 12 ft room</strong> with <strong>12&quot; × 12&quot; tiles</strong>: 120 sq ft → <strong>132 tiles</strong> (+10% waste).
+                  </li>
+                  <li>
+                    <strong>8 ft × 10 ft bathroom</strong> with <strong>12&quot; × 24&quot; tiles</strong>: 80 sq ft → <strong>44 tiles</strong> (+10% waste).
+                  </li>
+                  <li>
+                    <strong>Grout yield benchmark:</strong> Standard sanded grout (e.g., Custom Building Products Polyblend) yields roughly <strong>15.5 cu in per pound</strong> — verify your exact bag label for joint depth and tile thickness.
+                  </li>
+                  <li>
+                    Need thinset mortar quantities too? See our{" "}
+                    <Link
+                      href="/guides/how-much-tile-adhesive-do-i-need"
+                      className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                    >
+                      complete tile adhesive coverage guide
+                    </Link>{" "}
+                    with trowel notch charts.
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+<section id="planning-tips" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
                 Tips for buying floor tile
               </h2>

@@ -161,7 +161,7 @@ function buildJsonLd() {
         url: PAGE_URL,
         name: PAGE_TITLE,
         description: PAGE_DESCRIPTION,
-        dateModified: "2026-12-15",
+        dateModified: "2026-12-22",
         inLanguage: "en",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
@@ -604,7 +604,74 @@ export default function Page({
             </ul>
           </section>
 
-          <section id="faq" className="mb-10 scroll-mt-6">
+                      <section
+              id="irc-stair-dimensions"
+              data-seo-upgrade-batch4="stairs"
+              className="mb-10 scroll-mt-6"
+            >
+              <h2 className="mb-3 text-xl font-bold text-slate-950">
+                Residential Concrete Stair Code Benchmarks (IRC Section R311.7)
+              </h2>
+              <p className="mb-4 text-sm leading-7 text-slate-700">
+                Always confirm local amendments with your building department before setting forms. Most US residential jurisdictions follow these standard International Residential Code (IRC) stair limits for safe riser and tread geometry.
+              </p>
+
+              <div className="mb-5 overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Stair Measurement</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">IRC Standard Limit</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Formwork Tip</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-slate-700">
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">Max Riser Height</th>
+                      <td className="border-b p-3 font-mono">7-3/4 in (196 mm)</td>
+                      <td className="border-b p-3">Divide total rise evenly; keep under 3/8&quot; variation</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">Min Tread Depth</th>
+                      <td className="border-b p-3 font-mono">10 in (254 mm)</td>
+                      <td className="border-b p-3">11â€“12&quot; feels more comfortable on exterior steps</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">Min Stair Width</th>
+                      <td className="border-b p-3 font-mono">36 in (914 mm)</td>
+                      <td className="border-b p-3">48&quot;+ is common for front-entry concrete stoops</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 font-semibold">Typical Throat Thickness</th>
+                      <td className="p-3 font-mono">4 â€“ 6 in</td>
+                      <td className="p-3">Pour stiff low-slump mix so risers hold their shape</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+                <p>
+                  Adding a landing slab at the top or bottom? Pair this with our{" "}
+                  <Link
+                    href="/concrete/concrete-slab-calculator"
+                    className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                  >
+                    concrete slab calculator
+                  </Link>{" "}
+                  and{" "}
+                  <Link
+                    href="/concrete/concrete-weight-calculator"
+                    className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                  >
+                    concrete weight calculator
+                  </Link>{" "}
+                  to check total load and yardage.
+                </p>
+              </div>
+            </section>
+
+<section id="faq" className="mb-10 scroll-mt-6">
             <div className="mb-4 flex items-center gap-2">
               <HelpCircle className="h-5 w-5 text-red-600" />
               <h2 className="text-xl font-bold text-slate-950">

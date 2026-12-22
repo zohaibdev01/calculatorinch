@@ -136,7 +136,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-15",
+        dateModified: "2026-12-22",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -627,6 +627,66 @@ export default function HousePaintingCostCalculatorPage({
                 </Link>
                 .
               </p>
+            </section>
+
+            <section id="regional-costs" className="mb-10 scroll-mt-6">
+              <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
+                <Ruler aria-hidden="true" className="h-5 w-5 text-red-700" />
+                Regional Painting Costs &amp; Quote Review Checklist
+              </h2>
+              <p className="mb-4 leading-7 text-slate-700">
+                Paint prices stay fairly steady nationwide, so labor demand is what moves contractor quotes the most. Use these typical US regional ranges to sanity-check bids for a standard 2,000 sq ft home (interior walls, 2 coats):
+              </p>
+              <div className="mb-5 overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="p-3 font-bold text-slate-800">US Region</th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">Wall Rate / sq ft</th>
+                      <th scope="col" className="p-3 font-bold text-slate-800">2,000 sq ft Interior</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-medium text-slate-700">Northeast &amp; West Coast (NY, MA, CA, WA)</th>
+                      <td className="p-3 font-mono text-slate-700">$3.25–$6.00</td>
+                      <td className="p-3 font-mono text-slate-700">$5,500–$12,000</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-medium text-slate-700">Mountain West (CO, UT, NV, AZ)</th>
+                      <td className="p-3 font-mono text-slate-700">$2.50–$4.75</td>
+                      <td className="p-3 font-mono text-slate-700">$4,200–$9,500</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-medium text-slate-700">Midwest (OH, IL, MI, MN)</th>
+                      <td className="p-3 font-mono text-slate-700">$2.00–$4.25</td>
+                      <td className="p-3 font-mono text-slate-700">$3,800–$8,500</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 text-left font-medium text-slate-700">Southeast &amp; Texas (TX, FL, GA, NC)</th>
+                      <td className="p-3 font-mono text-slate-700">$2.00–$4.50</td>
+                      <td className="p-3 font-mono text-slate-700">$3,800–$9,000</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <p className="font-semibold text-slate-900">Before You Sign a Painting Quote (Quick Checklist)</p>
+                <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-6 text-slate-700">
+                  <li><strong>20%–30% Materials vs. 70%–80% Labor:</strong> Make sure exact paint brand, sheen, and coat count are written down — not just &ldquo;2 coats latex.&rdquo;</li>
+                  <li><strong>Prep &amp; Repairs:</strong> Confirm drywall patching, sanding, caulking, and furniture masking are included rather than billed as surprises.</li>
+                  <li><strong>Ceilings, Doors &amp; Trim:</strong> Verify whether baseboards, doors, and tall stairwells are inside the base price or separate line items.</li>
+                  <li><strong>Keep 10%–15% Buffer:</strong> Set aside extra margin for dark-to-light color changes or heavy wall texture that needs tinted primer.</li>
+                </ul>
+                <div className="mt-3 flex flex-wrap gap-3 text-sm">
+                  <Link href="/guides/cost-to-paint-a-12x12-room" className="font-semibold text-red-700 underline hover:text-red-800">
+                    12×12 Room Paint Cost Guide
+                  </Link>
+                  <Link href="/guides/how-many-gallons-of-paint-for-a-house" className="font-semibold text-red-700 underline hover:text-red-800">
+                    Whole-House Paint Gallons Chart
+                  </Link>
+                </div>
+              </div>
             </section>
 
             <section id="exterior-painting-cost" className="mb-10 scroll-mt-6">

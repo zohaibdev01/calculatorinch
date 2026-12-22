@@ -10,6 +10,7 @@ type SitemapEntry = {
 };
 
 const CORE_DATE = "2026-12-21";
+const TODAY_DATE = "2026-12-22";
 const LAUNCH_DATE = "2026-12-06";
 const PAINT_UPDATED = "2026-12-21";
 
@@ -88,14 +89,18 @@ const entries: SitemapEntry[] = [
   { path: "/paint/primer-calculator", lastModified: PAINT_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: "/paint/paint-coverage-calculator", lastModified: PAINT_UPDATED, changeFrequency: "monthly", priority: 0.8 },
   { path: "/paint/paint-cost-calculator", lastModified: PAINT_UPDATED, changeFrequency: "monthly", priority: 0.8 },
-  { path: "/paint/house-painting-cost-calculator", lastModified: PAINT_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/paint/house-painting-cost-calculator", lastModified: TODAY_DATE, changeFrequency: "monthly", priority: 0.85 },
 
-  // Guides Hub + 4 Guides
-  { path: "/guides", lastModified: CORE_DATE, changeFrequency: "weekly", priority: 0.75 },
+  // Guides Hub + 8 Guides
+  { path: "/guides", lastModified: TODAY_DATE, changeFrequency: "weekly", priority: 0.8 },
   { path: "/guides/how-many-80lb-bags-of-concrete-for-a-fence-post", lastModified: LAUNCH_DATE, changeFrequency: "monthly", priority: 0.75 },
-  { path: "/guides/how-much-concrete-to-fill-cmu-block", lastModified: CORE_DATE, changeFrequency: "monthly", priority: 0.75 },
-  { path: "/guides/how-much-tile-adhesive-do-i-need", lastModified: CORE_DATE, changeFrequency: "monthly", priority: 0.75 },
-  { path: "/guides/how-many-gallons-of-paint-for-a-house", lastModified: CORE_DATE, changeFrequency: "monthly", priority: 0.75 },
+  { path: "/guides/concrete-slab-cost-guide", lastModified: "2026-12-11", changeFrequency: "monthly", priority: 0.75 },
+  { path: "/guides/how-much-concrete-to-fill-cmu-block", lastModified: TODAY_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/guides/how-much-tile-adhesive-do-i-need", lastModified: TODAY_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/guides/how-many-gallons-of-paint-for-a-house", lastModified: TODAY_DATE, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/guides/how-much-concrete-for-a-10x10-slab", lastModified: TODAY_DATE, changeFrequency: "monthly", priority: 0.75 },
+  { path: "/guides/20x20-concrete-slab-cost", lastModified: TODAY_DATE, changeFrequency: "monthly", priority: 0.75 },
+  { path: "/guides/cost-to-paint-a-12x12-room", lastModified: TODAY_DATE, changeFrequency: "monthly", priority: 0.75 },
 
   // Trust & Legal
   { path: "/about", lastModified: CORE_DATE, changeFrequency: "monthly", priority: 0.5 },

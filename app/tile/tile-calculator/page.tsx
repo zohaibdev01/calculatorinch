@@ -133,7 +133,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-14",
+        dateModified: "2026-12-22",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -563,7 +563,85 @@ export default function TileCalculatorPage({
             </section>
 
             {/* FAQ — ALL OPEN FOR AEO / GEO */}
-            <section id="faq" className="mb-10 scroll-mt-6">
+                        <section
+              id="tile-waste-labor-and-dye-lot-2026"
+              data-seo-upgrade-batch5="tile-calculator"
+              className="mb-10 scroll-mt-6"
+            >
+              <h2 className="mb-3 text-xl font-bold text-slate-950">
+                2026 Tile Waste Factor, Installed Labor &amp; Grout-Joint Formula
+              </h2>
+              <p className="mb-4 text-sm leading-7 text-slate-700">
+                Professional estimators include grout joints right inside the tile-count formula: divide total area (in square inches, with waste added) by{" "}
+                <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">(tile width + joint) Ã— (tile length + joint)</code>. For example, a <strong>12&quot; Ã— 24&quot; tile</strong> with a <strong>1/8&quot; joint</strong> covers <strong>292.5 sq in</strong> (just over 2 sq ft), so a 12 Ã— 10 ft floor with 10% waste (132 sq ft) needs <strong>65 tiles</strong> â€” rounded up to <strong>9 full boxes of 8</strong>.
+              </p>
+
+              <div className="mb-5 overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Tile Type</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Material / sq ft</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Labor / sq ft (2026)</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Recommended Waste</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-slate-700">
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">Ceramic (Straight Lay)</th>
+                      <td className="border-b p-3 font-mono">$1 â€“ $5</td>
+                      <td className="border-b p-3 font-mono">$4 â€“ $6</td>
+                      <td className="border-b p-3 font-mono">10%</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">Porcelain (Diagonal)</th>
+                      <td className="border-b p-3 font-mono">$3 â€“ $10</td>
+                      <td className="border-b p-3 font-mono">$5 â€“ $8</td>
+                      <td className="border-b p-3 font-mono">15%</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">Natural Stone / Irregular</th>
+                      <td className="border-b p-3 font-mono">$5 â€“ $25</td>
+                      <td className="border-b p-3 font-mono">$6 â€“ $12</td>
+                      <td className="border-b p-3 font-mono">15% â€“ 20%</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 font-semibold">Glass Mosaic / Herringbone</th>
+                      <td className="p-3 font-mono">$5 â€“ $30</td>
+                      <td className="p-3 font-mono">$8 â€“ $15</td>
+                      <td className="p-3 font-mono">20%</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+                <p className="mb-1.5 font-semibold text-slate-900">
+                  Costly tile ordering mistakes to avoid
+                </p>
+                <ul className="list-disc space-y-1 pl-5">
+                  <li>
+                    <strong>Same dye lot rule:</strong> Buy all boxes from the exact same production lot number at once, and keep <strong>5â€“10 spare tiles</strong> for future repairs.
+                  </li>
+                  <li>
+                    <strong>Large-format labor premium:</strong> Tiles <strong>24&quot; Ã— 24&quot; or larger</strong> often add <strong>$1â€“$3/sq ft</strong> in labor because the subfloor must be flatter to prevent lippage.
+                  </li>
+                  <li>
+                    Pair this estimate with our{" "}
+                    <Link href="/tile/tile-grout-calculator" className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800">
+                      tile grout calculator
+                    </Link>{" "}
+                    and{" "}
+                    <Link href="/guides/how-much-tile-adhesive-do-i-need" className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800">
+                      tile adhesive coverage guide
+                    </Link>
+                    .
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+<section id="faq" className="mb-10 scroll-mt-6">
               <div className="mb-4 flex items-center gap-2">
                 <HelpCircle
                   aria-hidden="true"

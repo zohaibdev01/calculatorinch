@@ -22,7 +22,7 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 const SITE_URL = resolveSiteUrl();
 const CURRENT_PATH = "/concrete/concrete-cost-calculator";
 const PAGE_URL = `${SITE_URL}${CURRENT_PATH}`;
-const MODIFIED_DATE = "2026-12-14";
+const MODIFIED_DATE = "2026-12-22";
 
 const PAGE_TITLE =
   "Concrete Slab Cost Calculator: Material, Labor & Delivery (2026)";
@@ -781,7 +781,89 @@ Total Estimated Cost = Material + Labor + Delivery + Selected Add-Ons`}
             </p>
           </section>
 
-          <section id="faq" className="mb-10 scroll-mt-6">
+                      <section
+              id="slab-cost-shortcuts-2026"
+              data-seo-upgrade-batch3="concrete-cost"
+              className="mb-10 scroll-mt-6"
+            >
+              <h2 className="mb-3 text-xl font-bold text-slate-950">
+                2026 Slab Cost Quick Matrix, Short-Load Fees &amp; Code Thickness
+              </h2>
+              <p className="mb-4 text-sm leading-7 text-slate-700">
+                Most residential slab quotes shift sharply based on truck minimums and slab depth. Ready-mix suppliers commonly add a <strong>$40â€“$60 per missing cubic yard short-load fee</strong> on deliveries under <strong>10 cubic yards</strong>. Under <strong>IRC Section R506.1</strong>, residential slabs on ground require a minimum <strong>3.5-inch thickness</strong> (4 inches nominal is standard for patios and garages).
+              </p>
+
+              <div className="mb-5 overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Slab Size</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">4&quot; Thick (ydÂ³)</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">6&quot; Thick (ydÂ³)</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Typical 4&quot; Turnkey Range</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-slate-700">
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">10 Ã— 10 ft (100 sq ft)</th>
+                      <td className="border-b p-3 font-mono">1.23 ydÂ³</td>
+                      <td className="border-b p-3 font-mono">1.85 ydÂ³</td>
+                      <td className="border-b p-3 font-mono">$600 â€“ $1,200</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">12 Ã— 12 ft (144 sq ft)</th>
+                      <td className="border-b p-3 font-mono">1.78 ydÂ³</td>
+                      <td className="border-b p-3 font-mono">2.67 ydÂ³</td>
+                      <td className="border-b p-3 font-mono">$860 â€“ $1,730</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 font-semibold">20 Ã— 20 ft (400 sq ft)</th>
+                      <td className="p-3 font-mono">4.94 ydÂ³</td>
+                      <td className="p-3 font-mono">7.41 ydÂ³</td>
+                      <td className="p-3 font-mono">$2,400 â€“ $4,800</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-3">
+                <Link
+                  href="/guides/how-much-concrete-for-a-10x10-slab"
+                  className="group rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm transition hover:border-red-300 hover:bg-white"
+                >
+                  <p className="font-bold text-slate-900 group-hover:text-red-700">
+                    10Ã—10 Slab Guide
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-slate-600">
+                    Bags vs. ready-mix break-even math and step-by-step volume.
+                  </p>
+                </Link>
+                <Link
+                  href="/guides/20x20-concrete-slab-cost"
+                  className="group rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm transition hover:border-red-300 hover:bg-white"
+                >
+                  <p className="font-bold text-slate-900 group-hover:text-red-700">
+                    20Ã—20 Slab Cost Guide
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-slate-600">
+                    Full garage slab pricing with rebar, gravel base, and finishing.
+                  </p>
+                </Link>
+                <Link
+                  href="/guides/concrete-slab-cost-guide"
+                  className="group rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm transition hover:border-red-300 hover:bg-white"
+                >
+                  <p className="font-bold text-slate-900 group-hover:text-red-700">
+                    Slab Cost Breakdown
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-slate-600">
+                    Labor vs. material per sq ft and contractor quote checklist.
+                  </p>
+                </Link>
+              </div>
+            </section>
+
+<section id="faq" className="mb-10 scroll-mt-6">
             <div className="mb-4 flex items-center gap-2">
               <HelpCircle className="h-5 w-5 text-red-600" />
               <h2 className="text-xl font-bold text-slate-950">

@@ -144,7 +144,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-15",
+        dateModified: "2026-12-22",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -679,7 +679,79 @@ export default function ConcreteBagCalculatorPage({
             </section>
 
             {/* FAQ */}
-            <section id="faq" className="mb-10 scroll-mt-6">
+                        <section
+              id="bag-yield-reference"
+              data-seo-upgrade-batch4="concrete-bag"
+              className="mb-10 scroll-mt-6"
+            >
+              <h2 className="mb-3 text-xl font-bold text-slate-950">
+                Concrete Bag Yield Chart &amp; Bags Needed per Cubic Yard
+              </h2>
+              <p className="mb-4 text-sm leading-7 text-slate-700">
+                Most residential pours cross the break-even point between bagged concrete and a ready-mix truck right around <strong>1.0 to 1.5 cubic yards</strong> (45 to 68 bags of 80 lb mix). Always add <strong>10% extra bags</strong> for uneven excavation and spillage.
+              </p>
+
+              <div className="mb-5 overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Bag Weight</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Yield per Bag</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Bags per 1 Cubic Yard</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Bags for 10Ã—10 Slab (4&quot;)</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-slate-700">
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">40 lb bag</th>
+                      <td className="border-b p-3 font-mono">0.30 cu ft</td>
+                      <td className="border-b p-3 font-mono">90 bags</td>
+                      <td className="border-b p-3 font-mono">~112 bags (+10% ~123)</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">50 lb bag</th>
+                      <td className="border-b p-3 font-mono">0.375 cu ft</td>
+                      <td className="border-b p-3 font-mono">72 bags</td>
+                      <td className="border-b p-3 font-mono">~89 bags (+10% ~98)</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">60 lb bag</th>
+                      <td className="border-b p-3 font-mono">0.45 cu ft</td>
+                      <td className="border-b p-3 font-mono">60 bags</td>
+                      <td className="border-b p-3 font-mono">~75 bags (+10% ~82)</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 font-semibold">80 lb bag</th>
+                      <td className="p-3 font-mono">0.60 cu ft</td>
+                      <td className="p-3 font-mono">45 bags</td>
+                      <td className="p-3 font-mono">~56 bags (+10% ~62)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+                <p>
+                  Compare bag vs. truck delivery costs in our{" "}
+                  <Link
+                    href="/guides/how-much-concrete-for-a-10x10-slab"
+                    className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                  >
+                    10Ã—10 concrete slab guide
+                  </Link>{" "}
+                  or check{" "}
+                  <Link
+                    href="/guides/how-much-concrete-to-fill-cmu-block"
+                    className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                  >
+                    CMU block fill bag counts
+                  </Link>
+                  .
+                </p>
+              </div>
+            </section>
+
+<section id="faq" className="mb-10 scroll-mt-6">
               <div className="mb-4 flex items-center gap-2">
                 <HelpCircle
                   aria-hidden="true"

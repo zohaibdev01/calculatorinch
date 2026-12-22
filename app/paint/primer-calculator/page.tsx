@@ -134,7 +134,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-15",
+        dateModified: "2026-12-22",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -491,7 +491,74 @@ export default function PrimerCalculatorPage({
               </p>
             </section>
 
-            <section id="faq" className="mb-10 scroll-mt-6">
+                        <section
+              id="primer-types-and-coverage"
+              data-seo-upgrade-batch4="primer"
+              className="mb-10 scroll-mt-6"
+            >
+              <h2 className="mb-3 text-xl font-bold text-slate-950">
+                Primer Types, Coverage Rates &amp; When Dedicated Primer Beats 2-in-1
+              </h2>
+              <p className="mb-4 text-sm leading-7 text-slate-700">
+                Paint-and-primer-in-one works fine over clean, previously painted drywall in a similar shade. You still need a dedicated primer coat on raw drywall, bare wood, glossy cabinets, dark-to-light color changes, or water-stained ceilings.
+              </p>
+
+              <div className="mb-5 overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Primer Type</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Coverage / Gallon</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Best Surface</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-slate-700">
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">PVA Drywall Primer</th>
+                      <td className="border-b p-3 font-mono">250 â€“ 350 sq ft</td>
+                      <td className="border-b p-3">New, bare drywall &amp; fresh joint compound</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">Stain-Blocking (Oil / Shellac)</th>
+                      <td className="border-b p-3 font-mono">300 â€“ 400 sq ft</td>
+                      <td className="border-b p-3">Water marks, smoke odors, tannin bleed &amp; knots</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">Bonding Primer</th>
+                      <td className="border-b p-3 font-mono">350 â€“ 450 sq ft</td>
+                      <td className="border-b p-3">Glossy trim, laminate cabinets, tile &amp; metal</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 font-semibold">Masonry Block Filler</th>
+                      <td className="p-3 font-mono">75 â€“ 150 sq ft</td>
+                      <td className="p-3">Porous concrete block (CMU), raw brick &amp; stucco</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+                <p>
+                  Planning your topcoat next? Check{" "}
+                  <Link
+                    href="/paint/paint-coverage-calculator"
+                    className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                  >
+                    paint coverage per gallon &amp; 5-gallon bucket
+                  </Link>{" "}
+                  or our{" "}
+                  <Link
+                    href="/guides/how-many-gallons-of-paint-for-a-house"
+                    className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                  >
+                    whole-house paint gallon guide
+                  </Link>
+                  .
+                </p>
+              </div>
+            </section>
+
+<section id="faq" className="mb-10 scroll-mt-6">
               <div className="mb-4 flex items-center gap-2">
                 <HelpCircle aria-hidden="true" className="h-5 w-5 text-red-700" />
                 <h2 className="text-xl font-bold text-slate-950">

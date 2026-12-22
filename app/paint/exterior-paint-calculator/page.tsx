@@ -144,7 +144,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-14",
+        dateModified: "2026-12-22",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -598,7 +598,99 @@ export default function ExteriorPaintCalculatorPage({
               </p>
             </section>
 
-            <section id="faq" className="mb-10 scroll-mt-6">
+                        <section
+              id="exterior-siding-coverage-chart"
+              data-seo-upgrade-batch5="exterior-paint"
+              className="mb-10 scroll-mt-6"
+            >
+              <h2 className="mb-3 text-xl font-bold text-slate-950">
+                Exterior Paint Coverage by Siding Type &amp; House Size (2 Coats)
+              </h2>
+              <p className="mb-4 text-sm leading-7 text-slate-700">
+                Surface porosity shifts exterior paint estimates dramatically: weathered wood drinks <strong>40â€“50% more paint</strong> than vinyl siding, and rough stucco can cut coverage in half. Include triangular gables using{" "}
+                <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs">(Base Ã— Height) Ã· 2</code>, then subtract roughly <strong>21 sq ft per door</strong> and <strong>15 sq ft per window</strong>.
+              </p>
+
+              <div className="mb-5 overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Exterior Surface</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Coverage / Gallon</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Prep &amp; Primer Note</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-slate-700">
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">Vinyl Siding (Vinyl-Safe)</th>
+                      <td className="border-b p-3 font-mono">350 â€“ 400 sq ft</td>
+                      <td className="border-b p-3">Best coverage; avoid dark colors that warp panels</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">Fiber Cement (HardiePlank)</th>
+                      <td className="border-b p-3 font-mono">320 â€“ 370 sq ft</td>
+                      <td className="border-b p-3">Light texture; second coat spreads farther</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">Weathered Wood / T1-11</th>
+                      <td className="border-b p-3 font-mono">200 â€“ 250 sq ft</td>
+                      <td className="border-b p-3">Open grain absorbs heavily; prime bare areas</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 font-semibold">Rough Stucco / Unpainted Brick</th>
+                      <td className="p-3 font-mono">125 â€“ 225 sq ft</td>
+                      <td className="p-3">Use masonry primer first (200â€“300 sq ft/gal)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="mb-4 overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">House Size</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Typical Paintable Wall Area</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Body Paint (2 Coats)</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-slate-700">
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">1,000 sq ft Ranch</th>
+                      <td className="border-b p-3 font-mono">900 â€“ 1,100 sq ft</td>
+                      <td className="border-b p-3 font-mono">4 â€“ 6 gal</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">1,500 sq ft Single-Story</th>
+                      <td className="border-b p-3 font-mono">1,200 â€“ 1,500 sq ft</td>
+                      <td className="border-b p-3 font-mono">6 â€“ 8 gal</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">2,000 sq ft Two-Story</th>
+                      <td className="border-b p-3 font-mono">1,700 â€“ 2,100 sq ft</td>
+                      <td className="border-b p-3 font-mono">8 â€“ 12 gal</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 font-semibold">2,500 sq ft Two-Story</th>
+                      <td className="p-3 font-mono">2,100 â€“ 2,600 sq ft</td>
+                      <td className="p-3 font-mono">10 â€“ 14 gal</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+                <p>
+                  Add roughly <strong>1 gallon of trim paint per 6â€“8 gallons of body paint</strong> (~150 linear feet per gallon). See full interior + exterior math in our{" "}
+                  <Link href="/guides/how-many-gallons-of-paint-for-a-house" className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800">
+                    whole-house paint gallon guide
+                  </Link>
+                  .
+                </p>
+              </div>
+            </section>
+
+<section id="faq" className="mb-10 scroll-mt-6">
               <div className="mb-4 flex items-center gap-2">
                 <HelpCircle aria-hidden="true" className="h-5 w-5 text-red-700" />
                 <h2 className="text-xl font-bold text-slate-950">

@@ -164,7 +164,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-15",
+        dateModified: "2026-12-22",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -671,7 +671,112 @@ export default function VinylFlooringCalculatorPage({
             </section>
 
             {/* Planning tips */}
-            <section id="planning-tips" className="mb-10 scroll-mt-6">
+                        <section
+              id="lvp-cartons-and-install-types"
+              data-seo-upgrade-batch2="vinyl"
+              className="mb-10 scroll-mt-6"
+            >
+              <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
+                <Ruler aria-hidden="true" className="h-5 w-5 text-red-700" />
+                LVP Cartons by Room Size, Carton Comparison &amp; Install Methods
+              </h2>
+              <p className="mb-4 text-sm leading-7 text-slate-700">
+                Vinyl plank cartons vary widely by brand (commonly <strong>18, 24, or 30 sq ft per box</strong>). Always round up to full cartons so every plank comes from the same dye lot, and plan on <strong>10% waste</strong> for straight runs or <strong>15% waste</strong> for diagonal layouts and angled hallways.
+              </p>
+
+              <div className="mb-5 overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Room Area</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">With 10% Waste</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Cartons (24 sq ft/ctn)</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Cartons (18 sq ft/ctn)</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-slate-700">
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">150 sq ft</th>
+                      <td className="border-b p-3 font-mono">165 sq ft</td>
+                      <td className="border-b p-3 font-mono">7 ctns</td>
+                      <td className="border-b p-3 font-mono">10 ctns</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">200 sq ft</th>
+                      <td className="border-b p-3 font-mono">220 sq ft</td>
+                      <td className="border-b p-3 font-mono">10 ctns</td>
+                      <td className="border-b p-3 font-mono">13 ctns</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">300 sq ft</th>
+                      <td className="border-b p-3 font-mono">330 sq ft</td>
+                      <td className="border-b p-3 font-mono">14 ctns</td>
+                      <td className="border-b p-3 font-mono">19 ctns</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">450 sq ft</th>
+                      <td className="border-b p-3 font-mono">495 sq ft</td>
+                      <td className="border-b p-3 font-mono">21 ctns</td>
+                      <td className="border-b p-3 font-mono">28 ctns</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 font-semibold">600 sq ft</th>
+                      <td className="p-3 font-mono">660 sq ft</td>
+                      <td className="p-3 font-mono">28 ctns</td>
+                      <td className="p-3 font-mono">37 ctns</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="mb-5 overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Carton Size (200 sq ft Room, +10%)</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Cartons Needed</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Total Purchased Sq Ft</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-slate-700">
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">18 sq ft / carton</th>
+                      <td className="border-b p-3 font-mono">13 cartons</td>
+                      <td className="border-b p-3 font-mono">234 sq ft</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">24 sq ft / carton</th>
+                      <td className="border-b p-3 font-mono">10 cartons</td>
+                      <td className="border-b p-3 font-mono">240 sq ft</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 font-semibold">30 sq ft / carton</th>
+                      <td className="p-3 font-mono">8 cartons</td>
+                      <td className="p-3 font-mono">240 sq ft</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+                <p className="mb-2 font-semibold text-slate-900">
+                  Install-type guide (Click-Lock vs. Glue-Down vs. Loose-Lay)
+                </p>
+                <ul className="list-disc space-y-1 pl-5">
+                  <li>
+                    <strong>Click-Lock Floating:</strong> Fastest DIY option over flat subfloors; skip extra underlayment if planks include an attached foam/cork pad (per standard manufacturer &amp; Home Depot LVP guides).
+                  </li>
+                  <li>
+                    <strong>Glue-Down:</strong> Best for high-traffic kitchens or light commercial spaces; budget roughly <strong>1 gallon of pressure-sensitive adhesive per 250 sq ft</strong> (check your trowel notch and bucket label).
+                  </li>
+                  <li>
+                    <strong>Loose-Lay:</strong> Heavy-backed planks designed for quick repairs; perimeter tape or light adhesive is still used at doorways and rolling-chair zones.
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+<section id="planning-tips" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
                 Tips for buying vinyl flooring
               </h2>

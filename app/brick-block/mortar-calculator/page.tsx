@@ -141,7 +141,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-14",
+        dateModified: "2026-12-22",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": calculatorId },
         about: {
@@ -534,7 +534,71 @@ export default function MortarCalculatorPage({
               </ul>
             </section>
 
-            <section id="faq" className="mb-10 scroll-mt-6">
+                        <section
+              id="mortar-lookup-and-mix-types"
+              data-seo-upgrade-batch2="mortar"
+              className="mb-10 scroll-mt-6"
+            >
+              <h2 className="mb-3 text-xl font-bold text-slate-950">
+                Mortar Bags per 100 Blocks &amp; 1,000 Bricks (Type N vs. Type O)
+              </h2>
+              <p className="mb-4 text-sm leading-7 text-slate-700">
+                Masonry mortar shrinks once water is added, so estimators apply a <strong>Ã—1.33 wet-to-dry factor</strong> when converting wet joint volume to dry bag quantities. For standard 3/8&quot; joints, expect roughly <strong>1.125 blocks per sq ft</strong> (8Ã—8Ã—16 CMU) and <strong>6.55 modular bricks per sq ft</strong>.
+              </p>
+
+              <div className="mb-5 overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Masonry Unit</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Approx. 60 lb Bags</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Approx. 80 lb Bags</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Typical 60 lb Bag Cost</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-slate-700">
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">100 Standard Blocks (8Ã—8Ã—16)</th>
+                      <td className="border-b p-3 font-mono">~9 bags</td>
+                      <td className="border-b p-3 font-mono">~8â€“9 bags (~12 blocks/bag)</td>
+                      <td className="border-b p-3 font-mono">$7 â€“ $10 / bag</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 font-semibold">1,000 Modular Bricks</th>
+                      <td className="p-3 font-mono">~28â€“32 bags</td>
+                      <td className="p-3 font-mono">~21â€“24 bags</td>
+                      <td className="p-3 font-mono">$7 â€“ $10 / bag</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+                <p className="mb-2 font-semibold text-slate-900">
+                  Choosing the right mortar type (ASTM C270 ratios)
+                </p>
+                <ul className="list-disc space-y-1 pl-5">
+                  <li>
+                    <strong>Type N (1 : 1 : 6 â€” cement : lime : sand, ~750 psi):</strong> The everyday choice for above-grade exterior brick, CMU block walls, and chimney repairs.
+                  </li>
+                  <li>
+                    <strong>Type O (1 : 2 : 9 â€” lower strength):</strong> Softer mix used mainly for interior non-load-bearing walls and repointing older, softer brick.
+                  </li>
+                  <li>
+                    Filling the hollow cores inside your block wall too? Check our{" "}
+                    <Link
+                      href="/guides/how-much-concrete-to-fill-cmu-block"
+                      className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                    >
+                      CMU block core fill chart (6&quot;, 8&quot;, 10&quot;, 12&quot;)
+                    </Link>
+                    .
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+<section id="faq" className="mb-10 scroll-mt-6">
               <div className="mb-4 flex items-center gap-2">
                 <HelpCircle
                   aria-hidden="true"

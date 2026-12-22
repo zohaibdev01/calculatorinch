@@ -141,7 +141,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-15",
+        dateModified: "2026-12-22",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -676,7 +676,79 @@ export default function PaintCoverageCalculatorPage({
               </div>
             </section>
 
-            <section id="faq" className="mb-10 scroll-mt-6">
+                        <section
+              id="five-gallon-bucket-coverage"
+              data-seo-upgrade-batch3="paint-coverage"
+              className="mb-10 scroll-mt-6"
+            >
+              <h2 className="mb-3 text-xl font-bold text-slate-950">
+                How Much Does a 5-Gallon Bucket of Paint Cover?
+              </h2>
+              <p className="mb-4 text-sm leading-7 text-slate-700">
+                On smooth, previously primed drywall, standard interior latex paint covers roughly <strong>350â€“400 sq ft per gallon</strong>. That means one <strong>5-gallon bucket covers 1,750â€“2,000 sq ft with 1 coat</strong>, or about <strong>875â€“1,000 sq ft with 2 full coats</strong>. Heavy textures, fresh drywall, and exterior stucco absorb noticeably more paint.
+              </p>
+
+              <div className="mb-5 overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Surface Type</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Per Gallon (1 Coat)</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">5-Gallon Bucket (1 Coat)</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">5-Gallon Bucket (2 Coats)</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-slate-700">
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">Smooth Painted Drywall</th>
+                      <td className="border-b p-3 font-mono">350 â€“ 400 sq ft</td>
+                      <td className="border-b p-3 font-mono">1,750 â€“ 2,000 sq ft</td>
+                      <td className="border-b p-3 font-mono">875 â€“ 1,000 sq ft</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">Orange Peel / Light Texture</th>
+                      <td className="border-b p-3 font-mono">300 â€“ 350 sq ft</td>
+                      <td className="border-b p-3 font-mono">1,500 â€“ 1,750 sq ft</td>
+                      <td className="border-b p-3 font-mono">750 â€“ 875 sq ft</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">Exterior Wood / Fiber Cement</th>
+                      <td className="border-b p-3 font-mono">275 â€“ 325 sq ft</td>
+                      <td className="border-b p-3 font-mono">1,375 â€“ 1,625 sq ft</td>
+                      <td className="border-b p-3 font-mono">685 â€“ 810 sq ft</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 font-semibold">Raw Stucco / Rough Brick / CMU</th>
+                      <td className="p-3 font-mono">150 â€“ 250 sq ft</td>
+                      <td className="p-3 font-mono">750 â€“ 1,250 sq ft</td>
+                      <td className="p-3 font-mono">375 â€“ 625 sq ft</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+                <p>
+                  Buying for a full project? See our worked{" "}
+                  <Link
+                    href="/guides/how-many-gallons-of-paint-for-a-house"
+                    className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                  >
+                    whole-house paint gallon guide
+                  </Link>{" "}
+                  and{" "}
+                  <Link
+                    href="/guides/cost-to-paint-a-12x12-room"
+                    className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                  >
+                    12Ã—12 room painting cost breakdown
+                  </Link>
+                  .
+                </p>
+              </div>
+            </section>
+
+<section id="faq" className="mb-10 scroll-mt-6">
               <div className="mb-4 flex items-center gap-2">
                 <HelpCircle aria-hidden="true" className="h-5 w-5 text-red-700" />
                 <h2 className="text-xl font-bold text-slate-950">

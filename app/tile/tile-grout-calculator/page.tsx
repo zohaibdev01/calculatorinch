@@ -151,7 +151,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-14",
+        dateModified: "2026-12-22",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -583,7 +583,76 @@ export default function TileGroutCalculatorPage({
             </section>
 
             {/* FAQ — ALL OPEN FOR AEO / GEO */}
-            <section id="faq" className="mb-10 scroll-mt-6">
+                        <section
+              id="sanded-vs-unsanded-grout-chart"
+              data-seo-upgrade-batch5="tile-grout"
+              className="mb-10 scroll-mt-6"
+            >
+              <h2 className="mb-3 text-xl font-bold text-slate-950">
+                Sanded vs. Unsanded vs. Epoxy Grout &amp; Coverage per 100 Sq Ft
+              </h2>
+              <p className="mb-4 text-sm leading-7 text-slate-700">
+                Grout usage varies by more than <strong>5Ã— on the same floor area</strong> depending on tile size and joint width. Using standard cement grout density (~106â€“112 lb/ftÂ³), smaller tiles burn through bags fast because they have far more linear joint footage per square foot.
+              </p>
+
+              <div className="mb-5 overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Tile Size (1/8&quot; Joint, ~3/8&quot; Thick)</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Est. Grout per 100 sq ft</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Typical Bag Order (+10%)</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-slate-700">
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">24&quot; Ã— 24&quot; Large Format</th>
+                      <td className="border-b p-3 font-mono">~3.6 lb</td>
+                      <td className="border-b p-3 font-mono">1 Ã— 10 lb bag</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">12&quot; Ã— 24&quot; Porcelain</th>
+                      <td className="border-b p-3 font-mono">~5.2 lb</td>
+                      <td className="border-b p-3 font-mono">1 Ã— 10 lb bag</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">12&quot; Ã— 12&quot; Standard Floor</th>
+                      <td className="border-b p-3 font-mono">~7.2 lb</td>
+                      <td className="border-b p-3 font-mono">1 Ã— 10 lb or 25 lb bag</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">3&quot; Ã— 6&quot; Subway Tile</th>
+                      <td className="border-b p-3 font-mono">~21.5 lb</td>
+                      <td className="border-b p-3 font-mono">1 Ã— 25 lb bag</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 font-semibold">2&quot; Ã— 2&quot; Mosaic</th>
+                      <td className="p-3 font-mono">~28 â€“ 43 lb</td>
+                      <td className="p-3 font-mono">2 Ã— 25 lb bags</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+                <ul className="list-disc space-y-1 pl-5">
+                  <li>
+                    <strong>Unsanded grout:</strong> Required for joints <strong>narrower than 1/8&quot;</strong> and for polished marble, glass, or soft stone that sand can scratch.
+                  </li>
+                  <li>
+                    <strong>Sanded grout:</strong> Best for joints <strong>1/8&quot; and wider</strong> (up to ~1/2&quot;) to resist shrinkage cracking.
+                  </li>
+                  <li>
+                    <strong>Epoxy grout:</strong> Waterproof and stain-proof at any joint width â€” ideal for steam showers and commercial kitchens.
+                  </li>
+                  <li>
+                    <strong>TCNA EJ171 rule:</strong> Use matching silicone caulk (not rigid grout) along room perimeters, tub edges, and wall-to-floor changes of plane.
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+<section id="faq" className="mb-10 scroll-mt-6">
               <div className="mb-4 flex items-center gap-2">
                 <HelpCircle
                   aria-hidden="true"

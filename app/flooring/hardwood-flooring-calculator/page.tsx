@@ -169,7 +169,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-15",
+        dateModified: "2026-12-22",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -719,7 +719,67 @@ export default function HardwoodFlooringCalculatorPage({
             </section>
 
             {/* Planning tips */}
-            <section id="planning-tips" className="mb-10 scroll-mt-6">
+                        <section
+              id="hardwood-quote-checklist"
+              data-seo-upgrade-batch3="hardwood"
+              className="mb-10 scroll-mt-6"
+            >
+              <h2 className="mb-3 text-xl font-bold text-slate-950">
+                Hardwood Flooring Quote Checklist &amp; Line-Item Comparison
+              </h2>
+              <p className="mb-4 text-sm leading-7 text-slate-700">
+                Online hardwood flooring quotes look simple until add-ons show up on the final invoice. Before signing, verify that every line item below is listed separatelyâ€”especially waste allowance (<strong>10% straight</strong>, <strong>15% diagonal or herringbone</strong>) and subfloor leveling.
+              </p>
+
+              <div className="mb-5 overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Quote Line Item</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Typical 2026 Range</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">What to Verify</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-slate-700">
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">Engineered Hardwood Material</th>
+                      <td className="border-b p-3 font-mono">$4 â€“ $10 / sq ft</td>
+                      <td className="border-b p-3">Wear-layer thickness (2â€“4 mm) &amp; full-box rounding</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">Solid Hardwood Material</th>
+                      <td className="border-b p-3 font-mono">$5 â€“ $12 / sq ft</td>
+                      <td className="border-b p-3">3/4&quot; solid plank grade &amp; 72+ hr acclimation</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">Installation Labor</th>
+                      <td className="border-b p-3 font-mono">$3 â€“ $7 / sq ft</td>
+                      <td className="border-b p-3">Nail-down vs. glue-down vs. floating</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 font-semibold">Subfloor Prep &amp; Trim</th>
+                      <td className="p-3 font-mono">$1 â€“ $3 / sq ft</td>
+                      <td className="p-3">Old flooring tear-out, shoe molding &amp; stair nosing</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+                <p>
+                  Comparing waterproof alternatives before ordering? Try our{" "}
+                  <Link
+                    href="/flooring/vinyl-flooring-calculator"
+                    className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800"
+                  >
+                    vinyl flooring calculator
+                  </Link>{" "}
+                  to compare LVP carton counts and glue-down adhesive side by side.
+                </p>
+              </div>
+            </section>
+
+<section id="planning-tips" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
                 Tips for buying hardwood flooring
               </h2>

@@ -1,174 +1,247 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Calculator, CheckCircle2, ChevronRight, Home } from "lucide-react";
+import { ArrowRight, Calculator, CheckCircle2, Home, AlertTriangle } from "lucide-react";
 
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://calculatorinch.com").replace(/\/+$/, "");
-const PAGE_PATH = "/guides/how-much-concrete-to-fill-cmu-block";
-const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
-
-const TITLE = "How Much Concrete to Fill a CMU Block? (6, 8, 10 & 12-Inch Chart)";
-const DESCRIPTION =
-  "Exact concrete and grout fill volumes per 6-inch, 8-inch, 10-inch, and 12-inch CMU block, bags needed per 100 blocks, and cubic yards per sq ft of wall.";
+const PAGE_URL = `${SITE_URL}/guides/how-much-concrete-to-fill-cmu-block`;
 
 export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
+  title: {
+    absolute: "How Much Concrete to Fill a CMU Block? (6, 8, 10 & 12-Inch Chart)",
+  },
+  description:
+    "Full field guide to filling 6, 8, 10, and 12-inch hollow CMU blocks: exact cubic yards, 80 lb bag counts, shell-and-web math, solid vs. partial grouting, and pour-day mistakes to avoid.",
   alternates: { canonical: PAGE_URL },
-  openGraph: { type: "article", url: PAGE_URL, siteName: "Calculator Inch", title: TITLE, description: DESCRIPTION },
-  twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
-  robots: { index: true, follow: true },
+  openGraph: {
+    type: "article",
+    url: PAGE_URL,
+    siteName: "Calculator Inch",
+    title: "How Much Concrete to Fill a CMU Block? (6, 8, 10 & 12-Inch Chart)",
+    description:
+      "Core-fill volume per block, blocks per cubic yard, worked wall examples, and real-world tips on grout slump and rebar clearance.",
+  },
 };
 
-const faqs = [
-  {
-    q: "How much concrete does it take to fill one 8-inch CMU block?",
-    a: "One standard 8x8x16 hollow CMU block holds roughly 0.25 to 0.30 cubic feet of concrete or core grout when both cores are fully filled (about 0.5 to 0.55 of an 80 lb concrete bag, or ~3.3 filled blocks per 80 lb bag).",
-  },
-  {
-    q: "How many 8-inch CMU blocks does 1 cubic yard of concrete fill?",
-    a: "One cubic yard (27 cu ft) fills roughly 90 to 108 standard 8-inch CMU blocks completely, or about 80 to 95 sq ft of solid-grouted 8-inch block wall (at 1.125 blocks per sq ft).",
-  },
-  {
-    q: "How many 80 lb bags of concrete do I need to fill 100 blocks?",
-    a: "For 100 standard 8-inch CMU blocks with full core fill (0.30 cu ft/block = 30 cu ft), you need about 50 bags of 80 lb concrete mix (yielding 0.60 cu ft per bag). Add 10% waste to bring the order to 55 bags.",
-  },
-  {
-    q: "Should I use concrete or masonry grout to fill CMU block cores?",
-    a: "For reinforced structural walls with tight rebar clearance, use high-slump masonry grout (fine or coarse, 8-10 inch slump) so it flows cleanly around steel without voids. For simple fence posts or light DIY fills, pea-gravel concrete mix is commonly used.",
-  },
-];
-
-function buildJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        headline: TITLE,
-        description: DESCRIPTION,
-        url: PAGE_URL,
-        datePublished: "2026-12-21",
-        dateModified: "2026-12-21",
-        author: { "@type": "Organization", name: "Calculator Inch" },
-        publisher: { "@type": "Organization", name: "Calculator Inch", url: SITE_URL },
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-          { "@type": "ListItem", position: 2, name: "Guides", item: `${SITE_URL}/guides` },
-          { "@type": "ListItem", position: 3, name: "CMU Block Fill Guide", item: PAGE_URL },
-        ],
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      },
-    ],
-  };
-}
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Guides", item: `${SITE_URL}/guides` },
+        { "@type": "ListItem", position: 3, name: "CMU Block Fill Guide", item: PAGE_URL },
+      ],
+    },
+    {
+      "@type": "Article",
+      headline: "How Much Concrete to Fill a CMU Block? (6, 8, 10 & 12-Inch Chart)",
+      description:
+        "Complete field reference for calculating concrete and masonry grout volume inside hollow concrete masonry unit (CMU) walls.",
+      datePublished: "2026-12-21",
+      dateModified: "2026-12-22",
+      author: { "@type": "Organization", name: "Calculator Inch" },
+      publisher: { "@type": "Organization", name: "Calculator Inch", url: `${SITE_URL}/` },
+      mainEntityOfPage: PAGE_URL,
+    },
+  ],
+};
 
 export default function CmuBlockFillGuidePage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd()).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <div className="min-h-screen bg-slate-50 text-slate-900">
-        <div className="mx-auto w-full max-w-4xl px-4 py-6 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="mb-4">
-            <ol className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 sm:text-sm">
-              <li><Link href="/" className="inline-flex items-center gap-1 hover:text-red-700"><Home className="h-3.5 w-3.5" />Home</Link></li>
-              <li><ChevronRight className="h-3.5 w-3.5" /></li>
-              <li><Link href="/guides" className="hover:text-red-700">Guides</Link></li>
-              <li><ChevronRight className="h-3.5 w-3.5" /></li>
-              <li className="font-semibold text-slate-700">CMU Block Fill Guide</li>
-            </ol>
-          </nav>
+      <main className="mx-auto w-[min(860px,calc(100%-32px))] py-10 text-[#262626]">
+        <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-[#666]">
+          <Link href="/" className="inline-flex items-center gap-1 hover:text-[#d65f4d]">
+            <Home size={13} aria-hidden="true" /> Home
+          </Link>
+          <span>›</span>
+          <Link href="/guides" className="hover:text-[#d65f4d]">Guides</Link>
+          <span>›</span>
+          <span className="font-semibold text-[#222]">CMU Block Fill Guide</span>
+        </nav>
 
-          <header className="mb-6">
-            <p className="mb-1 text-xs font-bold uppercase tracking-wider text-red-700">Masonry &amp; Concrete Guide</p>
-            <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">{TITLE}</h1>
-            <p className="mt-2 text-base leading-7 text-slate-600">{DESCRIPTION}</p>
-          </header>
+        <span className="text-[11px] font-bold tracking-[1.4px] text-[#d65f4d] uppercase">
+          Masonry &amp; Concrete
+        </span>
+        <h1 className="mt-1.5 text-[clamp(28px,4vw,38px)] leading-tight font-extrabold tracking-[-0.8px] text-[#222]">
+          How Much Concrete to Fill a CMU Block? (6, 8, 10 &amp; 12-Inch Chart)
+        </h1>
+        <p className="mt-3 text-[15.5px] leading-relaxed text-[#555]">
+          Running short on core fill halfway down a block wall is miserable. You can&apos;t just &ldquo;finish the last three cores next weekend&rdquo; when rebar is sticking out and inspectors want a clean bond. On top of that, two block plants in the same city can cast slightly thicker webs, which shifts the real volume by 10% or more. Below are the numbers masons actually order by — plus how to measure your own block in two minutes before buying a single bag.
+        </p>
 
-          <section className="mb-8 rounded-xl border border-red-200 bg-red-50/70 p-4 sm:p-5">
-            <h2 className="mb-2 flex items-center gap-2 font-bold text-slate-950">
-              <CheckCircle2 className="h-5 w-5 text-red-700" />
-              Quick Answer
-            </h2>
-            <p className="leading-7 text-slate-800">
-              A standard <strong>8-inch hollow CMU block (8&times;8&times;16)</strong> takes roughly{" "}
-              <strong>0.25 to 0.30 cubic feet</strong> of concrete or grout to fill both cores completely.
-              That works out to about <strong>2 blocks per 80 lb bag</strong> (or ~50 bags per 100 blocks) and{" "}
-              <strong>90&ndash;108 filled blocks per cubic yard</strong>. Always add <strong>10% waste</strong>{" "}
-              for spillage and slight core variations between manufacturers.
+        <section className="mt-6 rounded-2xl border border-[#f0d6d1] bg-[#fff4f2] p-5">
+          <div className="mb-1.5 flex items-center gap-2 text-xs font-bold tracking-wide text-[#d65f4d] uppercase">
+            <CheckCircle2 size={15} aria-hidden="true" /> Quick Answer
+          </div>
+          <p className="m-0 text-[15px] leading-relaxed text-[#333]">
+            One standard <strong>8×8×16 hollow CMU block</strong> takes about <strong>0.25 to 0.30 cubic feet</strong> of concrete or core grout to fill both cells completely. For <strong>100 blocks</strong>, order <strong>1.0–1.1 cubic yards</strong> of ready-mix grout — or roughly <strong>50–55 bags of 80 lb concrete mix</strong> after adding 10% waste for spillage and wheelbarrow hang-up.
+          </p>
+        </section>
+
+        <figure className="mt-8 w-full overflow-hidden rounded-2xl border border-[#e6e6e6] bg-[#faf8f7] p-3">
+          <img
+            src="/images/guides/cmu-block-fill-chart.jpeg"
+            alt="Technical diagram comparing concrete core-fill volume per 100 standard 6-inch, 8-inch, 10-inch, and 12-inch hollow CMU blocks"
+            width={1344}
+            height={756}
+            loading="lazy"
+            className="h-auto w-full rounded-xl"
+          />
+          <figcaption className="mt-2.5 text-center text-xs text-[#666]">
+            Quick field chart for 100 standard 8″×16″ face hollow CMU blocks. Always round up on pour day.
+          </figcaption>
+        </figure>
+
+        <section className="mt-8 overflow-x-auto rounded-2xl border border-[#e6e6e6] bg-white p-5">
+          <h2 className="m-0 mb-4 text-xl font-bold text-[#222]">
+            Concrete &amp; Grout Fill Chart by Block Size
+          </h2>
+          <table className="w-full min-w-[580px] border-collapse text-left text-sm">
+            <thead>
+              <tr className="border-b border-[#ececec] text-xs tracking-wide text-[#666] uppercase">
+                <th className="py-2.5 pr-4">Nominal Size</th>
+                <th className="py-2.5 pr-4">Per Block (cu ft)</th>
+                <th className="py-2.5 pr-4">Per 100 Blocks</th>
+                <th className="py-2.5 pr-4">Blocks / cu yd</th>
+                <th className="py-2.5">80 lb Bags / 100*</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#f2f2f2]">
+              <tr>
+                <td className="py-3 pr-4 font-semibold">6″ × 8″ × 16″</td>
+                <td className="py-3 pr-4">0.22 cu ft</td>
+                <td className="py-3 pr-4">0.83 yd³</td>
+                <td className="py-3 pr-4">~120 blocks</td>
+                <td className="py-3">~41 bags</td>
+              </tr>
+              <tr>
+                <td className="py-3 pr-4 font-semibold">8″ × 8″ × 16″</td>
+                <td className="py-3 pr-4">0.27–0.30 cu ft</td>
+                <td className="py-3 pr-4 font-semibold">1.00–1.11 yd³</td>
+                <td className="py-3 pr-4">~90–100 blocks</td>
+                <td className="py-3 font-semibold">~50–55 bags</td>
+              </tr>
+              <tr>
+                <td className="py-3 pr-4 font-semibold">10″ × 8″ × 16″</td>
+                <td className="py-3 pr-4">0.33 cu ft</td>
+                <td className="py-3 pr-4">1.23 yd³</td>
+                <td className="py-3 pr-4">~80 blocks</td>
+                <td className="py-3">~61 bags</td>
+              </tr>
+              <tr>
+                <td className="py-3 pr-4 font-semibold">12″ × 8″ × 16″</td>
+                <td className="py-3 pr-4">0.41 cu ft</td>
+                <td className="py-3 pr-4">1.54 yd³</td>
+                <td className="py-3 pr-4">~65 blocks</td>
+                <td className="py-3">~76 bags</td>
+              </tr>
+            </tbody>
+          </table>
+          <p className="mt-3 mb-0 text-xs text-[#666]">
+            *Assumes 0.60 cu ft yield per 80 lb bag. Blocks are sold by nominal size — an &ldquo;8-inch&rdquo; block actually measures 7-5/8″ wide × 7-5/8″ tall × 15-5/8″ long to leave room for 3/8″ mortar joints.
+          </p>
+        </section>
+
+        <section className="mt-8 space-y-4 text-[15px] leading-relaxed text-[#444]">
+          <h2 className="text-xl font-bold text-[#222]">How to Check Your Exact Block Volume in 2 Minutes</h2>
+          <p>
+            Generic charts get you close, but if you&apos;re ordering a full grout truck or dealing with lightweight architectural blocks, grab a tape measure and check one block right off the pallet. Core cavities taper slightly toward the top, so measure halfway down the cell if you can reach it:
+          </p>
+          <ul className="list-disc space-y-1.5 pl-5">
+            <li>Measure the inside <strong>width</strong> of one core (in inches).</li>
+            <li>Measure the inside <strong>length</strong> of one core (in inches).</li>
+            <li>Multiply by the block&apos;s actual <strong>height</strong> (usually 7.625″), then multiply by <strong>2 cores</strong>.</li>
+            <li>Divide that total by <strong>1,728</strong> to convert cubic inches into cubic feet per block.</li>
+          </ul>
+          <p>
+            For example, if each core measures 5″ wide by 5.5″ long and 7.625″ tall, one core holds 209.7 cu in, so both cores hold 419.4 cu in. Divide by 1,728 and you get <strong>0.24 cu ft per block</strong>. Notice how bond-beam blocks (the U-shaped blocks at the top of a wall) hold more grout per linear foot than regular stretcher blocks — add those separately if you&apos;re filling a top tie beam.
+          </p>
+        </section>
+
+        <section className="mt-8 space-y-4 text-[15px] leading-relaxed text-[#444]">
+          <h2 className="text-xl font-bold text-[#222]">Worked Example: 20 ft × 6 ft Retaining Wall (Solid vs. Partial)</h2>
+          <p>
+            Let&apos;s say you&apos;ve laid a 20-foot-long, 6-foot-high wall out of standard 8×8×16 blocks:
+          </p>
+          <ol className="list-decimal space-y-1.5 pl-5">
+            <li>Wall face area: <strong>20 × 6 = 120 sq ft</strong>.</li>
+            <li>Total blocks (at 1.125 blocks/sq ft): <strong>120 × 1.125 = 135 blocks</strong>.</li>
+            <li><strong>If grouting solid:</strong> 135 × 0.28 cu ft = <strong>37.8 cu ft</strong> (1.40 yd³). With 10% waste, plan for <strong>1.55 yd³</strong> — or roughly <strong>70 bags of 80 lb mix</strong>.</li>
+            <li><strong>If partially grouting every 48″ on center:</strong> A 20-foot wall has 6 vertical rebar cells (0, 4, 8, 12, 16, and 20 ft) running 9 courses high (72″ ÷ 8″). That&apos;s 54 single cores total. At ~0.14 cu ft per core, you only need <strong>7.6 cu ft</strong> — about <strong>14 bags of 80 lb mix</strong> with waste.</li>
+          </ol>
+          <p>
+            That difference matters. On a partially grouted wall, hand-mixing 14 bags in a rented drum mixer saves hundreds of dollars compared to paying a short-load fee on a ready-mix truck.
+          </p>
+        </section>
+
+        <section className="mt-6 rounded-2xl border border-[#e6e6e6] bg-[#fafafa] p-5">
+          <div className="mb-1.5 flex items-center gap-2 text-xs font-bold text-[#222] uppercase">
+            <AlertTriangle size={15} className="text-[#d65f4d]" aria-hidden="true" />
+            4 Mistakes That Cause Problems on Pour Day
+          </div>
+          <ul className="m-0 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#444]">
+            <li><strong>Using stiff concrete with big gravel:</strong> Large 3/4″ stone loves to wedge against rebar and &ldquo;bridge&rdquo; halfway down a cell, leaving the bottom half completely empty. Use <strong>8–10 inch slump masonry core grout</strong> or pea-gravel mix instead.</li>
+            <li><strong>Forgetting mortar droppings:</strong> Excess mortar squeezed inside the cores during laying steals real space and can choke off a cell. Clean out heavy droppings before pouring.</li>
+            <li><strong>Pouring a tall wall in one dry shot:</strong> In hot weather, dry CMU sucks water out of grout fast. Lightly mist the block cores ahead of time and pour in lifts (commonly 4–5 ft max on DIY walls without heavy bracing) while rodding each lift.</li>
+            <li><strong>Not counting short-load fees:</strong> Orders under 10 yd³ usually carry a <strong>$40–$60/yd³ short-load fee</strong>. If you only need 0.5–1.0 yd³, compare the total truck bill against bagged mix + a mixer rental.</li>
+          </ul>
+        </section>
+
+        <section className="mt-8 rounded-2xl border border-[#e6e6e6] bg-white p-6">
+          <h2 className="m-0 text-lg font-bold text-[#222]">Run Your Exact Wall Numbers</h2>
+          <p className="mt-1.5 text-sm text-[#666]">
+            Enter wall length, height, block size, and partial vs. solid grouting to get exact bag and yard totals:
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link
+              href="/concrete/concrete-block-fill-calculator"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#d65f4d] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#bd4e3e]"
+            >
+              <Calculator size={16} aria-hidden="true" /> Concrete Block Fill Calculator
+            </Link>
+            <Link
+              href="/brick-block/block-fill-calculator"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#dfd5d3] bg-white px-4 py-2.5 text-sm font-semibold text-[#333] hover:border-[#d65f4d] hover:text-[#d65f4d]"
+            >
+              Block Fill (CMU Grout) Calculator <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+
+        <section className="mt-8 space-y-3">
+          <h2 className="text-xl font-bold text-[#222]">Frequently Asked Questions</h2>
+          <div className="rounded-xl border border-[#e6e6e6] bg-white p-4">
+            <h3 className="m-0 text-sm font-bold text-[#222]">How many 8-inch CMU blocks does 1 cubic yard fill?</h3>
+            <p className="mt-1.5 mb-0 text-sm leading-relaxed text-[#555]">
+              Roughly <strong>90 to 100 standard 8×8×16 blocks</strong> filled completely, which works out to about 80–90 sq ft of finished wall face.
             </p>
-          </section>
-
-          <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
-            <h2 className="mb-3 text-xl font-bold text-slate-950">Concrete &amp; Grout Fill Chart by Block Size</h2>
-            <p className="mb-4 text-sm leading-6 text-slate-700">
-              Core volumes vary slightly by brand (normal-weight vs. lightweight units and web thickness). Use these
-              industry planning averages for full-core fills:
+          </div>
+          <div className="rounded-xl border border-[#e6e6e6] bg-white p-4">
+            <h3 className="m-0 text-sm font-bold text-[#222]">Can I use regular 80 lb concrete bags inside cinder blocks?</h3>
+            <p className="mt-1.5 mb-0 text-sm leading-relaxed text-[#555]">
+              For shallow garden walls, fence posts, or small patches, yes — just don&apos;t leave it overly stiff. For taller structural walls with tight rebar clearance, use fine or coarse masonry core grout so it flows smoothly without honeycombing.
             </p>
-
-            <div className="mb-8 overflow-x-auto rounded-xl border border-slate-200">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-slate-50 text-xs uppercase tracking-wider text-slate-600">
-                  <tr>
-                    <th className="px-4 py-3 font-bold">CMU Block Size</th>
-                    <th className="px-4 py-3 font-bold">Fill / Block (ft&sup3;)</th>
-                    <th className="px-4 py-3 font-bold">80 lb Bags / 100 Blocks</th>
-                    <th className="px-4 py-3 font-bold">Blocks / Cubic Yard</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  <tr><td className="px-4 py-3 font-semibold">6&times;8&times;16 in</td><td className="px-4 py-3 font-mono">0.17&ndash;0.20</td><td className="px-4 py-3 font-mono">28&ndash;34 bags</td><td className="px-4 py-3 font-mono">135&ndash;160</td></tr>
-                  <tr className="bg-red-50/30"><td className="px-4 py-3 font-semibold">8&times;8&times;16 in (Standard)</td><td className="px-4 py-3 font-mono">0.25&ndash;0.30</td><td className="px-4 py-3 font-mono">42&ndash;50 bags</td><td className="px-4 py-3 font-mono">90&ndash;108</td></tr>
-                  <tr><td className="px-4 py-3 font-semibold">10&times;8&times;16 in</td><td className="px-4 py-3 font-mono">0.36&ndash;0.41</td><td className="px-4 py-3 font-mono">60&ndash;69 bags</td><td className="px-4 py-3 font-mono">66&ndash;75</td></tr>
-                  <tr><td className="px-4 py-3 font-semibold">12&times;8&times;16 in</td><td className="px-4 py-3 font-mono">0.44&ndash;0.50</td><td className="px-4 py-3 font-mono">73&ndash;84 bags</td><td className="px-4 py-3 font-mono">54&ndash;61</td></tr>
-                </tbody>
-              </table>
-            </div>
-
-            <h2 className="mb-3 text-xl font-bold text-slate-950">Worked Example: 100 sq ft Wall (8-Inch Block)</h2>
-            <ol className="mb-8 list-decimal space-y-2 pl-5 text-sm leading-7 text-slate-700">
-              <li>A standard 8&times;8&times;16 block covers ~0.889 sq ft, so 100 sq ft requires <strong>113 blocks</strong>.</li>
-              <li>Using 0.30 cu ft per block: 113 &times; 0.30 = <strong>33.9 cu ft</strong>.</li>
-              <li>Convert to cubic yards: 33.9 &divide; 27 = <strong>1.26 yd&sup3;</strong> (add 10% waste = <strong>1.39 yd&sup3;</strong>).</li>
-              <li>Using 80 lb bags (0.60 cu ft yield/bag): 33.9 &divide; 0.60 = 56.5 bags &rarr; add 10% waste = <strong>63 bags</strong>.</li>
-            </ol>
-
-            <h2 className="mb-3 text-xl font-bold text-slate-950">Run Your Exact Numbers</h2>
-            <div className="mb-8 grid gap-3 sm:grid-cols-2">
-              <Link href="/concrete/concrete-block-fill-calculator" className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 p-4 font-semibold text-slate-900 hover:border-red-300 hover:text-red-700">
-                <span className="inline-flex items-center gap-2"><Calculator className="h-4 w-4 text-red-700" />Concrete Block Fill Calculator</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link href="/brick-block/block-fill-calculator" className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 p-4 font-semibold text-slate-900 hover:border-red-300 hover:text-red-700">
-                <span className="inline-flex items-center gap-2"><Calculator className="h-4 w-4 text-red-700" />Block Fill (CMU Grout) Calculator</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-
-            <h2 className="mb-4 text-xl font-bold text-slate-950">Frequently Asked Questions</h2>
-            <div className="space-y-4">
-              {faqs.map((f) => (
-                <div key={f.q} className="rounded-xl border border-slate-200 p-4">
-                  <h3 className="font-bold text-slate-900">{f.q}</h3>
-                  <p className="mt-1 text-sm leading-6 text-slate-700">{f.a}</p>
-                </div>
-              ))}
-            </div>
-          </article>
-        </div>
-      </div>
+          </div>
+          <div className="rounded-xl border border-[#e6e6e6] bg-white p-4">
+            <h3 className="m-0 text-sm font-bold text-[#222]">How many 80 lb bags do I need for 100 blocks?</h3>
+            <p className="mt-1.5 mb-0 text-sm leading-relaxed text-[#555]">
+              For standard 8-inch blocks filled solid, figure on <strong>50 bags net</strong> — or <strong>55 bags</strong> with a realistic 10% buffer.
+            </p>
+          </div>
+          <div className="rounded-xl border border-[#e6e6e6] bg-white p-4">
+            <h3 className="m-0 text-sm font-bold text-[#222]">How much concrete fills just one core of an 8-inch block?</h3>
+            <p className="mt-1.5 mb-0 text-sm leading-relaxed text-[#555]">
+              About <strong>0.13 to 0.15 cubic feet</strong> — roughly a quarter of one 80 lb bag.
+            </p>
+          </div>
+        </section>
+      </main>
     </>
   );
 }

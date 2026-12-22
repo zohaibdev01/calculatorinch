@@ -148,7 +148,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-14",
+        dateModified: "2026-12-22",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -632,7 +632,74 @@ export default function ConcreteDrivewayCalculatorPage({
             </section>
 
             {/* FAQ — ALL OPEN FOR AEO / GEO */}
-            <section id="faq" className="mb-10 scroll-mt-6">
+                        <section
+              id="driveway-thickness-psi-and-rebar-2026"
+              data-seo-upgrade-batch5="concrete-driveway"
+              className="mb-10 scroll-mt-6"
+            >
+              <h2 className="mb-3 text-xl font-bold text-slate-950">
+                Driveway Thickness, PSI by Vehicle Load &amp; Reinforcement Cost (2026)
+              </h2>
+              <p className="mb-4 text-sm leading-7 text-slate-700">
+                A 4-inch driveway meets residential minimum codes, but adding just 1 extra inch of depth raises structural strength significantly against heavy pickups and delivery trucks. In freeze-thaw climates, specify <strong>3,500â€“4,000 PSI air-entrained concrete</strong> to protect against surface spalling.
+              </p>
+
+              <div className="mb-5 overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Thickness</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Recommended PSI</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Vehicle Load</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Control Joint Spacing</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-slate-700">
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">4 inches</th>
+                      <td className="border-b p-3 font-mono">3,500 PSI</td>
+                      <td className="border-b p-3">Passenger cars &amp; light SUVs</td>
+                      <td className="border-b p-3 font-mono">Every 10 â€“ 12 ft</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">5 inches</th>
+                      <td className="border-b p-3 font-mono">4,000 PSI</td>
+                      <td className="border-b p-3">Full-size trucks &amp; heavy SUVs (+25% mix)</td>
+                      <td className="border-b p-3 font-mono">Every 12 â€“ 15 ft</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 font-semibold">6 inches</th>
+                      <td className="p-3 font-mono">4,500 PSI</td>
+                      <td className="p-3">RVs, moving vans &amp; equipment (+50% mix)</td>
+                      <td className="p-3 font-mono">Every 15 ft max</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+                <p className="mb-1.5 font-semibold text-slate-900">
+                  Reinforcement &amp; finish upgrades (2026 planning benchmarks)
+                </p>
+                <ul className="list-disc space-y-1 pl-5">
+                  <li>
+                    <strong>Reinforcement:</strong> 6Ã—6 welded wire mesh (<strong>$0.15â€“$0.30/sq ft</strong>), #3/#4 rebar grid at 18&quot; o.c. (<strong>$0.50â€“$1.00/sq ft</strong>), fiber additive (<strong>$0.10â€“$0.20/sq ft</strong>).
+                  </li>
+                  <li>
+                    <strong>Installed driveway cost:</strong> Plain broom finish runs <strong>$8â€“$15/sq ft</strong>; stamped, colored, or exposed aggregate adds <strong>$6â€“$15/sq ft</strong> on top.
+                  </li>
+                  <li>
+                    <strong>Pour in one session:</strong> Avoid cold joints between separate deliveries whenever possible, and see our{" "}
+                    <Link href="/guides/20x20-concrete-slab-cost" className="font-semibold text-red-700 underline decoration-red-300 underline-offset-2 hover:text-red-800">
+                      20Ã—20 slab &amp; driveway cost guide
+                    </Link>
+                    .
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+<section id="faq" className="mb-10 scroll-mt-6">
               <div className="mb-4 flex items-center gap-2">
                 <HelpCircle
                   aria-hidden="true"

@@ -137,7 +137,7 @@ function jsonLd() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-15",
+        dateModified: "2026-12-22",
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
@@ -562,7 +562,54 @@ export default function FloorUnderlaymentCalculatorPage({
             </section>
 
             {/* Planning tips */}
-            <section id="planning-tips" className="mb-10 scroll-mt-6">
+                        <section
+              id="underlayment-comparison-table"
+              data-seo-upgrade-batch4="underlayment"
+              className="mb-10 scroll-mt-6"
+            >
+              <h2 className="mb-3 text-xl font-bold text-slate-950">
+                Underlayment Types Compared: Foam, Vapor Barrier, Cork &amp; Felt
+              </h2>
+              <p className="mb-4 text-sm leading-7 text-slate-700">
+                Matching the underlayment to your subfloor prevents voided flooring warranties. Concrete slabs need a <strong>6-mil moisture barrier</strong> even when planks have an attached pad (unless the manufacturer explicitly waives it).
+              </p>
+
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-sm">
+                  <thead className="bg-slate-50 text-left">
+                    <tr>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Underlayment Type</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Typical Thickness</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Subfloor &amp; Best Use</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-slate-700">
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">Standard PE Foam</th>
+                      <td className="border-b p-3 font-mono">2 â€“ 3 mm</td>
+                      <td className="border-b p-3">Plywood subfloors; budget cushion for laminate</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">6-Mil Poly Vapor Barrier</th>
+                      <td className="border-b p-3 font-mono">0.15 mm (6 mil)</td>
+                      <td className="border-b p-3">Concrete slabs &amp; basements; blocks rising moisture</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="border-b p-3 font-semibold">Acoustic Cork</th>
+                      <td className="border-b p-3 font-mono">3 â€“ 6 mm</td>
+                      <td className="border-b p-3">Condos &amp; second floors needing strong IIC/STC sound ratings</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" className="p-3 font-semibold">Dense Felt / Rubber</th>
+                      <td className="p-3 font-mono">2 â€“ 3 mm</td>
+                      <td className="p-3">Engineered hardwood &amp; rigid-core LVP for solid underfoot feel</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+<section id="planning-tips" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
                 Tips for buying floor underlayment
               </h2>
