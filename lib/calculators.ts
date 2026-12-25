@@ -26,6 +26,7 @@ export const categories: CalculatorCategory[] = [
       { name: "Concrete Bag Calculator", href: "/concrete/concrete-bag-calculator" },
       { name: "Concrete Yard Calculator", href: "/concrete/concrete-yard-calculator" },
       { name: "Concrete Slab Calculator", href: "/concrete/concrete-slab-calculator" },
+      { name: "Rebar Calculator", href: "/concrete/rebar-calculator" },
       { name: "Concrete Volume Calculator", href: "/concrete/concrete-volume-calculator" },
       { name: "Concrete Footing Calculator", href: "/concrete/concrete-footing-calculator" },
       { name: "Concrete Driveway Calculator", href: "/concrete/concrete-driveway-calculator" },
