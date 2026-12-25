@@ -41,6 +41,7 @@ export const categories: CalculatorCategory[] = [
       { name: "Concrete Cost Calculator", href: "/concrete/concrete-cost-calculator" },
       { name: "Concrete Mix Calculator", href: "/concrete/concrete-mix-calculator" },
       { name: "Concrete Weight Calculator", href: "/concrete/concrete-weight-calculator" },
+      { name: "Flow Fill Calculator", href: "/concrete/flow-fill-calculator" },
     ],
   },
   {
@@ -56,7 +57,6 @@ export const categories: CalculatorCategory[] = [
       { name: "Concrete Block Calculator", href: "/brick-block/concrete-block-calculator" },
       { name: "Cinder Block Calculator", href: "/brick-block/cinder-block-calculator" },
       { name: "Block Wall Calculator", href: "/brick-block/block-wall-calculator" },
-      { name: "Flow Fill Calculator", href: "/concrete/flow-fill-calculator" },
       { name: "Mortar Calculator", href: "/brick-block/mortar-calculator" },
       { name: "Mortar Mix Calculator", href: "/brick-block/mortar-mix-calculator" },
       { name: "Brick Cost Calculator", href: "/brick-block/brick-cost-calculator" },

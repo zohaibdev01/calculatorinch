@@ -1,4 +1,4 @@
-// app/paint/page.tsx
+// app/tile/page.tsx
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { categories } from "@/lib/calculators";
@@ -8,15 +8,15 @@ const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://calculatorinch.com"
 ).replace(/\/+$/, "");
 
-const TITLE = "Paint Calculators";
+const TITLE = "Tile Calculators";
 const DESCRIPTION =
-  "Explore paint calculators for walls, rooms, ceilings, exterior projects, primer, paint coverage, and house painting costs.";
-const PAGE_URL = `${SITE_URL}/paint`;
+  "Explore free tile calculators for floors, walls, bathrooms, showers, backsplashes, grout, thinset adhesive, spacing, and total tile project costs.";
+const PAGE_URL = `${SITE_URL}/tile`;
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: "/paint" },
+  alternates: { canonical: "/tile" },
   openGraph: {
     type: "website",
     url: PAGE_URL,
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
 };
 
-export default function PaintPage() {
-  const category = categories.find((item) => item.href === "/paint");
+export default function TilePage() {
+  const category = categories.find((item) => item.href === "/tile");
   if (!category) notFound();
 
   const jsonLd = {
@@ -40,7 +40,7 @@ export default function PaintPage() {
         url: PAGE_URL,
         name: TITLE,
         description: DESCRIPTION,
-        dateModified: "2026-12-13",
+        dateModified: "2026-12-25",
         inLanguage: "en",
       },
       {
