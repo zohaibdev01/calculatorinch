@@ -44,6 +44,17 @@ const jsonLd = {
       publisher: { "@type": "Organization", name: "Calculator Inch", url: `${SITE_URL}/` },
       mainEntityOfPage: PAGE_URL,
     },
+    {
+      "@type": "FAQPage",
+      "@id": `${PAGE_URL}#faq`,
+      mainEntity: [
+["How much does a 5-gallon bucket of paint cover?","Roughly 1,750–2,000 sq ft for one coat, or 875–1,000 sq ft for two coats on smooth, primed walls."],["How much does a quart or pint cover?","A quart (32 fl oz) covers about 87–100 sq ft for one coat (great for doors, trim, or a small powder-room accent wall). A pint (16 fl oz) covers about 44–50 sq ft."],["Is “paint + primer in one” actually enough?","It works fine when repainting a similar shade over clean, previously painted drywall. On bare drywall patches, water stains, glossy trim, or drastic dark-to-light color changes, a dedicated primer still wins every time."]
+      ].map(([question, answer]) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    },
   ],
 };
 

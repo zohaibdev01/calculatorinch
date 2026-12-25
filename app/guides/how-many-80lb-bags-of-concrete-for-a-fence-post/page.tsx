@@ -57,6 +57,12 @@ export default function FencePostConcreteGuidePage() {
       datePublished="2026-12-10"
       dateModified="2026-12-14"
       readTime="9 min read"
+      faqItems={[
+        { question: "How many 80lb bags of concrete per fence post?", answer: "Most 4×4 line posts in a 10-inch hole (36 inches deep) need 3 bags of 80 lb concrete. Shallow 24-inch holes take 2 bags, while 6×6 corner and gate posts typically require 4 to 5 bags." },
+        { question: "Can I use 60lb bags instead of 80lb bags for fence posts?", answer: "Yes. A 60 lb bag yields 0.45 cu ft (75% of an 80 lb bag), making it much easier to lift and mix by hand. A standard 4×4 post hole that takes three 80 lb bags will take four 60 lb bags." },
+        { question: "Should I put gravel at the bottom of a fence post hole?", answer: "Yes—4 to 6 inches of compacted crushed gravel beneath the post provides drainage so water does not pool against the bottom of the wood post and cause premature rot." },
+        { question: "Do you subtract the post volume when calculating fence post concrete?", answer: "Yes. A buried 4×4 post displaces roughly 0.26 cu ft of concrete over a 36-inch pour. Subtracting displacement prevents overbuying by 10–15 bags on a long 40-post fence line." },
+      ]}
       quickAnswer={
         <p>
           A standard <strong>4×4 fence post</strong> set in a{" "}

@@ -44,6 +44,17 @@ const jsonLd = {
       publisher: { "@type": "Organization", name: "Calculator Inch", url: `${SITE_URL}/` },
       mainEntityOfPage: PAGE_URL,
     },
+    {
+      "@type": "FAQPage",
+      "@id": `${PAGE_URL}#faq`,
+      mainEntity: [
+["How many 8-inch CMU blocks does 1 cubic yard fill?","Roughly 90 to 100 standard 8×8×16 blocks filled completely, which works out to about 80–90 sq ft of finished wall face."],["Can I use regular 80 lb concrete bags inside cinder blocks?","For shallow garden walls, fence posts, or small patches, yes — just don’t leave it overly stiff. For taller structural walls with tight rebar clearance, use fine or coarse masonry core grout so it flows smoothly without honeycombing."],["How many 80 lb bags do I need for 100 blocks?","For standard 8-inch blocks filled solid, figure on 50 bags net — or 55 bags with a realistic 10% buffer."],["How much concrete fills just one core of an 8-inch block?","About 0.13 to 0.15 cubic feet — roughly a quarter of one 80 lb bag."]
+      ].map(([question, answer]) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    },
   ],
 };
 
