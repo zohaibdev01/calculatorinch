@@ -7,17 +7,23 @@ const PAGE_URL = "https://calculatorinch.com/guides";
 export const metadata: Metadata = {
   title: "Construction & Material Estimating Guides | Calculator Inch",
   description:
-    "Step-by-step guides with charts and worked examples for concrete slabs, bag yields, CMU block core fill, tile adhesive coverage, and house paint quantities.",
+    "Step-by-step guides with charts and worked examples for concrete slabs, bag yields, CMU block core fill, tile adhesive coverage, and house painting costs.",
   alternates: { canonical: PAGE_URL },
   robots: { index: true, follow: true },
 };
 
 const guides = [
   {
+    href: "/guides/whole-house-painting-cost",
+    category: "Painting Cost",
+    title: "Whole House Painting Cost (2026 Breakdown)",
+    desc: "Interior and exterior 2026 prices for 1,000 to 3,000 sq ft homes, DIY material budgets, paint grade tiers, and the 70-80% labor split.",
+  },
+  {
     href: "/guides/how-much-concrete-to-fill-cmu-block",
     category: "Masonry & Concrete",
     title: "How Much Concrete to Fill a CMU Block?",
-    desc: "Exact cubic feet, 80 lb bag counts, and blocks per cubic yard for 6, 8, 10, and 12-inch hollow CMU blocks — with solid vs. partial grouting math.",
+    desc: "Exact cubic feet, 80 lb bag counts, and blocks per cubic yard for 6, 8, 10, and 12-inch hollow CMU blocks - with solid vs. partial grouting math.",
   },
   {
     href: "/guides/how-much-tile-adhesive-do-i-need",
@@ -29,24 +35,24 @@ const guides = [
     href: "/guides/how-many-gallons-of-paint-for-a-house",
     category: "Paint & Coverage",
     title: "How Many Gallons of Paint for a House?",
-    desc: "Interior and exterior gallons for 1,000–3,000 sq ft homes, 2026 cost estimates, plus coverage for 1 pint, 1 quart, 1 gallon, and 5-gallon buckets.",
+    desc: "Interior and exterior gallons for 1,000-3,000 sq ft homes, 2026 cost estimates, plus coverage for 1 pint, 1 quart, 1 gallon, and 5-gallon buckets.",
   },
   {
     href: "/guides/cost-to-paint-a-12x12-room",
     category: "Painting Cost",
-    title: "Cost to Paint a 12×12 Room (DIY vs. Pro)",
-    desc: "Exact gallon counts, DIY supplies, pro painter quotes, and a practical quote review checklist for a standard 12×12 bedroom or office.",
+    title: "Cost to Paint a 12x12 Room (DIY vs. Pro)",
+    desc: "Exact gallon counts, DIY supplies, pro painter quotes, and a practical quote review checklist for a standard 12x12 bedroom or office.",
   },
   {
     href: "/guides/20x20-concrete-slab-cost",
     category: "Concrete Cost",
-    title: "20×20 Concrete Slab Cost (400 sq ft)",
-    desc: "2026 material, labor, and finish pricing for a 20×20 patio, garage, or shop slab at 4, 5, and 6 inches thick — including short-load fees.",
+    title: "20x20 Concrete Slab Cost (400 sq ft)",
+    desc: "2026 material, labor, and finish pricing for a 20x20 patio, garage, or shop slab at 4, 5, and 6 inches thick - including short-load fees.",
   },
   {
     href: "/guides/how-much-concrete-for-a-10x10-slab",
     category: "Concrete",
-    title: "How Much Concrete for a 10×10 Slab?",
+    title: "How Much Concrete for a 10x10 Slab?",
     desc: "Exact cubic yards and 40, 60, and 80 lb bag counts for a 100 sq ft slab at 4, 5, and 6 inches thick, with 10% waste and IRC notes.",
   },
   {
@@ -69,15 +75,19 @@ export default function GuidesHubPage() {
       <div className="mx-auto w-full max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
         <nav aria-label="Breadcrumb" className="mb-4">
           <ol className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 sm:text-sm">
-            <li><Link href="/" className="inline-flex items-center gap-1 hover:text-red-700"><Home className="h-3.5 w-3.5" />Home</Link></li>
-            <li><ChevronRight className="h-3.5 w-3.5" /></li>
+            <li>
+              <Link href="/" className="inline-flex items-center gap-1 hover:text-red-700">
+                <Home className="h-3.5 w-3.5" aria-hidden="true" />Home
+              </Link>
+            </li>
+            <li><ChevronRight className="h-3.5 w-3.5" aria-hidden="true" /></li>
             <li className="font-semibold text-slate-700">Guides</li>
           </ol>
         </nav>
 
         <header className="mb-8 max-w-3xl">
           <p className="mb-1 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-red-700">
-            <BookOpen className="h-3.5 w-3.5" />
+            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
             Estimating Guides
           </p>
           <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
@@ -101,7 +111,7 @@ export default function GuidesHubPage() {
                 <p className="mt-2 text-sm leading-6 text-slate-600">{g.desc}</p>
               </div>
               <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-red-700">
-                Read guide <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+                Read guide <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
               </span>
             </Link>
           ))}
