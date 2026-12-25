@@ -44,6 +44,17 @@ const jsonLd = {
       publisher: { "@type": "Organization", name: "Calculator Inch", url: `${SITE_URL}/` },
       mainEntityOfPage: PAGE_URL,
     },
+    {
+      "@type": "FAQPage",
+      "@id": `${PAGE_URL}#faq`,
+      mainEntity: [
+["How many square feet does a 50 lb bag of thinset cover?","Roughly 90–100 sq ft with a 1/4″×1/4″ notch, 60–75 sq ft with a 1/4″×3/8″ notch, or 40–50 sq ft with a 1/2″×1/2″ notch."],["Which trowel size is best for 12×24 floor tiles?","Use a 1/2″ × 1/2″ square-notch trowel and flat-trowel (back-butter) a thin skim coat on the back of every tile so you hit full coverage without hollow corners."],["Is tile adhesive different from grout?","Yes — thinset mortar goes underneath to bond the tile to the substrate. Grout fills the narrow joints between tiles once the mortar sets, and uses far less weight per square foot."]
+      ].map(([question, answer]) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    },
   ],
 };
 

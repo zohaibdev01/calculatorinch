@@ -19,6 +19,7 @@ type GuideLayoutProps = {
   dateModified: string;
   readTime: string;
   quickAnswer: ReactNode;
+  faqItems?: Array<{ question: string; answer: string }>;
   children: ReactNode;
 };
 
@@ -34,6 +35,7 @@ export function GuideArticleLayout({
   dateModified,
   readTime,
   quickAnswer,
+  faqItems,
   children,
 }: GuideLayoutProps) {
   const pageUrl = `${SITE_URL}${path}`;
@@ -80,6 +82,17 @@ export function GuideArticleLayout({
           },
         ],
       },
+      ...(faqItems?.length
+        ? [{
+            "@type": "FAQPage",
+            "@id": `${pageUrl}#faq`,
+            mainEntity: faqItems.map((faq) => ({
+              "@type": "Question",
+              name: faq.question,
+              acceptedAnswer: { "@type": "Answer", text: faq.answer },
+            })),
+          }]
+        : []),
     ],
   };
 
