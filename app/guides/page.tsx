@@ -14,6 +14,12 @@ export const metadata: Metadata = {
 
 const guides = [
   {
+    href: "/guides/rebar-spacing-for-concrete-slab",
+    category: "Concrete & Rebar",
+    title: "Rebar Spacing for Concrete Slab (ACI 318)",
+    desc: "4, 5, and 6-inch slab spacing chart, chair heights, 2-inch edge cover, 40d lap splice lengths, and rebar vs. wire mesh steel area.",
+  },
+  {
     href: "/guides/whole-house-painting-cost",
     category: "Painting Cost",
     title: "Whole House Painting Cost (2026 Breakdown)",

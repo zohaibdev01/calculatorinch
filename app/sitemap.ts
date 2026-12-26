@@ -103,6 +103,7 @@ const entries: SitemapEntry[] = [
   { path: "/guides/20x20-concrete-slab-cost", lastModified: TODAY_DATE, changeFrequency: "monthly", priority: 0.75 },
   { path: "/guides/cost-to-paint-a-12x12-room", lastModified: TODAY_DATE, changeFrequency: "monthly", priority: 0.75 },
   { path: "/guides/whole-house-painting-cost", lastModified: "2026-12-25", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/guides/rebar-spacing-for-concrete-slab", lastModified: "2026-12-26", changeFrequency: "monthly", priority: 0.8 },
 
   // Trust & Legal
   { path: "/about", lastModified: CORE_DATE, changeFrequency: "monthly", priority: 0.5 },
