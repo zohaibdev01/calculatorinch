@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: "article",
     url: PAGE_URL,
     siteName: "Calculator Inch",
-    title: "How Much Concrete to Fill a CMU Block? (6, 8, 10 & 12-Inch Chart)",
+    title: "How Much Concrete to Fill a CMU Block? (6-12 Inch Chart)",
     description:
       "Core-fill volume per block, blocks per cubic yard, worked wall examples, and real-world tips on grout slump and rebar clearance.",
   },

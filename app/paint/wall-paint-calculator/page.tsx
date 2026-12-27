@@ -25,7 +25,7 @@ const PAGE_PATH = "/paint/wall-paint-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE =
-  "Wall Paint Calculator: Single, Accent & Multiple Walls (Gallons & 2026 Cost)";
+  "Wall Paint Calculator: Single & Accent Walls (2026 Cost)";
 const DESCRIPTION =
   "Estimate wall paint in gallons or liters and 2026 paint cost for a single accent wall or multiple identical walls with door, window, coat, and coverage inputs.";
 

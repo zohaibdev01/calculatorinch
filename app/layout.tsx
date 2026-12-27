@@ -1,4 +1,4 @@
-﻿// app/layout.tsx
+// app/layout.tsx
 import type { Metadata, Viewport } from "next";
 import { Roboto_Slab } from "next/font/google";
 import Script from "next/script";
@@ -7,6 +7,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WebMcpTools from "@/components/WebMcpTools";
+import CalculatorAnalytics from "@/components/CalculatorAnalytics";
 
 const robotoSlab = Roboto_Slab({
   subsets: ["latin"],
@@ -126,6 +127,7 @@ export default function RootLayout({
             gtag('config', 'G-KXXCXQL4W3');
           `}
         </Script>
+              <CalculatorAnalytics />
       </body>
     </html>
   );

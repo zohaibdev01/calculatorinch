@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: "article",
     url: PAGE_URL,
     siteName: "Calculator Inch",
-    title: "How Much Tile Adhesive Do I Need? (50 lb Thinset & Trowel Chart)",
+    title: "How Much Tile Adhesive Do I Need? (Thinset Bag Chart)",
     description:
       "Thinset bag coverage rates for mosaic, 12×12, and 12×24+ large-format tiles with back-buttering math and field mistakes to avoid.",
   },

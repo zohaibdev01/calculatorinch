@@ -27,7 +27,7 @@ const PAGE_PATH = "/brick-block/concrete-block-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE =
-  "Concrete Block & CMU Grout Calculator: How Many Blocks Do I Need?";
+  "Concrete Block & CMU Grout Calculator: Blocks & Fill";
 const DESCRIPTION =
   "Free concrete block and CMU grout calculator. Estimate how many cinder or concrete blocks, mortar bags, core-fill grout volume, and rebar you need by block depth (4–12 in).";
 

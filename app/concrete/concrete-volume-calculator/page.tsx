@@ -26,7 +26,7 @@ const PAGE_PATH = "/concrete/concrete-volume-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE =
-  "Concrete Volume Calculator: Slab, Cylinder & Stairs (yd³, ft³, m³)";
+  "Concrete Volume Calculator: Slab, Cylinder & Stairs";
 const DESCRIPTION =
   "Free concrete volume calculator for slabs, cylinders, triangles, trapezoids, and stairs. Get exact ft³, yd³, m³, liters, and US gallons instantly.";
 export const metadata: Metadata = {

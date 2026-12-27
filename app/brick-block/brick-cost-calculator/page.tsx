@@ -28,9 +28,9 @@ const PAGE_PATH = "/brick-block/brick-cost-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE =
-  "Brick Cost Calculator: Cost Per Brick, Per 1,000, Per Pallet & Sq Ft (2026)";
+  "Brick Cost Calculator: Per Brick, 1,000, Pallet & Sq Ft";
 const DESCRIPTION =
-  "Free 2026 brick cost calculator. Estimate brick prices per brick ($0.35–$0.90), per 1,000 ($350–$900), per pallet ($140–$470), and per sq ft plus mortar and labor.";
+  "Estimate brick cost per brick, per 1,000, per pallet, and per sq ft for walls and veneer. Includes mortar, delivery, waste, and labor cost estimates.";
 
 export const metadata: Metadata = {
   title: TITLE,

@@ -26,7 +26,7 @@ const PAGE_PATH = "/tile/tile-grout-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE =
-  "Tile Grout Calculator: 10 lb & 25 lb Bag Coverage (Metric & Imperial)";
+  "Tile Grout Calculator: 10 lb & 25 lb Bag Coverage Guide";
 const DESCRIPTION =
   "Free tile grout calculator: estimate grout weight, 10 lb or 25 lb bags needed, and coverage for 12×12, 18×18, 4×4, subway, and 2-inch hex tiles in inches or metric (mm/kg).";
 

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: "article",
     url: PAGE_URL,
     siteName: "Calculator Inch",
-    title: "How Many Gallons of Paint for a House? (2026 Chart & Cost Guide)",
+    title: "How Many Gallons of Paint for a House? (2026 Chart)",
     description:
       "How many gallons you really need for 2 coats, room-measuring shortcuts, paint sheen rules, and typical 2026 painting costs.",
   },

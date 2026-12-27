@@ -26,7 +26,7 @@ const PAGE_PATH = "/flooring/hardwood-flooring-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE =
-  "Hardwood Flooring Calculator: Free Online Hardwood Floor Quote & Cost";
+  "Hardwood Flooring Calculator: Floor Quote, Boxes & Cost";
 const DESCRIPTION =
   "Get an instant online hardwood flooring quote and wood floor estimate. Calculate square footage, boxes, linear feet, and 2026 installation cost with waste.";
 

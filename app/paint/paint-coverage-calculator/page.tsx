@@ -25,7 +25,7 @@ const PAGE_PATH = "/paint/paint-coverage-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE =
-  "Paint Coverage Calculator: Sq Ft per Gallon, Quart, Pint & Liter";
+  "Paint Coverage Calculator: Sq Ft per Gallon & Liter";
 const DESCRIPTION =
   "Free paint coverage calculator: find how many gallons, quarts, or liters you need for any area—or see how many sq ft 1 pint, 1 quart, 1 gallon, 5L, 18L, or 5 gallons cover.";
 
