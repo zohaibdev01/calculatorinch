@@ -14,6 +14,18 @@ export const metadata: Metadata = {
 
 const guides = [
   {
+    href: "/guides/can-you-paint-a-concrete-slab",
+    category: "Concrete & Paint",
+    title: "Can You Paint a Concrete Slab? (US & Metric)",
+    desc: "28-day cure rule, 24-hour moisture test, primer steps, and Imperial/Metric coverage per gallon or liter for patios, garages, and exterior slabs.",
+  },
+  {
+    href: "/guides/30x30-concrete-slab-cost",
+    category: "Concrete Cost",
+    title: "30x30 Concrete Slab Cost (900 sq ft)",
+    desc: "2026 installed prices, cubic yards (11.11 yd3 net at 4 in), 80 lb bag math vs. ready-mix trucks, and 4, 5, and 6-inch slab cost breakdowns.",
+  },
+  {
     href: "/guides/rebar-spacing-for-concrete-slab",
     category: "Concrete & Rebar",
     title: "Rebar Spacing for Concrete Slab (ACI 318)",

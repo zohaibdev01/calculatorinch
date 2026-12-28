@@ -104,6 +104,7 @@ const entries: SitemapEntry[] = [
   { path: "/guides/cost-to-paint-a-12x12-room", lastModified: TODAY_DATE, changeFrequency: "monthly", priority: 0.75 },
   { path: "/guides/whole-house-painting-cost", lastModified: "2026-12-25", changeFrequency: "monthly", priority: 0.8 },
   { path: "/guides/rebar-spacing-for-concrete-slab", lastModified: "2026-12-26", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/guides/can-you-paint-a-concrete-slab", lastModified: "2026-12-28", changeFrequency: "monthly", priority: 0.7 },
   { path: "/guides/30x30-concrete-slab-cost", lastModified: "2026-12-28", changeFrequency: "monthly", priority: 0.7 },
 
   // Trust & Legal
