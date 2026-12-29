@@ -24,8 +24,7 @@ const SITE_URL = (
 const PAGE_PATH = "/brick-block/mortar-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Mortar Calculator: Exact Bags, Sand & Mix Ratio (Bricks/Blocks)";
+const TITLE = "Mortar Calculator: Bags, Sand & Mix Ratio";
 const DESCRIPTION =
   "Calculate how many bags of mortar mix, sand, and cement you need for brick or CMU block walls. Includes joint thickness, 5–10% waste, and imperial/metric units.";
 
