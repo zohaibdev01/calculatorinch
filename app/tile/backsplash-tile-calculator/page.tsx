@@ -25,7 +25,7 @@ const SITE_URL = (
 const PAGE_PATH = "/tile/backsplash-tile-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Kitchen Backsplash Tile Calculator & Cost Estimator (2026)";
+const TITLE = "Backsplash Tile Calculator: Tile & Cost";
 const DESCRIPTION =
   "Free kitchen backsplash tile calculator and estimator. Calculate subway or mosaic tiles, boxes needed, 10–15% waste, and 2026 DIY vs. pro installation costs.";
 
