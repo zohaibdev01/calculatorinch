@@ -35,8 +35,7 @@ const SITE_URL = resolveSiteUrl();
 const CURRENT_PATH = "/concrete/concrete-stairs-calculator";
 const PAGE_URL = `${SITE_URL}${CURRENT_PATH}`;
 
-const PAGE_TITLE =
-  "Concrete Stairs Calculator: Volume, Bags, Cost & Formwork";
+const PAGE_TITLE = "Concrete Stairs Calculator: Volume & Bags";
 const PAGE_DESCRIPTION =
   "Free concrete stairs calculator for sloped carriage and solid block steps. Estimate cubic yards, concrete bags, 1:2:3 mix, cost, and formwork area.";
 

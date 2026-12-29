@@ -25,8 +25,7 @@ const CURRENT_PATH = "/concrete/flow-fill-calculator";
 const PAGE_URL = `${SITE_URL}${CURRENT_PATH}`;
 const MODIFIED_DATE = "2026-12-15";
 
-const PAGE_TITLE =
-  "Flow Fill Calculator | Flowable Fill (CLSM) Volume, Weight & Cost";
+const PAGE_TITLE = "Flow Fill Calculator: Flowable Fill (CLSM)";
 const PAGE_DESCRIPTION =
   "Free flow fill calculator (CLSM). Calculate cubic yards, cubic meters, tons, and cost for utility trenches (with pipe deduction), culverts, and tank fills.";
 

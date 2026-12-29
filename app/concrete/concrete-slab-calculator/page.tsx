@@ -25,10 +25,8 @@ const PAGE_PATH = "/concrete/concrete-slab-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 const MODIFIED_DATE = "2026-12-22";
 
-const TITLE =
-  "Concrete Slab Calculator: Cubic Yards, Cement Bags & 2026 Cost";
-const DESCRIPTION =
-  "Free concrete slab calculator for patios, driveways, and garages. Estimate cubic yards, 80-lb bags, cement, sand, aggregate, weight, truckloads, and 2026 slab cost.";
+const TITLE = "Concrete Slab Calculator: Yards & Bags";
+const DESCRIPTION = "Estimate slab concrete in cubic yards or bags for patios, driveways, and garages, plus material quantities, weight, and cost.";
 
 export const metadata: Metadata = {
   title: TITLE,

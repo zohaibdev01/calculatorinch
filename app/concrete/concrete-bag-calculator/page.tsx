@@ -24,7 +24,7 @@ const SITE_URL = (
 const PAGE_PATH = "/concrete/concrete-bag-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Concrete Bag Calculator: How Many Bags of Concrete Do I Need?";
+const TITLE = "Concrete Bag Calculator: Bags Needed";
 const DESCRIPTION =
   "Free concrete bag calculator for slabs, footings, and posts. Calculate exact 40, 50, 60, or 80 lb (and 20–50 kg) bags needed with waste allowance.";
 export const metadata: Metadata = {

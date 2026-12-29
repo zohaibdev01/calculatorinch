@@ -27,9 +27,9 @@ const PAGE_PATH = "/paint/house-painting-cost-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE =
-  "House Painting Cost Calculator: Interior & Exterior (2026)";
+  "House Painting Cost Calculator: Interior & Exterior";
 const DESCRIPTION =
-  "Estimate 2026 interior and exterior house painting costs for 700 to 3,000+ sq ft homes. Price paint gallons, primer, supplies, and pro labor.";
+  "Estimate interior and exterior house painting costs, paint quantities, primer, supplies, and professional labour for your home.";
 
 export const metadata: Metadata = {
   title: TITLE,

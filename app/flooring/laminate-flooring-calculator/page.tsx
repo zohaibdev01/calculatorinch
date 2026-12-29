@@ -25,8 +25,7 @@ const SITE_URL = (
 const PAGE_PATH = "/flooring/laminate-flooring-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Laminate Flooring Calculator: Boxes, Planks & 2026 Cost";
+const TITLE = "Laminate Flooring Calculator: Boxes & Planks";
 const DESCRIPTION =
   "Calculate laminate planks, boxes, square footage, underlayment rolls, and installation cost with waste allowance and 40-plank coverage.";
 

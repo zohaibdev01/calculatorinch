@@ -23,8 +23,7 @@ const CURRENT_PATH = "/concrete/concrete-weight-calculator";
 const PAGE_URL = `${SITE_URL}${CURRENT_PATH}`;
 const MODIFIED_DATE = "2026-12-22";
 
-const PAGE_TITLE =
-  "Concrete Weight Calculator – Calculate Concrete Weight (lb, Tons & kg)";
+const PAGE_TITLE = "Concrete Weight Calculator: lb, Tons & kg";
 const PAGE_DESCRIPTION =
   "Use our free concrete weight calculator to calculate concrete weight and calculate weight of concrete for slabs, footings, and pours in lb, tons, and kg.";
 

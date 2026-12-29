@@ -24,7 +24,7 @@ const SITE_URL = (
 const PAGE_PATH = "/brick-block/block-fill-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Block Fill Calculator: CMU Core-Fill Grout Volume & Bags";
+const TITLE = "Block Fill Calculator: CMU Grout Volume";
 const DESCRIPTION =
   "Estimate ASTM C476 masonry core-fill grout volume and 80-lb grout bags for CMU and cinder block walls by wall dimensions, block width, and fill percentage.";
 

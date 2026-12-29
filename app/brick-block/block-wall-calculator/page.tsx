@@ -25,7 +25,7 @@ const SITE_URL = (
 const PAGE_PATH = "/brick-block/block-wall-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Block Wall Calculator: Blocks, Mortar, Grout & Rebar";
+const TITLE = "Block Wall Calculator: Blocks, Mortar & Rebar";
 const DESCRIPTION =
   "Free block wall calculator to estimate concrete blocks (CMU), mortar bags, core grout, and rebar for partitions, exterior walls, and retaining walls.";
 

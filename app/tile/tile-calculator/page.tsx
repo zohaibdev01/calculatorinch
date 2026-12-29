@@ -24,7 +24,7 @@ const SITE_URL = (
 const PAGE_PATH = "/tile/tile-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Tile Calculator: Exact Tiles, Boxes, Grout & Cost (2026)";
+const TITLE = "Tile Calculator: Tiles, Boxes & Cost";
 const DESCRIPTION =
   "Free tile calculator for floors, walls, bathrooms, and showers. Calculate exact tile count, boxes to buy, 10–15% waste factor, grout, and total project cost.";
 export const metadata: Metadata = {

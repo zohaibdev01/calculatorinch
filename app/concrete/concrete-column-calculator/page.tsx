@@ -24,8 +24,7 @@ const SITE_URL = (
 const PAGE_PATH = "/concrete/concrete-column-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Concrete Column Calculator: Volume, Bags, Cost & Formwork";
+const TITLE = "Concrete Column Calculator: Volume & Cost";
 const DESCRIPTION =
   "Free concrete column calculator for square, rectangular, and Sonotube columns. Estimate cubic yards, bags, cement, cost, formwork, and rebar.";
 export const metadata: Metadata = {

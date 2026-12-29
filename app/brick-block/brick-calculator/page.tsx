@@ -25,7 +25,7 @@ const SITE_URL = (
 const PAGE_PATH = "/brick-block/brick-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Brick Calculator: How Many Bricks Do I Need & Wall Cost?";
+const TITLE = "Brick Calculator: How Many Bricks Do I Need?";
 const DESCRIPTION =
   "Estimate how many bricks, mortar bags, and budget you need for a single or 9-inch brick wall from length, height, openings, brick size, and waste.";
 

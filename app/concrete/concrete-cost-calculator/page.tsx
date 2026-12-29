@@ -24,8 +24,7 @@ const CURRENT_PATH = "/concrete/concrete-cost-calculator";
 const PAGE_URL = `${SITE_URL}${CURRENT_PATH}`;
 const MODIFIED_DATE = "2026-12-22";
 
-const PAGE_TITLE =
-  "Concrete Slab Cost Calculator: Material, Labor & Delivery (2026)";
+const PAGE_TITLE = "Concrete Slab Cost Calculator: Material & Labor";
 const PAGE_DESCRIPTION =
   "Price a concrete slab by size and thickness. Ready-mix by PSI, 80-lb bags, labor, delivery and short-load fees, with worked examples.";
 

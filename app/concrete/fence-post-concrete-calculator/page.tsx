@@ -24,7 +24,7 @@ const SITE_URL = (
 const PAGE_PATH = "/concrete/fence-post-concrete-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Fence Post Concrete Calculator: Bags per Post (50, 60, 80 lb)";
+const TITLE = "Fence Post Concrete Calculator: Bags per Post";
 const DESCRIPTION =
   "Enter post size, hole size, depth and post count. Get 50, 60 and 80 lb bags per post and total, with gravel and 10% waste.";
 

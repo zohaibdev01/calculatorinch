@@ -24,7 +24,7 @@ const SITE_URL = (
 const PAGE_PATH = "/flooring/flooring-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Flooring Calculator: Square Feet, Planks & Boxes Needed";
+const TITLE = "Flooring Calculator: Sq Ft, Planks & Boxes";
 const DESCRIPTION =
   "Estimate square footage, planks, boxes, and material cost for laminate, vinyl, hardwood, or tile flooring with waste allowance and box coverage.";
 

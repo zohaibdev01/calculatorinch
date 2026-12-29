@@ -21,8 +21,7 @@ const MODIFIED_DATE = "2026-12-25";
 
 const PAGE_TITLE =
   "Rebar Calculator for Concrete Slab - Steel Bars, Weight & Cost";
-const PAGE_DESCRIPTION =
-  "Free steel rebar calculator for concrete slabs, driveways, and patios. Calculate exact bar counts, 20-ft sticks, rebar weight (ASTM A615), spacing, chairs, tie wire, and 2026 cost.";
+const PAGE_DESCRIPTION = "Calculate rebar counts, 20-ft sticks, weight, spacing, chairs, tie wire, and estimated cost for concrete slabs and driveways.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
