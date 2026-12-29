@@ -24,8 +24,7 @@ const SITE_URL = (
 const PAGE_PATH = "/concrete/concrete-footing-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Concrete Footing Calculator: Pad & Strip Footings (2026)";
+const TITLE = "Concrete Footing Calculator: Pad & Strip";
 const DESCRIPTION =
   "Free concrete footing calculator for pad and strip footings. Estimate cubic yards, cubic meters, 80/60/40 lb bags, frost depth planning, and 2026 concrete costs.";
 
