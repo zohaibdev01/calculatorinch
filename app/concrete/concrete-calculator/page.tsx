@@ -24,7 +24,7 @@ const SITE_URL = (
 const PAGE_PATH = "/concrete/concrete-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Concrete Calculator: Yards, Bags & Mix Estimator";
+const TITLE = "Concrete Calculator: Yards & Bags";
 const DESCRIPTION =
   "Free concrete calculator for slabs, footings, and Sonotubes. Instantly estimate cubic yards, 80-lb & 60-lb bags, weight, and mix ratios.";
 
