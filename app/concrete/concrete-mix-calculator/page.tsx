@@ -23,8 +23,7 @@ const CURRENT_PATH = "/concrete/concrete-mix-calculator";
 const PAGE_URL = `${SITE_URL}${CURRENT_PATH}`;
 const MODIFIED_DATE = "2026-12-15";
 
-const PAGE_TITLE =
-  "Concrete Mix Calculator | Cement, Sand & Gravel Ratio by Volume";
+const PAGE_TITLE = "Concrete Mix Calculator: Cement, Sand & Gravel";
 const PAGE_DESCRIPTION =
   "Calculate exact cement, sand, and gravel quantities using concrete mix ratio by volume (1:2:3, 1:2:4, 1:1.5:3, 1:3:6), 1.54 dry volume factor, and waste.";
 
