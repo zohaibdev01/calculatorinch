@@ -34,8 +34,7 @@ const SITE_URL = resolveSiteUrl();
 const CURRENT_PATH = "/concrete/sand-calculator";
 const PAGE_URL = `${SITE_URL}${CURRENT_PATH}`;
 
-const PAGE_TITLE =
-  "Sand Calculator | Estimate Sand Volume, Tons & Bags";
+const PAGE_TITLE = "Sand Calculator: Volume, Tons & Bags";
 const PAGE_DESCRIPTION =
   "Calculate sand volume in cubic yards, cubic feet, or cubic meters, plus weight in tons or tonnes and bags for paver bedding, leveling, and sandboxes.";
 
