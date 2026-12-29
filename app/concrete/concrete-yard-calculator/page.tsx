@@ -25,8 +25,7 @@ const SITE_URL = (
 const PAGE_PATH = "/concrete/concrete-yard-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Concrete Yard Calculator | Cubic Yards, Truckloads & Bags";
+const TITLE = "Concrete Yard Calculator: Cubic Yards & Bags";
 const DESCRIPTION =
   "Calculate cubic yards and cubic meters of concrete from length, width, and thickness (or round columns), plus ready-mix truckloads, bags, and weight.";
 
