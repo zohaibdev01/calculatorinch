@@ -24,7 +24,7 @@ const SITE_URL = (
 const PAGE_PATH = "/concrete/cement-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Cement Calculator: Free Cement Bag, Sand & Aggregate Estimator";
+const TITLE = "Cement Calculator: Bags, Sand & Aggregate";
 const DESCRIPTION =
   "Free cement bag calculator for concrete, plaster, and mortar. Calculate 94-lb or 50-kg Portland cement bags, cubic yards, sand, and aggregate instantly.";
 
