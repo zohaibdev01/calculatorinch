@@ -25,7 +25,7 @@ const SITE_URL = (
 const PAGE_PATH = "/tile/tile-cost-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Tile Installation Cost Calculator: Per Sq Ft (2026)";
+const TITLE = "Tile Cost Calculator: Installation Per Sq Ft";
 const DESCRIPTION =
   "Estimate tile installation cost per sq ft: ceramic, porcelain and stone material, labor, thinset and grout, with DIY vs pro totals.";
 
