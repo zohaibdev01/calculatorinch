@@ -26,7 +26,7 @@ const SITE_URL = (
 const PAGE_PATH = "/brick-block/brick-paver-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Brick Paver Calculator: How Many Pavers, Base & Sand?";
+const TITLE = "Brick Paver Calculator: Pavers, Base & Sand";
 const DESCRIPTION =
   "Estimate brick pavers, pallets, compacted base gravel, bedding sand, polymeric sand, and edge restraint for patios, walkways, and driveways.";
 
