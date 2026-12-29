@@ -27,8 +27,7 @@ const SITE_URL = (
 const PAGE_PATH = "/brick-block/cinder-block-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Cinder Block Calculator: Blocks, Half/Cap Blocks, Weight & Cost";
+const TITLE = "Cinder Block Calculator: Count, Weight & Cost";
 const DESCRIPTION =
   "Free cinder block calculator to estimate cinder blocks, half blocks, cap blocks, mortar bags, wall weight, and 2026 material costs by wall height or courses.";
 
