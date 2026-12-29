@@ -477,6 +477,7 @@ export default function FlooringCostCalculatorClient({
   );
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
+  const [showAdvanced, setShowAdvanced] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
 
   const inputClass =
@@ -975,6 +976,18 @@ export default function FlooringCostCalculatorClient({
           </div>
 
           {/* ——— Labor ——— */}
+          <button
+            type="button"
+            onClick={() => setShowAdvanced((prev) => !prev)}
+            aria-expanded={showAdvanced}
+            className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-left text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+          >
+            <span>Advanced Options (Labor, Removal, Tax &amp; Contingency)</span>
+            <span className="text-slate-500">{showAdvanced ? "Hide" : "Show"}</span>
+          </button>
+
+          {showAdvanced && (
+            <div className="space-y-4">
           <div className="border-t border-slate-100 pt-4">
             <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">
               3 · Labor &amp; Services
@@ -1169,6 +1182,9 @@ export default function FlooringCostCalculatorClient({
               </div>
             </div>
           </div>
+
+            </div>
+          )}
 
           <button
             type="submit"

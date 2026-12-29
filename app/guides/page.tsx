@@ -14,6 +14,12 @@ export const metadata: Metadata = {
 
 const guides = [
   {
+    href: "/guides/how-many-floor-tiles-do-i-need",
+    category: "Tile & Flooring",
+    title: "How Many Floor Tiles Do I Need?",
+    desc: "Step-by-step tile & box formula with waste percentages (straight, offset, diagonal), 12x12/24x24 & 300/600 mm examples, and 2026 cost ranges.",
+  },
+  {
     href: "/guides/how-to-insulate-a-concrete-slab-floor",
     category: "Concrete & Thermal",
     title: "How to Insulate a Concrete Slab Floor",

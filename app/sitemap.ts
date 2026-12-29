@@ -106,6 +106,7 @@ const entries: SitemapEntry[] = [
   { path: "/guides/rebar-spacing-for-concrete-slab", lastModified: "2026-12-26", changeFrequency: "monthly", priority: 0.8 },
   { path: "/guides/can-you-paint-a-concrete-slab", lastModified: "2026-12-28", changeFrequency: "monthly", priority: 0.7 },
   { path: "/guides/how-to-insulate-a-concrete-slab-floor", lastModified: "2026-12-29", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/guides/how-many-floor-tiles-do-i-need", lastModified: "2026-12-29", changeFrequency: "monthly", priority: 0.7 },
   { path: "/guides/30x30-concrete-slab-cost", lastModified: "2026-12-28", changeFrequency: "monthly", priority: 0.7 },
 
   // Trust & Legal

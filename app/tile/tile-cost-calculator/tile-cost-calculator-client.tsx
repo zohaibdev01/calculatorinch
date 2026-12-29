@@ -386,6 +386,7 @@ export default function TileCostCalculatorClient({
   );
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
+  const [showAdvanced, setShowAdvanced] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
 
   const inputClass =
@@ -744,6 +745,18 @@ export default function TileCostCalculatorClient({
             />
           </div>
 
+          <button
+            type="button"
+            onClick={() => setShowAdvanced((prev) => !prev)}
+            aria-expanded={showAdvanced}
+            className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-left text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+          >
+            <span>Advanced Options (Pricing, Labor, Tax &amp; Extras)</span>
+            <span className="text-slate-500">{showAdvanced ? "Hide" : "Show"}</span>
+          </button>
+
+          {showAdvanced && (
+            <div className="space-y-4">
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-3">
             <p className="text-xs font-bold uppercase tracking-wider text-slate-700">
               Tile Pricing
@@ -1075,6 +1088,9 @@ export default function TileCostCalculatorClient({
               </div>
             </div>
           </div>
+
+            </div>
+          )}
 
           <button
             type="submit"
