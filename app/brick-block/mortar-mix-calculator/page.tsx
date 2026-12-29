@@ -24,7 +24,7 @@ const SITE_URL = (
 const PAGE_PATH = "/brick-block/mortar-mix-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Mortar Mix Calculator: Cement, Sand & Lime for Mortar";
+const TITLE = "Mortar Mix Calculator: Cement & Sand";
 const DESCRIPTION =
   "Estimate cement bags, sand volume, lime, and water for brick and block walls. Supports Type M, S, N, O, K and 4:1 cement-to-sand mortar mix ratios.";
 
