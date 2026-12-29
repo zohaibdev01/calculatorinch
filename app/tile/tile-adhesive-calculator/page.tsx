@@ -25,8 +25,7 @@ const SITE_URL = (
 const PAGE_PATH = "/tile/tile-adhesive-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Tile Adhesive & Thinset Calculator: 50 lb & 20 kg Bag Coverage";
+const TITLE = "Tile Adhesive Calculator: Thinset Bag Coverage";
 const DESCRIPTION =
   "Free tile adhesive, thinset, and tile glue calculator. Estimate 50 lb or 20 kg bags needed by room area, trowel notch size, and waste allowance.";
 
