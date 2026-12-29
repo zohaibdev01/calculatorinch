@@ -24,8 +24,7 @@ const SITE_URL = (
 const PAGE_PATH = "/concrete/concrete-patio-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Concrete Patio Calculator: Volume, Bags & 2026 Cost";
+const TITLE = "Concrete Patio Calculator: Volume & Cost";
 const DESCRIPTION =
   "Free concrete patio calculator. Estimate cubic yards, cubic meters, 80/60/40 lb bags, mix materials, and ready-mix vs bagged concrete cost.";
 
