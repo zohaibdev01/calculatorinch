@@ -24,8 +24,7 @@ const SITE_URL = (
 const PAGE_PATH = "/tile/tile-spacing-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Tile Spacing Calculator: Tile Layout, Grout Gap & Edge Cuts";
+const PAGE_TITLE = "Tile Spacing Calculator: Grout Gap & Layout";
 const DESCRIPTION =
   "Free tile spacing calculator helps plan tile layout, grout gaps, and cut sizes. Compare edge-start vs centered layouts to avoid narrow edge cuts.";
 
