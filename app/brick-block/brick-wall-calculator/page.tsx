@@ -26,7 +26,7 @@ const SITE_URL = (
 const PAGE_PATH = "/brick-block/brick-wall-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Brick Wall Calculator: Estimate Bricks, Mortar & Courses";
+const TITLE = "Brick Wall Calculator: Bricks, Mortar & Courses";
 const DESCRIPTION =
   "Use this free brick wall calculator to estimate bricks, mortar bags, courses, and wall ties. Choose veneer, solid, or cavity walls, deduct openings, and add a waste allowance.";
 
