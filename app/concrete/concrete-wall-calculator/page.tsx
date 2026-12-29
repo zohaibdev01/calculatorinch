@@ -25,8 +25,7 @@ const SITE_URL = (
 const PAGE_PATH = "/concrete/concrete-wall-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Concrete Wall Calculator: Volume, Cement, Cost & Formwork";
+const TITLE = "Concrete Wall Calculator: Volume & Cost";
 const DESCRIPTION =
   "Free concrete wall calculator for retaining, basement, and garden walls. Estimate cubic yards, cement bags, material cost, formwork area, and lifts.";
 
