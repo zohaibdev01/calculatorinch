@@ -25,7 +25,7 @@ const SITE_URL = (
 const PAGE_PATH = "/tile/bathroom-tile-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Bathroom Tile Calculator: Floor, Wall Tiles, Dimensions & Cost";
+const TITLE = "Bathroom Tile Calculator: Floor & Wall Tiles";
 const DESCRIPTION =
   "Calculate how many tiles and boxes you need for bathroom floors and walls. Enter bathroom dimensions, deduct doors or vanities, add 10%–15% waste, and check 2026 cost estimates.";
 
