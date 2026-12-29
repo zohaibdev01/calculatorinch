@@ -25,8 +25,7 @@ const SITE_URL = (
 const PAGE_PATH = "/tile/floor-tile-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Floor Tile Calculator: Tiles, Boxes & Cost (+10% Waste) [Free]";
+const TITLE = "Floor Tile Calculator: Tiles, Boxes & Waste";
 const DESCRIPTION =
   "Estimate exact floor tiles, full boxes, thinset, grout, and 10–15% layout waste in seconds. Free square-foot & metric floor tile cost calculator with instant results.";
 
