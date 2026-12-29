@@ -34,8 +34,7 @@ const SITE_URL = resolveSiteUrl();
 const CURRENT_PATH = "/concrete/gravel-calculator";
 const PAGE_URL = `${SITE_URL}${CURRENT_PATH}`;
 
-const PAGE_TITLE =
-  "Gravel Calculator | Estimate Gravel Volume, Tons & Bags";
+const PAGE_TITLE = "Gravel Calculator: Volume, Tons & Bags";
 const PAGE_DESCRIPTION =
   "Calculate gravel volume in cubic yards, cubic feet, or cubic meters, plus weight in tons or tonnes and estimated bags for driveways, walkways, and landscaping.";
 
