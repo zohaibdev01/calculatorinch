@@ -27,8 +27,7 @@ const SITE_URL = (
 const PAGE_PATH = "/brick-block/brick-cost-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE =
-  "Brick Cost Calculator: Per Brick, 1,000, Pallet & Sq Ft";
+const TITLE = "Brick Cost Calculator: Price Per Brick & Sq Ft";
 const DESCRIPTION =
   "Estimate brick cost per brick, per 1,000, per pallet, and per sq ft for walls and veneer. Includes mortar, delivery, waste, and labor cost estimates.";
 
