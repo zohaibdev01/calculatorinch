@@ -14,6 +14,12 @@ export const metadata: Metadata = {
 
 const guides = [
   {
+    href: "/guides/how-to-insulate-a-concrete-slab-floor",
+    category: "Concrete & Thermal",
+    title: "How to Insulate a Concrete Slab Floor",
+    desc: "XPS vs. EPS vs. PIR thickness chart in inches & mm, R-value & U-value targets (2024 IRC & UK Part L), vapor barrier placement, and sheet counts.",
+  },
+  {
     href: "/guides/can-you-paint-a-concrete-slab",
     category: "Concrete & Paint",
     title: "Can You Paint a Concrete Slab? (US & Metric)",
