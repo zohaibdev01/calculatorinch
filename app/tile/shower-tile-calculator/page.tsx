@@ -26,8 +26,7 @@ const PAGE_PATH = "/tile/shower-tile-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE = "Shower Tile Calculator: Wall & Floor Tiles";
-const DESCRIPTION =
-  "Free shower tile calculator for walk-in showers and tub surrounds. Estimate wall & floor square footage, exact tiles, boxes, 10%–15% waste, and 2026 installation cost.";
+const DESCRIPTION = "Estimate shower wall and floor area, tile quantities, boxes, waste, and installation cost for walk-in showers and tub surrounds.";
 
 export const metadata: Metadata = {
   title: TITLE,
