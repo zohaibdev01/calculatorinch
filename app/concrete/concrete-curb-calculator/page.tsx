@@ -34,8 +34,7 @@ const SITE_URL = resolveSiteUrl();
 const CURRENT_PATH = "/concrete/concrete-curb-calculator";
 const PAGE_URL = `${SITE_URL}${CURRENT_PATH}`;
 
-const PAGE_TITLE =
-  "Concrete Curb Calculator | Estimate Concrete for Curbs & Gutters";
+const PAGE_TITLE = "Concrete Curb Calculator: Curbs & Gutters";
 const PAGE_DESCRIPTION =
   "Free concrete curb calculator for barrier curbs, landscape edging, and curb-and-gutter runs. Estimate cubic yards, bags, dry mix ratios, and waste.";
 export const metadata: Metadata = {
