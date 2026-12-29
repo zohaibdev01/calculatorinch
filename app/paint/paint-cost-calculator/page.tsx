@@ -24,9 +24,9 @@ const SITE_URL = (
 const PAGE_PATH = "/paint/paint-cost-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Paint Cost Calculator: Price per Sq Ft, Gallon & Labor (2026)";
+const TITLE = "Paint Cost Calculator: Paint & Labor Costs";
 const DESCRIPTION =
-  "Calculate room paint cost, gallons, primer, supplies, and painter labor per sq ft. Compare 2026 budget, mid-grade, and premium paint prices.";
+  "Estimate paint, primer, supplies, and painter labour costs by room size, coverage, and coats. Enter local prices for a project estimate.";
 
 export const metadata: Metadata = {
   title: TITLE,
