@@ -36,8 +36,7 @@ const SITE_URL = resolveSiteUrl();
 const CURRENT_PATH = "/concrete/concrete-block-fill-calculator";
 const PAGE_URL = `${SITE_URL}${CURRENT_PATH}`;
 
-const PAGE_TITLE =
-  "Concrete Block Fill Calculator: How Much Concrete to Fill a Concrete Block";
+const PAGE_TITLE = "Concrete Block Fill Calculator";
 const PAGE_DESCRIPTION =
   "Calculate how much concrete to fill a concrete block or CMU wall in cubic yards, cubic feet, and 60 lb / 80 lb bags for 6\", 8\", 10\", and 12\" cinder blocks.";
 
