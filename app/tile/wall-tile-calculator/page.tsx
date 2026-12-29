@@ -24,7 +24,7 @@ const SITE_URL = (
 const PAGE_PATH = "/tile/wall-tile-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
-const TITLE = "Wall Tile Calculator: How Many Wall Tiles & Boxes Do I Need?";
+const PAGE_TITLE = "Wall Tile Calculator: Tiles & Boxes";
 const DESCRIPTION =
   "Estimate how many wall tiles and boxes you need for showers, backsplashes, and bathroom walls from dimensions, deducted openings, and waste.";
 
