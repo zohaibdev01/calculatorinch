@@ -292,6 +292,7 @@ export default function FlooringCalculatorClient({
   );
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
+  const [showAdvanced, setShowAdvanced] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
 
   const inputClass =
@@ -554,6 +555,20 @@ export default function FlooringCalculatorClient({
             </div>
           </div>
 
+          <div className="pt-1">
+            <button
+              type="button"
+              onClick={() => setShowAdvanced((prev) => !prev)}
+              aria-expanded={showAdvanced}
+              className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-left text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+            >
+              <span>Advanced options (deduct area, plank size, waste, box coverage, price)</span>
+              <span className="text-slate-500">{showAdvanced ? "Hide -" : "Show +"}</span>
+            </button>
+          </div>
+
+          {showAdvanced && (
+            <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
           <div>
             <label
               htmlFor={`${id}-deduct`}
@@ -726,6 +741,8 @@ export default function FlooringCalculatorClient({
             />
           </div>
 
+            </div>
+          )}
           <button
             type="submit"
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-700 px-4 py-3 font-bold text-white transition hover:bg-red-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2"

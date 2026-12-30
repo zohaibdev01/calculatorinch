@@ -310,6 +310,7 @@ export default function SandCalculatorClient({
   const [unit, setUnit] = useState<UnitSystem>(initialNormalizedUnit);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
+  const [showAdvanced, setShowAdvanced] = useState(false);
   const [result, setResult] = useState<Result | null>(() => {
     if (
       !initialDim1 ||
@@ -680,6 +681,20 @@ export default function SandCalculatorClient({
             </div>
           </div>
 
+          <div className="pt-1">
+            <button
+              type="button"
+              onClick={() => setShowAdvanced((prev) => !prev)}
+              aria-expanded={showAdvanced}
+              className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-left text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+            >
+              <span>Advanced options (sand density, waste factor)</span>
+              <span className="text-slate-500">{showAdvanced ? "Hide -" : "Show +"}</span>
+            </button>
+          </div>
+
+          {showAdvanced && (
+            <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
           <div>
             <label
               htmlFor={`${id}-density`}
@@ -757,6 +772,8 @@ export default function SandCalculatorClient({
             </p>
           </div>
 
+            </div>
+          )}
           <button
             type="submit"
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-3 font-bold text-white shadow-sm transition hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2"

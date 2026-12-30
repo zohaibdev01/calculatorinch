@@ -100,6 +100,7 @@ export default function RebarCalculatorClient({ visual }: Props) {
 
   const [error, setError] = useState<string | null>(null);
   const [results, setResults] = useState<RebarResults | null>(null);
+  const [showAdvanced, setShowAdvanced] = useState(false);
 
   const handleUnitChange = (next: UnitSystem) => {
     if (next === unitSystem) return;
@@ -420,6 +421,20 @@ export default function RebarCalculatorClient({ visual }: Props) {
               </select>
             </label>
 
+          <div className="pt-1">
+            <button
+              type="button"
+              onClick={() => setShowAdvanced((prev) => !prev)}
+              aria-expanded={showAdvanced}
+              className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-left text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+            >
+              <span>Advanced options (edge cover, stick length, waste, price)</span>
+              <span className="text-slate-500">{showAdvanced ? "Hide -" : "Show +"}</span>
+            </button>
+          </div>
+
+          {showAdvanced && (
+            <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
             {/* Cover + Stick Length */}
             <div className="grid grid-cols-2 gap-3">
               <label className="block">
@@ -487,6 +502,8 @@ export default function RebarCalculatorClient({ visual }: Props) {
               10% covers typical cuts and 40d lap splices. Adjust stick price to match your local supplier quote.
             </p>
 
+            </div>
+          )}
             {error && (
               <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
                 {error}
