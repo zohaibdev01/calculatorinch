@@ -14,6 +14,12 @@ export const metadata: Metadata = {
 
 const guides = [
   {
+    href: "/guides/kitchen-backsplash-tile-cost-guide",
+    category: "Tile & Cost",
+    title: "Kitchen Backsplash Tile Cost Guide (2026)",
+    desc: "Material and installation costs per sq ft and sq m (ceramic, porcelain, glass, stone), tile and box counts with waste, grout and adhesive coverage, and DIY vs. pro breakdowns.",
+  },
+  {
     href: "/guides/how-many-floor-tiles-do-i-need",
     category: "Tile & Flooring",
     title: "How Many Floor Tiles Do I Need?",

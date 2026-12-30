@@ -73,7 +73,7 @@ export default function KitchenBacksplashCostGuidePage() {
         </p>
         <div className="overflow-x-auto rounded-xl border border-slate-200">
           <table className="w-full text-left text-sm">
-            <thead className="bg-slate-900 text-white">
+            <thead className="bg-slate-900 !text-white">
               <tr>
                 <th className="px-4 py-3 font-semibold">Tile Material</th>
                 <th className="px-4 py-3 font-semibold">Material Only (/ sq ft)</th>
@@ -200,7 +200,7 @@ export default function KitchenBacksplashCostGuidePage() {
         <div className="flex flex-wrap gap-3">
           <Link
             href="/tile/backsplash-tile-calculator"
-            className="rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800"
+            className="rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold !text-white transition hover:bg-slate-800"
           >
             Backsplash Tile Calculator
           </Link>
