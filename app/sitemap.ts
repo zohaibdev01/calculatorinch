@@ -117,7 +117,7 @@ const entries: SitemapEntry[] = [
   { path: "/terms-and-conditions", lastModified: LAUNCH_DATE, changeFrequency: "yearly", priority: 0.3 },
   {
     url: "https://calculatorinch.com/guides/kitchen-backsplash-tile-cost-guide",
-    lastModified: new Date("2026-12-30"),
+    lastModified: "2026-12-30",
     changeFrequency: "monthly" as const,
     priority: 0.8,
   },
