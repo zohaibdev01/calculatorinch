@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt = "Calculator Inch - Free Construction & Material Calculators";
@@ -8,6 +10,8 @@ export const size = {
 export const contentType = "image/png";
 
 export default function OpenGraphImage() {
+  const logoBuffer = fs.readFileSync(path.join(process.cwd(), "public/logo2.jpeg"));
+  const logoSrc = "data:image/jpeg;base64," + logoBuffer.toString("base64");
   return new ImageResponse(
     (
       <div
@@ -38,19 +42,24 @@ export default function OpenGraphImage() {
           <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
             <div
               style={{
-                width: "64px",
-                height: "64px",
+                width: "68px",
+                height: "68px",
                 borderRadius: "16px",
-                backgroundColor: "#ea580c",
+                backgroundColor: "#ffffff",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: "30px",
-                fontWeight: 800,
-                color: "#ffffff",
+                padding: "7px",
+                boxShadow: "0 6px 18px rgba(0,0,0,0.35)",
               }}
             >
-              CI
+              <img
+                src={logoSrc}
+                width={54}
+                height={54}
+                alt="Calculator Inch Logo"
+                style={{ objectFit: "contain" }}
+              />
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
               <span style={{ fontSize: "28px", fontWeight: 800, letterSpacing: "-0.02em" }}>
