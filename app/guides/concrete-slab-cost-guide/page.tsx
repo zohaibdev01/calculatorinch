@@ -1,4 +1,4 @@
-﻿// app/guides/concrete-slab-cost-guide/page.tsx
+// app/guides/concrete-slab-cost-guide/page.tsx
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideArticleLayout } from "@/components/guide-article-layout";
@@ -12,9 +12,9 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 const IMAGE_PATH = "/images/concrete-slab-cost-guide.png";
 const IMAGE_URL = `${SITE_URL}${IMAGE_PATH}`;
 
-const TITLE = "Concrete Slab Cost Guide (2026): Price Per Sq Ft, Yard & Bags";
+const TITLE = "Concrete Slab Cost Guide (2027): Price Per Sq Ft, Yard & Bags";
 const DESCRIPTION =
-  "Complete 2026 concrete slab cost guide: compare installed price per square foot ($6–$16), ready-mix concrete per cubic yard ($160–$195), short-load fees, 4-inch vs. 6-inch thickness, and DIY 80 lb bag math.";
+  "Complete 2027 concrete slab cost guide: compare installed price per square foot ($6–$16), ready-mix concrete per cubic yard ($160–$195), short-load fees, 4-inch vs. 6-inch thickness, and DIY 80 lb bag math.";
 
 const linkStyle = {
   color: "#dc2626",
@@ -66,7 +66,7 @@ export default function ConcreteSlabCostGuidePage() {
       readTime="10 min read"
       quickAnswer={
         <p>
-          In 2026, a standard <strong>4-inch poured concrete slab</strong> costs{" "}
+          In 2027, a standard <strong>4-inch poured concrete slab</strong> costs{" "}
           <strong>$6 to $10 per square foot</strong> professionally installed
           (including site prep, forms, and finishing), while 6-inch driveways
           or stamped decorative slabs run{" "}
@@ -138,14 +138,14 @@ export default function ConcreteSlabCostGuidePage() {
         to get instant cubic yards, bag counts, and installed budget ranges.
       </p>
 
-      <h2>2026 Concrete Slab Cost Breakdown by Size &amp; Thickness</h2>
+      <h2>2027 Concrete Slab Cost Breakdown by Size &amp; Thickness</h2>
       <p>
         Residential slabs are typically poured either{" "}
         <strong>4 inches thick</strong> (patios, walkways, light sheds) or{" "}
         <strong>6 inches thick</strong> (driveways, workshops, RV pads, heavy
         garages). Stepping up from 4 inches to 6 inches increases concrete volume
         by 50%. The table below includes a <strong>10% waste allowance</strong>{" "}
-        and reflects 2026 US pricing:
+        and reflects 2027 US pricing:
       </p>
 
       <div className="my-4 overflow-x-auto rounded-xl border border-slate-200">
@@ -565,7 +565,7 @@ export default function ConcreteSlabCostGuidePage() {
 
       <h2>Frequently Asked Questions</h2>
 
-      <h3>How much does a concrete slab cost per square foot in 2026?</h3>
+      <h3>How much does a concrete slab cost per square foot in 2027?</h3>
       <p>
         A standard 4-inch poured concrete slab costs{" "}
         <strong>$6 to $10 per square foot</strong> professionally installed,
@@ -574,7 +574,7 @@ export default function ConcreteSlabCostGuidePage() {
         total to <strong>$12 to $16+ per sq ft</strong>.
       </p>
 
-      <h3>How much is a yard of ready-mix concrete in 2026?</h3>
+      <h3>How much is a yard of ready-mix concrete in 2027?</h3>
       <p>
         Most US ready-mix suppliers charge{" "}
         <strong>$160 to $195 per cubic yard</strong> (~$180 national average)

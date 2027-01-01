@@ -77,7 +77,7 @@ const COMPARISON_BENCHMARKS = [
     diyHigh: 6,
     installedLow: 4,
     installedHigh: 14,
-    sourceLabel: "HomeGuide Feb 5, 2026",
+    sourceLabel: "HomeGuide Feb 5, 2027",
   },
   {
     name: "Vinyl (LVP / LVT)",
@@ -85,7 +85,7 @@ const COMPARISON_BENCHMARKS = [
     diyHigh: 10,
     installedLow: 4,
     installedHigh: 16,
-    sourceLabel: "HomeGuide Feb 5, 2026",
+    sourceLabel: "HomeGuide Feb 5, 2027",
   },
   {
     name: "Hardwood (Solid)",
@@ -93,7 +93,7 @@ const COMPARISON_BENCHMARKS = [
     diyHigh: 15,
     installedLow: 11,
     installedHigh: 25,
-    sourceLabel: "HomeGuide Feb 5, 2026",
+    sourceLabel: "HomeGuide Feb 5, 2027",
   },
 ] as const;
 
@@ -1119,7 +1119,7 @@ export default function FlooringCostCalculatorClient({
                 />
                 <p className="mt-1 text-xs text-slate-500">
                   Optional. Carpet removal ~$0.70–$1.60/sq ft; tile removal
-                  ~$2–$7/sq ft (HomeGuide Feb 5, 2026).
+                  ~$2–$7/sq ft (HomeGuide Feb 5, 2027).
                 </p>
               </div>
             </div>
@@ -1378,11 +1378,11 @@ export default function FlooringCostCalculatorClient({
               <div className="rounded-xl border border-slate-200 bg-white p-4">
                 <h3 className="mb-1 text-sm font-bold text-slate-900">
                   Material Comparison at {formatNumber(displayedResult.netArea)}{" "}
-                  {areaUnit} (Derived from 2026 Ranges)
+                  {areaUnit} (Derived from 2027 Ranges)
                 </h3>
                 <p className="mb-3 text-xs text-slate-500">
-                  Derived by multiplying your entered area by sourced 2026
-                  HomeGuide Feb 5, 2026 per-sq-ft ranges (DIY material includes{" "}
+                  Derived by multiplying your entered area by sourced 2027
+                  HomeGuide Feb 5, 2027 per-sq-ft ranges (DIY material includes{" "}
                   {formatNumber(waste, 0)}% waste).
                 </p>
                 <div className="overflow-x-auto">

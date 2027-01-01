@@ -73,9 +73,9 @@ const faqs = [
       "A 2,000 sq ft home typically has around 2,200–2,800 sq ft of paintable interior wall area (after subtracting windows and doors), requiring roughly 13 to 18 gallons of interior paint for two coats. Exterior siding on a 2,000 sq ft home typically takes 10 to 15 gallons for two coats.",
   },
   {
-    question: "How much does it cost to paint the interior of a house in 2026?",
+    question: "How much does it cost to paint the interior of a house in 2027?",
     answer:
-      "In 2026, professional interior house painting averages $2.00 to $6.00 per square foot of wall area (roughly $0.50–$1.20 per sq ft for DIY materials). When quoted by home floor size instead of wall area, typical interior jobs average roughly $2.75 per sq ft of floor space.",
+      "In 2027, professional interior house painting averages $2.00 to $6.00 per square foot of wall area (roughly $0.50–$1.20 per sq ft for DIY materials). When quoted by home floor size instead of wall area, typical interior jobs average roughly $2.75 per sq ft of floor space.",
   },
   {
     question: "How much should I charge to paint a house?",
@@ -279,7 +279,7 @@ export default function HousePaintingCostCalculatorPage({
 
           <header className="mb-4 max-w-3xl">
             <p className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-red-700">
-              Free interior &amp; exterior house paint estimator (2026)
+              Free interior &amp; exterior house paint estimator (2027)
             </p>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
               House Painting Cost Calculator
@@ -334,7 +334,7 @@ export default function HousePaintingCostCalculatorPage({
               How much does it cost to paint a house?
             </h2>
             <p className="leading-7 text-slate-800">
-              In 2026, interior house painting costs{" "}
+              In 2027, interior house painting costs{" "}
               <strong>$2.00–$6.00 per sq ft</strong> of wall area with a
               professional painter (or <strong>$0.50–$1.20 per sq ft</strong>{" "}
               for DIY materials). Exterior painting runs{" "}
@@ -358,7 +358,7 @@ export default function HousePaintingCostCalculatorPage({
             <section id="house-size-costs" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <Calculator aria-hidden="true" className="h-5 w-5 text-red-700" />
-                2026 House Painting Cost by Home Size (Interior &amp; Exterior)
+                2027 House Painting Cost by Home Size (Interior &amp; Exterior)
               </h2>
               <p className="mb-4 leading-7 text-slate-700">
                 Whole-house estimates scale with floor square footage, ceiling
@@ -533,7 +533,7 @@ export default function HousePaintingCostCalculatorPage({
                         Cost Component
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        Typical 2026 Rate
+                        Typical 2027 Rate
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
                         Notes
@@ -750,7 +750,7 @@ export default function HousePaintingCostCalculatorPage({
                 mid-grade paint, $25/gal optional primer, 10% waste, and standard
                 openings (21 sq ft per door, 15 sq ft per window). Cost ranges
                 on this page synthesize Calculator Inch&apos;s published paint
-                estimating guides rather than a first-party 2026 contractor
+                estimating guides rather than a first-party 2027 contractor
                 survey, alongside published industry benchmarks—including
                 HomeAdvisor&apos;s $2–$6/sq ft interior range (~$3.30/sq ft
                 average), Angi&apos;s $25–$100/hr painter labor range, and

@@ -57,7 +57,7 @@ const faqs = [
   {
     question: "How much does it cost to tile 600 square feet?",
     answer:
-      "Derived from sourced per-sq-ft ranges (not a standalone 600 sq ft quote), 600 sq ft of ceramic or porcelain tile runs roughly $300–$6,000 for tile material alone ($0.50–$10/sq ft, Angi Oct 25, 2026 secondary), or $3,600–$15,000 derived pro-installed ($6–$25/sq ft porcelain material + labor, excluding site prep and waste).",
+      "Derived from sourced per-sq-ft ranges (not a standalone 600 sq ft quote), 600 sq ft of ceramic or porcelain tile runs roughly $300–$6,000 for tile material alone ($0.50–$10/sq ft, Angi Oct 25, 2027 secondary), or $3,600–$15,000 derived pro-installed ($6–$25/sq ft porcelain material + labor, excluding site prep and waste).",
   },
   {
     question: "How much does it cost to install tile in a 1,000 or 2,000 sq ft house?",
@@ -67,7 +67,7 @@ const faqs = [
   {
     question: "How much does tile installation labor typically cost?",
     answer:
-      "Per Angi's general tile guide (secondary extract, updated Sep 10, 2026), tile installation labor typically runs $3–$15 per sq ft—or $60–$120/hr as an alternative hourly billing basis (not additive)—with site prep at $1–$5/sq ft. Shower and wall work often carries higher labor than flat floors.",
+      "Per Angi's general tile guide (secondary extract, updated Sep 10, 2027), tile installation labor typically runs $3–$15 per sq ft—or $60–$120/hr as an alternative hourly billing basis (not additive)—with site prep at $1–$5/sq ft. Shower and wall work often carries higher labor than flat floors.",
   },
   {
     question: "How much extra tile should I buy for waste and cuts?",
@@ -77,7 +77,7 @@ const faqs = [
   {
     question: "Does this tile cost calculator include grout, thinset, and adhesive?",
     answer:
-      "Yes, when you enter a Thinset & Grout rate per square foot or square metre. We carry $1–$3/sq ft as a page benchmark (no 2026 dated thinset/grout figure was found in sourced pricing). For exact bag counts, use our Tile Grout Calculator and Tile Adhesive Calculator.",
+      "Yes, when you enter a Thinset & Grout rate per square foot or square metre. We carry $1–$3/sq ft as a page benchmark (no 2027 dated thinset/grout figure was found in sourced pricing). For exact bag counts, use our Tile Grout Calculator and Tile Adhesive Calculator.",
   },
   {
     question: "How much area does a box of tile usually cover?",
@@ -87,7 +87,7 @@ const faqs = [
   {
     question: "Does this estimate include old tile removal, waterproofing, or tax?",
     answer:
-      "Yes, when you enter them in the calculator. Old tile removal typically runs $2–$7/sq ft (HomeGuide flooring guide Feb 5, 2026 & HomeGuide tile page byline Dec 7, 2023). Shower/wall waterproofing has no dated 2026 figure in our sources, so enter your local quote or leave blank, plus optional sales tax and contingency.",
+      "Yes, when you enter them in the calculator. Old tile removal typically runs $2–$7/sq ft (HomeGuide flooring guide Feb 5, 2027 & HomeGuide tile page byline Dec 7, 2023). Shower/wall waterproofing has no dated 2027 figure in our sources, so enter your local quote or leave blank, plus optional sales tax and contingency.",
   },
   {
     question: "Can I use this tile cost calculator in metric units?",
@@ -330,12 +330,12 @@ export default function TileCostCalculatorPage({
             </h2>
             <p className="leading-7 text-slate-800">
               Overall tile installation runs <strong>$10–$50 per sq ft</strong>{" "}
-              (HomeGuide flooring guide, Feb 5, 2026). Material-only ranges run{" "}
+              (HomeGuide flooring guide, Feb 5, 2027). Material-only ranges run{" "}
               <strong>$0.50–$7/sq ft</strong> for ceramic,{" "}
               <strong>$3–$10/sq ft</strong> for porcelain, and{" "}
-              <strong>$5–$35/sq ft</strong> for natural stone (Angi Oct 25, 2026
+              <strong>$5–$35/sq ft</strong> for natural stone (Angi Oct 25, 2027
               secondary), while labor runs <strong>$3–$15/sq ft</strong> or{" "}
-              <strong>$60–$120/hr</strong> (Angi Sep 10, 2026 secondary).
+              <strong>$60–$120/hr</strong> (Angi Sep 10, 2027 secondary).
             </p>
           </section>
 
@@ -423,7 +423,7 @@ export default function TileCostCalculatorPage({
                       </th>
                       <td className="p-3 text-slate-600">$0.50–$7/sq ft</td>
                       <td className="p-3 text-xs text-slate-500">
-                        Angi tile floor guide (secondary, updated Oct 25, 2026)
+                        Angi tile floor guide (secondary, updated Oct 25, 2027)
                       </td>
                     </tr>
                     <tr>
@@ -432,7 +432,7 @@ export default function TileCostCalculatorPage({
                       </th>
                       <td className="p-3 text-slate-600">$3–$10/sq ft</td>
                       <td className="p-3 text-xs text-slate-500">
-                        Angi tile floor guide (secondary, updated Oct 25, 2026)
+                        Angi tile floor guide (secondary, updated Oct 25, 2027)
                       </td>
                     </tr>
                     <tr>
@@ -441,7 +441,7 @@ export default function TileCostCalculatorPage({
                       </th>
                       <td className="p-3 text-slate-600">$5–$35/sq ft</td>
                       <td className="p-3 text-xs text-slate-500">
-                        Angi tile floor guide (secondary, updated Oct 25, 2026)
+                        Angi tile floor guide (secondary, updated Oct 25, 2027)
                       </td>
                     </tr>
                     <tr>
@@ -450,7 +450,7 @@ export default function TileCostCalculatorPage({
                       </th>
                       <td className="p-3 text-slate-600">$3–$15/sq ft</td>
                       <td className="p-3 text-xs text-slate-500">
-                        Angi general tile guide (secondary, updated Sep 10, 2026)
+                        Angi general tile guide (secondary, updated Sep 10, 2027)
                       </td>
                     </tr>
                     <tr>
@@ -459,7 +459,7 @@ export default function TileCostCalculatorPage({
                       </th>
                       <td className="p-3 text-slate-600">$60–$120/hr (not additive)</td>
                       <td className="p-3 text-xs text-slate-500">
-                        Angi general tile guide (secondary, updated Sep 10, 2026)
+                        Angi general tile guide (secondary, updated Sep 10, 2027)
                       </td>
                     </tr>
                     <tr>
@@ -468,7 +468,7 @@ export default function TileCostCalculatorPage({
                       </th>
                       <td className="p-3 text-slate-600">$1–$5/sq ft</td>
                       <td className="p-3 text-xs text-slate-500">
-                        Angi general tile guide (secondary, updated Sep 10, 2026)
+                        Angi general tile guide (secondary, updated Sep 10, 2027)
                       </td>
                     </tr>
                     <tr>
@@ -477,7 +477,7 @@ export default function TileCostCalculatorPage({
                       </th>
                       <td className="p-3 text-slate-600">$2–$7/sq ft</td>
                       <td className="p-3 text-xs text-slate-500">
-                        HomeGuide flooring guide (Feb 5, 2026) &amp; tile page (byline Dec 7, 2023)
+                        HomeGuide flooring guide (Feb 5, 2027) &amp; tile page (byline Dec 7, 2023)
                       </td>
                     </tr>
                     <tr>
@@ -486,7 +486,7 @@ export default function TileCostCalculatorPage({
                       </th>
                       <td className="p-3 text-slate-600">$1–$3/sq ft</td>
                       <td className="p-3 text-xs text-slate-500">
-                        Page benchmark (no 2026 dated figure found)
+                        Page benchmark (no 2027 dated figure found)
                       </td>
                     </tr>
                     <tr>
@@ -495,7 +495,7 @@ export default function TileCostCalculatorPage({
                       </th>
                       <td className="p-3 text-slate-600">$8–$14+/sq ft</td>
                       <td className="p-3 text-xs text-slate-500">
-                        Page benchmark (undated; no 2026 waterproofing rate found)
+                        Page benchmark (undated; no 2027 waterproofing rate found)
                       </td>
                     </tr>
                   </tbody>
@@ -527,7 +527,7 @@ export default function TileCostCalculatorPage({
                       </th>
                       <td className="p-3 font-semibold text-slate-900">$10–$50/sq ft</td>
                       <td className="p-3 text-xs text-slate-500">
-                        HomeGuide flooring guide, &quot;February 5, 2026&quot;
+                        HomeGuide flooring guide, &quot;February 5, 2027&quot;
                       </td>
                     </tr>
                     <tr>

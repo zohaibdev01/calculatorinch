@@ -26,7 +26,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE = "Exterior Paint Calculator: Gallons, Coverage & Cost Estimator";
 const DESCRIPTION =
-  "Free exterior paint estimator for siding, walls, and gables. Calculate gallons or liters for 1-story and 2-story houses with openings, coverage rates, and 2026 exterior painting cost.";
+  "Free exterior paint estimator for siding, walls, and gables. Calculate gallons or liters for 1-story and 2-story houses with openings, coverage rates, and 2027 exterior painting cost.";
 
 export const metadata: Metadata = {
   title: TITLE,

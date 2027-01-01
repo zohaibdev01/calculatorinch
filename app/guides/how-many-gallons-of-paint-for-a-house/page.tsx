@@ -7,18 +7,18 @@ const PAGE_URL = `${SITE_URL}/guides/how-many-gallons-of-paint-for-a-house`;
 
 export const metadata: Metadata = {
   title: {
-    absolute: "How Many Gallons of Paint for a House? (2026 Chart & Cost Guide)",
+    absolute: "How Many Gallons of Paint for a House? (2027 Chart & Cost Guide)",
   },
   description:
-    "Full guide to estimating interior and exterior paint for 1,000–3,000 sq ft homes: gallon charts, 2026 DIY vs. pro cost ranges, container coverage, primer tips, and 5-gallon bucket savings.",
+    "Full guide to estimating interior and exterior paint for 1,000–3,000 sq ft homes: gallon charts, 2027 DIY vs. pro cost ranges, container coverage, primer tips, and 5-gallon bucket savings.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     type: "article",
     url: PAGE_URL,
     siteName: "Calculator Inch",
-    title: "How Many Gallons of Paint for a House? (2026 Chart)",
+    title: "How Many Gallons of Paint for a House? (2027 Chart)",
     description:
-      "How many gallons you really need for 2 coats, room-measuring shortcuts, paint sheen rules, and typical 2026 painting costs.",
+      "How many gallons you really need for 2 coats, room-measuring shortcuts, paint sheen rules, and typical 2027 painting costs.",
   },
 };
 
@@ -35,9 +35,9 @@ const jsonLd = {
     },
     {
       "@type": "Article",
-      headline: "How Many Gallons of Paint for a House? (2026 Chart & Cost Guide)",
+      headline: "How Many Gallons of Paint for a House? (2027 Chart & Cost Guide)",
       description:
-        "Complete estimating guide for whole-house interior and exterior paint gallons, container coverage, and 2026 budgets.",
+        "Complete estimating guide for whole-house interior and exterior paint gallons, container coverage, and 2027 budgets.",
       datePublished: "2026-12-21",
       dateModified: "2026-12-22",
       author: { "@type": "Organization", name: "Calculator Inch" },
@@ -148,7 +148,7 @@ export default function HousePaintGallonsGuidePage() {
 
         <section className="mt-8 overflow-x-auto rounded-2xl border border-[#e6e6e6] bg-white p-5">
           <h2 className="m-0 mb-4 text-xl font-bold text-[#222]">
-            Whole-House Paint Gallons &amp; 2026 Cost Estimates
+            Whole-House Paint Gallons &amp; 2027 Cost Estimates
           </h2>
           <table className="w-full min-w-[600px] border-collapse text-left text-sm">
             <thead>
@@ -199,7 +199,7 @@ export default function HousePaintGallonsGuidePage() {
             </tbody>
           </table>
           <p className="mt-3 mb-0 text-xs text-[#666]">
-            *Paint-only column uses $35–$60/gallon for mid-grade interior latex (excludes primer, tape, rollers, ceilings, and trim). Pro interior ranges reflect typical 2026 US pricing of $2.00–$4.50 per sq ft of floor area depending on prep work, ceiling height, and regional labor rates.
+            *Paint-only column uses $35–$60/gallon for mid-grade interior latex (excludes primer, tape, rollers, ceilings, and trim). Pro interior ranges reflect typical 2027 US pricing of $2.00–$4.50 per sq ft of floor area depending on prep work, ceiling height, and regional labor rates.
           </p>
         </section>
 

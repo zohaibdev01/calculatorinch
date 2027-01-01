@@ -54,9 +54,9 @@ const faqs = [
       "Multiply slab length × width × thickness (all in feet), multiply by the number of identical slabs, add your waste allowance (commonly 10%), and divide by 27 for cubic yards. A 10 ft × 10 ft × 4 in slab is 33.3 ft³ (1.23 yd³), or 1.36 yd³ with 10% waste.",
   },
   {
-    question: "How much does a concrete slab cost in 2026?",
+    question: "How much does a concrete slab cost in 2027?",
     answer:
-      "In 2026, a poured concrete slab typically costs $6 to $12 per sq ft installed ($600–$1,200 for a 10×10 patio or $2,400–$4,800 for a 20×20 driveway), including basic formwork, 4–5 inch concrete (~$150–$190/yd³), and finishing. Adding rebar, thickened edges, or stamped finishes increases cost to $12–$18+ per sq ft.",
+      "In 2027, a poured concrete slab typically costs $6 to $12 per sq ft installed ($600–$1,200 for a 10×10 patio or $2,400–$4,800 for a 20×20 driveway), including basic formwork, 4–5 inch concrete (~$150–$190/yd³), and finishing. Adding rebar, thickened edges, or stamped finishes increases cost to $12–$18+ per sq ft.",
   },
   {
     question: "How thick should a concrete slab be?",
@@ -406,18 +406,18 @@ export default function ConcreteSlabCalculatorPage({
               </p>
             </section>
 
-            {/* 2026 Common Slab Sizes, Yardage & Cost */}
+            {/* 2027 Common Slab Sizes, Yardage & Cost */}
             <section id="slab-size-chart" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <DollarSign
                   aria-hidden="true"
                   className="h-5 w-5 text-red-700"
                 />
-                2026 Concrete slab yardage, bag &amp; cost reference
+                2027 Concrete slab yardage, bag &amp; cost reference
               </h2>
               <p className="mb-4 text-sm leading-6 text-slate-600">
                 Quick estimates for popular residential slab dimensions,
-                including 10% waste and typical 2026 installed concrete costs
+                including 10% waste and typical 2027 installed concrete costs
                 ($6–$12/sq ft).
               </p>
               <div className="overflow-x-auto rounded-xl border border-slate-200">
@@ -795,7 +795,7 @@ export default function ConcreteSlabCalculatorPage({
                     20×20 Slab Cost Guide
                   </p>
                   <p className="mt-1 text-xs leading-5 text-slate-600">
-                    2026 garage &amp; driveway slab breakdown with labor, gravel base, and rebar.
+                    2027 garage &amp; driveway slab breakdown with labor, gravel base, and rebar.
                   </p>
                 </Link>
                 <Link

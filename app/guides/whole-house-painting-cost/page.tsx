@@ -18,9 +18,9 @@ const PAGE_URL = `${SITE_URL}${CURRENT_PATH}`;
 const PUBLISHED_DATE = "2026-12-25";
 
 const PAGE_TITLE =
-  "Whole House Painting Cost (2026): Interior & Exterior Prices by Size";
+  "Whole House Painting Cost (2027): Interior & Exterior Prices by Size";
 const PAGE_DESCRIPTION =
-  "See realistic 2026 whole house painting costs by square footage. Compare interior vs. exterior quotes, DIY material budgets, paint tiers, and labor splits for 1,000 to 3,000 sq ft homes.";
+  "See realistic 2027 whole house painting costs by square footage. Compare interior vs. exterior quotes, DIY material budgets, paint tiers, and labor splits for 1,000 to 3,000 sq ft homes.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
@@ -46,12 +46,12 @@ const FAQS = [
   {
     question: "How much do painters charge per square foot?",
     answer:
-      "Typical 2026 interior painting rates run $2.00 to $6.00 per square foot of wall area (including paint and labor), with labor alone averaging $1.50 to $4.50 per sq ft. Exterior siding runs roughly $1.50 to $5.50 per sq ft depending on stories and prep.",
+      "Typical 2027 interior painting rates run $2.00 to $6.00 per square foot of wall area (including paint and labor), with labor alone averaging $1.50 to $4.50 per sq ft. Exterior siding runs roughly $1.50 to $5.50 per sq ft depending on stories and prep.",
   },
   {
     question: "How much does it cost to paint a 2,000 sq ft house inside and out?",
     answer:
-      "For a typical 2,000 sq ft home in 2026, professional interior painting runs about $3,800 to $8,500 and exterior painting runs about $4,000 to $8,500. Painting both in one contract usually lands between $7,800 and $17,000 depending on prep, story count, and whether trim and ceilings are included.",
+      "For a typical 2,000 sq ft home in 2027, professional interior painting runs about $3,800 to $8,500 and exterior painting runs about $4,000 to $8,500. Painting both in one contract usually lands between $7,800 and $17,000 depending on prep, story count, and whether trim and ceilings are included.",
   },
   {
     question: "How much of a house painting quote is labor vs. paint?",
@@ -149,15 +149,15 @@ export default function WholeHousePaintingCostGuide() {
 
       <header className="mb-8">
         <p className="mb-2 text-xs font-bold uppercase tracking-wider text-red-700">
-          2026 Cost &amp; Estimating Guide
+          2027 Cost &amp; Estimating Guide
         </p>
         <h1 className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
-          Whole House Painting Cost in 2026: Interior &amp; Exterior Breakdown
+          Whole House Painting Cost in 2027: Interior &amp; Exterior Breakdown
         </h1>
         <p className="mt-3 text-base leading-7 text-slate-700">
           Painting an entire 2,000 sq ft home with a pro crew typically runs{" "}
           <strong>$3,800 to $8,500 inside</strong> and{" "}
-          <strong>$4,000 to $8,500 outside</strong> in 2026. If you buy materials and roll it yourself, interior paint and supplies usually land between{" "}
+          <strong>$4,000 to $8,500 outside</strong> in 2027. If you buy materials and roll it yourself, interior paint and supplies usually land between{" "}
           <strong>$1,000 and $2,000</strong>. The wide spread comes down to prep work, trim, ceiling height, and paint grade &mdash; not just square footage.
         </p>
 
@@ -179,20 +179,20 @@ export default function WholeHousePaintingCostGuide() {
       <figure className="mb-9 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <img
           src="/images/guides/whole-house-painting-cost.jpg"
-          alt="2026 whole house painting cost breakdown comparing interior and exterior prices for 1,000, 2,000, and 3,000 sq ft homes alongside the labor vs. material split"
+          alt="2027 whole house painting cost breakdown comparing interior and exterior prices for 1,000, 2,000, and 3,000 sq ft homes alongside the labor vs. material split"
           className="h-auto w-full object-cover"
           width={1344}
           height={756}
         />
         <figcaption className="border-t border-slate-100 px-4 py-2.5 text-xs text-slate-500">
-          2026 US planning ranges assuming 8-9 ft ceilings, mid-grade paint ($35-$55/gal), and two coats.
+          2027 US planning ranges assuming 8-9 ft ceilings, mid-grade paint ($35-$55/gal), and two coats.
         </figcaption>
       </figure>
 
       <section id="cost-by-size" className="mb-10 scroll-mt-6">
         <h2 className="mb-3 flex items-center gap-2 text-2xl font-bold text-slate-950">
           <Paintbrush className="h-5 w-5 text-red-700" aria-hidden="true" />
-          How Much to Paint a Whole House? (2026 Cost by Size)
+          How Much to Paint a Whole House? (2027 Cost by Size)
         </h2>
         <p className="mb-4 text-sm leading-7 text-slate-700">
           Most painters price interior walls at <strong>$2.00 to $6.00 per sq ft</strong> of wall area (roughly $1.50 to $4.50 in labor alone) and exterior siding at <strong>$1.50 to $5.50 per sq ft</strong>. The table below translates those rates into rough whole-house totals for standard 2-coat repaints.
@@ -272,7 +272,7 @@ export default function WholeHousePaintingCostGuide() {
             <thead className="bg-slate-50 text-slate-800">
               <tr>
                 <th scope="col" className="border-b p-3 font-bold">Cost Line Item</th>
-                <th scope="col" className="border-b p-3 font-bold">Typical 2026 Rate</th>
+                <th scope="col" className="border-b p-3 font-bold">Typical 2027 Rate</th>
                 <th scope="col" className="border-b p-3 font-bold">Best Use</th>
               </tr>
             </thead>

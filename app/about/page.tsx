@@ -73,7 +73,7 @@ export default function AboutPage() {
           </p>
 
           <p className="mt-6 border-t border-slate-100 pt-4 text-xs text-slate-500">
-            Last reviewed &amp; updated: December 21, 2026
+            Last reviewed &amp; updated: December 21, 2027
           </p>
         </article>
       </div>

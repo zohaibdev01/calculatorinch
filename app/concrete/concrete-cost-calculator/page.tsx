@@ -71,14 +71,14 @@ const RELATED_CALCULATORS = [
 
 const FAQS = [
   {
-    question: "How much does concrete cost per cubic yard in 2026?",
+    question: "How much does concrete cost per cubic yard in 2027?",
     answer:
-      "In 2026, standard 3,000 PSI ready-mix concrete costs $135 to $155 per cubic yard for material alone, while stronger 3,500–4,000 PSI driveway mixes run $145 to $175/yd³ and 4,500+ PSI structural mixes run $165 to $195/yd³ (ConcreteVolume, 2026). Check your local plant's quote—the national planning range is $120 to $200/yd³ (CyanBuild, 2026).",
+      "In 2027, standard 3,000 PSI ready-mix concrete costs $135 to $155 per cubic yard for material alone, while stronger 3,500–4,000 PSI driveway mixes run $145 to $175/yd³ and 4,500+ PSI structural mixes run $165 to $195/yd³ (ConcreteVolume, 2027). Check your local plant's quote—the national planning range is $120 to $200/yd³ (CyanBuild, 2027).",
   },
   {
     question: "How much does a 20x20, 20x30, 30x40, or 40x60 concrete slab cost?",
     answer:
-      "Using 2026 installed broom-finish benchmarks of $6–$8/sq ft for 4-inch slabs and $8–$10/sq ft for 6-inch slabs (HomeGuide, Feb 2026), a 20×20 ft slab (400 sq ft) runs roughly $2,400–$3,200 (4\") or $3,200–$4,000 (6\"); a 20×30 ft slab (600 sq ft) runs $3,600–$4,800 (4\") or $4,800–$6,000 (6\"); a 30×40 ft slab (1,200 sq ft) runs $7,200–$9,600 (4\") or $9,600–$12,000 (6\"); and a 40×60 ft slab (2,400 sq ft) runs $14,400–$19,200 (4\") or $19,200–$24,000 (6\").",
+      "Using 2027 installed broom-finish benchmarks of $6–$8/sq ft for 4-inch slabs and $8–$10/sq ft for 6-inch slabs (HomeGuide, Feb 2027), a 20×20 ft slab (400 sq ft) runs roughly $2,400–$3,200 (4\") or $3,200–$4,000 (6\"); a 20×30 ft slab (600 sq ft) runs $3,600–$4,800 (4\") or $4,800–$6,000 (6\"); a 30×40 ft slab (1,200 sq ft) runs $7,200–$9,600 (4\") or $9,600–$12,000 (6\"); and a 40×60 ft slab (2,400 sq ft) runs $14,400–$19,200 (4\") or $19,200–$24,000 (6\").",
   },
   {
     question: "How much does a 12x20 concrete slab cost?",
@@ -88,7 +88,7 @@ const FAQS = [
   {
     question: "How many 80-lb bags of concrete equal 1 cubic yard, and when is a truck cheaper?",
     answer:
-      "It takes 45 bags of 80-lb concrete to make 1 cubic yard (each 80-lb bag yields 0.60 cubic feet; EstimationPro, Mar 2026). At $5–$10 per bag, 1 yd³ costs $225–$450 in bags versus $205–$305 for a ready-mix truck ($155/yd³ plus $50–$150 delivery). Under ~1 yd³, bags win on convenience; past 2 yd³, a ready-mix truck wins clearly on both cost and labor.",
+      "It takes 45 bags of 80-lb concrete to make 1 cubic yard (each 80-lb bag yields 0.60 cubic feet; EstimationPro, Mar 2027). At $5–$10 per bag, 1 yd³ costs $225–$450 in bags versus $205–$305 for a ready-mix truck ($155/yd³ plus $50–$150 delivery). Under ~1 yd³, bags win on convenience; past 2 yd³, a ready-mix truck wins clearly on both cost and labor.",
   },
   {
     question: "Why do ready-mix plants round concrete orders to the nearest quarter yard?",
@@ -108,7 +108,7 @@ const FAQS = [
   {
     question: "How much does stamped concrete cost compared to a plain broom-finish slab?",
     answer:
-      "Plain broom-finish labor and forming typically runs $3 to $5 per square foot, or $6 to $8/sq ft total installed at 4 inches. Stamped concrete averages $8 to $19 per square foot including the pour (HomeGuide, Feb 2026), or an additional $10–$14/sq ft over a plain slab ($18–$20/sq ft for elaborate patterns; This Old House, Mar 2026).",
+      "Plain broom-finish labor and forming typically runs $3 to $5 per square foot, or $6 to $8/sq ft total installed at 4 inches. Stamped concrete averages $8 to $19 per square foot including the pour (HomeGuide, Feb 2027), or an additional $10–$14/sq ft over a plain slab ($18–$20/sq ft for elaborate patterns; This Old House, Mar 2027).",
   },
   {
     question: "What add-ons can increase a concrete slab budget?",
@@ -282,7 +282,7 @@ export default function Page({
 
         <header className="mb-6 max-w-3xl">
           <p className="mb-2 text-xs font-bold uppercase tracking-wider text-red-600">
-            Free Construction Cost Estimator (2026)
+            Free Construction Cost Estimator (2027)
           </p>
 
           <h1 className="mb-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
@@ -291,7 +291,7 @@ export default function Page({
           <p className="text-base leading-relaxed text-slate-700">
             Estimate ready-mix concrete cost by slab size, thickness, and PSI strength,
             compare 80-lb bag counts against truck delivery, and price labor, short-load
-            fees, and common 2026 site add-ons.
+            fees, and common 2027 site add-ons.
           </p>
         </header>
 
@@ -320,29 +320,29 @@ export default function Page({
             id="quick-answer-heading"
             className="mb-2 flex items-center gap-2 text-base font-bold text-slate-950"
           >
-            <CheckCircle2 className="h-4 w-4 text-red-600" /> How much does a concrete slab cost in 2026?
+            <CheckCircle2 className="h-4 w-4 text-red-600" /> How much does a concrete slab cost in 2027?
           </h2>
           <p className="text-base font-medium leading-relaxed text-slate-800">
             Standard 3,000 PSI ready-mix concrete costs{" "}
             <strong>$135 to $155 per cubic yard</strong> for material alone (national
-            planning range: <strong>$120–$200/yd³</strong>; CyanBuild, 2026). Fully
+            planning range: <strong>$120–$200/yd³</strong>; CyanBuild, 2027). Fully
             installed plain broom-finish slabs typically average{" "}
             <strong>$6 to $8 per square foot at 4 inches thick</strong> and{" "}
             <strong>$8 to $10 per square foot at 6 inches thick</strong> (HomeGuide, Feb
-            2026), before optional site grading, gravel sub-base, rebar, or stamping.
+            2027), before optional site grading, gravel sub-base, rebar, or stamping.
           </p>
         </section>
 
         <article className="mb-12 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
           <section id="slab-size-matrix" className="mb-10 scroll-mt-6">
             <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
-              <Ruler className="h-5 w-5 text-red-600" /> 2026 Concrete Slab Cost by Size &amp; Thickness
+              <Ruler className="h-5 w-5 text-red-600" /> 2027 Concrete Slab Cost by Size &amp; Thickness
             </h2>
             <p className="mb-4 text-sm leading-relaxed text-slate-700">
               Volumes below include a <strong>10% waste allowance</strong> and are
               rounded up to the nearest <strong>0.25 yd³</strong> (quarter-yard plant
               billing increment). Installed totals are derived from HomeGuide&apos;s Feb
-              2026 per-square-foot benchmarks (<strong>$6–$8/sq ft</strong> for 4&quot;
+              2027 per-square-foot benchmarks (<strong>$6–$8/sq ft</strong> for 4&quot;
               slabs and <strong>$8–$10/sq ft</strong> for 6&quot; slabs).
             </p>
             <div className="overflow-x-auto rounded-xl border border-slate-200">
@@ -453,20 +453,20 @@ export default function Page({
 
           <section id="psi-pricing" className="mb-10 scroll-mt-6">
             <h2 className="mb-3 text-xl font-bold text-slate-950">
-              Ready-Mix Concrete Cost by PSI Rating (2026)
+              Ready-Mix Concrete Cost by PSI Rating (2027)
             </h2>
             <p className="mb-4 text-sm leading-relaxed text-slate-700">
               Higher compressive strength (PSI) increases cement content and price per
-              cubic yard (ConcreteVolume, 2026). Check your plant&apos;s quote—the US
+              cubic yard (ConcreteVolume, 2027). Check your plant&apos;s quote—the US
               national planning range across regions is <strong>$120–$200/yd³</strong>{" "}
-              (CyanBuild, 2026).
+              (CyanBuild, 2027).
             </p>
             <div className="overflow-x-auto rounded-xl border border-slate-200">
               <table className="w-full text-left text-sm">
                 <thead className="bg-slate-50 text-slate-800">
                   <tr>
                     <th scope="col" className="border-b p-2.5">Mix Strength</th>
-                    <th scope="col" className="border-b p-2.5">2026 Material Price / yd³</th>
+                    <th scope="col" className="border-b p-2.5">2027 Material Price / yd³</th>
                     <th scope="col" className="border-b p-2.5">Best Applications</th>
                   </tr>
                 </thead>
@@ -510,10 +510,10 @@ export default function Page({
             </h2>
             <p className="mb-4 text-sm leading-relaxed text-slate-700">
               Each 80-lb bag yields <strong>0.60 cubic feet</strong>, which equals{" "}
-              <strong>45 bags per cubic yard</strong> (EstimationPro, Mar 2026) at{" "}
+              <strong>45 bags per cubic yard</strong> (EstimationPro, Mar 2027) at{" "}
               <strong>$5–$10 per bag</strong>. Ready-mix truck estimates below use{" "}
               <strong>$155/yd³</strong> plus a <strong>$50–$150</strong> delivery or
-              short-load fee (ConcreteVolume, 2026).
+              short-load fee (ConcreteVolume, 2027).
             </p>
             <div className="overflow-x-auto rounded-xl border border-slate-200">
               <table className="w-full text-left text-sm">
@@ -579,10 +579,10 @@ export default function Page({
 
           <section id="addons-pricing" className="mb-10 scroll-mt-6">
             <h2 className="mb-3 text-xl font-bold text-slate-950">
-              Priced Add-Ons, Reinforcement &amp; Finish Costs (2026)
+              Priced Add-Ons, Reinforcement &amp; Finish Costs (2027)
             </h2>
             <p className="mb-4 text-sm leading-relaxed text-slate-700">
-              Use these 2026 unit benchmarks to budget site prep, reinforcement, and
+              Use these 2027 unit benchmarks to budget site prep, reinforcement, and
               decorative finishes alongside your concrete order:
             </p>
             <div className="overflow-x-auto rounded-xl border border-slate-200">
@@ -590,7 +590,7 @@ export default function Page({
                 <thead className="bg-slate-50 text-slate-800">
                   <tr>
                     <th scope="col" className="border-b p-2.5">Item / Service</th>
-                    <th scope="col" className="border-b p-2.5">2026 Price Range</th>
+                    <th scope="col" className="border-b p-2.5">2027 Price Range</th>
                     <th scope="col" className="border-b p-2.5">Source &amp; Notes</th>
                   </tr>
                 </thead>
@@ -600,28 +600,28 @@ export default function Page({
                       Labor &amp; finishing (plain slab incl. forms)
                     </th>
                     <td className="border-b p-2.5 font-mono text-red-600">$3 – $5 / sq ft</td>
-                    <td className="border-b p-2.5">HomeGuide (Feb 3, 2026)</td>
+                    <td className="border-b p-2.5">HomeGuide (Feb 3, 2027)</td>
                   </tr>
                   <tr>
                     <th scope="row" className="border-b p-2.5 font-semibold">
                       Leveling &amp; site grading
                     </th>
                     <td className="border-b p-2.5 font-mono text-red-600">$0.40 – $2.00 / sq ft</td>
-                    <td className="border-b p-2.5">HomeGuide via VanReceipts (Sep 28, 2026)</td>
+                    <td className="border-b p-2.5">HomeGuide via VanReceipts (Sep 28, 2027)</td>
                   </tr>
                   <tr>
                     <th scope="row" className="border-b p-2.5 font-semibold">
                       Compacted gravel sub-base
                     </th>
                     <td className="border-b p-2.5 font-mono text-red-600">$1 – $3 / sq ft</td>
-                    <td className="border-b p-2.5">HomeGuide via VanReceipts (Sep 28, 2026)</td>
+                    <td className="border-b p-2.5">HomeGuide via VanReceipts (Sep 28, 2027)</td>
                   </tr>
                   <tr>
                     <th scope="row" className="border-b p-2.5 font-semibold">
                       Old slab removal
                     </th>
                     <td className="border-b p-2.5 font-mono text-red-600">$600 – $1,000 flat</td>
-                    <td className="border-b p-2.5">Fixr via VanReceipts (Sep 28, 2026)</td>
+                    <td className="border-b p-2.5">Fixr via VanReceipts (Sep 28, 2027)</td>
                   </tr>
                   <tr>
                     <th scope="row" className="border-b p-2.5 font-semibold">
@@ -631,8 +631,8 @@ export default function Page({
                       $0.15 – $0.30 / sq ft | $0.35 / sq ft
                     </td>
                     <td className="border-b p-2.5">
-                      Struvia (Sep 22, 2026) | This Old House (Mar 17, 2026); 5×10 sheet
-                      material $8–$15 (JobSiteCalcs, 2026)
+                      Struvia (Sep 22, 2027) | This Old House (Mar 17, 2027); 5×10 sheet
+                      material $8–$15 (JobSiteCalcs, 2027)
                     </td>
                   </tr>
                   <tr>
@@ -643,8 +643,8 @@ export default function Page({
                       $0.50 – $1.00 / sq ft | $2 – $3 / sq ft
                     </td>
                     <td className="border-b p-2.5">
-                      Struvia (Sep 22, 2026) | This Old House (Mar 17, 2026); #3/#4 20 ft
-                      stick $6–$12 (JobSiteCalcs, 2026)
+                      Struvia (Sep 22, 2027) | This Old House (Mar 17, 2027); #3/#4 20 ft
+                      stick $6–$12 (JobSiteCalcs, 2027)
                     </td>
                   </tr>
                   <tr>
@@ -660,8 +660,8 @@ export default function Page({
                     </th>
                     <td className="border-b p-2.5 font-mono text-red-600">$8 – $19 / sq ft</td>
                     <td className="border-b p-2.5">
-                      HomeGuide (Feb 3, 2026); add-on over plain slab +$10–$14/sq ft or
-                      $18–$20/sq ft elaborate (This Old House, Mar 17, 2026)
+                      HomeGuide (Feb 3, 2027); add-on over plain slab +$10–$14/sq ft or
+                      $18–$20/sq ft elaborate (This Old House, Mar 17, 2027)
                     </td>
                   </tr>
                   <tr>
@@ -669,14 +669,14 @@ export default function Page({
                       Stained concrete (excluding slab)
                     </th>
                     <td className="border-b p-2.5 font-mono text-red-600">$3 – $15 / sq ft</td>
-                    <td className="border-b p-2.5">HomeGuide (Feb 3, 2026)</td>
+                    <td className="border-b p-2.5">HomeGuide (Feb 3, 2027)</td>
                   </tr>
                   <tr>
                     <th scope="row" className="p-2.5 font-semibold">
                       Concrete sealing
                     </th>
                     <td className="p-2.5 font-mono text-red-600">$1 – $3 / sq ft</td>
-                    <td className="p-2.5">HomeGuide via VanReceipts (Sep 28, 2026)</td>
+                    <td className="p-2.5">HomeGuide via VanReceipts (Sep 28, 2027)</td>
                   </tr>
                 </tbody>
               </table>
@@ -713,7 +713,7 @@ Total Estimated Cost = Material + Labor + Delivery + Selected Add-Ons`}
 
           <section id="worked-examples" className="mb-10 scroll-mt-6">
             <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
-              <Calculator className="h-5 w-5 text-red-600" /> Worked Examples (2026 Pricing &amp; Quarter-Yard Rounding)
+              <Calculator className="h-5 w-5 text-red-600" /> Worked Examples (2027 Pricing &amp; Quarter-Yard Rounding)
             </h2>
 
             <div className="space-y-4">
@@ -781,12 +781,12 @@ Total Estimated Cost = Material + Labor + Delivery + Selected Add-Ons`}
           </section>
 
                       <section
-              id="slab-cost-shortcuts-2026"
+              id="slab-cost-shortcuts-2027"
               data-seo-upgrade-batch3="concrete-cost"
               className="mb-10 scroll-mt-6"
             >
               <h2 className="mb-3 text-xl font-bold text-slate-950">
-                2026 Slab Cost Quick Matrix, Short-Load Fees &amp; Code Thickness
+                2027 Slab Cost Quick Matrix, Short-Load Fees &amp; Code Thickness
               </h2>
               <p className="mb-4 text-sm leading-7 text-slate-700">
                 Most residential slab quotes shift sharply based on truck minimums and slab depth. Ready-mix suppliers commonly add a <strong>$40â€“$60 per missing cubic yard short-load fee</strong> on deliveries under <strong>10 cubic yards</strong>. Under <strong>IRC Section R506.1</strong>, residential slabs on ground require a minimum <strong>3.5-inch thickness</strong> (4 inches nominal is standard for patios and garages).

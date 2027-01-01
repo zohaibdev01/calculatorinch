@@ -113,7 +113,7 @@ export function HousePaintingCostCalculatorVisual() {
         <div className="mt-4 rounded-xl border border-slate-200 bg-white p-3 sm:p-6">
           <div className="mb-4 flex items-center justify-between gap-2">
             <span className="text-xs font-bold text-slate-700">
-              02 — TYPICAL HOUSE PAINTING COSTS (US, 2026)
+              02 — TYPICAL HOUSE PAINTING COSTS (US, 2027)
             </span>
             <span className="text-[10px] font-medium text-slate-400">
               MATERIALS + PRO LABOR

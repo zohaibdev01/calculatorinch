@@ -29,7 +29,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE = "Cinder Block Calculator: Count, Weight & Cost";
 const DESCRIPTION =
-  "Free cinder block calculator to estimate cinder blocks, half blocks, cap blocks, mortar bags, wall weight, and 2026 material costs by wall height or courses.";
+  "Free cinder block calculator to estimate cinder blocks, half blocks, cap blocks, mortar bags, wall weight, and 2027 material costs by wall height or courses.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -57,9 +57,9 @@ const faqs = [
       "For standard 8 × 8 × 16 inch cinder blocks with 3/8 inch mortar joints, you need 1.125 blocks per square foot of wall face. That is the same coverage as concrete block (CMU) because both are nominally 8 × 16 inch on the face. Coverage stays 1.125 per sq ft regardless of block depth (4, 6, 8, 10, or 12 inch).",
   },
   {
-    question: "How much do cinder blocks cost in 2026?",
+    question: "How much do cinder blocks cost in 2027?",
     answer:
-      "Standard 8 × 8 × 16 inch hollow cinder blocks typically cost $1.80 to $3.00 per block in 2026 (about $2.05 to $3.40 per sq ft of wall face for blocks alone). Adding mortar ($7–$10 per 80-lb bag), cap blocks, and delivery puts DIY material costs around $3.00 to $4.50 per sq ft, while professional masonry installation ranges from $12 to $25+ per sq ft.",
+      "Standard 8 × 8 × 16 inch hollow cinder blocks typically cost $1.80 to $3.00 per block in 2027 (about $2.05 to $3.40 per sq ft of wall face for blocks alone). Adding mortar ($7–$10 per 80-lb bag), cap blocks, and delivery puts DIY material costs around $3.00 to $4.50 per sq ft, while professional masonry installation ranges from $12 to $25+ per sq ft.",
   },
   {
     question: "How much does a cinder block weigh?",
@@ -402,18 +402,18 @@ export default function CinderBlockCalculatorPage({
               </p>
             </section>
 
-            {/* 2026 Cinder Block Wall Sizes & Material Cost */}
+            {/* 2027 Cinder Block Wall Sizes & Material Cost */}
             <section id="wall-size-chart" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <DollarSign
                   aria-hidden="true"
                   className="h-5 w-5 text-red-700"
                 />
-                2026 Cinder block wall sizes, quantities &amp; material cost
+                2027 Cinder block wall sizes, quantities &amp; material cost
               </h2>
               <p className="mb-4 text-sm leading-6 text-slate-600">
                 Quick estimates for standard 8 × 8 × 16 inch hollow cinder
-                blocks (including +5% waste, 80-lb mortar bags, and typical 2026
+                blocks (including +5% waste, 80-lb mortar bags, and typical 2027
                 DIY material costs before delivery or footing concrete).
               </p>
               <div className="overflow-x-auto rounded-xl border border-slate-200">

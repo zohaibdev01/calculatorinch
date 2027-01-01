@@ -1167,7 +1167,7 @@ export default function ConcreteCostCalculatorClient({
 
           <fieldset className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
             <legend className="px-1 text-xs font-semibold uppercase tracking-wide text-slate-600">
-              Optional 2026 Site &amp; Reinforcement Add-Ons
+              Optional 2027 Site &amp; Reinforcement Add-Ons
             </legend>
             <div className="mt-1.5 space-y-1.5">
               {ADD_ON_CONFIG.map((cfg) => {
@@ -1374,7 +1374,7 @@ export default function ConcreteCostCalculatorClient({
               <p className="rounded-lg border border-amber-200 bg-amber-50 p-2.5 text-[11px] leading-relaxed text-amber-900">
                 Ready-mix plants typically bill in 0.25 yd³ increments and may charge
                 short-load fees under 3–5 yd³. National planning range: $120–$200/yd³
-                (CyanBuild, 2026); confirm your local plant&apos;s delivered quote.
+                (CyanBuild, 2027); confirm your local plant&apos;s delivered quote.
               </p>
               <div className="rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
                 <h3 className="mb-2 flex items-center gap-2 text-sm font-bold text-slate-900">

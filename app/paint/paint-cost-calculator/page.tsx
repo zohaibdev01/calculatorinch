@@ -60,7 +60,7 @@ const faqs = [
       "Professional painters typically charge $2–$6 per square foot of wall area, or $40–$85 per hour per painter. For a standard 12 × 10 ft bedroom (around 316 sq ft of net wall area), expect $400–$900 in labor depending on prep work, ceiling height, and trim complexity.",
   },
   {
-    question: "What is the average cost of paint per gallon in 2026?",
+    question: "What is the average cost of paint per gallon in 2027?",
     answer:
       "In the US, interior wall paint averages $20–$90 per gallon depending on quality tier: budget $20–$30, mid-range $35–$55, and premium $60–$90. Exterior paint runs 20–30% higher. Buying 5-gallon buckets usually saves 15–25% per gallon on multi-room projects.",
   },
@@ -271,7 +271,7 @@ export default function PaintCostCalculatorPage({
 
           <header className="mb-4 max-w-3xl">
             <p className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-red-700">
-              Free painting estimate calculator (2026)
+              Free painting estimate calculator (2027)
             </p>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
               Paint Cost Calculator
@@ -390,7 +390,7 @@ export default function PaintCostCalculatorPage({
 
             <section id="typical-costs" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
-                Typical room &amp; commercial painting costs (US, 2026)
+                Typical room &amp; commercial painting costs (US, 2027)
               </h2>
               <div className="overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full text-sm">

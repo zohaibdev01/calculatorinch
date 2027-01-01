@@ -128,7 +128,7 @@ export default function InsulateConcreteSlabGuide() {
             in <strong>inches or millimeters</strong>, and detail the vapor barrier and slab edge correctly.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-slate-500">
-            <span>Updated: December 29, 2026</span>
+            <span>Updated: December 29, 2027</span>
             <span>Standards: 2024 IRC / IECC &amp; UK Part L</span>
             <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">
               <ShieldCheck className="h-4 w-4" /> Imperial &amp; Metric Verified

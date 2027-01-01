@@ -28,7 +28,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 const TITLE =
   "Hardwood Flooring Calculator: Floor Quote, Boxes & Cost";
 const DESCRIPTION =
-  "Get an instant online hardwood flooring quote and wood floor estimate. Calculate square footage, boxes, linear feet, and 2026 installation cost with waste.";
+  "Get an instant online hardwood flooring quote and wood floor estimate. Calculate square footage, boxes, linear feet, and 2027 installation cost with waste.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -53,7 +53,7 @@ const faqs = [
   {
     question: "How do I get an accurate online hardwood flooring quote?",
     answer:
-      "Measure your room length and width in feet, subtract fixed islands or cabinets, add 10% waste (15% for diagonal), and multiply the total square footage by your material plus labor rate per sq ft. Most 2026 residential quotes fall between $6.50 and $16.50+ per sq ft installed depending on solid vs. engineered wood and subfloor prep.",
+      "Measure your room length and width in feet, subtract fixed islands or cabinets, add 10% waste (15% for diagonal), and multiply the total square footage by your material plus labor rate per sq ft. Most 2027 residential quotes fall between $6.50 and $16.50+ per sq ft installed depending on solid vs. engineered wood and subfloor prep.",
   },
   {
     question: "How much does 1,000 sq ft of hardwood flooring cost installed?",
@@ -368,7 +368,7 @@ export default function HardwoodFlooringCalculatorPage({
             <p className="leading-7 text-slate-800">
               Multiply room length by width, subtract fixed islands or cabinets,
               and add <strong>10% waste</strong> (15% for diagonal), then divide
-              by box coverage (typically 20 sq ft/box) and round up. For a 2026
+              by box coverage (typically 20 sq ft/box) and round up. For a 2027
               installed hardwood flooring quote, budget{" "}
               <strong>$6.50 to $12.00/sq ft</strong> for engineered wood or{" "}
               <strong>$8.00 to $16.50+/sq ft</strong> for solid hardwood
@@ -422,17 +422,17 @@ export default function HardwoodFlooringCalculatorPage({
               </p>
             </section>
 
-            {/* 2026 Hardwood Flooring Quote & Cost Table */}
+            {/* 2027 Hardwood Flooring Quote & Cost Table */}
             <section id="hardwood-cost-quote" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <DollarSign
                   aria-hidden="true"
                   className="h-5 w-5 text-red-700"
                 />
-                Online hardwood flooring quote &amp; cost guide (2026)
+                Online hardwood flooring quote &amp; cost guide (2027)
               </h2>
               <p className="mb-4 text-sm leading-6 text-slate-700">
-                Use these 2026 national cost benchmarks (per sq ft and by room
+                Use these 2027 national cost benchmarks (per sq ft and by room
                 size, assuming 10% waste and 20 sq ft/box) to sanity-check your
                 wood floor estimate before requesting contractor bids.
               </p>
@@ -736,7 +736,7 @@ export default function HardwoodFlooringCalculatorPage({
                   <thead className="bg-slate-50 text-left">
                     <tr>
                       <th scope="col" className="border-b p-3 font-bold text-slate-800">Quote Line Item</th>
-                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Typical 2026 Range</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Typical 2027 Range</th>
                       <th scope="col" className="border-b p-3 font-bold text-slate-800">What to Verify</th>
                     </tr>
                   </thead>

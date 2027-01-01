@@ -564,12 +564,12 @@ export default function TileCalculatorPage({
 
             {/* FAQ — ALL OPEN FOR AEO / GEO */}
                         <section
-              id="tile-waste-labor-and-dye-lot-2026"
+              id="tile-waste-labor-and-dye-lot-2027"
               data-seo-upgrade-batch5="tile-calculator"
               className="mb-10 scroll-mt-6"
             >
               <h2 className="mb-3 text-xl font-bold text-slate-950">
-                2026 Tile Waste Factor, Installed Labor &amp; Grout-Joint Formula
+                2027 Tile Waste Factor, Installed Labor &amp; Grout-Joint Formula
               </h2>
               <p className="mb-4 text-sm leading-7 text-slate-700">
                 Professional estimators include grout joints right inside the tile-count formula: divide total area (in square inches, with waste added) by{" "}
@@ -582,7 +582,7 @@ export default function TileCalculatorPage({
                     <tr>
                       <th scope="col" className="border-b p-3 font-bold text-slate-800">Tile Type</th>
                       <th scope="col" className="border-b p-3 font-bold text-slate-800">Material / sq ft</th>
-                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Labor / sq ft (2026)</th>
+                      <th scope="col" className="border-b p-3 font-bold text-slate-800">Labor / sq ft (2027)</th>
                       <th scope="col" className="border-b p-3 font-bold text-slate-800">Recommended Waste</th>
                     </tr>
                   </thead>

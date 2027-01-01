@@ -287,7 +287,7 @@ export default function BrickCalculatorPage({
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
               Estimate how many bricks and mortar bags you need for a wall. Enter
               wall dimensions, choose brick size, joint thickness, and bond
-              pattern, and review 2026 brick cost benchmarks.
+              pattern, and review 2027 brick cost benchmarks.
             </p>
           </header>
 
@@ -502,7 +502,7 @@ export default function BrickCalculatorPage({
                   aria-hidden="true"
                   className="h-5 w-5 text-red-700"
                 />
-                Brick cost &amp; common wall quantity benchmarks (2026)
+                Brick cost &amp; common wall quantity benchmarks (2027)
               </h2>
               <p className="mb-4 text-sm leading-6 text-slate-700">
                 Need a custom material and labor quote? Enter your exact brick
@@ -513,7 +513,7 @@ export default function BrickCalculatorPage({
                 >
                   Brick Cost Calculator
                 </Link>
-                , or use these 2026 reference figures (based on modular brick
+                , or use these 2027 reference figures (based on modular brick
                 with 10% waste):
               </p>
               <div className="overflow-x-auto rounded-xl border border-slate-200">

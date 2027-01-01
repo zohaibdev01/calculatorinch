@@ -184,7 +184,7 @@ export default function RebarCalculatorPage() {
       <section id="rebar-weight-chart" className="mb-10 scroll-mt-6">
         <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
           <Ruler className="h-5 w-5 text-red-700" aria-hidden="true" />
-          Steel Rebar Weight Calculator Chart (ASTM A615) &amp; 2026 Prices
+          Steel Rebar Weight Calculator Chart (ASTM A615) &amp; 2027 Prices
         </h2>
         <p className="mb-4 text-sm leading-7 text-slate-700">
           Steel yards often quote rebar by the ton (~<strong>$1,300 - $2,000 per ton</strong>), while retail stores sell 10-foot or 20-foot sticks. Here are the nominal weights and rough planning prices so you can compare quotes apples to apples.

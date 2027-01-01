@@ -17,6 +17,7 @@ type UnitSystem = "imperial" | "metric";
 type SurfaceKey =
   | "sealed-drywall"
   | "bare-drywall"
+  | "raw-plaster"
   | "bare-wood"
   | "masonry"
   | "metal";
@@ -74,6 +75,12 @@ const SURFACE_TYPES: Record<
     description: "Absorbs more primer — 350 sq ft/gal",
     coverageSqFtPerGal: 350,
     coverageSqMPerL: 8.6,
+  },
+  "raw-plaster": {
+    label: "Raw plaster (porous)",
+    description: "Very porous - 225 sq ft/US gal (drinks 2-3x more than painted walls)",
+    coverageSqFtPerGal: 225,
+    coverageSqMPerL: 5.5,
   },
   "bare-wood": {
     label: "Bare wood / unfinished trim",
@@ -246,14 +253,14 @@ function calculate(
   const containers = Math.ceil(primerVolume / containerSize);
   const containerLabel =
     unit === "imperial"
-      ? `${CAN_SIZE_GALLONS}-gallon cans`
+      ? `${CAN_SIZE_GALLONS}-US gal cans`
       : `${BUCKET_SIZE_LITERS}-liter buckets`;
 
   const areaLabel = unit === "imperial" ? "sq ft" : "sq m";
   const lengthUnit = unit === "imperial" ? "ft" : "m";
-  const volumeLabel = unit === "imperial" ? "gallons" : "liters";
+  const volumeLabel = unit === "imperial" ? "US gallons" : "liters";
   const coverageLabel =
-    unit === "imperial" ? "sq ft/gallon" : "sq m/liter";
+    unit === "imperial" ? "sq ft/US gal" : "sq m/liter";
   const surface = SURFACE_TYPES[surfaceKey];
 
   const steps: string[] = [
@@ -362,50 +369,47 @@ export default function PrimerCalculatorClient({
   const isImperial = unit === "imperial";
   const areaUnit = isImperial ? "sq ft" : "sq m";
   const dimensionUnit = isImperial ? "feet" : "metres";
-  const volumeLabel = isImperial ? "gallons" : "liters";
-  const coverageLabel = isImperial ? "sq ft / gallon" : "sq m / liter";
+  const volumeLabel = isImperial ? "US gallons" : "liters";
+  const coverageLabel = isImperial ? "sq ft / US gal" : "sq m / liter";
 
-  const initialCalculation = useMemo(() => {
-    if (!initialLength || !initialWidth || !initialHeight) return null;
+  const liveCalculation = useMemo(() => {
+    if (!length.trim() || !width.trim() || !height.trim()) return null;
     const attempt = calculate(
-      initialLength,
-      initialWidth,
-      initialHeight,
-      initialRoomCount || "1",
-      initialIncludeCeiling || "0",
-      initialDoorsPerRoom || "1",
-      initialWindowsPerRoom || "1",
-      initialAdditionalOpening || "0",
-      isSurfaceKey(initialSurface) ? initialSurface : "sealed-drywall",
-      initialCoats || "1",
-      initialCoverage ||
-        (initialUnit === "metric"
-          ? String(SURFACE_TYPES["sealed-drywall"].coverageSqMPerL)
-          : String(SURFACE_TYPES["sealed-drywall"].coverageSqFtPerGal)),
-      initialWaste || "10",
-      initialUnit === "metric" ? "metric" : "imperial",
+      length,
+      width,
+      height,
+      roomCount || "1",
+      includeCeiling ? "1" : "0",
+      doorsPerRoom || "0",
+      windowsPerRoom || "0",
+      additionalOpening || "0",
+      surfaceKey,
+      coats || "1",
+      coverage,
+      waste || "0",
+      unit,
     );
     return "result" in attempt ? attempt.result : null;
   }, [
-    initialLength,
-    initialWidth,
-    initialHeight,
-    initialRoomCount,
-    initialIncludeCeiling,
-    initialDoorsPerRoom,
-    initialWindowsPerRoom,
-    initialAdditionalOpening,
-    initialSurface,
-    initialCoats,
-    initialCoverage,
-    initialWaste,
-    initialUnit,
+    length,
+    width,
+    height,
+    roomCount,
+    includeCeiling,
+    doorsPerRoom,
+    windowsPerRoom,
+    additionalOpening,
+    surfaceKey,
+    coats,
+    coverage,
+    waste,
+    unit,
   ]);
 
   const [hasCalculated, setHasCalculated] = useState(
-    Boolean(initialLength && initialWidth && initialHeight && initialCalculation),
+    Boolean(initialLength && initialWidth && initialHeight && liveCalculation),
   );
-  const displayedResult = result ?? (hasCalculated ? initialCalculation : null);
+  const displayedResult = result ?? liveCalculation;
 
   function createShareUrl() {
     const url = new URL(window.location.href);
@@ -991,6 +995,13 @@ export default function PrimerCalculatorClient({
                   </p>
                 </div>
               </div>
+
+              <p
+                data-live-estimate={hasCalculated ? "submitted" : "auto"}
+                className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs leading-5 text-slate-600"
+              >
+                Typical planning estimate - always verify exact coverage on your primer label or TDS (1 US gal = 3.785 L).
+              </p>
 
               <div className="rounded-xl border border-slate-200 bg-white p-4">
                 <h3 className="mb-2 text-sm font-bold text-slate-900">

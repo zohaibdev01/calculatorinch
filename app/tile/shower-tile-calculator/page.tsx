@@ -54,7 +54,7 @@ const faqs = [
       "Measure the shower floor (length × width) and each tiled shower wall (length × height), add the floor and wall areas together, deduct any door or window openings, divide by single tile area for base tiles, multiply by (1 + waste % ÷ 100), and round up.",
   },
   {
-    question: "How much does it cost to tile a shower in 2026?",
+    question: "How much does it cost to tile a shower in 2027?",
     answer:
       "DIY shower tile materials typically cost $3 to $8 per sq ft for ceramic or porcelain tile plus mortar, grout, and waterproofing. Professional shower tile installation averages $12 to $25+ per sq ft (roughly $1,200 to $3,000+ for a standard walk-in shower) depending on waterproofing system, tile format, niches, and local labor rates.",
   },
@@ -404,14 +404,14 @@ export default function ShowerTileCalculatorPage({
               </p>
             </section>
 
-            {/* Common shower sizes & 2026 installation cost table */}
+            {/* Common shower sizes & 2027 installation cost table */}
             <section id="shower-sizes-cost" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <Grid3X3
                   aria-hidden="true"
                   className="h-5 w-5 text-red-700"
                 />
-                Common shower dimensions &amp; 2026 installation cost
+                Common shower dimensions &amp; 2027 installation cost
               </h2>
               <p className="mb-4 text-sm leading-6 text-slate-600">
                 Use these benchmarks to estimate tile square footage and typical
@@ -439,7 +439,7 @@ export default function ShowerTileCalculatorPage({
                         DIY Material Est.
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        Pro Installed Est. (2026)
+                        Pro Installed Est. (2027)
                       </th>
                     </tr>
                   </thead>

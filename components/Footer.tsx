@@ -89,7 +89,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom mt-10 flex flex-col items-center justify-between gap-2 border-t border-slate-200 pt-6 text-center text-xs text-slate-500 sm:flex-row sm:text-left">
-          <p>© 2026 Calculator Inch. All rights reserved.</p>
+          <p>© 2027 Calculator Inch. All rights reserved.</p>
           <p>Built to make measurements easier.</p>
         </div>
       </div>

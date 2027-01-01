@@ -27,7 +27,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE = "Backsplash Tile Calculator: Tile & Cost";
 const DESCRIPTION =
-  "Free kitchen backsplash tile calculator and estimator. Calculate subway or mosaic tiles, boxes needed, 10–15% waste, and 2026 DIY vs. pro installation costs.";
+  "Free kitchen backsplash tile calculator and estimator. Calculate subway or mosaic tiles, boxes needed, 10–15% waste, and 2027 DIY vs. pro installation costs.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -60,7 +60,7 @@ const faqs = [
       "A 30 sq ft kitchen backsplash requires 240 base 3\" × 6\" subway tiles (8 tiles per sq ft). Adding a standard 10% straight-lay waste allowance brings the total to 264 tiles, or 7 boxes if each box covers 5 sq ft.",
   },
   {
-    question: "How much does a kitchen backsplash cost in 2026?",
+    question: "How much does a kitchen backsplash cost in 2027?",
     answer:
       "DIY kitchen backsplash projects typically cost $150 to $600 for materials—around $10 to $20 per sq ft including ceramic subway tile, thinset, grout, and trim. Professional installation generally runs $25 to $60+ per sq ft ($750 to $1,800+ for a standard 30 sq ft kitchen), depending on tile material (ceramic vs. glass or natural stone) and pattern complexity.",
   },
@@ -454,14 +454,14 @@ export default function BacksplashTileCalculatorPage({
               </div>
             </section>
 
-            {/* 2026 Quantity & Cost Reference */}
+            {/* 2027 Quantity & Cost Reference */}
             <section id="backsplash-cost-guide" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <DollarSign
                   aria-hidden="true"
                   className="h-5 w-5 text-red-700"
                 />
-                2026 Kitchen backsplash quantity &amp; cost reference
+                2027 Kitchen backsplash quantity &amp; cost reference
               </h2>
               <p className="mb-4 text-sm leading-6 text-slate-600">
                 Quick estimates for standard 18-inch tall backsplashes using

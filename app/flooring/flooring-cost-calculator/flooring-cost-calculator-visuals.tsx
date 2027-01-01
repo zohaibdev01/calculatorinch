@@ -268,7 +268,7 @@ export function FlooringCostCalculatorVisual() {
               letterSpacing="0.6"
               fill="#334155"
             >
-              TYPICAL INSTALLED COST PER SQ FT (USD, 2026)
+              TYPICAL INSTALLED COST PER SQ FT (USD, 2027)
             </text>
 
             {/* Axis scale at bottom — 0 to 30 */}

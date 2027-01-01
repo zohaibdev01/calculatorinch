@@ -69,9 +69,9 @@ const faqs = [
       "For a standard 8-inch CMU block wall with 3/8-inch joints, budget roughly 0.024 cubic feet of mortar per square foot of wall face (~4 bags of 80 lb pre-blended mortar per 100 sq ft). Thin 4-inch blocks use ~0.015 cu ft/sq ft, while 12-inch blocks use ~0.032 cu ft/sq ft.",
   },
   {
-    question: "How much does mortar cost for brick or block in 2026?",
+    question: "How much does mortar cost for brick or block in 2027?",
     answer:
-      "In 2026, an 80-lb bag of pre-blended Type N or Type S mortar mix costs roughly $7–$10, putting material cost around $21–$30 per 100 sq ft of single-wythe brick (~3 bags) or $28–$40 per 100 sq ft of 8-inch CMU block (~4 bags). For 1,000 bricks, pre-blended mortar runs ~$210–$300 (28–30 bags), while site-mixing 7–8 bags of 70-lb masonry cement ($14–$18 each) with 1 ton of masonry sand ($50–$75) cuts mortar cost to ~$150–$220.",
+      "In 2027, an 80-lb bag of pre-blended Type N or Type S mortar mix costs roughly $7–$10, putting material cost around $21–$30 per 100 sq ft of single-wythe brick (~3 bags) or $28–$40 per 100 sq ft of 8-inch CMU block (~4 bags). For 1,000 bricks, pre-blended mortar runs ~$210–$300 (28–30 bags), while site-mixing 7–8 bags of 70-lb masonry cement ($14–$18 each) with 1 ton of masonry sand ($50–$75) cuts mortar cost to ~$150–$220.",
   },
   {
     question: "How many bags of mortar mix do I need?",
@@ -145,7 +145,7 @@ function jsonLd() {
         mainEntity: { "@id": calculatorId },
         about: {
           "@type": "Thing",
-          name: "Mortar volume, bag count, and 2026 cost estimation for brick and concrete block walls",
+          name: "Mortar volume, bag count, and 2027 cost estimation for brick and concrete block walls",
         },
         breadcrumb: { "@id": breadcrumbId },
         inLanguage: "en",
@@ -326,7 +326,7 @@ export default function MortarCalculatorPage({
               How much mortar do I need for brick or block?
             </h2>
             <p className="leading-7 text-slate-800">
-              One 80-lb bag of pre-blended mortar mix (yielding ~0.70 cu ft, ~$7–$10 in 2026) lays about{" "}
+              One 80-lb bag of pre-blended mortar mix (yielding ~0.70 cu ft, ~$7–$10 in 2027) lays about{" "}
               <strong>35 to 37 standard bricks</strong> or{" "}
               <strong>12 to 13 standard 8×8×16 CMU blocks</strong> at 3/8-inch joints.
               That works out to roughly <strong>28–30 pre-blended 80-lb bags per 1,000 bricks</strong>{" "}
@@ -396,7 +396,7 @@ export default function MortarCalculatorPage({
 
             <section id="typical-rates" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
-                Typical mortar rates, bag coverage &amp; 2026 cost (3/8-inch joints)
+                Typical mortar rates, bag coverage &amp; 2027 cost (3/8-inch joints)
               </h2>
               <div className="overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full text-sm">
@@ -413,7 +413,7 @@ export default function MortarCalculatorPage({
                         Typical yield / 80-lb bag
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        Est. cost / 100 sq ft (2026)
+                        Est. cost / 100 sq ft (2027)
                       </th>
                     </tr>
                   </thead>
@@ -486,7 +486,7 @@ export default function MortarCalculatorPage({
               </div>
               <p className="mt-3 text-sm leading-6 text-slate-600">
                 Values shown are for estimating only ($7–$10 per 80-lb pre-blended
-                bag in 2026). Actual mortar use depends on brand yield (e.g.,
+                bag in 2027). Actual mortar use depends on brand yield (e.g.,
                 Sakrete, QUIKRETE, Spec Mix), tooling, and workmanship.
               </p>
             </section>

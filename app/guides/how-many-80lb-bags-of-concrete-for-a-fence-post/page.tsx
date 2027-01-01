@@ -394,7 +394,7 @@ export default function FencePostConcreteGuidePage() {
         </li>
       </ul>
       <p>
-        At 2026 retail pricing of $6–$8 per 80 lb bag, 53 bags cost roughly{" "}
+        At 2027 retail pricing of $6–$8 per 80 lb bag, 53 bags cost roughly{" "}
         <strong>$320 to $425</strong> before gravel and delivery. To price your
         exact post count, hole diameter, and 50 lb, 60 lb, or 80 lb bag totals,
         plug your layout into our{" "}
@@ -419,7 +419,7 @@ export default function FencePostConcreteGuidePage() {
         </Link>{" "}
         and our{" "}
         <Link className="font-semibold text-red-600 underline decoration-red-300 underline-offset-2 hover:text-red-800" style={{ color: "#dc2626", textDecoration: "underline", textDecorationColor: "#fca5a5", textUnderlineOffset: "3px" }} href="/guides/concrete-slab-cost-guide">
-          2026 Concrete Slab Cost Guide
+          2027 Concrete Slab Cost Guide
         </Link>
         .
       </p>

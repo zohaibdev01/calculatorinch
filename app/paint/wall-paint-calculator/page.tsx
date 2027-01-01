@@ -25,9 +25,9 @@ const PAGE_PATH = "/paint/wall-paint-calculator";
 const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 
 const TITLE =
-  "Wall Paint Calculator: Single & Accent Walls (2026 Cost)";
+  "Wall Paint Calculator: Single & Accent Walls (2027 Cost)";
 const DESCRIPTION =
-  "Estimate wall paint in gallons or liters and 2026 paint cost for a single accent wall or multiple identical walls with door, window, coat, and coverage inputs.";
+  "Estimate wall paint in gallons or liters and 2027 paint cost for a single accent wall or multiple identical walls with door, window, coat, and coverage inputs.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -60,7 +60,7 @@ const faqs = [
       "An accent wall is usually one full wall painted a contrasting color. Use the single wall dimensions (length × height) and select 2 coats. A typical 10 × 8 ft to 15 × 8 ft accent wall needs about 1 gallon with 10% waste. Buy the same brand and finish as the adjacent walls so future touch-ups match.",
   },
   {
-    question: "How much does it cost to paint a wall or accent wall in 2026?",
+    question: "How much does it cost to paint a wall or accent wall in 2027?",
     answer:
       "For DIY, a single 10×8 to 15×8 ft accent wall needs 1 gallon of quality interior paint ($35–$85) plus ~$20–$40 for a roller, tray, and painter's tape, totaling roughly $55–$125. Hiring a professional painter for a single accent wall typically costs $150–$450 depending on wall height, prep work, and extra coats for dark or bold colors.",
   },
@@ -147,7 +147,7 @@ function jsonLd() {
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
-          name: "Wall paint quantity and 2026 cost estimation for single walls and identical wall sets",
+          name: "Wall paint quantity and 2027 cost estimation for single walls and identical wall sets",
         },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": appId },
@@ -337,7 +337,7 @@ export default function WallPaintCalculatorPage({
               by the number of coats. Divide by the coverage rate — about{" "}
               <strong>350 sq ft per gallon</strong> (8.6 sq m/L) — and add a
               10% waste allowance. A standard 10×8 to 15×8 ft accent wall takes{" "}
-              <strong>1 gallon</strong> (~$35–$85 for paint in 2026). For
+              <strong>1 gallon</strong> (~$35–$85 for paint in 2027). For
               several identical walls, multiply the wall area by the wall count
               before deducting openings.
             </p>
@@ -400,7 +400,7 @@ export default function WallPaintCalculatorPage({
 
             <section id="wall-size-table" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
-                Quick paint &amp; 2026 cost guide by wall size (2 coats, 350 sq ft/gal, +10% waste)
+                Quick paint &amp; 2027 cost guide by wall size (2 coats, 350 sq ft/gal, +10% waste)
               </h2>
               <div className="overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full text-sm">
@@ -419,7 +419,7 @@ export default function WallPaintCalculatorPage({
                         1-Gallon Cans
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        Est. Paint Cost (2026)
+                        Est. Paint Cost (2027)
                       </th>
                     </tr>
                   </thead>
@@ -488,7 +488,7 @@ export default function WallPaintCalculatorPage({
                 </table>
               </div>
               <p className="mt-3 text-sm leading-6 text-slate-600">
-                Paint cost assumes $35–$85 per gallon in 2026 before deducting
+                Paint cost assumes $35–$85 per gallon in 2027 before deducting
                 openings. Painting all four walls of a room or pricing a full
                 interior? Use the{" "}
                 <Link

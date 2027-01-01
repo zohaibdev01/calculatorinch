@@ -8,13 +8,13 @@ const IMAGE_URL = "https://calculatorinch.com/images/guides/how-many-floor-tiles
 export const metadata: Metadata = {
   title: "How Many Floor Tiles Do I Need? (Box & Waste Chart)",
   description:
-    "Calculate exact floor tiles, boxes, and waste allowance in sq ft or m2. Includes 12x12, 12x24, 300x300, and 600x600 mm worked examples plus 2026 tile cost ranges.",
+    "Calculate exact floor tiles, boxes, and waste allowance in sq ft or m2. Includes 12x12, 12x24, 300x300, and 600x600 mm worked examples plus 2027 tile cost ranges.",
   alternates: { canonical: PAGE_URL },
   robots: { index: true, follow: true },
   openGraph: {
     title: "How Many Floor Tiles Do I Need? (Imperial & Metric Guide)",
     description:
-      "Step-by-step floor tile & box formula, layout waste percentages (straight, offset, diagonal, herringbone), Metric & Imperial worked examples, and 2026 cost guide.",
+      "Step-by-step floor tile & box formula, layout waste percentages (straight, offset, diagonal, herringbone), Metric & Imperial worked examples, and 2027 cost guide.",
     url: PAGE_URL,
     type: "article",
     images: [{ url: IMAGE_URL, width: 1280, height: 720, alt: "Comparison of straight grid, running bond, and diagonal floor tile layout patterns" }],
@@ -26,7 +26,7 @@ const articleSchema = {
   "@type": "Article",
   headline: "How Many Floor Tiles Do I Need? (Imperial & Metric Box Guide)",
   description:
-    "Global guide to calculating floor tile counts, full box orders, layout waste allowances, and 2026 ceramic vs. porcelain installation costs.",
+    "Global guide to calculating floor tile counts, full box orders, layout waste allowances, and 2027 ceramic vs. porcelain installation costs.",
   image: IMAGE_URL,
   author: { "@type": "Organization", name: "Calculator Inch", url: "https://calculatorinch.com" },
   publisher: {
@@ -79,10 +79,10 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      name: "How much does floor tile installation cost in 2026?",
+      name: "How much does floor tile installation cost in 2027?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "In the US, 2026 planning ranges commonly place complete installed tile floors at $7 to $25 per sq ft for standard jobs, though premium ceramic/porcelain projects with prep or intricate patterns can reach $12 to $40+ per sq ft. Tile labor alone typically runs $5 to $22 per sq ft depending on room complexity and material.",
+        text: "In the US, 2027 planning ranges commonly place complete installed tile floors at $7 to $25 per sq ft for standard jobs, though premium ceramic/porcelain projects with prep or intricate patterns can reach $12 to $40+ per sq ft. Tile labor alone typically runs $5 to $22 per sq ft depending on room complexity and material.",
       },
     },
   ],
@@ -128,10 +128,10 @@ export default function FloorTileGuidePage() {
             worked examples to buy the exact number of boxes.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-slate-500">
-            <span>Updated: December 29, 2026</span>
+            <span>Updated: December 29, 2027</span>
             <span>Units: sq ft / in &amp; m&sup2; / mm</span>
             <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">
-              <ShieldCheck className="h-4 w-4" /> Quantity-First + 2026 Costs
+              <ShieldCheck className="h-4 w-4" /> Quantity-First + 2027 Costs
             </span>
           </div>
         </header>
@@ -274,9 +274,9 @@ export default function FloorTileGuidePage() {
         </section>
 
         <section className="mb-10">
-          <h2 className="text-2xl font-bold text-slate-900">5. 2026 Floor Tile Cost Reference (US)</h2>
+          <h2 className="text-2xl font-bold text-slate-900">5. 2027 Floor Tile Cost Reference (US)</h2>
           <p className="mt-2 text-slate-700">
-            Actual pricing varies by country, region, and subfloor prep. Use these 2026 US planning ranges as a quick sanity check:
+            Actual pricing varies by country, region, and subfloor prep. Use these 2027 US planning ranges as a quick sanity check:
           </p>
           <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
             <table className="w-full text-left text-sm">

@@ -7,7 +7,7 @@ const PAGE_URL = `${SITE_URL}/guides/cost-to-paint-a-12x12-room`;
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Cost to Paint a 12x12 Room (2026): DIY vs. Pro & Gallons",
+    absolute: "Cost to Paint a 12x12 Room (2027): DIY vs. Pro & Gallons",
   },
   description:
     "Painting a 12x12 room costs $95–$185 DIY (2 gallons for 2 coats on 8 ft walls) or $500–$950 professionally. Includes ceiling, 9 ft wall math & quote checklist.",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: "article",
     url: PAGE_URL,
     siteName: "Calculator Inch",
-    title: "Cost to Paint a 12x12 Room (2026): DIY vs. Pro & Gallons",
+    title: "Cost to Paint a 12x12 Room (2027): DIY vs. Pro & Gallons",
     description:
       "Exact gallon counts, DIY supplies, pro painter quotes, and a quote review checklist for painting a 12x12 bedroom or living room.",
   },
@@ -35,7 +35,7 @@ const jsonLd = {
     },
     {
       "@type": "Article",
-      headline: "Cost to Paint a 12x12 Room (2026): DIY vs. Pro & Gallons",
+      headline: "Cost to Paint a 12x12 Room (2027): DIY vs. Pro & Gallons",
       description:
         "Complete material, labor, and gallon breakdown for painting a standard 12x12 ft interior room.",
       datePublished: "2026-12-22",

@@ -632,12 +632,12 @@ export default function ConcreteDrivewayCalculatorPage({
 
             {/* FAQ — ALL OPEN FOR AEO / GEO */}
                         <section
-              id="driveway-thickness-psi-and-rebar-2026"
+              id="driveway-thickness-psi-and-rebar-2027"
               data-seo-upgrade-batch5="concrete-driveway"
               className="mb-10 scroll-mt-6"
             >
               <h2 className="mb-3 text-xl font-bold text-slate-950">
-                Driveway Thickness, PSI by Vehicle Load &amp; Reinforcement Cost (2026)
+                Driveway Thickness, PSI by Vehicle Load &amp; Reinforcement Cost (2027)
               </h2>
               <p className="mb-4 text-sm leading-7 text-slate-700">
                 A 4-inch driveway meets residential minimum codes, but adding just 1 extra inch of depth raises structural strength significantly against heavy pickups and delivery trucks. In freeze-thaw climates, specify <strong>3,500â€“4,000 PSI air-entrained concrete</strong> to protect against surface spalling.
@@ -678,7 +678,7 @@ export default function ConcreteDrivewayCalculatorPage({
 
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
                 <p className="mb-1.5 font-semibold text-slate-900">
-                  Reinforcement &amp; finish upgrades (2026 planning benchmarks)
+                  Reinforcement &amp; finish upgrades (2027 planning benchmarks)
                 </p>
                 <ul className="list-disc space-y-1 pl-5">
                   <li>

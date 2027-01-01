@@ -54,7 +54,7 @@ const faqs = [
       "Measure bathroom floor area (length × width) and any wall area you plan to tile (length × height), deduct doors, windows, or large openings, add floor and net wall areas together, divide by single tile area for base tiles, multiply by (1 + waste % ÷ 100), and round up.",
   },
   {
-    question: "How much does it cost to tile a bathroom floor in 2026?",
+    question: "How much does it cost to tile a bathroom floor in 2027?",
     answer:
       "DIY ceramic or porcelain bathroom floor tile materials typically cost $3 to $8 per sq ft (plus thinset mortar and grout). Professional bathroom floor tile installation averages $10 to $20 per sq ft—or roughly $400 to $900 for a standard 40 sq ft (5×8 ft) bathroom floor.",
   },
@@ -483,14 +483,14 @@ export default function BathroomTileCalculatorPage({
               </div>
             </section>
 
-            {/* 2026 Bathroom Quantity & Cost Reference */}
+            {/* 2027 Bathroom Quantity & Cost Reference */}
             <section id="bathroom-cost-guide" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <DollarSign
                   aria-hidden="true"
                   className="h-5 w-5 text-red-700"
                 />
-                2026 Bathroom tile quantity &amp; cost reference
+                2027 Bathroom tile quantity &amp; cost reference
               </h2>
               <p className="mb-4 text-sm leading-6 text-slate-600">
                 Quick estimates using 12&quot; × 24&quot; porcelain tile (2 sq

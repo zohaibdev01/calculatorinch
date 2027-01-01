@@ -16,14 +16,14 @@ const guides = [
   {
     href: "/guides/kitchen-backsplash-tile-cost-guide",
     category: "Tile & Cost",
-    title: "Kitchen Backsplash Tile Cost Guide (2026)",
+    title: "Kitchen Backsplash Tile Cost Guide (2027)",
     desc: "Material and installation costs per sq ft and sq m (ceramic, porcelain, glass, stone), tile and box counts with waste, grout and adhesive coverage, and DIY vs. pro breakdowns.",
   },
   {
     href: "/guides/how-many-floor-tiles-do-i-need",
     category: "Tile & Flooring",
     title: "How Many Floor Tiles Do I Need?",
-    desc: "Step-by-step tile & box formula with waste percentages (straight, offset, diagonal), 12x12/24x24 & 300/600 mm examples, and 2026 cost ranges.",
+    desc: "Step-by-step tile & box formula with waste percentages (straight, offset, diagonal), 12x12/24x24 & 300/600 mm examples, and 2027 cost ranges.",
   },
   {
     href: "/guides/how-to-insulate-a-concrete-slab-floor",
@@ -41,7 +41,7 @@ const guides = [
     href: "/guides/30x30-concrete-slab-cost",
     category: "Concrete Cost",
     title: "30x30 Concrete Slab Cost (900 sq ft)",
-    desc: "2026 installed prices, cubic yards (11.11 yd3 net at 4 in), 80 lb bag math vs. ready-mix trucks, and 4, 5, and 6-inch slab cost breakdowns.",
+    desc: "2027 installed prices, cubic yards (11.11 yd3 net at 4 in), 80 lb bag math vs. ready-mix trucks, and 4, 5, and 6-inch slab cost breakdowns.",
   },
   {
     href: "/guides/rebar-spacing-for-concrete-slab",
@@ -52,8 +52,8 @@ const guides = [
   {
     href: "/guides/whole-house-painting-cost",
     category: "Painting Cost",
-    title: "Whole House Painting Cost (2026 Breakdown)",
-    desc: "Interior and exterior 2026 prices for 1,000 to 3,000 sq ft homes, DIY material budgets, paint grade tiers, and the 70-80% labor split.",
+    title: "Whole House Painting Cost (2027 Breakdown)",
+    desc: "Interior and exterior 2027 prices for 1,000 to 3,000 sq ft homes, DIY material budgets, paint grade tiers, and the 70-80% labor split.",
   },
   {
     href: "/guides/how-much-concrete-to-fill-cmu-block",
@@ -71,7 +71,7 @@ const guides = [
     href: "/guides/how-many-gallons-of-paint-for-a-house",
     category: "Paint & Coverage",
     title: "How Many Gallons of Paint for a House?",
-    desc: "Interior and exterior gallons for 1,000-3,000 sq ft homes, 2026 cost estimates, plus coverage for 1 pint, 1 quart, 1 gallon, and 5-gallon buckets.",
+    desc: "Interior and exterior gallons for 1,000-3,000 sq ft homes, 2027 cost estimates, plus coverage for 1 pint, 1 quart, 1 gallon, and 5-gallon buckets.",
   },
   {
     href: "/guides/cost-to-paint-a-12x12-room",
@@ -83,7 +83,7 @@ const guides = [
     href: "/guides/20x20-concrete-slab-cost",
     category: "Concrete Cost",
     title: "20x20 Concrete Slab Cost (400 sq ft)",
-    desc: "2026 material, labor, and finish pricing for a 20x20 patio, garage, or shop slab at 4, 5, and 6 inches thick - including short-load fees.",
+    desc: "2027 material, labor, and finish pricing for a 20x20 patio, garage, or shop slab at 4, 5, and 6 inches thick - including short-load fees.",
   },
   {
     href: "/guides/how-much-concrete-for-a-10x10-slab",

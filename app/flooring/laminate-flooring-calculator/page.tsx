@@ -354,7 +354,7 @@ export default function LaminateFlooringCalculatorPage({
               Multiply room length by width in feet, subtract fixed islands or
               cabinets, add <strong>10% waste</strong> (15% diagonal), and
               divide by the square footage per box (typically 20 sq ft/box).
-              For 2026 budgeting, expect{" "}
+              For 2027 budgeting, expect{" "}
               <strong>$2.00–$4.50/sq ft</strong> for DIY materials or{" "}
               <strong>$4.50–$9.00/sq ft</strong> professionally installed.
             </p>
@@ -405,14 +405,14 @@ export default function LaminateFlooringCalculatorPage({
               </p>
             </section>
 
-            {/* 2026 Laminate Cost Table */}
+            {/* 2027 Laminate Cost Table */}
             <section id="laminate-cost" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <DollarSign
                   aria-hidden="true"
                   className="h-5 w-5 text-red-700"
                 />
-                Laminate flooring cost &amp; box estimate by room size (2026)
+                Laminate flooring cost &amp; box estimate by room size (2027)
               </h2>
               <p className="mb-4 text-sm leading-6 text-slate-700">
                 Quick reference assuming 10% waste, 20 sq ft per box, and 100 sq

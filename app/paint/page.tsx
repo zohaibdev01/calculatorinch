@@ -153,7 +153,7 @@ export default function PaintPage() {
                 href="/guides/whole-house-painting-cost"
                 className="font-medium text-orange-600 hover:underline"
               >
-                Whole House Painting Cost Guide (2026 Breakdown)
+                Whole House Painting Cost Guide (2027 Breakdown)
               </Link>{" "}
               - Interior vs. exterior cost tables by home size and prep work.
             </li>

@@ -314,7 +314,7 @@ export default function CeilingPaintCalculatorPage({
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
               Calculate how much paint and budget you need for a single ceiling
               or multiple identical ceilings. Deduct light fixtures and
-              skylights to get exact gallons, liters, and 2026 cost estimates.
+              skylights to get exact gallons, liters, and 2027 cost estimates.
             </p>
           </header>
 
@@ -366,7 +366,7 @@ export default function CeilingPaintCalculatorPage({
             <section id="quick-chart" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <DollarSign aria-hidden="true" className="h-5 w-5 text-red-700" />
-                Ceiling paint &amp; cost chart by room size (2026)
+                Ceiling paint &amp; cost chart by room size (2027)
               </h2>
               <div className="overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full text-sm">

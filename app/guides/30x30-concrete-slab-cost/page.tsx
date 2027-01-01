@@ -5,9 +5,9 @@ const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://calculatorinch.com"
 ).replace(/\/+$/, "");
 
-const TITLE = "30x30 Concrete Slab Cost (2026): 4, 5 & 6 Inch Breakdown";
+const TITLE = "30x30 Concrete Slab Cost (2027): 4, 5 & 6 Inch Breakdown";
 const DESCRIPTION =
-  "A 30x30 concrete slab (900 sq ft) costs $5,400 to $7,200 installed at 4 inches thick in 2026. See exact cubic yards, 80-lb bags, rebar, and labor costs.";
+  "A 30x30 concrete slab (900 sq ft) costs $5,400 to $7,200 installed at 4 inches thick in 2027. See exact cubic yards, 80-lb bags, rebar, and labor costs.";
 const PAGE_URL = `${SITE_URL}/guides/30x30-concrete-slab-cost`;
 const IMAGE_URL = `${SITE_URL}/images/guides/30x30-concrete-slab-cost.jpg`;
 
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
-    q: "How much does a 30x30 concrete slab 4 inches thick cost in 2026?",
+    q: "How much does a 30x30 concrete slab 4 inches thick cost in 2027?",
     a: "A standard 4-inch-thick 30x30 concrete slab (900 sq ft) typically costs $5,400 to $7,200 installed by a contractor ($6 to $8 per sq ft) for a broom finish. Heavy rebar grids, thick gravel bases, excavation, or decorative finishes can push the total to $6,500 to $11,000.",
   },
   {
@@ -107,10 +107,10 @@ export default function ThirtyByThirtyConcreteSlabCostPage() {
 
       <header>
         <p className="text-xs font-semibold uppercase tracking-wider text-orange-600">
-          2026 Concrete Estimating Guide
+          2027 Concrete Estimating Guide
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-          30&times;30 Concrete Slab Cost (2026): 4, 5 &amp; 6 Inch Breakdown
+          30&times;30 Concrete Slab Cost (2027): 4, 5 &amp; 6 Inch Breakdown
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-slate-700">
           A <strong>30&times;30 concrete slab covers 900 square feet</strong> and
@@ -144,13 +144,13 @@ export default function ThirtyByThirtyConcreteSlabCostPage() {
       <figure className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <img
           src="/images/guides/30x30-concrete-slab-cost.jpg"
-          alt="30x30 concrete slab 900 sq ft breakdown showing 4-inch volume of 11.11 cubic yards, ready-mix concrete cost, and 2026 installed cost range"
+          alt="30x30 concrete slab 900 sq ft breakdown showing 4-inch volume of 11.11 cubic yards, ready-mix concrete cost, and 2027 installed cost range"
           className="h-auto w-full object-cover"
           width={1344}
           height={756}
         />
         <figcaption className="border-t border-slate-100 px-4 py-2.5 text-xs text-slate-600">
-          National 2026 planning ranges for a 900 sq ft slab. Verify local
+          National 2027 planning ranges for a 900 sq ft slab. Verify local
           ready-mix pricing, permits, and soil prep requirements before bidding.
         </figcaption>
       </figure>
@@ -173,7 +173,7 @@ export default function ThirtyByThirtyConcreteSlabCostPage() {
                 <th className="px-4 py-3 font-semibold">Net Volume</th>
                 <th className="px-4 py-3 font-semibold">With 10% Waste</th>
                 <th className="px-4 py-3 font-semibold">Ready-Mix Only*</th>
-                <th className="px-4 py-3 font-semibold">2026 Installed</th>
+                <th className="px-4 py-3 font-semibold">2027 Installed</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 bg-white text-slate-800">
@@ -312,7 +312,7 @@ export default function ThirtyByThirtyConcreteSlabCostPage() {
               href="/guides/20x20-concrete-slab-cost"
               className="font-medium text-orange-600 hover:underline"
             >
-              20&times;20 Concrete Slab Cost (2026)
+              20&times;20 Concrete Slab Cost (2027)
             </Link>{" "}
             (400 sq ft - 2-car pads &amp; workshops)
           </li>

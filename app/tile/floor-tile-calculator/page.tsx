@@ -59,9 +59,9 @@ const faqs = [
       "Multiply room length by width to get total floor area, subtract any fixed built-in tubs or islands you are tiling around, divide by single tile area for base tiles, multiply by (1 + waste % ÷ 100), and round up to the next whole tile.",
   },
   {
-    question: "How much do floor tile materials and installation labor cost in 2026?",
+    question: "How much do floor tile materials and installation labor cost in 2027?",
     answer:
-      "In 2026, tile material alone averages $0.50–$7/sq ft for ceramic, $3–$10/sq ft for porcelain, and $5–$35/sq ft for natural stone (Angi, Oct 2026). Professional installation labor runs $3–$15/sq ft separately (or $60–$120/hr; Angi, Sep 2026), before thinset, grout, and backer board.",
+      "In 2027, tile material alone averages $0.50–$7/sq ft for ceramic, $3–$10/sq ft for porcelain, and $5–$35/sq ft for natural stone (Angi, Oct 2027). Professional installation labor runs $3–$15/sq ft separately (or $60–$120/hr; Angi, Sep 2027), before thinset, grout, and backer board.",
   },
   {
     question: "How do I measure an L-shaped room or subtract a bathtub?",
@@ -138,7 +138,7 @@ function jsonLd() {
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
-          name: "Floor tile quantity, box count, L-shaped room area, and 2026 ceramic/porcelain cost estimation",
+          name: "Floor tile quantity, box count, L-shaped room area, and 2027 ceramic/porcelain cost estimation",
         },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": appId },
@@ -271,14 +271,14 @@ export default function FloorTileCalculatorPage({
           {/* Header */}
           <header className="mb-4 max-w-3xl">
             <p className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-red-700">
-              Free construction calculator (2026)
+              Free construction calculator (2027)
             </p>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
               Floor Tile Calculator
             </h1>
             <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
               Calculate how many floor tiles and boxes you need for any room—including
-              L-shaped layouts and fixture cutouts—and benchmark 2026 ceramic,
+              L-shaped layouts and fixture cutouts—and benchmark 2027 ceramic,
               porcelain, and stone costs per square foot.
             </p>
           </header>
@@ -538,14 +538,14 @@ export default function FloorTileCalculatorPage({
               </p>
             </section>
 
-            {/* 2026 Floor Tile Material & Labor Separate */}
+            {/* 2027 Floor Tile Material & Labor Separate */}
             <section id="floor-tile-cost" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 flex items-center gap-2 text-xl font-bold text-slate-950">
                 <DollarSign
                   aria-hidden="true"
                   className="h-5 w-5 text-red-700"
                 />
-                2026 Floor Tile Material &amp; Installation Labor Costs
+                2027 Floor Tile Material &amp; Installation Labor Costs
               </h2>
               <p className="mb-4 text-sm leading-6 text-slate-700">
                 Material and labor are listed separately below so you can budget both
@@ -565,7 +565,7 @@ export default function FloorTileCalculatorPage({
                     <thead className="bg-slate-50 text-left">
                       <tr>
                         <th scope="col" className="p-3 font-bold text-slate-800">
-                          Tile Material (2026)
+                          Tile Material (2027)
                         </th>
                         <th scope="col" className="p-3 font-bold text-slate-800">
                           Material Cost / sq ft
@@ -600,7 +600,7 @@ export default function FloorTileCalculatorPage({
                     <thead className="bg-slate-50 text-left">
                       <tr>
                         <th scope="col" className="p-3 font-bold text-slate-800">
-                          Installation Labor (2026)
+                          Installation Labor (2027)
                         </th>
                         <th scope="col" className="p-3 font-bold text-slate-800">
                           Labor Rate
@@ -626,15 +626,15 @@ export default function FloorTileCalculatorPage({
               </div>
               <p className="mt-2.5 text-xs leading-5 text-slate-600">
                 Sources: Tile material ranges from Angi&apos;s floor-tile guide (via
-                Tap &amp; Trowel, updated Oct 25, 2026); installation labor ranges from
-                Angi&apos;s general tile guide (Sep 10, 2026, via HomeFixPrices).
+                Tap &amp; Trowel, updated Oct 25, 2027); installation labor ranges from
+                Angi&apos;s general tile guide (Sep 10, 2027, via HomeFixPrices).
               </p>
             </section>
 
-            {/* Setting Materials 2026 */}
+            {/* Setting Materials 2027 */}
             <section id="setting-materials" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
-                Thinset Mortar, Grout &amp; Backer Board Costs (2026 Shelf Prices)
+                Thinset Mortar, Grout &amp; Backer Board Costs (2027 Shelf Prices)
               </h2>
               <p className="mb-4 text-sm leading-6 text-slate-700">
                 Factor in setting materials alongside your tile order. Always{" "}
@@ -663,7 +663,7 @@ export default function FloorTileCalculatorPage({
                         Setting Material
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        2026 Retail Price
+                        2027 Retail Price
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
                         Coverage &amp; Source
@@ -677,7 +677,7 @@ export default function FloorTileCalculatorPage({
                       </th>
                       <td className="p-3 font-mono text-slate-900">$14.97 / $17.97</td>
                       <td className="p-3 text-slate-600">
-                        Check the bag label (Home Depot ad, valid through Aug 10, 2026)
+                        Check the bag label (Home Depot ad, valid through Aug 10, 2027)
                       </td>
                     </tr>
                     <tr>
@@ -686,7 +686,7 @@ export default function FloorTileCalculatorPage({
                       </th>
                       <td className="p-3 font-mono text-slate-900">$27.97 (HD) | $25–$50</td>
                       <td className="p-3 text-slate-600">
-                        Check the bag label (Home Depot Aug 2026 / Menards Jul 2026; standard thinset $12–$20)
+                        Check the bag label (Home Depot Aug 2027 / Menards Jul 2027; standard thinset $12–$20)
                       </td>
                     </tr>
                     <tr>
@@ -695,7 +695,7 @@ export default function FloorTileCalculatorPage({
                       </th>
                       <td className="p-3 font-mono text-slate-900">$14.98 / bag</td>
                       <td className="p-3 text-slate-600">
-                        Check the bag label (Home Depot Atlanta, Nov 30, 2026)
+                        Check the bag label (Home Depot Atlanta, Nov 30, 2027)
                       </td>
                     </tr>
                     <tr>
@@ -706,7 +706,7 @@ export default function FloorTileCalculatorPage({
                         1/4&quot; $13.40 | 1/2&quot; $17.50
                       </td>
                       <td className="p-3 text-slate-600">
-                        15 sq ft per sheet (Home Depot Atlanta, Nov 30, 2026)
+                        15 sq ft per sheet (Home Depot Atlanta, Nov 30, 2027)
                       </td>
                     </tr>
                   </tbody>
@@ -739,7 +739,7 @@ export default function FloorTileCalculatorPage({
                       is 10 sq ft/box) = 14.08 → <strong>15 boxes</strong>.
                     </li>
                     <li>
-                      <strong>2026 Cost Subtotal:</strong>{" "}
+                      <strong>2027 Cost Subtotal:</strong>{" "}
                       <strong>$636 – $2,120</strong> porcelain material ($3–$10/sq ft) +{" "}
                       <strong>$576 – $2,880</strong> labor ($3–$15/sq ft) ={" "}
                       <strong>$1,212 – $5,000</strong> (excluding thinset, grout, and

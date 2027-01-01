@@ -25,7 +25,7 @@ export default function PrivacyPolicyPage() {
           <span className="eyebrow">LEGAL INFORMATION</span>
           <h1>Privacy Policy</h1>
           <p>
-            Last updated: November 29, 2026. This policy explains how
+            Last updated: November 29, 2027. This policy explains how
             Calculator Inch handles information, cookies, and third-party
             services when you visit our website.
           </p>

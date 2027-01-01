@@ -414,10 +414,10 @@ export default function VinylFlooringCalculatorPage({
               </p>
             </section>
 
-            {/* 2026 LVP & Vinyl Installation Cost Table */}
+            {/* 2027 LVP & Vinyl Installation Cost Table */}
             <section id="vinyl-cost-guide" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
-                Vinyl &amp; LVP flooring installation cost by room size (2026)
+                Vinyl &amp; LVP flooring installation cost by room size (2027)
               </h2>
               <div className="overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full text-sm">

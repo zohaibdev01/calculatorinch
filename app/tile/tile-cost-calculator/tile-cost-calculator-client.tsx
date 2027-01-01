@@ -961,7 +961,7 @@ export default function TileCostCalculatorClient({
                   </div>
                 </div>
                 <p className="mt-1 text-[10px] text-slate-500">
-                  Hourly ($60–$120/hr, Angi Sep 10, 2026 secondary) is an
+                  Hourly ($60–$120/hr, Angi Sep 10, 2027 secondary) is an
                   alternative to per-{areaUnit} billing, not additive.
                 </p>
               </div>
@@ -1035,7 +1035,7 @@ export default function TileCostCalculatorClient({
                   className={inputClass}
                 />
                 <p className="mt-1 text-[10px] text-slate-500">
-                  No 2026 dated figure found — keep editable user rate, default
+                  No 2027 dated figure found — keep editable user rate, default
                   blank.
                 </p>
               </div>

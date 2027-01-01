@@ -104,9 +104,9 @@ const faqs = [
       "Yes. Epoxy grout has a different density and is usually packaged in volume kits rather than dry weight bags, so always check the manufacturer's coverage chart for epoxy products.",
   },
   {
-    question: "How much does tile grout cost in 2026?",
+    question: "How much does tile grout cost in 2027?",
     answer:
-      "Standard sanded or unsanded cementitious tile grout typically costs $12 to $20 per 10 lb bag and $22 to $38 per 25 lb bag in 2026. Stain-resistant pre-mixed or epoxy grout kits generally range from $50 to $120+ per kit.",
+      "Standard sanded or unsanded cementitious tile grout typically costs $12 to $20 per 10 lb bag and $22 to $38 per 25 lb bag in 2027. Stain-resistant pre-mixed or epoxy grout kits generally range from $50 to $120+ per kit.",
   },
   {
     question: "Can I use this tile grout calculator in metric units?",

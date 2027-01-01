@@ -3,16 +3,16 @@ import Link from "next/link";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "Kitchen Backsplash Tile Cost Guide (2026) | Imperial & Metric",
+  title: "Kitchen Backsplash Tile Cost Guide (2027) | Imperial & Metric",
   description:
-    "2026 kitchen backsplash tile cost and quantity guide with ceramic, porcelain, glass, and stone ranges, waste allowances, thinset/grout counts, and Imperial + Metric worked examples.",
+    "2027 kitchen backsplash tile cost and quantity guide with ceramic, porcelain, glass, and stone ranges, waste allowances, thinset/grout counts, and Imperial + Metric worked examples.",
   alternates: {
     canonical: "https://calculatorinch.com/guides/kitchen-backsplash-tile-cost-guide",
   },
   openGraph: {
-    title: "Kitchen Backsplash Tile Cost Guide (2026) | Imperial & Metric",
+    title: "Kitchen Backsplash Tile Cost Guide (2027) | Imperial & Metric",
     description:
-      "Plan backsplash tile boxes, waste %, thinset, grout, and typical 2026 installed cost ranges in both sq ft and square meters.",
+      "Plan backsplash tile boxes, waste %, thinset, grout, and typical 2027 installed cost ranges in both sq ft and square meters.",
     url: "https://calculatorinch.com/guides/kitchen-backsplash-tile-cost-guide",
     type: "article",
   },
@@ -34,14 +34,14 @@ export default function KitchenBacksplashCostGuidePage() {
 
       <header className="mb-8">
         <p className="mb-2 inline-block rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold text-orange-800">
-          Tile &amp; Remodeling &bull; Updated 2026
+          Tile &amp; Remodeling &bull; Updated 2027
         </p>
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
           Kitchen Backsplash Tile Cost &amp; Quantity Guide (Imperial &amp; Metric)
         </h1>
         <p className="mt-3 text-lg text-slate-600">
           A typical 30 sq ft (2.8 m&sup2;) kitchen backsplash runs roughly $500 to $1,500
-          professionally installed in 2026, depending heavily on tile type and pattern complexity.
+          professionally installed in 2027, depending heavily on tile type and pattern complexity.
           Before budgeting labor, start with exact quantities so you buy the right box count,
           adhesive, and grout the first time.
         </p>
@@ -64,7 +64,7 @@ export default function KitchenBacksplashCostGuidePage() {
 
       <section className="mb-10">
         <h2 className="mb-3 text-2xl font-bold text-slate-900">
-          2026 Installed Cost by Tile Material (Planning Ranges)
+          2027 Installed Cost by Tile Material (Planning Ranges)
         </h2>
         <p className="mb-4 text-slate-600">
           Use the table below to compare typical material-only and fully installed rates in both
@@ -115,7 +115,7 @@ export default function KitchenBacksplashCostGuidePage() {
           </table>
         </div>
         <p className="mt-3 text-xs text-slate-500">
-          Sources: 2026 cost-range benchmarks from HomeGuide, Angi, and Thumbtack. Removing an old
+          Sources: 2027 cost-range benchmarks from HomeGuide, Angi, and Thumbtack. Removing an old
           backsplash typically adds $2 &ndash; $6 per sq ft ($22 &ndash; $65 per m&sup2;).
         </p>
       </section>

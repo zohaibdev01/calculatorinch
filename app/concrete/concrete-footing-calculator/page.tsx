@@ -88,9 +88,9 @@ const faqs = [
       "A strip footing (or continuous wall footer) runs under a wall to spread the wall load over a wider area. A pad (isolated) footing is a discrete concrete block under a single column or post. Strip footings are measured by linear length; pad footings by count. Both calculate volume using length × width × depth × count.",
   },
   {
-    question: "How much does a concrete footing cost in 2026 (materials & installed)?",
+    question: "How much does a concrete footing cost in 2027 (materials & installed)?",
     answer:
-      "In 2026, ready-mix concrete costs roughly $120–$200 per cubic yard delivered, while bagged concrete runs $5–$7 per 80-lb bag (45 bags per yard). Including excavation, formwork, rebar, and labor, installed residential strip footings typically cost $10–$25 per linear foot, and individual deck pier footings run $150–$400 each.",
+      "In 2027, ready-mix concrete costs roughly $120–$200 per cubic yard delivered, while bagged concrete runs $5–$7 per 80-lb bag (45 bags per yard). Including excavation, formwork, rebar, and labor, installed residential strip footings typically cost $10–$25 per linear foot, and individual deck pier footings run $150–$400 each.",
   },
   {
     question: "How do I account for frost depth in my footing?",
@@ -150,7 +150,7 @@ function jsonLd() {
         isPartOf: { "@id": websiteId },
         about: {
           "@type": "Thing",
-          name: "Concrete footing and foundation volume, bag count, and 2026 cost estimation",
+          name: "Concrete footing and foundation volume, bag count, and 2027 cost estimation",
         },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": appId },
@@ -417,10 +417,10 @@ export default function ConcreteFootingCalculatorPage({
               </p>
             </section>
 
-            {/* Typical footing sizes & 2026 cost */}
+            {/* Typical footing sizes & 2027 cost */}
             <section id="footing-sizes" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
-                Typical footing sizes, 80-lb bags &amp; 2026 material cost
+                Typical footing sizes, 80-lb bags &amp; 2027 material cost
               </h2>
               <div className="overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full text-sm">
@@ -442,7 +442,7 @@ export default function ConcreteFootingCalculatorPage({
                         80-lb bags (+10%)
                       </th>
                       <th scope="col" className="p-3 font-bold text-slate-800">
-                        Est. material cost (2026)
+                        Est. material cost (2027)
                       </th>
                     </tr>
                   </thead>
@@ -581,7 +581,7 @@ export default function ConcreteFootingCalculatorPage({
                 </table>
               </div>
               <p className="mt-3 text-sm leading-6 text-slate-600">
-                Material estimates reflect ~$5–$7 per 80-lb bag in 2026 (bulk
+                Material estimates reflect ~$5–$7 per 80-lb bag in 2027 (bulk
                 ready-mix ~$120–$200/yd³). Need rebar or full installed pricing?
                 Check our{" "}
                 <Link

@@ -50,7 +50,7 @@ const faqs = [
   {
     question: "What is the average cost for a brick?",
     answer:
-      "The average cost of a brick for standard US clay brick in 2026 is $0.35–$0.90 each. That covers ordinary face, engineer, and red brick. Specialty, reclaimed, and glazed bricks cost more ($1.25–$2.50+ each, and specialty glazed up to $2.60–$6.70).",
+      "The average cost of a brick for standard US clay brick in 2027 is $0.35–$0.90 each. That covers ordinary face, engineer, and red brick. Specialty, reclaimed, and glazed bricks cost more ($1.25–$2.50+ each, and specialty glazed up to $2.60–$6.70).",
   },
   {
     question: "What is the price of one single brick?",
@@ -273,7 +273,7 @@ export default function BrickCostCalculatorPage({
           {/* Header */}
           <header className="mb-4 max-w-3xl">
             <p className="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-red-700">
-              Free construction calculator (2026)
+              Free construction calculator (2027)
             </p>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
               Brick Cost Calculator
@@ -330,10 +330,10 @@ export default function BrickCostCalculatorPage({
                 aria-hidden="true"
                 className="h-5 w-5 text-red-700"
               />
-              How much does a brick cost in 2026?
+              How much does a brick cost in 2027?
             </h2>
             <p className="leading-7 text-slate-800">
-              In 2026, standard US clay bricks cost{" "}
+              In 2027, standard US clay bricks cost{" "}
               <strong>$0.35–$0.90 per brick</strong>, roughly{" "}
               <strong>$350–$900 per 1,000 bricks</strong>,{" "}
               <strong>$140–$470 per pallet</strong> (400–525 bricks), and{" "}
@@ -370,7 +370,7 @@ export default function BrickCostCalculatorPage({
                   <p className="mt-2 text-sm leading-6 text-slate-700">
                     Standard face, engineer, and red bricks cost{" "}
                     <strong>$0.35–$0.90 each</strong> at retail in the US in
-                    2026. Use single-brick pricing for small repairs or
+                    2027. Use single-brick pricing for small repairs or
                     samples; for a wall, convert to per-1,000 so you can compare
                     pallet and bulk quotes on the same basis.
                   </p>
@@ -455,7 +455,7 @@ export default function BrickCostCalculatorPage({
             {/* Price of a brick by type */}
             <section id="brick-cost-guide" className="mb-10 scroll-mt-6">
               <h2 className="mb-3 text-xl font-bold text-slate-950">
-                Price of a brick by type (2026 materials &amp; installed)
+                Price of a brick by type (2027 materials &amp; installed)
               </h2>
               <p className="mb-4 text-sm leading-6 text-slate-600">
                 All per-brick and per-1,000 figures below are for brick

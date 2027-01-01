@@ -7,7 +7,7 @@ const PAGE_URL = `${SITE_URL}/guides/20x20-concrete-slab-cost`;
 
 export const metadata: Metadata = {
   title: {
-    absolute: "20x20 Concrete Slab Cost (2026): Material, Labor & Yards",
+    absolute: "20x20 Concrete Slab Cost (2027): Material, Labor & Yards",
   },
   description:
     "A 20x20 ft concrete slab (400 sq ft) costs $2,400–$4,800 installed at 4 in thick and needs 4.94 cu yd net (5.5 yd³ with waste). Full 4, 5 & 6 in breakdown.",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     type: "article",
     url: PAGE_URL,
     siteName: "Calculator Inch",
-    title: "20x20 Concrete Slab Cost (2026): Material, Labor & Yards",
+    title: "20x20 Concrete Slab Cost (2027): Material, Labor & Yards",
     description:
       "Full 20x20 concrete slab breakdown by thickness (4, 5, and 6 inches), ready-mix vs. DIY bags, labor finish rates, and reinforcement costs.",
   },
@@ -35,7 +35,7 @@ const jsonLd = {
     },
     {
       "@type": "Article",
-      headline: "20x20 Concrete Slab Cost (2026): Material, Labor & Yards",
+      headline: "20x20 Concrete Slab Cost (2027): Material, Labor & Yards",
       description:
         "Complete cost and concrete volume breakdown for a 20x20 ft (400 sq ft) patio, garage, or shop slab.",
       datePublished: "2026-12-22",
@@ -72,7 +72,7 @@ export default function TwentyByTwentySlabCostPage() {
           20×20 Concrete Slab Cost (400 sq ft)
         </h1>
         <p className="mt-3 text-[15.5px] leading-relaxed text-[#555]">
-          Typical 2026 US pricing for a 20×20 patio, two-car garage pad, or workshop slab — covering ready-mix volume, short-load fees, gravel base, rebar, and finish labor.
+          Typical 2027 US pricing for a 20×20 patio, two-car garage pad, or workshop slab — covering ready-mix volume, short-load fees, gravel base, rebar, and finish labor.
         </p>
 
         <section className="mt-6 rounded-2xl border border-[#f0d6d1] bg-[#fff4f2] p-5">
